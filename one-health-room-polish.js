@@ -4,6 +4,38 @@
   'use strict';
   const overlay = `
 <g id="vpqOhPolishOverlay" pointer-events="none" aria-label="One Health PPE and hygiene room details">
+  <!-- Phase 3: lightly shaded architectural finish on the two quieter bays.
+       These are intentionally non-interactive and never placed over the monitor. -->
+  <g aria-label="Isolation ward architectural details" opacity="0.72">
+    <!-- recessed glass threshold: gives isolation a washable clinical perimeter -->
+    <path d="M85 376h347" stroke="#4d8199" stroke-width="4" opacity=".55"/>
+    <path d="M90 380h336" stroke="#e9fcff" stroke-width="2.5"/>
+    <!-- glass door vertical edge and subtle stainless hinges -->
+    <path d="M111 190v176" stroke="#7caabb" stroke-width="2" opacity=".6"/>
+    <rect x="109" y="234" width="4" height="15" rx="1" fill="#98bec7"/>
+    <rect x="109" y="324" width="4" height="15" rx="1" fill="#98bec7"/>
+    <!-- compact wall caution plaque, safely below zone header -->
+    <rect x="296" y="217" width="32" height="28" rx="4" fill="#fff6dc" stroke="#bf9c65" stroke-width="1.6"/>
+    <path d="M312 221l-9 16h18Z" fill="#f5d58d" stroke="#a77c43" stroke-width="1.1"/>
+    <text x="312" y="234" text-anchor="middle" font-size="10" font-weight="900" font-family="Arial" fill="#845b32">!</text>
+    <!-- cabinetry grounding and gentle floor reflections -->
+    <path d="M119 366h276" stroke="#6397a8" stroke-width="3" opacity=".45"/>
+    <path d="M137 385h239" stroke="#f9ffff" stroke-width="2" opacity=".58"/>
+  </g>
+  <g aria-label="Diagnostic bay equipment finish" opacity="0.72">
+    <path d="M449 376h282" stroke="#54899c" stroke-width="3.4" opacity=".54"/>
+    <path d="M454 380h272" stroke="#eefcff" stroke-width="2"/>
+    <!-- cabinet handles and distinction between chilled/sample drawers -->
+    <g stroke="#5e91a8" stroke-width="2" stroke-linecap="round">
+      <path d="M467 357h23M517 357h21M568 357h22M631 357h29"/>
+    </g>
+    <!-- cart wheel casters have a small metal hub -->
+    <circle cx="571" cy="418" r="2.4" fill="#c5e0e9"/>
+    <circle cx="714" cy="418" r="2.4" fill="#c5e0e9"/>
+    <!-- laboratory worktop edge as a restrained blue accent -->
+    <path d="M458 320h271" stroke="#4c8199" stroke-width="2.4" opacity=".5"/>
+    <path d="M462 323h261" stroke="#ffffff" stroke-width="1.6" opacity=".8"/>
+  </g>
   <!-- Physical PPE cabinet; larger legible shelves without intruding on isolation bay -->
   <rect x="7" y="180" width="69" height="174" rx="9" fill="#9ccaca" stroke="#477f94" stroke-width="3"/>
   <path d="M12 185h59v162H12Z" fill="#dbf0ed" stroke="#a1ccce" stroke-width="1.5"/>
