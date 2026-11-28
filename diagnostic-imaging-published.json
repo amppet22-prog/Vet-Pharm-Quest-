@@ -3570,7 +3570,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Coxofemoral joint: the femoral head sits deep in the acetabulum.",
+        "At least 50% of the femoral head is covered by the dorsal acetabular rim — that is the normal rule.",
+        "Smooth femoral head and neck, no new bone (osteophytes) at the neck, even joint space."
+      ]
     },
     "exam3x-msk1-p60": {
       "id": "exam3x-msk1-p60",
@@ -4505,7 +4510,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Skull positioned straight: tympanic bullae, frontal sinuses, dental arcades and TMJs line up.",
+        "Name the parts: maxilla, mandible, zygomatic arch, nasal meatuses.",
+        "Symmetrical air-filled sinuses and nasal cavity, smooth bone margins."
+      ]
     },
     "exam3x-anat2-p11": {
       "id": "exam3x-anat2-p11",
@@ -4549,7 +4559,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Spine aligned: even disc spaces and parallel vertebrae — alignment is what makes it readable.",
+        "Poor alignment can mimic narrowed disc spaces (IVDD) — this one is aligned.",
+        "Smooth endplates and margins; no collapsed or wedged spaces."
+      ]
     },
     "exam3x-anat2-p12": {
       "id": "exam3x-anat2-p12",
@@ -4593,7 +4608,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Cervical spine: neck padded parallel to the table, forelimbs pulled back so the scapulae are out of the way.",
+        "Consistent spacing between vertebrae, smooth margins, normal intervertebral foramina.",
+        "C1, C2 (dens), and C3–C7 bodies all of normal shape."
+      ]
     },
     "exam3x-anat2-p17": {
       "id": "exam3x-anat2-p17",
@@ -4637,7 +4657,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "DV thoracic spine: spinous processes are lined up in the middle of the vertebral bodies = straight positioning.",
+        "Even spacing; ribs symmetrical left and right."
+      ]
     },
     "exam3x-anat2-p18": {
       "id": "exam3x-anat2-p18",
@@ -4681,7 +4705,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Lumbar spine from T12–13 to the sacrum, spinous processes lined up.",
+        "Even disc spaces, smooth endplates, no spondylosis bridges."
+      ]
     },
     "exam3x-anat2-p19": {
       "id": "exam3x-anat2-p19",
@@ -4725,7 +4753,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Sacrum = 3 fused segments, fused to the ilium; caudal vertebrae vary in number by breed.",
+        "Smooth margins and alignment — fusion lines here are normal."
+      ]
     },
     "exam3x-anat2-p23": {
       "id": "exam3x-anat2-p23",
@@ -4769,7 +4801,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Scapula: spine of the scapula and acromion are visible; the opposite limb overlaps — expected on a lateral.",
+        "Smooth margins, no lysis or new bone."
+      ]
     },
     "exam3x-anat2-p24": {
       "id": "exam3x-anat2-p24",
@@ -4813,7 +4849,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Shoulder: smooth margins in the joint space, smooth borders on all bones, consistent opacity inside the joint.",
+        "Name: glenoid, supraglenoid tubercle, greater and lesser tubercles, caudal humeral head (smooth = no OCD)."
+      ]
     },
     "exam3x-anat2-p26": {
       "id": "exam3x-anat2-p26",
@@ -4857,7 +4897,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "That separate little opacity at the caudal glenoid is a SEPARATE CENTRE OF OSSIFICATION in a young dog — a normal pitfall.",
+        "It is smooth and well-defined, in the expected place, and the joint is otherwise normal.",
+        "Don't call it a fracture or OCD fragment."
+      ]
     },
     "exam3x-anat2-p27": {
       "id": "exam3x-anat2-p27",
@@ -4901,7 +4946,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Humerus included with the joints above and below — required for a long-bone study.",
+        "Smooth even cortices, normal medullary trabeculae, no periosteal reaction."
+      ]
     },
     "exam3x-anat2-p28": {
       "id": "exam3x-anat2-p28",
@@ -4945,7 +4994,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Elbow: humerus, radius, ulna with a clearly outlined joint space free of mixed opacities.",
+        "Anconeal and coronoid processes are smooth and intact (fractures of these processes are common — check them)."
+      ]
     },
     "exam3x-anat2-p30": {
       "id": "exam3x-anat2-p30",
@@ -4989,7 +5042,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Radius and ulna: smooth cortices; the radius is lateral at the elbow and medial at the carpus.",
+        "The irregular area mid-shaft at the interosseous space is the interosseous ligament attachment / nutrient foramen — normal, \"do not mistake for fracture\"."
+      ]
     },
     "exam3x-anat2-p32": {
       "id": "exam3x-anat2-p32",
@@ -5033,7 +5090,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Carpus: radial, ulnar and accessory carpal bones, C1–C4, MC1–MC5.",
+        "The tiny bone medially is the sesamoid in the abductor pollicis longus — normal, \"not a fracture chip!\"",
+        "Joint spaces even, margins smooth."
+      ]
     },
     "exam3x-anat2-p33": {
       "id": "exam3x-anat2-p33",
@@ -5077,7 +5139,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Manus: P1–P3 of each digit, proximal and distal interphalangeal joints, palmar sesamoids.",
+        "Smooth joints and cortices; sesamoids are normal small bones, not fragments."
+      ]
     },
     "exam3x-anat2-p36": {
       "id": "exam3x-anat2-p36",
@@ -5121,7 +5187,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Lateral pelvis: the limb nearest the plate is pulled cranially, the far one caudally, so the femurs don't overlap.",
+        "Ilium, ischium, pubis and femoral heads are smooth and continuous."
+      ]
     },
     "exam3x-anat2-p37": {
       "id": "exam3x-anat2-p37",
@@ -5165,7 +5235,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "VD pelvis (extended): symmetrical pelvis, femurs parallel, patellae centred.",
+        "Femoral heads deep in the acetabula, smooth necks; sacroiliac joints even."
+      ]
     },
     "exam3x-anat2-p38": {
       "id": "exam3x-anat2-p38",
@@ -5209,7 +5283,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Hip close-up: the femoral head is round and smooth, the joint space even.",
+        "At least 50% of the head is covered by the acetabulum."
+      ]
     },
     "exam3x-anat2-p39": {
       "id": "exam3x-anat2-p39",
@@ -5253,7 +5331,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Pelvic limb views: femur and tibia lateral and craniocaudal; distal to the hock dorsoplantar.",
+        "Smooth cortices, normal joints; fabellae and the popliteal sesamoid are normal sesamoids."
+      ]
     },
     "exam3x-anat2-p40": {
       "id": "exam3x-anat2-p40",
@@ -5297,7 +5379,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "A normal long bone: smooth, even cortices that taper toward the ends; fine trabecular medulla; no periosteal reaction or lysis.",
+        "Use it as your \"normal\" template before you call any bone abnormal."
+      ]
     },
     "exam3x-anat2-p41": {
       "id": "exam3x-anat2-p41",
@@ -5341,7 +5427,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Stifle aligned: femoral condyles superimposed on the lateral.",
+        "Patella, patellar ligament, a crisp infrapatellar fat pad triangle (no effusion), fabellae, tibial tuberosity."
+      ]
     },
     "exam3x-anat2-p42": {
       "id": "exam3x-anat2-p42",
@@ -5390,7 +5480,11 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T06:00:00Z"
+      "updated": "2026-11-26T06:00:00Z",
+      "whyNormal": [
+        "Alignment check: condyles overlap on the lateral; equal medial and lateral joint space on the caudocranial.",
+        "Smooth margins; the fat pad is preserved — no effusion."
+      ]
     },
     "exam2-case1-dsh": {
       "id": "exam2-case1-dsh",
@@ -6112,7 +6206,12 @@
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
       "updated": "2026-11-26T05:30:00Z",
-      "answer": "Normal puppy (low serosal detail is expected)"
+      "answer": "Normal puppy (low serosal detail is expected)",
+      "whyNormal": [
+        "This is a puppy: low serosal detail is NORMAL in young animals — little fat plus a little normal fluid.",
+        "Don't call it peritoneal effusion in a puppy without other signs.",
+        "Organs are present and normal-sized for age."
+      ]
     },
     "exam2-abd-p22": {
       "id": "exam2-abd-p22",
@@ -6978,7 +7077,13 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Lateral + VD abdomen; both include the diaphragm and the bladder (required).",
+        "Find all 7: liver (cranial, against the diaphragm), stomach (gas/fluid behind the liver), spleen, kidneys (dorsal), small intestine (mid-abdomen loops), colon (feces), bladder (caudal).",
+        "Margins of the organs are crisp because fat surrounds them = good serosal detail.",
+        "Nothing is too big, out of place, or an unexpected opacity (no mineral, no free gas)."
+      ]
     },
     "exam2-normal-p11": {
       "id": "exam2-normal-p11",
@@ -7026,7 +7131,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Liver = homogeneous soft tissue between the diaphragm and the stomach.",
+        "Its caudoventral edge is sharp and stays roughly within the rib cage — not rounded or pushed far past the costal arch.",
+        "The stomach sits right behind it with a normal axis (not shoved caudally)."
+      ]
     },
     "exam2-normal-p12": {
       "id": "exam2-normal-p12",
@@ -7074,7 +7184,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "VD: liver fills the cranial abdomen across midline, mostly right.",
+        "How the liver looks on the VD depends on how full the stomach is — a full stomach can slightly displace the liver. That is normal.",
+        "Gas in the stomach is normal; look for it to be in the fundus/body, not a huge distended \"double bubble\"."
+      ]
     },
     "exam2-normal-p14": {
       "id": "exam2-normal-p14",
@@ -7122,7 +7237,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Dog spleen: mid-left abdomen, homogeneous soft tissue, head near the gastric fundus.",
+        "On the lateral the tail often shows as a triangle on the ventral floor — normal in dogs.",
+        "Smooth margins, no lumps or bulges, not huge."
+      ]
     },
     "exam2-normal-p16": {
       "id": "exam2-normal-p16",
@@ -7165,7 +7285,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Cat spleen: seen only on the VD, left of the stomach — that is exactly normal for a cat.",
+        "If you could see it on the lateral too, that would suggest enlargement.",
+        "Also note feces in the colon and normal small intestine loops."
+      ]
     },
     "exam2-normal-p21": {
       "id": "exam2-normal-p21",
@@ -7213,7 +7338,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Kidneys: paired bean shapes dorsally (retroperitoneal); right more cranial than left.",
+        "Size within normal range (dog 2.5–3.5 × L2 length; cat 2.4–3 × L2).",
+        "Smooth outline, homogeneous soft tissue, no mineral (stones) in them."
+      ]
     },
     "exam2-normal-p25": {
       "id": "exam2-normal-p25",
@@ -7261,7 +7391,13 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "The bladder is LARGE here — it is simply full of urine. Size alone is not abnormal: \"can have a large variety of sizes.\"",
+        "It is still normal because it is round-oval with smooth walls, homogeneous soft-tissue opacity, no mineral (stones) and no gas.",
+        "The mottled material in the colon is feces — normal. Normal-looking small intestine loops.",
+        "What WOULD be abnormal: mineral opacities (uroliths), gas in the wall, an irregular or displaced bladder, or loss of detail around it."
+      ]
     },
     "exam2-normal-p30": {
       "id": "exam2-normal-p30",
@@ -7304,7 +7440,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Stomach gas and fluid move with recumbency: right lateral → gas in the fundus, fluid in the pylorus; left lateral → gas in the pylorus.",
+        "A fluid-filled pylorus can look like a round soft-tissue \"mass\" — it is normal.",
+        "Colon with feces and normal small intestine loops."
+      ]
     },
     "exam2-normal-p35": {
       "id": "exam2-normal-p35",
@@ -7347,7 +7488,12 @@
         "clinicalQualityVerified": false,
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
-      "updated": "2026-11-26T05:30:00Z"
+      "updated": "2026-11-26T05:30:00Z",
+      "whyNormal": [
+        "Colon: soft-tissue/mottled feces and gas are normal; it is rarely fluid-filled. Cats are rarely empty.",
+        "Path: ascending (right) → transverse (behind the stomach) → descending (left) → rectum.",
+        "Diameter not distended (cat: < 1.28 × L5 length)."
+      ]
     },
     "exam2-gu-adrenal-mass": {
       "id": "exam2-gu-adrenal-mass",
@@ -13171,7 +13317,11 @@
         "note": "Extracted from lecture slides, so resolution is limited to the slide copy. Do not measure from it."
       },
       "updated": "2026-11-26T18:00:00Z",
-      "answer": "Normal trachea"
+      "answer": "Normal trachea",
+      "whyNormal": [
+        "Trachea: uniform diameter from the larynx to the carina, smooth walls, gently diverging from the spine.",
+        "No narrowing at the thoracic inlet or over the heart base."
+      ]
     },
     "exam4-cav-mainstem": {
       "id": "exam4-cav-mainstem",

@@ -77,7 +77,7 @@ function film(){
  const findings=(c.findings||'')+(c.interpretation?' '+c.interpretation:'');
  let verdict='';
  if(x.normal&&said==='normal')verdict='<b style="color:#1d5e36">✓ Correct — this film is normal.</b>';
- else if(x.normal)verdict='<b style="color:#8a4a0c">This film is normal.</b> What you marked is normal anatomy or a variant — compare with the labeled slide.';
+ else if(x.normal)verdict='<b style="color:#8a4a0c">This film is normal.</b> What you marked is normal anatomy or a normal variant — read why below, then compare with the labeled slide.';
  else if(said==='normal')verdict='<b style="color:#8a4a0c">Missed — there is an abnormality.</b> Find it on the marked slide.';
  else verdict='<b>Compare your marks with the professor\'s marked slide.</b>';
  const selfQ=!x.normal&&said==='marked'?(R.found[R.i]===undefined?'<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><b style="align-self:center">Did your mark hit it?</b>'+btn('hit','✓ Yes, I found it')+btn('miss','✗ No / only partly')+'</div>':'<p style="margin:6px 0 0">'+(R.found[R.i]?'✓ You found it.':'✗ Not this time.')+'</p>'):'';
@@ -90,7 +90,7 @@ function film(){
  const done=x.normal||R.named[R.i]!==undefined;
  page('Spot the Abnormality',nav+hist+
   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px"><div><b style="font-size:12px;color:#5d6d84">Your marks</b>'+filmImgs(x,false)+'</div><div><b style="font-size:12px;color:#5d6d84">Professor\'s marked slide</b>'+x.keys.map(k=>'<a href="'+E(k.url)+'" target="_blank" rel="noopener"><img src="'+E(k.url)+'" alt="Marked slide" style="display:block;width:100%;border-radius:10px;border:1px solid #cfd8e6;margin:8px 0"></a>').join('')+'</div></div>'+
-  box(verdict+'<p style="margin:6px 0 0"><b>'+(x.normal?'Normal':'Answer')+':</b> '+E(c.answer||'Normal film')+'</p>'+(findings.trim()?'<p style="margin:4px 0 0;font-size:12.5px">'+E(findings)+'</p>':'')+selfQ+'<p style="margin:6px 0 0;font-size:11px;color:#6b7a90">'+E(String(c.title||'').replace(/^Exam \d · /,''))+'</p>','#f0f9f5','#cce4db')+nameQ+
+  box(verdict+'<p style="margin:6px 0 0"><b>'+(x.normal?'Normal':'Answer')+':</b> '+E(c.answer||String(c.title||'').split(' · ').slice(-1)[0]||'Normal film')+'</p>'+(x.normal&&Array.isArray(c.whyNormal)&&c.whyNormal.length?'<div style="margin:8px 0 0;background:#fff;border:1px solid #cfe0f5;border-radius:12px;padding:9px 11px"><b style="color:#2c4a73">🧭 What you\'re looking at — and why it\'s normal</b><ul style="margin:4px 0 0;padding-left:18px">'+c.whyNormal.map(t=>'<li style="margin:3px 0">'+E(t)+'</li>').join('')+'</ul></div>':(findings.trim()?'<p style="margin:4px 0 0;font-size:12.5px">'+E(findings)+'</p>':''))+selfQ+'<p style="margin:6px 0 0;font-size:11px;color:#6b7a90">'+E(String(c.title||'').replace(/^Exam \d · /,''))+'</p>','#f0f9f5','#cce4db')+nameQ+
   (done?'<div style="text-align:right">'+btn('next',R.i<R.list.length-1?'Next film ›':'See my score ›','font-weight:800')+'</div>':''));
 }
 function score(i){const x=R.list[i],s=R.said[i];if(x.normal)return s==='normal'?2:0;return (R.found[i]?1:0)+(options(x,R.all)[R.named[i]]===x.c.answer?1:0)}
@@ -103,7 +103,7 @@ function summary(){
   (missed.length?box('<b>Review these</b><ul style="margin:6px 0 0;padding-left:18px">'+missed.map(([x,i])=>'<li><button type="button" data-vpqspot2="go-'+i+'" style="padding:2px 8px;border-radius:8px">Film '+(i+1)+'</button> '+E(x.c.answer||'Normal')+'</li>').join('')+'</ul>'):'')+
   '<div style="text-align:center">'+btn('start','▶ Another round','background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800;padding:10px 18px')+'</div>');
 }
-function open(){return (window.VPQ_IMAGING_PUBLISH?.load?.()||Promise.resolve()).then(home).catch(home)}
+function open(o){if(o&&o.exam){cfg.exam=String(o.exam)}return (window.VPQ_IMAGING_PUBLISH?.load?.()||Promise.resolve()).then(home).catch(home)}
 function init(ctx){
  api=ctx;if(api.body.__vpqSpot2)return;api.body.__vpqSpot2=true;
  api.body.addEventListener('change',e=>{if(e.target.matches?.('[data-vpqspot2-normals]')){cfg.normals=e.target.checked;}});
