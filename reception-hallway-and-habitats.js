@@ -238,7 +238,7 @@ style.textContent='.vpqWingArt{position:absolute;inset:0;width:100%;height:100%;
 document.head.appendChild(style);
 function refresh(){
  const room=stage.dataset.room,existing=stage.querySelector('#vpqWingHits'),extras=stage.querySelector('#vpqReceptionExtras'),helpLayer=stage.querySelector('#vpqYardHelpLayer');
- if(!slots[room]&&room!=='reception'){existing?.remove();extras?.remove();helpLayer?.remove();helpLayer?.remove();return}
+ if(!slots[room]&&room!=='reception'){existing?.remove();extras?.remove();helpLayer?.remove();return}
  if(existing?.dataset.room===room && (room!=='reception'||stage.dataset.receptionView!=='isometric'||extras) && (room!=='yardview'||(helpLayer?.querySelectorAll('.vpqYardHelp').length===4)))return;
  existing?.remove();extras?.remove();
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
