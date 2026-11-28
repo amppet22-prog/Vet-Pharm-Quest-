@@ -191,10 +191,10 @@ if(room==='catcorner'){
 if(room==='yardview'){
  // The real yard is a zoned 1000×500 SVG, not a flattened screenshot.
  // Owned, transparent dog companion art is populated at the saved user-selected positions.
- s='<svg class="vpqWingArt" viewBox="-27 -14 1054 528" preserveAspectRatio="none" role="img" aria-label="Expanded walkable kennel yard with distinct sniffing, agility, open play, and quiet tunnel spaces">'+
+ s='<svg class="vpqWingArt" viewBox="-95 -40 1190 595" preserveAspectRatio="none" role="img" aria-label="Expanded walkable kennel yard with distinct sniffing, agility, open play, and quiet tunnel spaces">'+
  // Slightly wider illustrated field of view. The margins are exterior sky/turf rather than the indoor stage background.
- '<rect x="-27" y="-14" width="1054" height="528" fill="#b8dda7"/>'+
- '<path d="M-27 -14H1027V241H-27Z" fill="#c6eaf4"/>'+
+ '<rect x="-95" y="-40" width="1190" height="595" fill="#b8dda7"/>'+
+ '<path d="M-95 -40H1095V240H-95Z" fill="#c6eaf4"/>'+
  '<image href="assets/reception/dog-yard-enrichment.svg?v=20261128-open-fence-side-tunnel-v16" x="0" y="0" width="1000" height="500" preserveAspectRatio="none" pointer-events="none"/>';
  const placed=state.receptionHabitats?.placed||[];
  if(placed.includes('yard-toys')){
