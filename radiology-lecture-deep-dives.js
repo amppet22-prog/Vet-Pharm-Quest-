@@ -108,10 +108,10 @@ const lessons=[
     "question": {
       "prompt": "A young thin kitten has globally low abdominal serosal detail without distension. Which statement is best supported?",
       "options": [
-        "Low peritoneal fat may explain the finding; correlate with examination and other signs",
-        "Hemoabdomen is proven",
-        "Malignancy is proven",
-        "An immediate laparotomy is required from this sign alone"
+        "Little fat — likely normal for age",
+        "FIP effusion",
+        "Septic peritonitis",
+        "Uroabdomen"
       ],
       "answer": 0,
       "why": "Low serosal contrast is a radiographic sign, not a disease. A small amount of normal body fat may account for blurred organ margins."
@@ -147,9 +147,9 @@ const lessons=[
       "prompt": "A cat has bunched small bowel loops with tiny eccentric crescent-shaped gas pockets. What process is particularly important to investigate?",
       "options": [
         "Linear foreign body with intestinal plication",
-        "A normal kidney",
-        "Uncomplicated osteoarthritis",
-        "Primary pneumothorax"
+        "Intussusception",
+        "Functional ileus",
+        "Mesenteric lymphadenopathy"
       ],
       "answer": 0,
       "why": "Plication can create gathered bowel and irregular gas pockets; it is an important clue, not a definitive stand-alone diagnosis."
@@ -222,10 +222,10 @@ const lessons=[
     "question": {
       "prompt": "Why does an irregular sunburst periosteal reaction often suggest an active aggressive process?",
       "options": [
-        "The periosteum is lifted and reactive bone forms along fibers before a smooth solid layer can organize",
-        "The image proves osteosarcoma histologically",
-        "The cortex has become cartilage",
-        "The pattern is necessarily a normal variant"
+        "Fast lifting doesn't allow solid bone to form",
+        "It is pathognomonic for osteosarcoma",
+        "It forms over months, like callus",
+        "It means the lesion is slowly growing"
       ],
       "answer": 0,
       "why": "Fast tissue response and periosteal elevation can produce disorganized spicular new bone. The pattern alone cannot definitively separate infection from neoplasia."
@@ -260,10 +260,10 @@ const lessons=[
     "question": {
       "prompt": "Which statement best describes a fracture for a radiology report?",
       "options": [
-        "Complete comminuted distal radial diaphyseal fracture with cranial displacement and apex caudal angulation",
-        "A broken leg",
-        "A fracture most definitely from trauma",
-        "An X-ray that looks abnormal"
+        "Complete, comminuted distal radial diaphyseal fracture, cranially displaced",
+        "Comminuted radius fracture",
+        "Traumatic fracture of the forelimb",
+        "Radial fracture, needs a plate"
       ],
       "answer": 0,
       "why": "The standardized description communicates location, completeness, morphology and alignment; etiology and treatment planning follow."
@@ -298,10 +298,10 @@ const lessons=[
     "question": {
       "prompt": "Why is a radiopaque marker on the dorsal hoof wall helpful in equine lateral foot radiographs?",
       "options": [
-        "It enables consistent comparison of the hoof wall with P3 and measurement of their relative alignment",
-        "It substitutes for an orthogonal projection",
-        "It measures the horse's blood calcium",
-        "It guarantees laminitis is absent"
+        "It lets you measure P3 against the hoof wall",
+        "It replaces the DP view",
+        "It marks which limb was imaged",
+        "It corrects for magnification of P3 only"
       ],
       "answer": 0,
       "why": "The marker establishes the hoof-wall contour, supporting measurement and interpretation of P3 rotation or displacement."
