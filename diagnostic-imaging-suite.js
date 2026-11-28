@@ -86,7 +86,7 @@ function xrayHome(){
   ['anatomy','🧭 What am I looking at? · Normal anatomy','Exam 2 abdomen + Exam 3 skeleton: name every shadow on unlabeled films, then reveal the labels'],
   ['exam1-reading','Exam 1 · Foundations','Normal views, the five opacities, Roentgen signs, projection and quality'],
   ['exam2','Exam 2 · Abdomen, GI & GU','Start-here unit (7 lessons) + lecture films, course cases and the Abdomen Lab'],
-  ['exam3','Exam 3 · MSK, skull & spine','Start-here unit (6 lessons) + lecture films: bone, joints, development, hips, skull and spine'],
+  ['exam3','Exam 3 · MSK, skull & spine','Start-here unit (9 lessons) + lecture films: bone, fractures & healing, joints, development, hips, spine disease'],
   ['exam4','Exam 4 · Thorax & cardiac','Start-here units for lungs, heart, and pleura/mediastinum/esophagus + Dr. Griffin\'s L1–L8 films'],
   ['exam5','Exam 5 · Equine','Start-here unit (8 lessons): limb anatomy, views & obliques, navicular, wobblers, foals + the equine cases lab']
  ]);
