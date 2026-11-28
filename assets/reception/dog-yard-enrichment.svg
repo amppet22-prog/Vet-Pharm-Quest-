@@ -183,62 +183,84 @@
 <g fill="none" stroke="#7dbb8c" stroke-width="2" opacity=".28" stroke-linecap="round">
  <path d="M64 454l-5-11m6 11 7-8M224 459l-5-9m5 9 6-7M280 474l-4-10m4 10 7-6M461 465l-4-8m4 8 7-8M562 471l-5-10m5 10 6-8M701 462l-3-9m3 9 7-6M814 466l-4-10m4 10 6-7M948 451l-4-8m4 8 7-6"/>
 </g>
-<!-- SENSORY GARDEN PASS 1-7: functional enrichment, recognizable planted border, no duplicate sign -->
-<g aria-label="Expanded supervised dog sensory garden with snuffle mat, search toys, sunflowers, snapdragons and basil" pointer-events="none">
- <!-- enlarged but contained curved garden footprint, leaves walking strip to agility clear -->
- <path d="M15 348Q112 310 242 346L244 445Q126 475 15 447Z" fill="#b9d5a1" stroke="#8fb98f" stroke-width="3.5"/>
- <path d="M24 345Q116 320 235 348" stroke="#e8efce" stroke-width="5" fill="none"/>
- <path d="M28 450Q122 468 238 446" stroke="#739d79" stroke-width="4" fill="none" opacity=".5"/>
- <ellipse cx="126" cy="447" rx="110" ry="12" fill="#5c8468" opacity=".20"/>
- <!-- pet-safe planting is separate behind the forage tray; sunflowers, snapdragons and basil -->
- <path d="M28 326Q121 296 232 325L228 348Q129 323 31 347Z" fill="#9ebf8f" stroke="#759b7b" stroke-width="2.4"/>
- <path d="M31 331Q125 308 229 329" fill="none" stroke="#d6e8b6" stroke-width="2"/>
- <!-- sunflowers: layered petals, large dark seed centers, sturdy stems -->
- <g stroke="#579b78" stroke-width="3" fill="none"><path d="M49 328v-35M221 328v-39"/></g>
- <g fill="#74ad7d"><ellipse cx="43" cy="317" rx="11" ry="5" transform="rotate(-27 43 317)"/><ellipse cx="57" cy="311" rx="10" ry="5" transform="rotate(29 57 311)"/><ellipse cx="215" cy="309" rx="11" ry="5" transform="rotate(-27 215 309)"/><ellipse cx="227" cy="308" rx="11" ry="5" transform="rotate(29 227 308)"/></g>
- <g fill="#f4c95f">
-  <path d="M49 275l6 10 12-1-7 9 6 10-12-3-6 10-5-10-12 3 7-10-7-9 12 1Z"/>
-  <path d="M221 270l6 11 12-1-7 9 6 11-12-3-6 10-5-10-12 3 7-11-7-8 12 0Z"/>
+<!-- SENSORY GARDEN EIGHT-PART POLISH: calm natural textures, washable enrichment and no extra labels -->
+<g aria-label="Dog-safe themed sensory garden with flowering border and supervised scent enrichment" pointer-events="none">
+ <!-- 1-2: separate planting border and natural flower shapes, not decorative warning-star flowers -->
+ <path d="M15 345Q123 308 243 345L245 446Q128 473 15 449Z" fill="#b8d4a4" stroke="#8fb48d" stroke-width="3"/>
+ <path d="M20 345Q127 312 239 344" fill="none" stroke="#edf2d9" stroke-width="4"/>
+ <ellipse cx="132" cy="449" rx="115" ry="15" fill="#668b73" opacity=".17"/>
+ <!-- realistic low planter edge behind search bed, independent of dogs' activity surface -->
+ <path d="M27 334Q127 306 229 335L229 357Q122 330 29 356Z" fill="#9eab87" stroke="#7c997e" stroke-width="2.8"/>
+ <path d="M31 333Q132 307 225 334" fill="none" stroke="#d4e8bc" stroke-width="2"/>
+ <g aria-label="Illustrated sunflower"><path d="M56 304v34.8" stroke="#548f68" stroke-width="3" fill="none"/><ellipse cx="48" cy="323" rx="10" ry="4" fill="#6ca278" transform="rotate(-25 48 323)"/><ellipse cx="64" cy="329" rx="10" ry="4" fill="#71aa79" transform="rotate(24 64 329)"/><ellipse cx="56.0" cy="289.6" rx="3.7" ry="6.2" transform="rotate(0 56.0 289.6)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="62.1" cy="291.6" rx="3.7" ry="6.2" transform="rotate(36 62.1 291.6)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="65.9" cy="296.8" rx="3.7" ry="6.2" transform="rotate(72 65.9 296.8)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="65.9" cy="303.2" rx="3.7" ry="6.2" transform="rotate(108 65.9 303.2)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="62.1" cy="308.4" rx="3.7" ry="6.2" transform="rotate(144 62.1 308.4)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="56.0" cy="310.4" rx="3.7" ry="6.2" transform="rotate(180 56.0 310.4)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="49.9" cy="308.4" rx="3.7" ry="6.2" transform="rotate(216 49.9 308.4)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="46.1" cy="303.2" rx="3.7" ry="6.2" transform="rotate(252 46.1 303.2)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="46.1" cy="296.8" rx="3.7" ry="6.2" transform="rotate(288 46.1 296.8)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="49.9" cy="291.6" rx="3.7" ry="6.2" transform="rotate(324 49.9 291.6)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/><circle cx="56" cy="300" r="6.6" fill="#795f44" stroke="#b08b4d" stroke-width="1.5"/></g>
+<g aria-label="Illustrated sunflower"><path d="M215 304v32.0" stroke="#548f68" stroke-width="3" fill="none"/><ellipse cx="207" cy="323" rx="10" ry="4" fill="#6ca278" transform="rotate(-25 207 323)"/><ellipse cx="223" cy="329" rx="10" ry="4" fill="#71aa79" transform="rotate(24 223 329)"/><ellipse cx="215.0" cy="290.4" rx="3.4" ry="5.7" transform="rotate(0 215.0 290.4)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="220.6" cy="292.2" rx="3.4" ry="5.7" transform="rotate(36 220.6 292.2)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="224.1" cy="297.0" rx="3.4" ry="5.7" transform="rotate(72 224.1 297.0)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="224.1" cy="303.0" rx="3.4" ry="5.7" transform="rotate(108 224.1 303.0)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="220.6" cy="307.8" rx="3.4" ry="5.7" transform="rotate(144 220.6 307.8)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="215.0" cy="309.6" rx="3.4" ry="5.7" transform="rotate(180 215.0 309.6)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="209.4" cy="307.8" rx="3.4" ry="5.7" transform="rotate(216 209.4 307.8)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="205.9" cy="303.0" rx="3.4" ry="5.7" transform="rotate(252 205.9 303.0)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="205.9" cy="297.0" rx="3.4" ry="5.7" transform="rotate(288 205.9 297.0)" fill="#f5cc70" stroke="#d6a44e" stroke-width=".8"/>
+ <ellipse cx="209.4" cy="292.2" rx="3.4" ry="5.7" transform="rotate(324 209.4 292.2)" fill="#efbd59" stroke="#d6a44e" stroke-width=".8"/><circle cx="215" cy="300" r="6.1" fill="#795f44" stroke="#b08b4d" stroke-width="1.5"/></g>
+ <!-- clustered snapdragon spikes, species-specific visual groupings -->
+ <g stroke="#548e6a" stroke-width="2.6" stroke-linecap="round"><path d="M91 341V307M109 337V300M176 339V304M194 340V309"/></g>
+ <g fill="#e4a0c2" stroke="#c47fa5" stroke-width=".8">
+  <ellipse cx="89" cy="312" rx="4.8" ry="3.7"/><ellipse cx="94" cy="305" rx="4.8" ry="3.7"/><ellipse cx="89" cy="300" rx="4" ry="3"/>
+  <ellipse cx="107" cy="308" rx="5" ry="3.8"/><ellipse cx="112" cy="302" rx="4.5" ry="3.4"/><ellipse cx="107" cy="297" rx="4" ry="3"/>
+  <ellipse cx="174" cy="313" rx="5" ry="3.8"/><ellipse cx="179" cy="307" rx="4.5" ry="3.4"/><ellipse cx="174" cy="301" rx="4" ry="3"/>
+  <ellipse cx="192" cy="317" rx="4.5" ry="3.7"/><ellipse cx="197" cy="311" rx="4.5" ry="3.5"/>
  </g>
- <g fill="#745d45" stroke="#d2a45e" stroke-width="1.7"><circle cx="49" cy="292" r="8"/><circle cx="221" cy="289" r="8"/></g>
- <g fill="#e8c37e"><circle cx="46" cy="290" r="1.1"/><circle cx="52" cy="293" r="1.1"/><circle cx="48" cy="296" r="1.1"/><circle cx="223" cy="291" r="1.1"/></g>
- <!-- clustered snapdragons; stylized flower spikes rather than anonymous dots -->
- <g stroke="#5c9d78" stroke-width="2.4" stroke-linecap="round"><path d="M89 329v-34M116 326v-41M167 326v-38M193 327v-30"/></g>
- <g fill="#e6a2c4" stroke="#bd78a4" stroke-width=".8">
-  <ellipse cx="86" cy="300" rx="5" ry="4"/><ellipse cx="92" cy="295" rx="5" ry="4"/><ellipse cx="86" cy="291" rx="4" ry="3"/>
-  <ellipse cx="113" cy="293" rx="5" ry="4"/><ellipse cx="119" cy="287" rx="5" ry="4"/><ellipse cx="113" cy="283" rx="4" ry="3"/>
-  <ellipse cx="164" cy="296" rx="5" ry="4"/><ellipse cx="170" cy="291" rx="5" ry="4"/><ellipse cx="164" cy="285" rx="4" ry="3"/>
-  <ellipse cx="190" cy="302" rx="5" ry="4"/><ellipse cx="196" cy="296" rx="5" ry="4"/>
+ <!-- leafy basil clump with quieter contrasts -->
+ <g fill="#619b71" stroke="#4b8760" stroke-width=".8">
+  <ellipse cx="131" cy="331" rx="13" ry="6" transform="rotate(-27 131 331)"/>
+  <ellipse cx="147" cy="329" rx="13" ry="6" transform="rotate(25 147 329)"/>
+  <ellipse cx="139" cy="317" rx="12" ry="6" transform="rotate(5 139 317)"/>
+  <ellipse cx="153" cy="341" rx="10" ry="5" transform="rotate(35 153 341)"/>
+  <ellipse cx="121" cy="341" rx="10" ry="5" transform="rotate(-32 121 341)"/>
  </g>
- <!-- basil/herb clumps with clearly distinct leaves, no fragrance additives -->
- <g fill="#5b9e77" stroke="#428566" stroke-width=".9">
- <ellipse cx="135" cy="314" rx="12" ry="6" transform="rotate(-25 135 314)"/>
- <ellipse cx="145" cy="313" rx="12" ry="6" transform="rotate(22 145 313)"/>
- <ellipse cx="152" cy="323" rx="10" ry="5" transform="rotate(36 152 323)"/>
- <ellipse cx="126" cy="324" rx="10" ry="5" transform="rotate(-30 126 324)"/>
+ <!-- 3: low raised washable forage tray, realistic side-wall thickness and tuft fabric -->
+ <path d="M33 379L220 373L226 439L38 445Z" fill="#9e8267" stroke="#77634f" stroke-width="4"/>
+ <path d="M42 383L213 379L217 430L45 435Z" fill="#e4cda8" stroke="#bb9e7a" stroke-width="3"/>
+ <path d="M51 387L206 383L209 425L53 428Z" fill="#85a795" stroke="#618675" stroke-width="2.5"/>
+ <g fill="none" stroke-linecap="round" stroke-width="4">
+  <path d="M59 393q8-9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#c9b18e"/>
+  <path d="M60 402q8-10 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#c2a4b7"/>
+  <path d="M60 412q8-9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#b8d2b0"/>
+  <path d="M60 422q9-6 18 0t18 0t18 0t18 0t18 0t18 0t18 0" stroke="#5c917a" stroke-width="3"/>
  </g>
- <!-- search bed has a washable rim and a visibly tufted fabric snuffle surface -->
- <path d="M35 374L221 368L227 432L39 439Z" fill="#a98265" stroke="#86694e" stroke-width="4"/>
- <path d="M43 379L214 373L216 424L46 431Z" fill="#dfc4a0" stroke="#c7aa86" stroke-width="3"/>
- <path d="M52 384L207 379L210 418L53 425Z" fill="#8dae96" stroke="#638e7c" stroke-width="2.3"/>
- <g fill="none" stroke-linecap="round" stroke-width="3.8">
-  <path d="M59 391q9-10 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0" stroke="#d2bfa0"/>
-  <path d="M59 401q9-10 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0" stroke="#c1a5b4"/>
-  <path d="M60 411q9-10 18 0t18 0t18 0t18 0t18 0t18 0t18 0" stroke="#c8e0bb"/>
-  <path d="M62 419q10-6 20 0t20 0t20 0t20 0t20 0t20 0" stroke="#719c88"/>
+ <path d="M44 435L216 430" stroke="#f1d7ae" stroke-width="2"/>
+ <path d="M39 441L223 435" stroke="#685b4e" opacity=".45" stroke-width="2"/>
+ <!-- 4: hidden rather than scattered toys; each partially tucked between snuffle folds -->
+ <circle cx="96" cy="407" r="8" fill="#e0be83" stroke="#a78b66" stroke-width="2"/>
+ <path d="M91 402q7 4 10 10" stroke="#fcf1dc" fill="none" stroke-width="2"/>
+ <path d="M156 418q10-9 19-2t15-4" stroke="#e4ceb2" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M156 418l-5-4m5 4-4 5m40-14 5-3m-5 3 4 5" stroke="#b99670" stroke-width="2.1" stroke-linecap="round"/>
+ <!-- 5: textured grass, smooth turf pads and slight earth transition, no hard stepping hazards -->
+ <path d="M24 376Q39 366 51 371m164-1q10-7 20 0" stroke="#91b98e" stroke-width="4" fill="none"/>
+ <g fill="#91be96" stroke="#6c9b7c" stroke-width="1.4">
+  <ellipse cx="23" cy="395" rx="9" ry="5"/><ellipse cx="234" cy="394" rx="9" ry="5"/>
+  <ellipse cx="23" cy="416" rx="9" ry="5"/><ellipse cx="234" cy="417" rx="9" ry="5"/>
  </g>
- <!-- partially hidden washable ball and rope-tug toy, not free treats -->
- <circle cx="88" cy="398" r="9" fill="#e9c778" stroke="#b79b63" stroke-width="2"/>
- <path d="M82 391q7 9 13 11" stroke="#f9eed1" stroke-width="2" fill="none"/>
- <path d="M158 411q13-9 22 0t18-2" stroke="#e6d5b0" stroke-width="6" fill="none" stroke-linecap="round"/>
- <path d="M157 408l-5-5m6 5-6 4m46-6 5-4m-5 4 5 6" stroke="#b99975" stroke-width="2" stroke-linecap="round"/>
- <!-- flush search cups remain available at back corners -->
- <path d="M38 358h26l-3 11H42Z" fill="#b7d7d2" stroke="#6e9b96" stroke-width="2"/>
- <ellipse cx="51" cy="358" rx="13" ry="4" fill="#eef9f3" stroke="#6e9b96" stroke-width="1.5"/>
- <path d="M204 354h26l-3 11h-20Z" fill="#d8c5e1" stroke="#9281a9" stroke-width="2"/>
- <ellipse cx="217" cy="354" rx="13" ry="4" fill="#f8ebfa" stroke="#9281a9" stroke-width="1.5"/>
- <!-- tactile stepping-turf edging stays outside main open pathway -->
- <g fill="#91bf91" stroke="#6c9f7d" stroke-width="1.6"><ellipse cx="24" cy="395" rx="8" ry="5"/><ellipse cx="232" cy="395" rx="8" ry="5"/><ellipse cx="23" cy="417" rx="8" ry="5"/><ellipse cx="233" cy="418" rx="8" ry="5"/></g>
+ <!-- 6: low scent-investigation cups on a secure rim, washable and supervised -->
+ <g stroke-width="2">
+ <path d="M39 366h27l-3 12H42Z" fill="#a8cec9" stroke="#6e9993"/>
+ <ellipse cx="52.5" cy="366" rx="13.5" ry="4" fill="#e6f7f1" stroke="#66968d"/>
+ <path d="M201 362h27l-3 12h-21Z" fill="#ccbdd7" stroke="#9380a6"/>
+ <ellipse cx="214.5" cy="362" rx="13.5" ry="4" fill="#f2e8f6" stroke="#9380a6"/>
+ </g>
+ <!-- 7: grounded edge, drainage-compatible tray feet and shadows -->
+ <path d="M46 442v7M215 439v7" stroke="#7c6a56" stroke-width="5"/>
+ <path d="M35 451Q135 466 229 449" stroke="#6f9471" stroke-width="3" opacity=".4" fill="none"/>
 </g>
 <!-- 2: obstacle / confidence agility -->
 <path d="M267 359Q383 305 483 360V468Q380 486 267 455Z" fill="#cfad87" opacity=".35"/>
