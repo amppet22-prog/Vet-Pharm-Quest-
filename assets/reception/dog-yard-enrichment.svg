@@ -23,12 +23,27 @@
 <path d="M0 366Q150 349 276 380T510 384Q675 350 823 376T1000 359V500H0Z" fill="#acd79e" opacity=".7"/>
 <!-- zone boundaries permit different dogs later; not actual animal slots yet -->
 <path d="M251 231Q276 321 248 482M494 229Q511 314 503 482M754 235Q728 323 761 482" stroke="#f6f5df" stroke-width="5" stroke-dasharray="9 13" fill="none" opacity=".85"/>
-<!-- Perspective side fencing / yard perimeter, with angled walls that lead the eye into the play spaces -->
-<path d="M0 98L72 136V328L0 397Z" fill="#b2d4c0" stroke="#82aa99" stroke-width="6"/>
-<path d="M1000 98L930 136V328L1000 397Z" fill="#b2d4c0" stroke="#82aa99" stroke-width="6"/>
-<path d="M0 134L73 157M0 202L72 206M0 273L72 253M1000 134L929 157M1000 202L930 206M1000 273L930 253" fill="none" stroke="#638f83" stroke-width="5" opacity=".65"/>
-<path d="M72 329L0 400M930 328L1000 400" stroke="#e7f5d9" stroke-width="6"/>
-<path d="M73 328L0 500M931 328L1000 500" stroke="#c1ddad" stroke-width="8" opacity=".7"/>
+<!-- Open-air perspective fences: transparent mesh and posts rather than opaque room walls -->
+<g aria-label="Open kennel-yard perimeter fences" pointer-events="none">
+ <!-- left perspective side -->
+ <path d="M0 99L74 138L74 331L0 398Z" fill="#c6e7d6" fill-opacity=".14"/>
+ <path d="M0 103L74 140L74 328L0 395" stroke="#587f76" stroke-width="8" fill="none"/>
+ <path d="M0 146L74 173M0 209L74 222M0 283L74 269M0 358L74 316" stroke="#69998b" stroke-width="5" fill="none"/>
+ <path d="M18 114L18 387M39 124L39 365M60 134L60 341" stroke="#7da99a" stroke-width="3" opacity=".9"/>
+ <!-- right perspective side -->
+ <path d="M1000 98L929 137L929 328L1000 397Z" fill="#c6e7d6" fill-opacity=".14"/>
+ <path d="M1000 103L929 139L929 327L1000 395" stroke="#587f76" stroke-width="8" fill="none"/>
+ <path d="M1000 146L929 174M1000 209L929 222M1000 283L929 269M1000 358L929 316" stroke="#69998b" stroke-width="5" fill="none"/>
+ <path d="M981 113L981 387M960 125L960 365M940 135L940 340" stroke="#7da99a" stroke-width="3"/>
+ <!-- restrained chain-link diamond mesh; the lawn and sky remain visible behind -->
+ <g stroke="#81afa0" stroke-width="1.25" opacity=".5" fill="none">
+  <path d="M-9 150L78 236M-9 190L78 275M-9 230L78 311M-9 270L62 346M-9 309L42 368"/>
+  <path d="M78 152L-9 239M78 194L-9 280M78 237L-9 323M68 291L-9 368"/>
+  <path d="M1009 150L922 236M1009 190L922 275M1009 230L922 311M1009 270L938 346M1009 309L958 368"/>
+  <path d="M922 152L1009 239M922 194L1009 280M922 237L1009 323M932 291L1009 368"/>
+ </g>
+ <path d="M74 328L0 398M929 328L1000 398" stroke="#4e8176" stroke-width="5"/>
+</g>
 <!-- Turf strips recede toward the fence; soft textured path edges remain unobstructed -->
 <path d="M264 233L230 475M487 231L484 474M752 234L782 473" stroke="#f5f4db" stroke-width="3" stroke-dasharray="7 11" opacity=".65"/>
 <path d="M72 330L0 500M930 330L1000 500" stroke="#fcfce5" stroke-width="3" opacity=".55"/>
@@ -65,11 +80,10 @@
  <rect x="835" y="304" width="57" height="21" rx="6" fill="#c8ddd5" stroke="#7ba69d" stroke-width="3"/>
  <ellipse cx="863" cy="307" rx="26" ry="6" fill="#91ccd4" stroke="#6fa7b1" stroke-width="3"/>
 </g>
-<!-- Minimal entrance-wall fixture: only one sanitation unit, avoiding a second phantom enclosure -->
-<g aria-label="Yard entrance sanitation supply fixture" pointer-events="none">
- <rect x="896" y="163" width="34" height="40" rx="6" fill="#e6f4ec" stroke="#8cb1a6" stroke-width="2.4"/>
- <rect x="902" y="172" width="22" height="18" rx="3" fill="#cbe4da"/>
- <path d="M913 175v12M907 181h12" stroke="#6ba69a" stroke-width="2.2"/>
+<!-- Clear fence-only entrance; medical-style plus fixture removed -->
+<g aria-label="Secured perimeter gate hinge" pointer-events="none">
+ <rect x="811" y="175" width="9" height="24" rx="2" fill="#85aba0" stroke="#5d877d" stroke-width="1.5"/>
+ <circle cx="816" cy="187" r="2.2" fill="#f4d39d"/>
 </g>
 <!-- Back fence casts a narrow shadow onto grass, keeping the yard feeling enclosed -->
 <path d="M72 231Q470 225 932 229" stroke="#5e9080" stroke-width="11" fill="none" opacity=".13"/>
@@ -149,13 +163,12 @@
  </g>
  <g fill="#e8b6d1"><circle cx="83" cy="217" r="4"/><circle cx="126" cy="210" r="4"/><circle cx="177" cy="218" r="4"/><circle cx="868" cy="219" r="4"/><circle cx="914" cy="216" r="4"/></g>
 </g>
-<!-- Compact dual-gate entry, clearly distinct from the three kennels -->
-<g aria-label="Two self-closing gates for safe entrance" pointer-events="none">
- <path d="M756 206L753 234L826 234L823 206" fill="#d5e8d7" fill-opacity=".45" stroke="#739c8d" stroke-width="3"/>
- <path d="M755 233V253H827V233" fill="none" stroke="#527f72" stroke-width="4"/>
- <path d="M768 233v20M781 233v20M795 233v20M809 233v20" stroke="#88ac9e" stroke-width="2"/>
- <rect x="773" y="243" width="43" height="11" rx="4" fill="#f7f5e9" stroke="#9eb8a7" stroke-width="1"/>
- <text x="794.5" y="251" text-anchor="middle" fill="#54796f" font-family="Arial" font-size="7" font-weight="bold">2 GATES</text>
+<!-- The double-gate is a secure entry vestibule, not an additional animal kennel -->
+<g aria-label="Secure double-gate entrance vestibule" pointer-events="none">
+ <path d="M756 209L749 238L827 238L823 209" fill="#d6ebdb" fill-opacity=".24" stroke="#6c9a88" stroke-width="3"/>
+ <path d="M751 239v21h76v-21" fill="none" stroke="#517e75" stroke-width="4"/>
+ <path d="M761 238v21M773 238v21M786 238v21M799 238v21M812 238v21" stroke="#80aa98" stroke-width="2"/>
+ <path d="M754 239h72" stroke="#edf8ed" stroke-width="2"/>
 </g>
 <!-- top sign, above room equipment -->
 <rect x="277" y="10" width="446" height="60" rx="20" fill="#fffbf2" stroke="#96c6bf" stroke-width="5" filter="url(#yardShadow)"/>
@@ -317,33 +330,34 @@
  <!-- quiet paw-print texture, not an extra floating label -->
  <g fill="#e9d9a9" opacity=".60"><ellipse cx="650" cy="409" rx="14" ry="8"/><circle cx="638" cy="396" r="4"/><circle cx="647" cy="392" r="4"/><circle cx="657" cy="393" r="4"/><circle cx="665" cy="397" r="4"/></g>
 </g>
-<!-- Rest-and-tunnel rebuilding: one continuous cushioned fabric tunnel, a cool-down mat and shelter -->
-<g aria-label="Shaded fabric enrichment tunnel with unobstructed entrance" pointer-events="none">
- <!-- Dedicated turf platform and soft landing -->
- <path d="M759 351Q854 303 979 348L982 450Q877 470 758 450Z" fill="#afd3a5" stroke="#83a994" stroke-width="3"/>
- <ellipse cx="871" cy="432" rx="100" ry="17" fill="#4f7569" opacity=".18"/>
- <!-- simple canopy that no longer resembles a second roof over the tunnel -->
- <path d="M808 306L941 305L963 324L789 326Z" fill="#e8c7d8" stroke="#b29dae" stroke-width="3.5"/>
- <path d="M815 324v26M948 323v27" stroke="#8bada0" stroke-width="4"/>
- <path d="M816 312H940" stroke="#fff0f5" stroke-width="2"/>
- <!-- arched ribbed fabric tunnel: visibly hollow at the mouth -->
- <path d="M794 408Q795 335 858 332Q928 330 951 413L939 433L792 434Z" fill="#7cb8a9" stroke="#4a8f87" stroke-width="5"/>
- <path d="M794 407Q808 346 858 343Q907 343 943 407" fill="none" stroke="#c8e6d7" stroke-width="7"/>
- <path d="M802 409Q810 351 858 351Q906 351 935 410" fill="none" stroke="#5b9d91" stroke-width="2.5"/>
- <!-- segmented, intentionally soft outer ribs -->
- <path d="M803 383q7-19 19-29M829 342l12-7M875 337l13 6M914 356q13 15 18 27" fill="none" stroke="#b3d7c7" stroke-width="5" stroke-linecap="round"/>
- <ellipse cx="870" cy="399" rx="65" ry="44" fill="#b69ea0" stroke="#d8c3ba" stroke-width="9"/>
- <ellipse cx="870" cy="400" rx="49" ry="33" fill="#6d7078" stroke="#bea9ab" stroke-width="7"/>
- <ellipse cx="869" cy="403" rx="36" ry="24" fill="#454e58"/>
- <path d="M835 390q25-22 64 0" stroke="#83858b" stroke-width="2" fill="none" opacity=".6"/>
- <ellipse cx="870" cy="434" rx="68" ry="8" fill="#536d66" opacity=".19"/>
- <!-- resting mat to the left, fully outside tunnel opening -->
- <path d="M765 434Q783 427 809 434L815 452Q788 461 765 452Z" fill="#d7c2d6" stroke="#a18ca8" stroke-width="2.6"/>
- <path d="M773 440q18-5 31 1" fill="none" stroke="#fff0f5" stroke-width="3"/>
- <!-- separate stainless water bowl on right perimeter -->
- <path d="M940 435h34l-4 11h-26Z" fill="#9cc9ca" stroke="#609b9d" stroke-width="2.7"/>
- <ellipse cx="957" cy="435" rx="17" ry="5" fill="#d3eff2" stroke="#609b9d" stroke-width="2"/>
- <path d="M762 458Q871 469 973 454" stroke="#7eaa92" stroke-width="2.5" fill="none" opacity=".65"/>
+<!-- Three-dimensional side-on fabric enrichment tunnel. No floating canopy/slab behind it. -->
+<g aria-label="Angled ribbed dog enrichment tunnel, side shadowing and quiet rest area" pointer-events="none">
+ <!-- subtle turf landing, grounded in the far-right quiet zone -->
+ <path d="M758 350Q851 312 978 343L979 454Q868 470 760 451Z" fill="#b6d9ad" stroke="#8caf99" stroke-width="2.7"/>
+ <ellipse cx="870" cy="436" rx="98" ry="16" fill="#416e60" opacity=".19"/>
+ <!-- the tube runs diagonally from the small rear mouth at left to large near mouth at right -->
+ <path d="M798 356Q831 314 869 324L930 362Q957 379 959 419L911 450L814 413Q791 388 798 356Z" fill="#65aaa1" stroke="#427f7c" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M800 357Q831 318 869 328L930 365Q945 371 950 387L845 352Q815 345 800 368Z" fill="#acd9ca" opacity=".88"/>
+ <path d="M811 404L910 450L931 436L829 391Z" fill="#397e7a" opacity=".75"/>
+ <!-- continuous arch-rib curves shrinking with distance for perspective -->
+ <g fill="none" stroke-linecap="round">
+  <path d="M808 354Q827 326 852 330Q873 337 878 369" stroke="#c0e5d4" stroke-width="6"/>
+  <path d="M829 354Q849 333 873 343Q899 351 899 387" stroke="#a1d2c3" stroke-width="6"/>
+  <path d="M853 365Q875 345 895 355Q923 368 920 402" stroke="#bee2d3" stroke-width="7"/>
+  <path d="M877 377Q898 357 918 370Q949 386 940 418" stroke="#b2dccf" stroke-width="7"/>
+  <path d="M813 385L908 434" stroke="#458d87" stroke-width="3" opacity=".55"/>
+ </g>
+ <!-- large opening, pulled forward on the right so length is visually obvious -->
+ <ellipse cx="920" cy="413" rx="47" ry="43" fill="#b9a7aa" stroke="#e5d2c4" stroke-width="7"/>
+ <ellipse cx="920" cy="416" rx="35" ry="32" fill="#616872" stroke="#b5aaa9" stroke-width="6"/>
+ <ellipse cx="921" cy="419" rx="26" ry="24" fill="#384750"/>
+ <path d="M900 401q21-16 41 2" fill="none" stroke="#929da0" stroke-width="2.3" opacity=".7"/>
+ <path d="M874 416q18 29 46 40" stroke="#3c7e77" stroke-width="4" fill="none" opacity=".7"/>
+ <!-- mat and bowl placed outside mouth, not piled up along center of tunnel -->
+ <path d="M774 435Q795 425 822 436L824 452Q796 462 772 450Z" fill="#decde0" stroke="#b6a0b7" stroke-width="2.6"/>
+ <path d="M780 440q19-7 37 0" stroke="#fcf0f5" stroke-width="3" fill="none"/>
+ <path d="M941 450h33l-4 11h-25Z" fill="#94c2c7" stroke="#518e93" stroke-width="2.7"/>
+ <ellipse cx="957" cy="450" rx="16" ry="5" fill="#d8f3f0" stroke="#568f94" stroke-width="2"/>
 </g>
 <!-- Pass 8A: unmistakable shaded rest pavilion; architectural timber bench, cushion, storage, ground pad -->
 <g aria-label="Shaded rest pavilion with cushioned bench and hydration" pointer-events="none">
