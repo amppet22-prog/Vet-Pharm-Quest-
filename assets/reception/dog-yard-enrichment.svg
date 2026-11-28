@@ -84,6 +84,17 @@
  </g>
  <path d="M282 225H725" stroke="#829e95" stroke-width="5"/>
 </g>
+<!-- PHASE E: functional-looking secure kennel gates and washable drainage -->
+<g aria-label="Kennel security latches and sanitary channel" pointer-events="none">
+ <g fill="#e9f3ea" stroke="#668e86" stroke-width="1.5">
+  <rect x="407" y="178" width="12" height="18" rx="2"/>
+  <rect x="547" y="178" width="12" height="18" rx="2"/>
+  <rect x="686" y="178" width="12" height="18" rx="2"/>
+ </g>
+ <g fill="#5c8d84"><circle cx="413" cy="186" r="2.3"/><circle cx="553" cy="186" r="2.3"/><circle cx="692" cy="186" r="2.3"/></g>
+ <path d="M296 226h406" stroke="#5b938d" stroke-width="3.5"/>
+ <path d="M303 230h390" stroke="#e2f3e6" stroke-width="2"/>
+</g>
 <!-- 2026-11-28: 2.5D realistic kennel facility pass; kept behind play zones and dog sprites -->
 <g aria-label="Weatherproof kennel building details and husbandry fixtures">
  <!-- ridge seams, flashing and roof skylights -->
@@ -215,11 +226,33 @@
 <path d="M522 314h184" stroke="#557c73" stroke-width="11" stroke-linecap="round" opacity=".25"/>
 <ellipse cx="635" cy="325" rx="92" ry="11" fill="#799a7f" opacity=".15"/>
 
+<!-- PHASE B: safer low-impact agility detailing -->
+<g pointer-events="none" aria-label="Low impact agility equipment">
+ <path d="M298 379l16-19m10-12 10-10m16 0 10 11m10 13 15 18" stroke="#edf7e8" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M298 393v11M389 393v11" stroke="#4b857e" stroke-width="5"/>
+ <g fill="#e5b783" stroke="#b28b65" stroke-width="1.8">
+ <path d="M277 438l8-19 8 19Z"/><rect x="275" y="436" width="20" height="5" rx="2"/>
+ <path d="M448 436l8-19 8 19Z"/><rect x="446" y="434" width="20" height="5" rx="2"/></g>
+ <g stroke="#fff7df" stroke-width="3"><path d="M281 430h8M452 427h8"/></g>
+ <g fill="#def1e8" opacity=".7"><ellipse cx="306" cy="416" rx="10" ry="4"/><ellipse cx="356" cy="427" rx="10" ry="4"/><ellipse cx="405" cy="418" rx="10" ry="4"/></g>
+</g>
 <!-- 3: central open run and chase field -->
 <path d="M512 284Q623 252 744 296V451Q618 470 515 437Z" fill="#cbe8a9" stroke="#b1d797" stroke-width="3"/>
 <path d="M541 343Q627 301 710 346M543 400Q629 438 719 395" stroke="#e6f4c7" stroke-width="6" stroke-dasharray="14 12" fill="none"/>
 <g fill="#f7e2ae" opacity=".9"><ellipse cx="624" cy="366" rx="27" ry="12"/><circle cx="605" cy="349" r="7"/><circle cx="619" cy="344" r="7"/><circle cx="635" cy="345" r="7"/><circle cx="648" cy="351" r="7"/></g>
 <g filter="url(#yardShadow)"><path d="M558 286v49M709 286v49" stroke="#527a71" stroke-width="8"/><rect x="553" y="289" width="161" height="22" rx="9" fill="#67b5ab" stroke="#368b86" stroke-width="4"/><path d="M629 292v14" stroke="#e4fff2" stroke-width="5"/></g>
+<!-- PHASE C: accessible fetch-toy storage and turf variation -->
+<g aria-label="Tidy open play field and toy chest" pointer-events="none">
+ <rect x="562" y="307" width="145" height="30" rx="6" fill="#5eaaa1" stroke="#367f7a" stroke-width="3"/>
+ <rect x="570" y="310" width="129" height="12" rx="4" fill="#b0dcce" stroke="#79b6a9" stroke-width="2"/>
+ <path d="M579 323v14M692 323v14" stroke="#4f8980" stroke-width="3"/>
+ <circle cx="594" cy="315" r="5" fill="#e4c886" stroke="#b99c70"/>
+ <path d="M613 315q8-7 16 0t16 0" stroke="#d3a5bc" stroke-width="3" fill="none"/>
+ <circle cx="677" cy="315" r="5" fill="#cbb1d9" stroke="#9c82b0"/>
+ <circle cx="701" cy="413" r="8" fill="#f2e0ad" stroke="#bca16d" stroke-width="2"/>
+ <path d="M696 408q10 4 10 11" stroke="#bfa16e" fill="none" stroke-width="2"/>
+ <path d="M549 416q37 10 62 2m34-5q30 6 54-4" stroke="#9ecb92" stroke-width="2" fill="none" opacity=".6"/>
+</g>
 <!-- Quiet-zone shade: small rear awning and drinking station, separated from agility lane -->
 <g filter="url(#yardShadow)">
  <polygon points="800,268 939,266 963,286 811,288" fill="#edc9d9" stroke="#bda7b5" stroke-width="4"/>
@@ -236,6 +269,14 @@
 <ellipse cx="874" cy="390" rx="38" ry="31" fill="#776f77" stroke="#d4b7a3" stroke-width="6"/>
 <ellipse cx="872" cy="394" rx="26" ry="22" fill="#524f5a"/>
 <path d="M798 340l17-21M814 328l16-21M835 313l10-11M929 324l20 16" stroke="#dceecb" stroke-width="7" stroke-linecap="round"/>
+<!-- PHASE D: cushioned sheltered rest nook and tunnel safety finish -->
+<g aria-label="Quiet retreat tunnel and rest mat" pointer-events="none">
+ <path d="M808 361q62-81 129 0" fill="none" stroke="#d7e6cb" stroke-width="5" opacity=".75"/>
+ <ellipse cx="873" cy="389" rx="52" ry="40" fill="none" stroke="#e3d4bf" stroke-width="2" opacity=".65"/>
+ <path d="M786 427q24-11 48 0v14q-24 7-48 0Z" fill="#dcc5d9" stroke="#af9ab8" stroke-width="2.2"/>
+ <path d="M794 435h30" stroke="#f6e9f4" stroke-width="3" stroke-linecap="round"/>
+ <path d="M768 447h180" stroke="#81a78e" stroke-width="2.5" stroke-dasharray="7 7" opacity=".6"/>
+</g>
 <!-- rest/shade pavilion in rear-left with water station -->
 <g filter="url(#yardShadow)">
  <path d="M91 237V164M210 236V164" stroke="#8e8c83" stroke-width="10"/>
@@ -260,6 +301,12 @@
  <rect x="281" y="250" width="199" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="380" y="266" fill="#547b79">LOW-IMPACT AGILITY</text>
  <rect x="530" y="250" width="191" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="625" y="266" fill="#547b79">OPEN PLAY FIELD</text>
  <rect x="775" y="250" width="187" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="869" y="266" fill="#547b79">TUNNEL &amp; QUIET</text>
+</g>
+<!-- PHASE F: depth, shade and subtle landscaped finishes -->
+<g aria-label="Yard ground texture and fence shade" pointer-events="none">
+ <path d="M75 464Q162 457 246 466M268 466Q380 460 482 467M513 466Q626 457 741 467M766 467Q847 458 931 466" stroke="#668d79" stroke-width="6" fill="none" opacity=".14"/>
+ <g fill="#83b58d" opacity=".37"><ellipse cx="251" cy="390" rx="13" ry="4"/><ellipse cx="486" cy="405" rx="13" ry="4"/><ellipse cx="750" cy="396" rx="13" ry="4"/></g>
+ <path d="M78 454h153m46 3h191m66-1h197m46 0h161" stroke="#f1f3db" stroke-width="2" opacity=".55"/>
 </g>
 <!-- Yard foreground is closer to viewer: edge shadows and gently raised fence rail -->
 <path d="M0 462Q240 458 490 465T1000 460V487H0Z" fill="#d6e7c0" opacity=".46"/>
