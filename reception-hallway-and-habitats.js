@@ -226,6 +226,10 @@ style.textContent='.vpqWingArt{position:absolute;inset:0;width:100%;height:100%;
 '.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp{position:absolute;transform:translate(-50%,-50%)!important;display:grid;place-items:center;width:30px;height:30px;min-width:30px;padding:0;z-index:4;pointer-events:auto;background:#fffdf3ef;border:2px solid #77b2a2;border-radius:50%;color:#477c74;font-size:18px;font-weight:900;box-shadow:0 3px 8px #3d6f6250}'+
 '.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp:hover,.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp:focus-visible{background:#e4f9ed;border-color:#3b9f87;outline:2px solid #ffedb6;box-shadow:0 0 0 4px #c4eee1a8}'+
 '@media(max-width:650px){.stage[data-room="yardview"] #vpqWingHits{gap:5px!important;padding:0 7px 6px!important}.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit span{font-size:10px!important}.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp{width:26px;height:26px;min-width:26px;font-size:16px}}'+
+'#vpqYardHelpLayer{position:absolute;inset:0;z-index:15;pointer-events:none}'+
+'#vpqYardHelpLayer .vpqYardHelp{position:absolute;transform:translate(-50%,-50%)!important;display:grid!important;place-items:center!important;width:31px!important;height:31px!important;min-width:31px!important;padding:0!important;z-index:2;pointer-events:auto;background:#fffdf5!important;border:3px solid #579a89!important;border-radius:50%!important;color:#276b62!important;font-size:19px!important;font-weight:1000!important;box-shadow:0 2px 0 #356b6080,0 3px 10px #254e5755!important}'+
+'#vpqYardHelpLayer .vpqYardHelp:hover,#vpqYardHelpLayer .vpqYardHelp:focus-visible{background:#d9f9e8!important;border-color:#26765f!important;outline:3px solid #ffe3a0!important}'+
+'@media(max-width:650px){#vpqYardHelpLayer .vpqYardHelp{width:27px!important;height:27px!important;min-width:27px!important;font-size:16px!important}}'+
 '.vpqYardWindowEntry{left:8.3%!important;top:20.8%!important;width:14.8%!important;height:31%!important;min-width:0!important;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important}'+
 '.vpqCatGlassEntry{left:83%!important;top:24%!important;width:12.2%!important;height:36%!important;min-width:0!important;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important}'+
 '.vpqYardWindowEntry span,.vpqCatGlassEntry span{position:absolute;right:3px;top:3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #ad9abe;background:#fffdf6e8;color:#5e537c;font-size:12px;box-shadow:0 2px 5px #51486d33}'+
@@ -233,22 +237,26 @@ style.textContent='.vpqWingArt{position:absolute;inset:0;width:100%;height:100%;
 '#vpqReceptionExtras{position:absolute;inset:0;z-index:6;pointer-events:none}.vpqReceptionExtra{position:absolute;pointer-events:auto;background:#fffaf4f0;border:2px solid #b59bcc;color:#67517e;border-radius:13px;padding:7px 10px;font-size:12px;font-weight:900;box-shadow:0 5px 8px #68547f55}.vpqReceptionExtra:hover,.vpqReceptionExtra:focus-visible{background:#fff3c8;border-color:#e0b056}@media(max-width:650px){.vpqWingHit span{font-size:9px;white-space:normal;padding:4px}.vpqReceptionExtra{font-size:10px;padding:4px}}';
 document.head.appendChild(style);
 function refresh(){
- const room=stage.dataset.room,existing=stage.querySelector('#vpqWingHits'),extras=stage.querySelector('#vpqReceptionExtras');
- if(!slots[room]&&room!=='reception'){existing?.remove();extras?.remove();return}
- if(existing?.dataset.room===room && (room!=='reception'||stage.dataset.receptionView!=='isometric'||extras))return;
+ const room=stage.dataset.room,existing=stage.querySelector('#vpqWingHits'),extras=stage.querySelector('#vpqReceptionExtras'),helpLayer=stage.querySelector('#vpqYardHelpLayer');
+ if(!slots[room]&&room!=='reception'){existing?.remove();extras?.remove();helpLayer?.remove();helpLayer?.remove();return}
+ if(existing?.dataset.room===room && (room!=='reception'||stage.dataset.receptionView!=='isometric'||extras) && (room!=='yardview'||(helpLayer?.querySelectorAll('.vpqYardHelp').length===4)))return;
  existing?.remove();extras?.remove();
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
  if(slots[room])div.innerHTML=slots[room].map(([label,action,x])=>'<button type="button" class="vpqWingHit" data-vpqwingaction="'+action+'" style="left:'+(x-7)+'%;top:'+(room==='catcorner'?42:38)+'%;width:14%;height:'+(room==='catcorner'?35:41)+'%" aria-label="'+label+'"><span>'+label+'</span></button>').join('');
- // Four help markers match the four learning zones. They use the same actions as the bottom buttons.
- if(room==='yardview'){
-  const yardHelp=[['vpqDogSniff','Sniff Garden',21,56],['vpqDogMove','Agility Zone',42,58],['vpqDogOpen','Open Play',65,56],['vpqDogRest','Rest & Tunnel',86,55]];
-  div.innerHTML+=yardHelp.map(([action,label,x,y])=>'<button type="button" class="vpqYardHelp" data-vpqwingaction="'+action+'" style="left:'+x+'%;top:'+y+'%" aria-label="Learn about '+label+'" title="Explore '+label+'">?</button>').join('');
- }
  if(room==='catcorner')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqCatPlacePets" aria-label="Place purchased cats">🐈 Place Cats</button>';
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqYardPlaceDogs" aria-label="Place owned dog companions in yard">🐕 Place Dogs</button>';
  if(room==='hallway')div.innerHTML+='<button type="button" class="vpqReceptionExtra" data-vpqwingaction="vpqWingLobby" style="left:2%;top:4%;z-index:8">← Reception Lobby</button>';
  div.addEventListener('click',e=>{const b=e.target.closest('[data-vpqwingaction]');if(b)route(b.dataset.vpqwingaction)});
  stage.appendChild(div);
+ if(room==='yardview'){
+  // Help controls occupy an independent scene overlay, above the scenery and below dialogs.
+  // Each help marker routes to the same lesson as its matching bottom station.
+  const help=document.createElement('div');help.id='vpqYardHelpLayer';help.setAttribute('aria-label','Dog yard learning station help');
+  const markers=[['vpqDogSniff','Sniff Garden',22,59],['vpqDogMove','Agility Zone',42,61],['vpqDogOpen','Open Play',64,60],['vpqDogRest','Rest & Tunnel',85,57]];
+  help.innerHTML=markers.map(([action,label,x,y])=>'<button type="button" class="vpqYardHelp" data-vpqwingaction="'+action+'" aria-label="Explore '+label+' learning station" title="'+label+': open learning activity" style="left:'+x+'%;top:'+y+'%" >?</button>').join('');
+  help.addEventListener('click',e=>{const b=e.target.closest('[data-vpqwingaction]');if(b)route(b.dataset.vpqwingaction)});
+  stage.appendChild(help);
+ }
  if(room==='reception'&&stage.dataset.receptionView==='isometric'){
   const n=document.createElement('div');n.id='vpqReceptionExtras';
   n.innerHTML='<button type="button" class="vpqReceptionExtra vpqYardWindowEntry" data-vpqwingaction="vpqGoYard" aria-label="View dog play yard" title="View dog play yard"><span aria-hidden="true">↗</span></button><button type="button" class="vpqReceptionExtra vpqCatGlassEntry" data-vpqwingaction="vpqGoCat" aria-label="Enter cat corner" title="Enter cat corner"><span aria-hidden="true">↗</span></button><button class="vpqReceptionExtra" data-vpqwingaction="vpqBlueprint" style="left:2%;top:3%">🗺️ Floor plan</button>';
@@ -349,7 +357,7 @@ function route(cmd){
  if(cmd==='vpqYardView'){api.showModal('🐕 Dog Play Yard','<p>See the play yard from the reception window. Dogs shown are part of the scenery, not unassigned patients. Safe play requires supervision, secure fencing and compatible groups.</p>');return true}
  return false;
 }
-const observer=new MutationObserver(()=>{const room=stage.dataset.room,el=stage.querySelector('#vpqWingHits'),extra=stage.querySelector('#vpqReceptionExtras');if(((!!slots[room]||room==='reception')!==!!el)||(el&&el.dataset.room!==room)||(room==='reception'&&stage.dataset.receptionView==='isometric'&&!extra))refresh()});
+const observer=new MutationObserver(()=>{const room=stage.dataset.room,el=stage.querySelector('#vpqWingHits'),extra=stage.querySelector('#vpqReceptionExtras'),help=stage.querySelector('#vpqYardHelpLayer');if(((!!slots[room]||room==='reception')!==!!el)||(el&&el.dataset.room!==room)||(room==='reception'&&stage.dataset.receptionView==='isometric'&&!extra)||(room==='yardview'&&help?.querySelectorAll('.vpqYardHelp').length!==4)||(room==='yardview'&&!help)||(room!=='yardview'&&!!help))refresh()});
 observer.observe(stage,{childList:true,attributes:true,attributeFilter:['data-room','data-reception-view']});
 api.modalBody.addEventListener('change',e=>{const dog=e.target.closest('[data-vpqyardselect]');if(dog)yardUpdatePreview(dog);const cat=e.target.closest('[data-vpqcatselect]');if(cat)catUpdatePreview(cat)});
 api.modalBody.addEventListener('click',e=>{const catButton=e.target.closest('[data-vpqcatassign]');if(catButton){const slot=catButton.dataset.vpqcatassign;const selected=Array.from(api.modalBody.querySelectorAll('[data-vpqcatselect]')).find(el=>el.dataset.vpqcatselect===slot);return catAssign(slot,selected?.value||'');}const yardAssignButton=e.target.closest('[data-vpqyardassign]');if(yardAssignButton){const slot=yardAssignButton.dataset.vpqyardassign;const selected=Array.from(api.modalBody.querySelectorAll('[data-vpqyardselect]')).find(el=>el.dataset.vpqyardselect===slot);return yardAssign(slot,selected?.value||'');}const dogAnswer=e.target.closest('[data-vpqdoganswer]');if(dogAnswer){const [id,n]=dogAnswer.dataset.vpqdoganswer.split(':');return dogResult(id,Number(n))}const dogRetry=e.target.closest('[data-vpqdogretry]');if(dogRetry)return dogLesson(dogRetry.dataset.vpqdogretry);if(e.target.closest('[data-vpqdogback]'))return api.closeModal();if(e.target.closest('[data-vpqcatstudio]'))return route('vpqCatLounge');if(e.target.closest('[data-vpqcatlegacy]'))return route('vpqCatShop');const el=e.target.closest('[data-vpqwingmap],[data-vpqwingbuy]');if(!el)return;if(el.dataset.vpqwingmap){api.closeModal();api.changeRoom(el.dataset.vpqwingmap)}else if(el.dataset.vpqwingbuy)buy(el.dataset.vpqwingbuy)});
