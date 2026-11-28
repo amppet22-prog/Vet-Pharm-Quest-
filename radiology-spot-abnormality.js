@@ -16,10 +16,10 @@ function save(fn){try{const s=store();fn(s);localStorage.setItem(STORE,JSON.stri
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 const examOf=c=>(String(c.id).match(/^exam(\d)/)||[])[1]||'';
-const EXAMS={'2':'Exam 2 · Abdomen, GI & GU','3':'Exam 3 · MSK, skull & spine','4':'Exam 4 · Thorax & cardiac'};
+const EXAMS={'2':'Exam 2 · Abdomen, GI & GU','3':'Exam 3 · MSK, skull & spine','4':'Exam 4 · Thorax & cardiac','5':'Exam 5 · Equine'};
 function isNormal(c){const a=String(c.answer||'');return /^normal\b/i.test(a)||c.exam3Section==='anatomy'||c.exam2Section==='normal'}
 function pool(){
- const all=(window.VPQ_IMAGING_PUBLISH?.getCases?.()||[]).filter(c=>/^exam[234]/.test(String(c.id)));
+ const all=(window.VPQ_IMAGING_PUBLISH?.getCases?.()||[]).filter(c=>/^exam[2345]/.test(String(c.id)));
  return all.map(c=>{const views=(c.images||[]).filter(v=>v.url&&!isKey(v)).map(v=>v.url),keys=(c.images||[]).filter(v=>v.url&&isKey(v));
   return {c,views,keys,normal:isNormal(c),exam:examOf(c)}})
   .filter(x=>x.views.length&&x.keys.length&&(x.normal||x.c.answer));
