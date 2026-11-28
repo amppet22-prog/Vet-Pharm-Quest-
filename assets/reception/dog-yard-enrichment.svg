@@ -403,19 +403,9 @@
  <g fill="#83b58d" opacity=".37"><ellipse cx="251" cy="390" rx="13" ry="4"/><ellipse cx="486" cy="405" rx="13" ry="4"/><ellipse cx="750" cy="396" rx="13" ry="4"/></g>
  <path d="M78 454h153m46 3h191m66-1h197m46 0h161" stroke="#f1f3db" stroke-width="2" opacity=".55"/>
 </g>
-<!-- Yard foreground is closer to viewer: edge shadows and gently raised fence rail -->
-<path d="M0 462Q240 458 490 465T1000 460V487H0Z" fill="#d6e7c0" opacity=".46"/>
-<path d="M0 473H1000" stroke="#5b8e83" stroke-width="6" opacity=".3"/>
-<!-- Foreground fence posts have top caps and a recessed gate hinge for stronger 2.5D depth -->
-<g opacity=".72">
- <path d="M26 466v22M123 466v22M222 466v22M779 466v22M877 466v22M974 466v22" stroke="#a1c9b6" stroke-width="3"/>
- <path d="M31 464h85M128 464h89M784 464h87M886 464h82" stroke="#e8f5e6" stroke-width="3"/>
+<!-- Open front-yard lawn, extended by the room renderer without shrinking the kennel artwork -->
+<path d="M0 459Q243 452 495 459T1000 456V500H0Z" fill="#acd7a2" opacity=".36"/>
+<g stroke="#78ac83" fill="none" opacity=".42" stroke-width="2" stroke-linecap="round">
+ <path d="M22 485l-4-7m4 7 5-6M125 480l-4-7m4 7 5-6M252 486l-4-8m4 8 5-7M383 480l-4-7m4 7 5-6M526 485l-5-8m5 8 6-6M659 481l-4-7m4 7 5-6M805 486l-4-8m4 8 6-7M941 483l-5-7m5 7 5-6"/>
 </g>
-
-<!-- foreground gate and walkway, keep clear of dog/character sprites -->
-<path d="M0 476H1000" stroke="#f2e9d5" stroke-width="22"/>
-<path d="M25 475H975" stroke="#527b77" stroke-width="7"/>
-<path d="M24 467v33M122 467v33M220 467v33M780 467v33M880 467v33M975 467v33" stroke="#527b77" stroke-width="8"/>
-<rect x="470" y="456" width="60" height="34" rx="9" fill="#fdfaf2" stroke="#6a9691" stroke-width="4"/>
-<g fill="#75afa4"><ellipse cx="499" cy="474" rx="12" ry="7"/><circle cx="489" cy="464" r="4"/><circle cx="497" cy="461" r="4"/><circle cx="506" cy="462" r="4"/><circle cx="514" cy="465" r="4"/></g>
 </svg>
