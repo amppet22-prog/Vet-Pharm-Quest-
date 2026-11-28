@@ -228,23 +228,62 @@
   <ellipse cx="153" cy="341" rx="10" ry="5" transform="rotate(35 153 341)"/>
   <ellipse cx="121" cy="341" rx="10" ry="5" transform="rotate(-32 121 341)"/>
  </g>
- <!-- 3: low raised washable forage tray, realistic side-wall thickness and tuft fabric -->
- <path d="M33 379L220 373L226 439L38 445Z" fill="#9e8267" stroke="#77634f" stroke-width="4"/>
- <path d="M42 383L213 379L217 430L45 435Z" fill="#e4cda8" stroke="#bb9e7a" stroke-width="3"/>
- <path d="M51 387L206 383L209 425L53 428Z" fill="#85a795" stroke="#618675" stroke-width="2.5"/>
- <g fill="none" stroke-linecap="round" stroke-width="4">
-  <path d="M59 393q8-9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#c9b18e"/>
-  <path d="M60 402q8-10 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#c2a4b7"/>
-  <path d="M60 412q8-9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#b8d2b0"/>
-  <path d="M60 422q9-6 18 0t18 0t18 0t18 0t18 0t18 0t18 0" stroke="#5c917a" stroke-width="3"/>
+<!-- Layered botanical detailing: soft foliage, botanical (not icon) blooms, varied soil and mulch -->
+ <path d="M35 338Q124 313 226 337" stroke="#6d8868" stroke-width="10" opacity=".34" fill="none"/>
+ <path d="M34 342Q120 318 228 342" stroke="#645e46" stroke-width="3" stroke-dasharray="2 7" fill="none" opacity=".32"/>
+ <g stroke="#4c8662" stroke-width="1.8" fill="none" stroke-linecap="round">
+  <path d="M72 339q-6-13-3-25M82 339q0-18 7-25M116 337q-2-17 6-26M165 337q2-17-4-28M188 340q-5-14-1-27"/>
  </g>
- <path d="M44 435L216 430" stroke="#f1d7ae" stroke-width="2"/>
- <path d="M39 441L223 435" stroke="#685b4e" opacity=".45" stroke-width="2"/>
- <!-- 4: hidden rather than scattered toys; each partially tucked between snuffle folds -->
- <circle cx="96" cy="407" r="8" fill="#e0be83" stroke="#a78b66" stroke-width="2"/>
- <path d="M91 402q7 4 10 10" stroke="#fcf1dc" fill="none" stroke-width="2"/>
- <path d="M156 418q10-9 19-2t15-4" stroke="#e4ceb2" stroke-width="6" fill="none" stroke-linecap="round"/>
- <path d="M156 418l-5-4m5 4-4 5m40-14 5-3m-5 3 4 5" stroke="#b99670" stroke-width="2.1" stroke-linecap="round"/>
+ <g fill="#5a9b72" stroke="#43845f" stroke-width=".75">
+  <ellipse cx="68" cy="324" rx="8" ry="3.5" transform="rotate(-35 68 324)"/>
+  <ellipse cx="78" cy="327" rx="8" ry="3.5" transform="rotate(34 78 327)"/>
+  <ellipse cx="116" cy="319" rx="9" ry="3.5" transform="rotate(-38 116 319)"/>
+  <ellipse cx="127" cy="326" rx="9" ry="3.5" transform="rotate(32 127 326)"/>
+  <ellipse cx="159" cy="319" rx="9" ry="3.5" transform="rotate(-38 159 319)"/>
+  <ellipse cx="170" cy="328" rx="8" ry="3.5" transform="rotate(33 170 328)"/>
+  <ellipse cx="185" cy="324" rx="8" ry="3.5" transform="rotate(-29 185 324)"/>
+  <ellipse cx="194" cy="333" rx="8" ry="3.5" transform="rotate(36 194 333)"/>
+ </g>
+ <!-- irregular snapdragon florets and naturally varying heights -->
+ <g fill="#e8a9c3" stroke="#bd819f" stroke-width=".6">
+  <path d="M67 309q-7-6-1-11q8-2 10 5q-2 6-9 6Z"/>
+  <path d="M88 308q-5-6 0-10q7-2 9 4q0 6-9 6Z"/>
+  <path d="M119 303q-7-5-1-10q8-2 10 5q-2 5-9 5Z"/>
+  <path d="M157 303q-6-5-1-10q8-2 10 5q-2 5-9 5Z"/>
+  <path d="M187 309q-6-6-1-10q8-2 10 5q-2 6-9 5Z"/>
+ </g>
+ <g fill="#e7d5b9" opacity=".65">
+  <ellipse cx="48" cy="343" rx="2" ry="1"/><ellipse cx="63" cy="347" rx="3" ry="1"/>
+  <ellipse cx="103" cy="342" rx="2" ry="1"/><ellipse cx="146" cy="345" rx="3" ry="1"/>
+  <ellipse cx="181" cy="347" rx="2" ry="1"/><ellipse cx="211" cy="345" rx="3" ry="1"/>
+ </g>
+  <!-- Rebuilt enrichment/snuffle tray: tapered washable frame, removable fleece strips, partly concealed scent rewards -->
+ <ellipse cx="134" cy="444" rx="110" ry="15" fill="#4c7562" opacity=".23"/>
+ <path d="M30 381L218 375L231 433L39 446Z" fill="#977c67" stroke="#735e50" stroke-width="3"/>
+ <path d="M34 380L215 373L222 382L39 390Z" fill="#d6b996" stroke="#9a7b62" stroke-width="2.5"/>
+ <path d="M43 390L211 383L218 428L47 435Z" fill="#658b76" stroke="#506f61" stroke-width="2.5"/>
+ <path d="M50 395L207 389L211 422L53 428Z" fill="#a9c49b"/>
+ <path d="M38 438L226 429L231 437L40 447Z" fill="#b79579" stroke="#7e6856" stroke-width="2.5"/>
+ <path d="M45 443L220 435" stroke="#ead2b3" stroke-width="2" opacity=".8"/>
+ <path d="M51 447v5M216 439v7" stroke="#695d50" stroke-width="5" stroke-linecap="round"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.3">
+  <path d="M57 396q10-10 19 0t18-2t19 0t18-1t18 0t19-1t20-1" stroke="#e9cbad"/>
+  <path d="M55 404q9-10 18-1t19-2t18 0t18-2t20 0t19-2t19-1" stroke="#c7a8bd"/>
+  <path d="M57 412q10-8 19-1t18-2t20-1t18 0t18-2t20-1t18-2" stroke="#d5ddbb"/>
+  <path d="M58 420q9-10 19-2t18-1t18-2t19-1t19-2t19-1t19-2" stroke="#8db6a3"/>
+  <path d="M61 426q9-7 17-1t20-2t20-1t19-2t19-2t20-1t20-1" stroke="#e6d0af" stroke-width="4"/>
+ </g>
+ <!-- Hidden soft ball and knot; reward objects lie beneath raised folds rather than on top of them -->
+ <circle cx="102" cy="410" r="6.3" fill="#ceab78" stroke="#a98c69" stroke-width="1.8"/>
+ <path d="M99 407l7 6" stroke="#f8e6c7" stroke-width="1.4"/>
+ <path d="M162 415q10-8 17-2t15-5" stroke="#d4b99b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <g fill="none" stroke-linecap="round" stroke-width="4">
+  <path d="M78 407q12-6 22-2t17-2" stroke="#a9c99b"/>
+  <path d="M145 418q12-6 22-5t27-5" stroke="#bbd2b1"/>
+  <path d="M94 414q10-6 19-4" stroke="#e7c9a9"/>
+ </g>
+ <!-- Thin drainage gaps and safe rounded frame, no loose hard objects -->
+ <path d="M41 440l7-4M218 430l7 4" stroke="#705f50" stroke-width="2"/>
  <!-- 5: textured grass, smooth turf pads and slight earth transition, no hard stepping hazards -->
  <path d="M24 376Q39 366 51 371m164-1q10-7 20 0" stroke="#91b98e" stroke-width="4" fill="none"/>
  <g fill="#91be96" stroke="#6c9b7c" stroke-width="1.4">
@@ -349,14 +388,7 @@
 <!-- rear dividers and open fencing for independent future dog placements -->
 <path d="M498 241v-32M754 242v-32" stroke="#587d76" stroke-width="9" stroke-linecap="round"/>
 <path d="M495 213h260" stroke="#81ada1" stroke-width="7"/>
-<g transform="translate(62 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(129 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(196 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(263 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(330 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(397 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(464 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(531 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(598 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(665 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(732 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(799 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(866 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(933 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(110 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(177 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(244 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(311 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(378 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(445 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(512 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(579 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(646 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(713 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(780 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(847 203)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(914 324)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#f9d0a0"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g><g transform="translate(91 156)"><path d="M0 13V-4" stroke="#729b75" stroke-width="3"/><circle cy="-7" r="7" fill="#e9a9cb"/><circle cx="-6" cy="-8" r="4" fill="#f7e7f0"/><circle cx="5" cy="-13" r="4" fill="#f7e7f0"/></g>
-<!-- understated section labels; hotspots still own click and E behavior -->
-<g font-family="Arial,sans-serif" font-size="12" font-weight="900" text-anchor="middle">
- <rect x="38" y="250" width="200" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="138" y="266" fill="#547b79">SNIFF &amp; SENSORY</text>
- <rect x="281" y="250" width="199" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="380" y="266" fill="#547b79">LOW-IMPACT AGILITY</text>
- <rect x="530" y="250" width="191" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="625" y="266" fill="#547b79">OPEN PLAY FIELD</text>
- <rect x="775" y="250" width="187" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="869" y="266" fill="#547b79">TUNNEL &amp; QUIET</text>
-</g>
+<!-- Scene zone plaques intentionally removed: existing accessible interactive buttons supply the sole zone labels. -->
 <!-- PHASE F: depth, shade and subtle landscaped finishes -->
 <g aria-label="Yard ground texture and fence shade" pointer-events="none">
  <path d="M75 464Q162 457 246 466M268 466Q380 460 482 467M513 466Q626 457 741 467M766 467Q847 458 931 466" stroke="#668d79" stroke-width="6" fill="none" opacity=".14"/>
