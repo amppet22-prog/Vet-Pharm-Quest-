@@ -424,6 +424,7 @@ function card(i){
  const grossCount=parseGrossSpecies(x.grossSpecies).length;
  const grossHTML='<div class="atlas-gross"><h4>📋 '+(x.normal?'Normal appearance':'Gross description')+'</h4>'+rich(x.gross)+(grossCount?'<p class="atlas-gross-hint">'+atlasIcon('book',15)+' '+grossCount+' expandable species / comparison sections below ↓</p>':'')+'</div>';
  const keyHTML=hasKey?'<div class="atlas-key"><span class="atlas-star" aria-hidden="true">☆</span><strong>Key distinction</strong><span>'+rich(compactKey)+'</span></div>':'';
+ const cautionHTML=x.claudeCaution?'<div class="atlas-caution" style="margin:8px 0;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0c36a;font-size:13px"><strong>⚠️ Please check:</strong> '+h(x.claudeCaution)+'</div>':'';
  const sectionHTML=
    (x.atlasUnconfirmedMorphology&&/^Working identification:/.test(String(x.dx||''))?'':details(x.normal?'Normal identification':atlasIcon('flask')+' Morphologic diagnosis','<p>'+rich(x.dx)+'</p>',x.normal))+
    (x.atlasNoSpecificHisto&&/^No distinctive histologic pattern is specified/i.test(String(x.histo||''))?'':details(atlasIcon('flask')+' '+(x.normal?'Normal histology':'Histology'),'<p>'+rich(x.histo)+'</p>',true))+
@@ -449,7 +450,7 @@ function card(i){
  modal((x.normal?'🌱 Normal reference · ':'Lecture '+h(x.lecture)+' · ')+h(x.title),
  nav+
  header+
- keyHTML+
+ keyHTML+cautionHTML+
  '<div class="atlas-split">'+mediaHTML+grossHTML+'</div>'+
  renderGrossSpecies(x,sys)+
  dermComparisonHTML(x)+

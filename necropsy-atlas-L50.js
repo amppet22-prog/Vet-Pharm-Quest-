@@ -1,0 +1,27 @@
+/* Atlas layer · Lecture 50 — Cardiovascular normal physiology and heart failure (Dr. Andersson). */
+window.VPQ_ATLAS_LAYER?.add('50',{
+ 'vpq-path-l50-section-0':{species:'All species',photos:[['normal-heart-labelled.jpg','Normal heart, labelled — right auricle (RAA), left auricle (LAA), RV and LV.','Which ventricle forms the apex?'],['normal-heart-dog.jpg','Normal canine heart — RA, RV, LA, LV and the paraconal (LAD) groove.'],['flow-diagram.jpg','Blood flow: vena cava → RA → RV → pulmonary artery → lungs → pulmonary veins → LA → LV → aorta.']],
+  visualClue:'Orient first: the LEFT ventricle forms the APEX; the paraconal interventricular groove (LAD) runs down the left side between the ventricles.',
+  notes:'**Slides 4–5 and 14:** arteries = high pressure, away from the heart; veins = low pressure, towards it; lymphatics drain extracellular space and empty via the thoracic duct. Four chambers, four major vessels, four valves; autonomic innervation; valves are poorly vascularized. **Objective 2:** identify RA, RV, TV, MPA, LA, LV, MV, aorta, pericardium, epicardium, myocardium, endocardium on a photo.'},
+ 'vpq-path-l50-section-1':{species:'All species',photos:[['wall-layers-diagram.jpg','Layers of the heart wall and pericardium.','Which layer is muscle?'],['normal-cross-section.jpg','Normal cross section — LV wall and septum much thicker than the RV wall.','How many times thicker is the LV?'],['rv-vs-lv.jpg','Right vs left ventricle in cross section.'],['normal-myocardium-histo.jpg','Normal myocardium — branched cells, central nuclei, intercalated discs, striations.']],
+  visualClue:'Full-thickness samples (all three layers) plus the edge between normal and abnormal tissue. LV free wall and septum ≈ 3× the RV wall.',
+  notes:'**Slides 6 and 12–13:** pericardium = fibroelastic sac with a little serous fluid. Heart wall: EPIcardium (outer), MYOcardium (muscle; thickness reflects chamber pressure), ENDOcardium (inner) (slide blanks — filled in). Aortic and pulmonic valve diameters roughly similar; LV wall and septum about 3× the RV wall (slide blanks — textbook ratio); exclude papillary muscles from measurements. The heart is a FUNCTIONAL (slide blank) system — no gross lesions does not rule out cardiac death; lack of lesions makes a cardiac event MORE suspect.',
+  caution:'The slide 12 blanks are filled with the textbook\'s rule of thumb (LV and septum ≈ 3× the RV wall). Check this against what your professor said.'},
+ 'vpq-path-l50-section-2':{species:'All species',
+  visualClue:'CONCENTRIC = thick wall, small lumen (pressure overload). ECCENTRIC = big lumen, normal/thin wall (volume overload).',
+  notes:'**Lecture 51, slide 5:** concentric hypertrophy — myocardium thickens, lumen narrows, prone to ischemia and fibrosis; pressure overload. Eccentric hypertrophy — myofibres lengthen, ventricle dilates with normal to decreased wall thickness; volume overload.'},
+ 'vpq-path-l50-section-3':{species:'All species',photos:[['pulmonary-edema.jpg','Left-sided CHF — heavy, wet lungs with widened, edematous interlobular septa.','Which side of the heart backs up into the lungs?'],['pulmonary-edema-2.jpg','Pulmonary edema — wet, glistening lung; froth in the airways.']],
+  visualClue:'LEFT heart fails → blood backs up into the LUNGS → pulmonary edema (heavy, wet lungs, froth in the trachea).',
+  gross:'Heavy, wet, poorly collapsed lungs; widened interlobular septa; froth in the airways.',
+  dx:'Lung: pulmonary edema, diffuse, acute (left-sided congestive heart failure)',
+  notes:'**Slide 17:** left-sided CHF → pulmonary edema.'},
+ 'vpq-path-l50-section-4':{species:'All species',photos:[['nutmeg-liver.jpg','"Nutmeg liver" — chronic passive congestion: dark red centrilobular areas and pale periportal areas.','Why does the liver look mottled?'],['nutmeg-liver-surface.jpg','Enlarged, rounded, congested liver.'],['chf-ascites.jpg','Ascites — fluid in the abdomen.'],['brisket-edema.jpg','Subcutaneous (brisket) edema in a cow.'],['right-chf-1.jpg','Opened abdomen — effusion and congested viscera.'],['chf-effusion.jpg','Body-cavity effusion.']],
+  visualClue:'RIGHT heart fails → blood backs up into the BODY: ascites, NUTMEG liver, subcutaneous (brisket) edema, effusions.',
+  gross:'Ascites (protein-rich modified transudate), chronic passive congestion of the liver ("nutmeg liver"), subcutaneous edema, pleural/pericardial effusion.',
+  dx:'Liver: chronic passive congestion, diffuse ("nutmeg liver"); peritoneal cavity: ascites (right-sided congestive heart failure)',
+  why:'Raised systemic venous pressure → hydrostatic pressure pushes fluid out of capillaries → effusions and edema; centrilobular hepatic congestion.',
+  notes:'**Slide 18:** ascites/hydroperitoneum/modified transudate (protein-rich) peritoneal effusion; chronic passive congestion of the liver; SQ edema.'},
+ 'vpq-path-l50-section-5':{species:'All species',
+  visualClue:'LOW-OUTPUT = can\'t maintain ARTERIAL pressure (weak, hypotensive). CONGESTIVE = can\'t empty VENOUS reservoirs (fluid backs up).',
+  notes:'**Slide 16:** heart failure is a progressive clinical syndrome; impaired pumping lowers ventricular ejection and impedes venous return. (1) Low-output failure — cannot maintain arterial pressure. (2) Congestive failure — cannot empty venous reservoirs. (3) Both. Acute or chronic.'}
+});
