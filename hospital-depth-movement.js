@@ -13,7 +13,8 @@ function start(){
  if(!stage||!avatar||window.VPQ_HOSPITAL_DEPTH)return;
  const roomDepths=Object.create(null);
  let currentRoom='', held=0,depth=.72,last=0,frame=0;
- const min=.05,max=.98;
+ const min=.05,max=.98; // Other hospital rooms keep their original travel range.
+ function depthMin(){return room()==='yardview'?0:min}
  function room(){
   return stage.dataset.room||'reception';
  }
@@ -35,12 +36,15 @@ function start(){
   syncRoom();
   // A character near the back wall is smaller. A near character is full size.
   // The foot position follows the floor, keeping the wall apparatus visible.
-  const h=Math.round(181+depth*102);
+  // The outdoor kennel yard has a much deeper walkable floor than the indoor rooms.
+  // Farther back: smaller character, higher visible foot position; near: retain normal size.
+  const yard=currentRoom==='yardview';
+  const h=yard?Math.round(130+depth*153):Math.round(181+depth*102);
   avatar.style.setProperty('--vpq-depth-height',h+'px');
   avatar.style.setProperty('--vpq-depth-width',Math.round(h*.55)+'px');
-  avatar.style.setProperty('--vpq-depth-bottom',(27-depth*24)+'%');
-  pet?.style.setProperty('--vpq-depth-pet-bottom',(24-depth*21)+'%');
-  pet?.style.setProperty('--vpq-depth-pet-scale',(0.68+depth*.51).toFixed(3));
+  avatar.style.setProperty('--vpq-depth-bottom',(yard?(44-depth*42):(27-depth*24))+'%');
+  pet?.style.setProperty('--vpq-depth-pet-bottom',(yard?(41-depth*38):(24-depth*21))+'%');
+  pet?.style.setProperty('--vpq-depth-pet-scale',(yard?(0.55+depth*.64):(0.68+depth*.51)).toFixed(3));
   stage.dataset.depthBand=depth<.35?'back':depth>.7?'front':'middle';
  }
  function key(e,down){
@@ -72,7 +76,7 @@ function start(){
   const dt=last?Math.min(40,now-last):16;
   last=now;
   if(held&&!document.querySelector('dialog[open],.modal.show,.modal.visible,.modal[aria-hidden="false"]')){
-   depth=Math.max(min,Math.min(max,depth+held*dt*.00063));
+   depth=Math.max(depthMin(),Math.min(max,depth+held*dt*(room()==='yardview'?.00074:.00063)));
    roomDepths[currentRoom]=depth;
   }
   // Updating every few frames avoids needless inline styles every animation frame.
@@ -80,7 +84,7 @@ function start(){
   requestAnimationFrame(tick);
  }
  render();requestAnimationFrame(tick);
- window.VPQ_HOSPITAL_DEPTH={version:'2026-11-21-shared-2',getDepth:()=>depth,setDepth(value){depth=Math.max(min,Math.min(max,Number(value)||.72));render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
+ window.VPQ_HOSPITAL_DEPTH={version:'2026-11-28-yard-deep-perspective-3',getDepth:()=>depth,setDepth(value){depth=Math.max(depthMin(),Math.min(max,Number(value)||.72));render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
 else start();
