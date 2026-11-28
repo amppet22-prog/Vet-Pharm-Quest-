@@ -4,47 +4,69 @@
   'use strict';
   const overlay = `
 <g id="vpqOhPolishOverlay" pointer-events="none" aria-label="One Health PPE and hygiene room details">
-  <!-- PPE organizer: compact raised cabinet, with clearer labels and contrast -->
-  <rect x="8" y="181" width="56" height="171" rx="9" fill="#c5e5e4" stroke="#4c909a" stroke-width="2.8"/>
-  <rect x="11" y="184" width="50" height="23" rx="6" fill="#e8f9f5" stroke="#9cccca"/>
-  <text x="36" y="194" font-family="Arial" font-size="9.5" font-weight="900" text-anchor="middle" fill="#296877">PPE</text>
-  <text x="36" y="203" font-family="Arial" font-size="7.3" font-weight="900" text-anchor="middle" fill="#296877">STATION</text>
-  <g fill="#f7fdff" stroke="#85b5bd" stroke-width="1.2">
-    <rect x="12" y="211" width="48" height="26" rx="4"/><rect x="12" y="239" width="48" height="26" rx="4"/>
-    <rect x="12" y="267" width="48" height="26" rx="4"/><rect x="12" y="295" width="48" height="26" rx="4"/>
-    <rect x="12" y="323" width="48" height="25" rx="4"/>
+  <!-- Physical PPE cabinet; larger legible shelves without intruding on isolation bay -->
+  <rect x="7" y="180" width="69" height="174" rx="9" fill="#9ccaca" stroke="#477f94" stroke-width="3"/>
+  <path d="M12 185h59v162H12Z" fill="#dbf0ed" stroke="#a1ccce" stroke-width="1.5"/>
+  <rect x="11" y="184" width="61" height="24" rx="6" fill="#f1fcf6" stroke="#79b2ae" stroke-width="1.3"/>
+  <text x="42" y="195" font-family="Arial" font-size="10.5" font-weight="900" text-anchor="middle" fill="#285e73">PPE</text>
+  <text x="42" y="204" font-family="Arial" font-size="7.8" font-weight="900" text-anchor="middle" fill="#285e73">STATION</text>
+  <g fill="#f8ffff" stroke="#8caeb8" stroke-width="1">
+    <rect x="12" y="211" width="59" height="26" rx="5"/>
+    <rect x="12" y="239" width="59" height="26" rx="5"/>
+    <rect x="12" y="267" width="59" height="26" rx="5"/>
+    <rect x="12" y="295" width="59" height="26" rx="5"/>
+    <rect x="12" y="323" width="59" height="25" rx="5"/>
   </g>
-  <g font-family="Arial" fill="#2e6577" font-weight="900" font-size="7.4">
-    <path d="M16 219l5-4h10l5 4-3 9H19Z" fill="#aad4e7" stroke="#6d9fad" stroke-width="1"/><text x="38" y="227">MASK</text>
-    <rect x="17" y="246" width="17" height="10" rx="3" fill="#caedfa" stroke="#6d9fad"/><path d="M17 248l-3 3m20-3 3 3" stroke="#6d9fad"/><text x="37" y="255" font-size="6.5">SHIELD</text>
-    <text x="15" y="284" font-size="15">🧤</text><text x="38" y="283">GLOVES</text>
-    <path d="M25 302l-8 4 4 6 4-2v8h16v-8l4 2 4-6-8-4-3 3h-10Z" fill="#a1cde6" stroke="#6d9fad"/><text x="36" y="319">GOWN</text>
-    <path d="M18 328v11h12v-4h-4v-7m9 0v11h12v-4h-4v-7" fill="#9ac9df" stroke="#6798ab" stroke-width="1.3"/><text x="36" y="346" text-anchor="middle" font-size="6.9">BOOTIES</text>
+  <g font-family="Arial" font-size="8" font-weight="900" fill="#315d72">
+    <path d="M17 220l6-4h11l6 4-3 9H20Z" fill="#b2d6e7" stroke="#648da5" stroke-width="1.3"/>
+    <text x="44" y="226">MASK</text>
+    <rect x="19" y="246" width="19" height="10" rx="3" fill="#caecf5" stroke="#688fa8" stroke-width="1.5"/>
+    <path d="M19 248l-4 3m23-3 4 3" stroke="#688fa8" stroke-width="1.1"/>
+    <text x="44" y="254" font-size="7.1">SHIELD</text>
+    <path d="M20 284l-1-12 3-1 2 7 1-10 3 0 1 10 2-8 3 1-1 13-6 6Z" fill="#b190d4" stroke="#8464a9" stroke-width="1.1"/>
+    <text x="44" y="282" font-size="7.5">GLOVES</text>
+    <path d="M26 302l-9 5 4 7 5-3v7h15v-7l5 3 3-7-9-5-4 4h-6Z" fill="#9fc6e6" stroke="#668da7" stroke-width="1.3"/>
+    <text x="45" y="319" font-size="7.4">GOWN</text>
+    <path d="M19 328v12h13v-5h-5v-7m9 0v12h13v-5h-5v-7" fill="#aed4e6" stroke="#668fa5" stroke-width="1.3"/>
+    <text x="43" y="345" text-anchor="middle" font-size="7">BOOTIES</text>
   </g>
-  <!-- Decontamination column: upgraded pictograms and readable short labels -->
-  <rect x="943" y="169" width="55" height="207" rx="9" fill="#bcdce0" stroke="#608fa7" stroke-width="3"/>
-  <rect x="946" y="173" width="49" height="25" rx="6" fill="#fff0d2" stroke="#c39664" stroke-width="1.4"/>
-  <text x="970" y="184" font-size="8" font-weight="900" font-family="Arial" text-anchor="middle" fill="#815035">DOFF PPE</text>
-  <text x="970" y="193" font-size="7.2" font-weight="900" font-family="Arial" text-anchor="middle" fill="#815035">&amp; CLEAN</text>
-  <g stroke="#8caebe" stroke-width="1.4" fill="#f9fdff">
-    <rect x="947" y="204" width="47" height="39" rx="5"/>
-    <rect x="947" y="247" width="47" height="47" rx="5"/>
-    <rect x="947" y="298" width="47" height="46" rx="5"/>
+  <path d="M13 349h57" stroke="#699ca9" stroke-width="2"/>
+  <!-- right wall hygiene cabinet: actual visible fittings and separated labels -->
+  <rect x="942" y="169" width="56" height="207" rx="9" fill="#b7d4df" stroke="#557d98" stroke-width="3.2"/>
+  <rect x="946" y="173" width="49" height="25" rx="6" fill="#fff2da" stroke="#cb9d64" stroke-width="1.6"/>
+  <text x="970" y="184" font-size="8.3" font-weight="900" font-family="Arial" text-anchor="middle" fill="#775037">DOFF PPE</text>
+  <text x="970" y="193" font-size="7" font-weight="900" font-family="Arial" text-anchor="middle" fill="#775037">&amp; CLEAN</text>
+  <g fill="#f6fbff" stroke="#8aa9bc" stroke-width="1.3">
+    <rect x="946" y="203" width="49" height="40" rx="5"/>
+    <rect x="946" y="247" width="49" height="47" rx="5"/>
+    <rect x="946" y="298" width="49" height="45" rx="5"/>
   </g>
-  <g font-family="Arial" font-weight="900" font-size="7.5" text-anchor="middle" fill="#385f78">
-    <text x="970" y="214">REMOVE</text><text x="970" y="257">HAND WASH</text><text x="970" y="308">DISPOSE</text>
+  <g font-family="Arial" font-weight="900" text-anchor="middle" fill="#3c6077">
+    <text x="970" y="213" font-size="7.8">REMOVE</text>
+    <text x="970" y="257" font-size="7.3">WASH</text>
+    <text x="970" y="308" font-size="7.5">DISPOSE</text>
   </g>
-  <path d="M955 222h29m-27 4h25m-22 4h20" stroke="#7096aa" stroke-width="2"/>
-  <path d="M960 268v-6q0-4 5-4h13m-4 3v11" fill="none" stroke="#668da2" stroke-width="2.5"/>
-  <path d="M953 275q17 10 34 0v7q-17 10-34 0Z" fill="#c4e7f1" stroke="#739da9" stroke-width="1.7"/>
-  <path d="M973 267v8" stroke="#60b6d0" stroke-width="1.7" stroke-dasharray="2 2"/>
-  <rect x="953" y="314" width="15" height="23" rx="2" fill="#e7a2ae" stroke="#ae6f80" stroke-width="1.5"/>
-  <rect x="952" y="312" width="17" height="5" rx="2" fill="#b87989"/>
-  <text x="960" y="331" font-size="11" text-anchor="middle" fill="#75394a">☣</text>
-  <rect x="975" y="314" width="13" height="23" rx="2" fill="#dce9ed" stroke="#879da9" stroke-width="1.5"/>
-  <rect x="974" y="312" width="15" height="5" rx="2" fill="#9dadaf"/>
-  <rect x="947" y="348" width="47" height="20" rx="5" fill="#d9f5e6" stroke="#70b2a0" stroke-width="1.6"/>
-  <text x="970" y="361" font-size="7.5" font-family="Arial" font-weight="900" text-anchor="middle" fill="#367667">CLEAN EXIT</text>
+  <!-- PPE removal icon: hanging gown and glove -->
+  <path d="M954 223l6-4h7l5 4-2 9h-14Z" fill="#efd18a" stroke="#b78d58" stroke-width="1.2"/>
+  <path d="M977 225l-1-5h2l2 4 1-5h2l1 5 2-4h2l-1 11h-9Z" fill="#c3a3da" stroke="#9177b1" stroke-width="1"/>
+  <!-- wall faucet and bowl with soap dispenser -->
+  <rect x="950" y="268" width="9" height="17" rx="2" fill="#d6eef3" stroke="#78a1b5" stroke-width="1"/>
+  <rect x="951" y="263" width="7" height="6" rx="1" fill="#8ec8d6"/>
+  <path d="M963 269v-8q0-4 5-4h10m-5 4v10" fill="none" stroke="#628ca4" stroke-width="2.6"/>
+  <path d="M960 275q15 10 29 0v8q-15 10-29 0Z" fill="#c7e4f0" stroke="#789dac" stroke-width="1.5"/>
+  <path d="M973 267v6" stroke="#57b7cc" stroke-width="1.6" stroke-dasharray="2 2"/>
+  <!-- distinct waste versus regular receptacle -->
+  <rect x="951" y="317" width="18" height="21" rx="2" fill="#e5a6b0" stroke="#a56d7b" stroke-width="1.3"/>
+  <rect x="950" y="315" width="20" height="5" rx="2" fill="#be7c90"/>
+  <text x="960" y="330" font-size="11" text-anchor="middle" fill="#743f4c">☣</text>
+  <rect x="975" y="317" width="15" height="21" rx="2" fill="#e1eef1" stroke="#8b9faa" stroke-width="1.3"/>
+  <rect x="974" y="315" width="17" height="5" rx="2" fill="#a6b7bf"/>
+  <path d="M978 324h10m-10 4h10" stroke="#a2b5c2" stroke-width="1.5"/>
+  <rect x="946" y="348" width="49" height="21" rx="5" fill="#ddf8e8" stroke="#7ab89e" stroke-width="1.5"/>
+  <text x="970" y="361" font-family="Arial" font-size="7.8" font-weight="900" text-anchor="middle" fill="#366e61">CLEAN EXIT</text>
+  <!-- subtle striped biosecurity threshold, not a new navigation region -->
+  <rect x="943" y="375" width="55" height="8" rx="2" fill="#e4c46d"/>
+  <path d="M946 382l7-7m5 7 7-7m5 7 7-7m5 7 7-7m5 7 7-7" stroke="#815f3e" stroke-width="3"/>
   <!-- restrained One Health/biosecurity wall accents, away from main labels -->
   <rect x="319" y="111" width="47" height="23" rx="5" fill="#fff0ca" stroke="#be975b" stroke-width="1.7"/>
   <text x="342" y="122" font-family="Arial" font-size="12" text-anchor="middle" fill="#8b652f">⚠</text>
