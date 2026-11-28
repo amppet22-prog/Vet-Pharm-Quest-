@@ -551,6 +551,14 @@ isolationPolish.textContent=
  '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoHelp:hover{background:#e0f6ee}'+
  '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoEquipmentHelp{width:29px;height:29px;min-width:29px;min-height:29px;font-size:17px;background:#fff5c9;border-color:#6485b3}';
 document.head.appendChild(isolationPolish);
+// Isolation room: preserve invisible click targets but never draw giant focus boxes over equipment labels.
+const isoHitClarityStyle=document.createElement('style');
+isoHitClarityStyle.id='vpq-isolation-hotspot-clutter-fix';
+isoHitClarityStyle.textContent=
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit:hover,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit.vpqSpecNear{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit:focus-visible{border:0!important;background:transparent!important;outline:3px solid #6c92d1!important;outline-offset:-5px!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit.vpqSpecNear:after{display:none!important}';
+document.head.appendChild(isoHitClarityStyle);
 const isoCaseStyle=document.createElement('style');
 isoCaseStyle.textContent=
  '.stage[data-room="isolation"] .vpqIsoChoose,.stage[data-room="isolation"] .vpqIsoCases,.stage[data-room="isolation"] .vpqIsoTest{position:absolute;z-index:16;top:88%;height:31px;padding:3px 8px;font-size:11px;font-weight:900;border:2px solid #a8c7c8;border-radius:11px;background:#fffcf5f5;color:#366d70;box-shadow:0 2px 5px #365a5a22;white-space:nowrap;transform:none;display:flex;align-items:center;justify-content:center}'+
