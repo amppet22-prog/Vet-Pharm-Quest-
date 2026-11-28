@@ -124,8 +124,8 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<ellipse cx="750" cy="438" rx="150" ry="44" fill="#bca4d5" opacity=".24"/>'+'<g transform="translate(178 18) scale(.87 .92)">'+window.VPQ_RECEPTION_MODULAR_ASSETS.render(state,'isometric','rug')+'</g>'+
    '<ellipse cx="494" cy="344" rx="240" ry="26" fill="#695e6d" opacity=".19" filter="url(#vpqShadowAmbient)"/>'+
    // clinical hall doorway (left), pharmacy doorway (right)
-   '<g><rect x="243" y="109" width="151" height="208" rx="8" fill="#668c9d" stroke="#567989" stroke-width="12"/><rect x="260" y="124" width="119" height="180" fill="#cbe4e7"/><path d="M263 125L380 125L367 155H275Z" fill="#effbfa" opacity=".75"/><rect x="266" y="149" width="107" height="47" rx="8" fill="#fffaf1" stroke="#a4c4ce" stroke-width="3"/><text x="320" y="176" text-anchor="middle" font-size="17" font-weight="800" font-family="sans-serif" fill="#35596f">EXAM ROOM</text><rect x="275" y="223" width="89" height="62" rx="7" fill="#e6f2f1"/><text x="319" y="263" text-anchor="middle" font-size="31">🩺</text></g>'+
-   '<g><rect x="669" y="109" width="148" height="208" rx="8" fill="#8e9bad" stroke="#687f99" stroke-width="12"/><rect x="685" y="124" width="116" height="180" fill="#dbecda"/><rect x="690" y="149" width="105" height="47" rx="8" fill="#fffaf1" stroke="#bdd6c1" stroke-width="3"/><text x="742" y="178" text-anchor="middle" font-size="17" font-weight="800" font-family="sans-serif" fill="#426a60">PHARMACY</text><rect x="698" y="216" width="89" height="69" rx="7" fill="#f0faf0"/><text x="742" y="261" text-anchor="middle" font-size="34">💊</text></g>'+
+   '<g><rect x="243" y="109" width="151" height="208" rx="8" fill="#668c9d" stroke="#567989" stroke-width="12"/><rect x="260" y="124" width="119" height="180" fill="#cbe4e7"/><path d="M263 125L380 125L367 155H275Z" fill="#effbfa" opacity=".75"/><rect x="266" y="149" width="107" height="47" rx="8" fill="#fffaf1" stroke="#a4c4ce" stroke-width="3"/><text x="320" y="176" text-anchor="middle" font-size="17" font-weight="800" font-family="sans-serif" fill="#35596f">EXAM ROOM</text><rect x="275" y="223" width="89" height="62" rx="7" fill="#e6f2f1"/><text x="319" y="263" text-anchor="middle" font-size="31">🩺</text><path d="M260 121V308M380 121V308" stroke="#a2c3cf" stroke-width="4"/><rect x="367" y="269" width="7" height="22" rx="3" fill="#b7c7d1" stroke="#728d9d" stroke-width="1.5"/><circle cx="370" cy="279" r="3" fill="#fff8ec"/><path d="M270 299H373" stroke="#82a9b9" stroke-width="4"/></g>'+
+   '<g><rect x="669" y="109" width="148" height="208" rx="8" fill="#8e9bad" stroke="#687f99" stroke-width="12"/><rect x="685" y="124" width="116" height="180" fill="#dbecda"/><rect x="690" y="149" width="105" height="47" rx="8" fill="#fffaf1" stroke="#bdd6c1" stroke-width="3"/><text x="742" y="178" text-anchor="middle" font-size="17" font-weight="800" font-family="sans-serif" fill="#426a60">PHARMACY</text><rect x="698" y="216" width="89" height="69" rx="7" fill="#f0faf0"/><text x="742" y="261" text-anchor="middle" font-size="34">💊</text><path d="M686 121V308M800 121V308" stroke="#aac5b6" stroke-width="4"/><rect x="689" y="269" width="8" height="23" rx="3" fill="#d9e6df" stroke="#7a9c8a" stroke-width="1.5"/><circle cx="693" cy="280" r="3" fill="#fffdf8"/><path d="M690 299H796" stroke="#96b9a7" stroke-width="4"/></g>'+
    // Cozy illustrated check-in desk: patient list monitor and clipboard.
    // SVG-only scenery; the existing HTML front-desk hotspot remains clickable.
    '<ellipse cx="223" cy="422" rx="215" ry="32" fill="#4d4a63" opacity=".21" filter="url(#vpqShadowAmbient)"/>'+
@@ -140,7 +140,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<text x="225" y="413" font-size="20" font-weight="900" text-anchor="middle" font-family="Arial,sans-serif" fill="#665078">RECEPTION</text>'+
    '<g fill="#fbe3ed" opacity=".9"><circle cx="112" cy="400" r="8"/><circle cx="337" cy="400" r="8"/></g>'+
    // Tablet-style computer showing the patient list, not an empty decorative screen.
-   '<g transform="translate(165 219)">'+
+   '<g transform="translate(181 218)">'+
    '<rect x="-6" y="-6" width="150" height="112" rx="14" fill="#77698d" opacity=".16"/>'+
    '<rect width="140" height="105" rx="13" fill="#5a617d" stroke="#413c62" stroke-width="4"/>'+
    '<rect x="8" y="8" width="124" height="85" rx="7" fill="#f5fbff"/>'+
@@ -152,7 +152,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<rect x="53" y="105" width="34" height="12" rx="3" fill="#737895"/><path d="M40 118H101" stroke="#5b5e79" stroke-width="8" stroke-linecap="round"/>'+
    '</g>'+
    // Physical clipboard with a visible patient-check-in checklist.
-   '<g transform="translate(68 290) rotate(-8 39 35)">'+
+   '<g transform="translate(94 287) rotate(-4 39 35)">'+
    '<rect x="0" y="0" width="82" height="78" rx="8" fill="#bb91b4" stroke="#967096" stroke-width="3"/>'+
    '<rect x="8" y="9" width="66" height="60" rx="4" fill="#fffdf7"/>'+
    '<rect x="27" y="-5" width="30" height="12" rx="5" fill="#81748e"/>'+
@@ -161,7 +161,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<path d="M33 35h31M33 49h26M16 61h48" stroke="#c7bfcb" stroke-width="3" stroke-linecap="round"/>'+
    '</g>'+
    // Clinic front-counter accessories: clear treat jar, pamphlets and reception bell.
-   '<g transform="translate(327 251)">'+
+   '<g transform="translate(361 251) scale(.86)">'+
    '<ellipse cx="17" cy="57" rx="27" ry="8" fill="#6c6d83" opacity=".17"/>'+
    '<rect x="-4" y="10" width="43" height="50" rx="9" fill="#e1f5f1" stroke="#81a8a9" stroke-width="3"/>'+
    '<rect x="-9" y="7" width="53" height="10" rx="5" fill="#cba1b8" stroke="#a77c9b" stroke-width="2"/>'+
@@ -170,7 +170,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<rect x="0" y="45" width="35" height="12" rx="5" fill="#fff7e9"/><text x="17" y="53.5" font-size="8" font-weight="900" text-anchor="middle" font-family="Arial,sans-serif" fill="#84617e">TREATS</text>'+
    '</g>'+
    // Free-standing brochure/pamphlet holder, three different health handouts.
-   '<g transform="translate(47 255)">'+
+   '<g transform="translate(15 254) scale(.9)">'+
    '<path d="M0 21H83L76 80H6Z" fill="#b6cad7" stroke="#879fb7" stroke-width="3"/>'+
    '<rect x="5" y="0" width="24" height="66" rx="3" fill="#f4d9e5" stroke="#c79cb5" stroke-width="2"/>'+
    '<rect x="29" y="-9" width="23" height="72" rx="3" fill="#d8e9d9" stroke="#9fbca9" stroke-width="2"/>'+
@@ -179,7 +179,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<path d="M3 45H77L72 76H8Z" fill="#f8f4ec" opacity=".9" stroke="#9ba9bf" stroke-width="2"/>'+
    '<text x="40" y="61" font-size="10" font-family="Arial,sans-serif" font-weight="800" fill="#766a89" text-anchor="middle">INFO</text>'+
    '</g>'+
-   '<g transform="translate(280 336)"><path d="M-9 0Q0 -22 13 0Z" fill="#f4cb87" stroke="#c29962" stroke-width="3"/><rect x="-15" y="1" width="33" height="6" rx="3" fill="#bb9267"/><circle cx="1" cy="-16" r="4" fill="#d8ac68"/></g>'+
+   '<g transform="translate(329 339)"><path d="M-9 0Q0 -22 13 0Z" fill="#f4cb87" stroke="#c29962" stroke-width="3"/><rect x="-15" y="1" width="33" height="6" rx="3" fill="#bb9267"/><circle cx="1" cy="-16" r="4" fill="#d8ac68"/></g>'+
    '</g>'+
    // Architectural exterior picture window with visible dog-yard scenery.
    '<g aria-label="Glass viewing window into dog play yard">'+
@@ -231,7 +231,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<circle cx="871" cy="251" r="11" fill="#8a739b"/>'+
    '<rect x="899" y="226" width="33" height="49" rx="9" fill="#d6c3a9" stroke="#a78e86" stroke-width="3"/>'+
    '<path d="M902 231v37M908 230v40M914 230v40M920 230v40M926 230v39" stroke="#f4dfbb" stroke-width="1.4" stroke-dasharray="4 4"/>'+
-   '<path d="M886 162v24M894 162v30" stroke="#9d80a9" stroke-width="2"/>'+
+   '<path d="M886 162v24M894 162v30" stroke="#9d80a9" stroke-width="2"/><path d="M849 153Q892 143 934 153" fill="none" stroke="#b18dbd" stroke-width="4"/><path d="M861 153v10M922 153v10" stroke="#aa8aa9" stroke-width="3"/><rect x="864" y="169" width="57" height="7" rx="3" fill="#e6c6a7" stroke="#ba9b89" stroke-width="2"/><path d="M923 203v20" stroke="#bfa1c3" stroke-width="2"/><circle cx="923" cy="226" r="5" fill="#eaa8c5"/>'+
    '<circle cx="886" cy="191" r="6" fill="#a1cdd0"/><circle cx="895" cy="198" r="5" fill="#f0b3cb"/>'+
    // Fluffy cream cat lounging on the elevated left platform.
    '<g transform="translate(866 151)"><ellipse cx="0" cy="3" rx="15" ry="7" fill="#ebc7ab"/><path d="M-8 -4l-4-11 9 5 9-5 6 11" fill="#f7dbba"/><circle cy="-4" r="11" fill="#f7dbba"/><circle cx="-4" cy="-5" r="1.8" fill="#57475b"/><circle cx="4" cy="-5" r="1.8" fill="#57475b"/><path d="M-3 0q3 3 6 0" stroke="#aa8890" fill="none" stroke-width="1.3"/><path d="M11 5q9-4 9-13" fill="none" stroke="#e2b899" stroke-width="5" stroke-linecap="round"/></g>'+
