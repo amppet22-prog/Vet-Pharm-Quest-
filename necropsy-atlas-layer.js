@@ -12,7 +12,7 @@
 (function(){'use strict';
 const ROOT='https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/pathology-course-photos/';
 const EXAM=l=>{l=+l;return l>=67?7:l>=59?6:l>=50?5:l>=42?4:l>=31?3:l>=17?2:1};
-const LECTURER=l=>(+l>=25?'Dr. Andersson':'lecturer');
+const LECTURER=l=>(+l>=17?'Dr. Andersson':'lecturer');
 const BOOK='Zachary & McGavin, Pathologic Basis of Veterinary Disease (7th ed.)';
 const pending={};let applied=false;
 const TEXT=['title','species','gross','dx','histo','why','notes','visualClue','compare'];
