@@ -14,7 +14,7 @@ const spec={
  imaging:[
   {x:11,y:49,w:19,h:38,label:'🩻 X-ray',action:'imagingXray'},
   {x:34,y:42,w:15,h:42,label:'📡 Ultrasound',action:'imagingUltrasound'},
-  {x:54,y:35,w:20,h:35,label:'💻 CT scanner',action:'imagingCT'},
+  {x:54,y:35,w:20,h:35,label:'💻 CT / MRI',action:'imagingCT'},
   {x:77,y:35,w:19,h:34,label:'📋 Reading desk',action:'radiologyDesk'}],
  treatment:[
   {x:9,y:33,w:18,h:41,label:'🐶 Patient',action:'hospitalFollowup'},
