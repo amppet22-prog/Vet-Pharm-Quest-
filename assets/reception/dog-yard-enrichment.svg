@@ -84,6 +84,17 @@
  </g>
  <path d="M282 225H725" stroke="#829e95" stroke-width="5"/>
 </g>
+<!-- PHASE E: functional-looking secure kennel gates and washable drainage -->
+<g aria-label="Kennel security latches and sanitary channel" pointer-events="none">
+ <g fill="#e9f3ea" stroke="#668e86" stroke-width="1.5">
+  <rect x="407" y="178" width="12" height="18" rx="2"/>
+  <rect x="547" y="178" width="12" height="18" rx="2"/>
+  <rect x="686" y="178" width="12" height="18" rx="2"/>
+ </g>
+ <g fill="#5c8d84"><circle cx="413" cy="186" r="2.3"/><circle cx="553" cy="186" r="2.3"/><circle cx="692" cy="186" r="2.3"/></g>
+ <path d="M296 226h406" stroke="#5b938d" stroke-width="3.5"/>
+ <path d="M303 230h390" stroke="#e2f3e6" stroke-width="2"/>
+</g>
 <!-- 2026-11-28: 2.5D realistic kennel facility pass; kept behind play zones and dog sprites -->
 <g aria-label="Weatherproof kennel building details and husbandry fixtures">
  <!-- ridge seams, flashing and roof skylights -->
@@ -172,56 +183,29 @@
 <g fill="none" stroke="#7dbb8c" stroke-width="2" opacity=".28" stroke-linecap="round">
  <path d="M64 454l-5-11m6 11 7-8M224 459l-5-9m5 9 6-7M280 474l-4-10m4 10 7-6M461 465l-4-8m4 8 7-8M562 471l-5-10m5 10 6-8M701 462l-3-9m3 9 7-6M814 466l-4-10m4 10 6-7M948 451l-4-8m4 8 7-6"/>
 </g>
-<!-- 1: sniff and sensory garden, left -->
-<path d="M23 347Q117 307 237 348V445Q112 482 23 440Z" fill="#e6d4ab" stroke="#c4a779" stroke-width="5"/>
-<path d="M39 350Q125 321 218 356" fill="none" stroke="#f9e9cb" stroke-width="6"/>
-<rect x="38" y="271" width="190" height="66" rx="15" fill="#e7f1df" stroke="#a5bea3" stroke-width="4"/>
-<path d="M54 311q31-36 63 0q31-36 61 0q19-19 35-4" fill="none" stroke="#83b196" stroke-width="10"/>
-<circle cx="75" cy="291" r="12" fill="#efbad5"/><circle cx="135" cy="285" r="13" fill="#f2c6a2"/><circle cx="188" cy="294" r="12" fill="#e8a7ca"/>
-<g filter="url(#yardShadow)">
- <rect x="54" y="376" width="158" height="50" rx="8" fill="url(#yardSand)" stroke="#b9916d" stroke-width="6"/>
- <path d="M71 392q17 12 37 1M133 409q22-12 41-1" fill="none" stroke="#d4b28a" stroke-width="4"/>
- <circle cx="103" cy="403" r="5" fill="#cc9e74"/><circle cx="123" cy="395" r="5" fill="#cc9e74"/>
-</g>
-<path d="M78 355h121" stroke="#8aaf94" stroke-width="7" stroke-linecap="round"/>
-<!-- PHASE A — SNIFF &amp; SENSORY: decorative enrichment detailing, no interaction targets -->
-<g aria-label="Sniff garden scent games, snuffle textures and landscaping" pointer-events="none">
-  <!-- garden-bed edging and textured foraging patch, keeping original silhouette -->
-  <path d="M48 430Q123 448 211 430" fill="none" stroke="#a98766" stroke-width="4" opacity=".75"/>
-  <path d="M52 433Q127 454 206 433" fill="none" stroke="#fff0ce" stroke-width="2" opacity=".8"/>
-  <g fill="none" stroke="#c6a07e" stroke-width="2.3" opacity=".75">
-    <path d="M68 386q13 10 28 0m-14 27q12-9 24 1m38-30q15 8 28-2m-17 33q13-10 26-1"/>
-  </g>
-  <!-- soft snuffle-mat weave and movable-looking hidden-search pockets -->
-  <rect x="83" y="393" width="99" height="28" rx="9" fill="#9fbb8d" stroke="#7d9c7c" stroke-width="2.2"/>
-  <g fill="none" stroke-linecap="round" stroke-width="3">
-    <path d="M91 402q7-7 14 0t14 0t14 0t14 0t14 0" stroke="#e8c79b"/>
-    <path d="M91 411q7-7 14 0t14 0t14 0t14 0t14 0" stroke="#d3a8bd"/>
-    <path d="M98 417q9-5 18 0t18 0t18 0t18 0" stroke="#b9d9b3"/>
-  </g>
-  <!-- little scent-search discs, deliberately outside the walkway -->
-  <g fill="#f1deb1" stroke="#bd9d76" stroke-width="1.5">
-    <circle cx="51" cy="391" r="6"/><circle cx="210" cy="390" r="6"/>
-  </g>
-  <g fill="#b991b2"><circle cx="51" cy="391" r="2"/><circle cx="210" cy="390" r="2"/></g>
-  <!-- curved pawprint trail along left garden bed, avoiding the main dog movement lane -->
-  <g fill="#977a94" opacity=".58">
-    <ellipse cx="54" cy="358" rx="6" ry="4" transform="rotate(-15 54 358)"/>
-    <circle cx="48" cy="350" r="2.2"/><circle cx="54" cy="349" r="2.2"/><circle cx="60" cy="351" r="2.2"/>
-    <ellipse cx="69" cy="372" rx="6" ry="4" transform="rotate(12 69 372)"/>
-    <circle cx="64" cy="364" r="2.2"/><circle cx="70" cy="363" r="2.2"/><circle cx="76" cy="365" r="2.2"/>
-  </g>
-  <!-- contrasting garden foliage and low scent-friendly planting, decorative only -->
-  <g stroke="#6a9b83" stroke-linecap="round" stroke-width="2.5" fill="none">
-    <path d="M33 401q-6-17-1-27m0 17q-12-8-12-17m12 12q9-15 16-16"/>
-    <path d="M223 408q10-20 5-36m-5 20q-10-11-13-20m12 10q10-13 18-11"/>
-  </g>
-  <g fill="#82b79d"><ellipse cx="28" cy="380" rx="8" ry="4" transform="rotate(-30 28 380)"/><ellipse cx="39" cy="376" rx="8" ry="4" transform="rotate(35 39 376)"/><ellipse cx="220" cy="386" rx="8" ry="4" transform="rotate(-35 220 386)"/><ellipse cx="232" cy="378" rx="7" ry="4" transform="rotate(25 232 378)"/></g>
-  <g fill="#f2a6c7"><circle cx="29" cy="369" r="4"/><circle cx="230" cy="369" r="4"/></g>
-  <g fill="#f8e6a3"><circle cx="29" cy="369" r="1.7"/><circle cx="230" cy="369" r="1.7"/></g>
-  <!-- miniature side sign integrated with the bed, not another clickable button -->
-  <rect x="64" y="349" width="121" height="18" rx="9" fill="#fff8e9" stroke="#b7a684" stroke-width="1.6"/>
-  <text x="124.5" y="361" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="10" font-weight="900" fill="#6b8677">SNIFF &amp; SEARCH</text>
+<!-- PHASE A: practical raised snuffle foraging station -->
+<g aria-label="Usable sniff enrichment station and planted sensory border">
+ <path d="M28 347Q126 321 234 352V441Q127 463 28 443Z" fill="#bfd6aa" stroke="#9eba95" stroke-width="3"/>
+ <ellipse cx="128" cy="442" rx="108" ry="14" fill="#5f806b" opacity=".2"/>
+ <path d="M43 376L211 371L216 432L47 437Z" fill="#ac8768" stroke="#896d55" stroke-width="4"/>
+ <path d="M52 383L203 379L206 426L55 430Z" fill="#e0c9a3" stroke="#c1a281" stroke-width="3"/>
+ <rect x="62" y="389" width="132" height="31" rx="6" fill="#adc6a5" stroke="#759b86" stroke-width="2"/>
+ <g fill="none" stroke-width="3.3" stroke-linecap="round">
+  <path d="M68 396q9-8 18 0t18 0t18 0t18 0t18 0t18 0" stroke="#e4bf9c"/>
+  <path d="M68 405q9-8 18 0t18 0t18 0t18 0t18 0t18 0" stroke="#83a99a"/>
+  <path d="M68 414q9-8 18 0t18 0t18 0t18 0t18 0" stroke="#d1a8bc"/>
+ </g>
+ <!-- two stable scent cups and separated plant border -->
+ <path d="M54 365h25l-4 11H58Z" fill="#c8e4da" stroke="#759e94" stroke-width="2"/>
+ <ellipse cx="66.5" cy="365" rx="12.5" ry="4" fill="#edf9f2" stroke="#759e94" stroke-width="1.5"/>
+ <path d="M183 359h25l-4 11h-17Z" fill="#ddc9e8" stroke="#927eaa" stroke-width="2"/>
+ <ellipse cx="195.5" cy="359" rx="12.5" ry="4" fill="#f8ecfd" stroke="#927eaa" stroke-width="1.5"/>
+ <path d="M47 318Q132 298 219 321" stroke="#779d87" stroke-width="5" fill="none"/>
+ <g stroke="#6fa08a" stroke-width="3"><path d="M65 320v-15m33 12v-15m31 14v-15m29 15v-17m32 18v-14"/></g>
+ <g fill="#98bfa2"><ellipse cx="60" cy="306" rx="10" ry="5"/><ellipse cx="94" cy="301" rx="10" ry="5"/><ellipse cx="155" cy="302" rx="10" ry="5"/><ellipse cx="188" cy="305" rx="10" ry="5"/></g>
+ <g fill="#e4b0c1"><circle cx="96" cy="298" r="4"/><circle cx="158" cy="298" r="4"/></g>
+ <rect x="103" y="336" width="110" height="20" rx="7" fill="#fff8e9" stroke="#9cb8a5" stroke-width="1.6"/>
+ <text x="158" y="350" font-family="Arial" font-size="9.8" font-weight="900" text-anchor="middle" fill="#54796f">SNIFF &amp; SEARCH</text>
 </g>
 <!-- 2: obstacle / confidence agility -->
 <path d="M267 359Q383 305 483 360V468Q380 486 267 455Z" fill="#cfad87" opacity=".35"/>
@@ -242,11 +226,33 @@
 <path d="M522 314h184" stroke="#557c73" stroke-width="11" stroke-linecap="round" opacity=".25"/>
 <ellipse cx="635" cy="325" rx="92" ry="11" fill="#799a7f" opacity=".15"/>
 
+<!-- PHASE B: safer low-impact agility detailing -->
+<g pointer-events="none" aria-label="Low impact agility equipment">
+ <path d="M298 379l16-19m10-12 10-10m16 0 10 11m10 13 15 18" stroke="#edf7e8" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M298 393v11M389 393v11" stroke="#4b857e" stroke-width="5"/>
+ <g fill="#e5b783" stroke="#b28b65" stroke-width="1.8">
+ <path d="M277 438l8-19 8 19Z"/><rect x="275" y="436" width="20" height="5" rx="2"/>
+ <path d="M448 436l8-19 8 19Z"/><rect x="446" y="434" width="20" height="5" rx="2"/></g>
+ <g stroke="#fff7df" stroke-width="3"><path d="M281 430h8M452 427h8"/></g>
+ <g fill="#def1e8" opacity=".7"><ellipse cx="306" cy="416" rx="10" ry="4"/><ellipse cx="356" cy="427" rx="10" ry="4"/><ellipse cx="405" cy="418" rx="10" ry="4"/></g>
+</g>
 <!-- 3: central open run and chase field -->
 <path d="M512 284Q623 252 744 296V451Q618 470 515 437Z" fill="#cbe8a9" stroke="#b1d797" stroke-width="3"/>
 <path d="M541 343Q627 301 710 346M543 400Q629 438 719 395" stroke="#e6f4c7" stroke-width="6" stroke-dasharray="14 12" fill="none"/>
 <g fill="#f7e2ae" opacity=".9"><ellipse cx="624" cy="366" rx="27" ry="12"/><circle cx="605" cy="349" r="7"/><circle cx="619" cy="344" r="7"/><circle cx="635" cy="345" r="7"/><circle cx="648" cy="351" r="7"/></g>
 <g filter="url(#yardShadow)"><path d="M558 286v49M709 286v49" stroke="#527a71" stroke-width="8"/><rect x="553" y="289" width="161" height="22" rx="9" fill="#67b5ab" stroke="#368b86" stroke-width="4"/><path d="M629 292v14" stroke="#e4fff2" stroke-width="5"/></g>
+<!-- PHASE C: accessible fetch-toy storage and turf variation -->
+<g aria-label="Tidy open play field and toy chest" pointer-events="none">
+ <rect x="562" y="307" width="145" height="30" rx="6" fill="#5eaaa1" stroke="#367f7a" stroke-width="3"/>
+ <rect x="570" y="310" width="129" height="12" rx="4" fill="#b0dcce" stroke="#79b6a9" stroke-width="2"/>
+ <path d="M579 323v14M692 323v14" stroke="#4f8980" stroke-width="3"/>
+ <circle cx="594" cy="315" r="5" fill="#e4c886" stroke="#b99c70"/>
+ <path d="M613 315q8-7 16 0t16 0" stroke="#d3a5bc" stroke-width="3" fill="none"/>
+ <circle cx="677" cy="315" r="5" fill="#cbb1d9" stroke="#9c82b0"/>
+ <circle cx="701" cy="413" r="8" fill="#f2e0ad" stroke="#bca16d" stroke-width="2"/>
+ <path d="M696 408q10 4 10 11" stroke="#bfa16e" fill="none" stroke-width="2"/>
+ <path d="M549 416q37 10 62 2m34-5q30 6 54-4" stroke="#9ecb92" stroke-width="2" fill="none" opacity=".6"/>
+</g>
 <!-- Quiet-zone shade: small rear awning and drinking station, separated from agility lane -->
 <g filter="url(#yardShadow)">
  <polygon points="800,268 939,266 963,286 811,288" fill="#edc9d9" stroke="#bda7b5" stroke-width="4"/>
@@ -263,6 +269,14 @@
 <ellipse cx="874" cy="390" rx="38" ry="31" fill="#776f77" stroke="#d4b7a3" stroke-width="6"/>
 <ellipse cx="872" cy="394" rx="26" ry="22" fill="#524f5a"/>
 <path d="M798 340l17-21M814 328l16-21M835 313l10-11M929 324l20 16" stroke="#dceecb" stroke-width="7" stroke-linecap="round"/>
+<!-- PHASE D: cushioned sheltered rest nook and tunnel safety finish -->
+<g aria-label="Quiet retreat tunnel and rest mat" pointer-events="none">
+ <path d="M808 361q62-81 129 0" fill="none" stroke="#d7e6cb" stroke-width="5" opacity=".75"/>
+ <ellipse cx="873" cy="389" rx="52" ry="40" fill="none" stroke="#e3d4bf" stroke-width="2" opacity=".65"/>
+ <path d="M786 427q24-11 48 0v14q-24 7-48 0Z" fill="#dcc5d9" stroke="#af9ab8" stroke-width="2.2"/>
+ <path d="M794 435h30" stroke="#f6e9f4" stroke-width="3" stroke-linecap="round"/>
+ <path d="M768 447h180" stroke="#81a78e" stroke-width="2.5" stroke-dasharray="7 7" opacity=".6"/>
+</g>
 <!-- rest/shade pavilion in rear-left with water station -->
 <g filter="url(#yardShadow)">
  <path d="M91 237V164M210 236V164" stroke="#8e8c83" stroke-width="10"/>
@@ -287,6 +301,12 @@
  <rect x="281" y="250" width="199" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="380" y="266" fill="#547b79">LOW-IMPACT AGILITY</text>
  <rect x="530" y="250" width="191" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="625" y="266" fill="#547b79">OPEN PLAY FIELD</text>
  <rect x="775" y="250" width="187" height="23" rx="10" fill="#fffaf0" stroke="#9fbeb4" stroke-width="3"/><text x="869" y="266" fill="#547b79">TUNNEL &amp; QUIET</text>
+</g>
+<!-- PHASE F: depth, shade and subtle landscaped finishes -->
+<g aria-label="Yard ground texture and fence shade" pointer-events="none">
+ <path d="M75 464Q162 457 246 466M268 466Q380 460 482 467M513 466Q626 457 741 467M766 467Q847 458 931 466" stroke="#668d79" stroke-width="6" fill="none" opacity=".14"/>
+ <g fill="#83b58d" opacity=".37"><ellipse cx="251" cy="390" rx="13" ry="4"/><ellipse cx="486" cy="405" rx="13" ry="4"/><ellipse cx="750" cy="396" rx="13" ry="4"/></g>
+ <path d="M78 454h153m46 3h191m66-1h197m46 0h161" stroke="#f1f3db" stroke-width="2" opacity=".55"/>
 </g>
 <!-- Yard foreground is closer to viewer: edge shadows and gently raised fence rail -->
 <path d="M0 462Q240 458 490 465T1000 460V487H0Z" fill="#d6e7c0" opacity=".46"/>
