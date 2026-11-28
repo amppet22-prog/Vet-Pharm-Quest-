@@ -8,7 +8,7 @@ const destinations={vpqGoHallway:'hallway',vpqGoCat:'catcorner',vpqGoYard:'yardv
 const slots={
 hallway:[['🩺 Exam','vpqWingExam',10],['❤️ Treatment','vpqWingTreatment',27],['🩺 Surgery','vpqWingSurgery',44],['🛡️ Isolation','vpqWingIsolation',61],['🔬 Advanced','vpqWingClinpath',78],['🩻 Imaging','vpqWingImaging',93]],
 catcorner:[['🛏️ Rest & Hide','vpqCatRest',13],['🌳 Climb & Perch','vpqCatClimb',36],['🧶 Play & Enrich','vpqCatPlay',59],['🐈 Meet Cats','vpqCatView',78],['🚪 Reception','vpqWingLobby',94]],
-yardview:[['🌸 Sniff Garden','vpqDogSniff',15],['🦴 Agility Zone','vpqDogMove',36],['🐕 Open Play','vpqDogOpen',56],['💧 Rest & Tunnel','vpqDogRest',78],['🚪 Reception','vpqWingLobby',94]]
+yardview:[['🌸 Sniff Garden','vpqDogSniff',15],['🦴 Agility Zone','vpqDogMove',36],['🐕 Open Play','vpqDogOpen',56],['💧 Rest & Tunnel','vpqDogRest',78]]
 };
 for(const [room,arr] of Object.entries(slots))rooms[room]={name:room==='hallway'?'Reception · Clinical Hallway':room==='catcorner'?'Reception Cat Corner':'Kennel · Expanded Dog Play Yard',color:'#f4eefa',banner:'EXTENDED HOSPITAL',decor:[],props:arr.map(([label,action,x])=>({x,label,action,emoji:label.slice(0,2),bubble:'Interact'}))};
 // Empty, stable anchor coordinates for FUTURE user-selected dog occupants.
@@ -220,6 +220,12 @@ style.textContent='.vpqWingArt{position:absolute;inset:0;width:100%;height:100%;
 '.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit:hover,.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit:focus-visible,.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit.vpqWingNear{background:#e8fbf1!important;border-color:#5aaa99!important;outline:2px solid #c8f0e4!important;box-shadow:0 1px 9px #4c927d55!important}'+
 '.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit.vpqWingNear:after{display:none!important}'+
 '@media(max-width:650px){.stage[data-room="yardview"] #vpqWingHits{gap:2px;padding:0 4px 5px}.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit{height:34px!important;border-radius:8px!important}.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit span{font-size:9px;white-space:normal;text-align:center}}'+
+'.stage[data-room="yardview"] #vpqWingHits{justify-content:center!important;gap:12px!important;padding:0 22px 8px!important}'+
+'.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit{flex:1 1 0!important;max-width:none!important;height:36px!important;border-radius:12px!important}'+
+'.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit span{font-size:clamp(11px,1.2vw,14px)!important}'+
+'.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp{position:absolute;transform:translate(-50%,-50%)!important;display:grid;place-items:center;width:30px;height:30px;min-width:30px;padding:0;z-index:4;pointer-events:auto;background:#fffdf3ef;border:2px solid #77b2a2;border-radius:50%;color:#477c74;font-size:18px;font-weight:900;box-shadow:0 3px 8px #3d6f6250}'+
+'.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp:hover,.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp:focus-visible{background:#e4f9ed;border-color:#3b9f87;outline:2px solid #ffedb6;box-shadow:0 0 0 4px #c4eee1a8}'+
+'@media(max-width:650px){.stage[data-room="yardview"] #vpqWingHits{gap:5px!important;padding:0 7px 6px!important}.stage[data-room="yardview"] #vpqWingHits>.vpqWingHit span{font-size:10px!important}.stage[data-room="yardview"] #vpqWingHits>.vpqYardHelp{width:26px;height:26px;min-width:26px;font-size:16px}}'+
 '.vpqYardWindowEntry{left:8.3%!important;top:20.8%!important;width:14.8%!important;height:31%!important;min-width:0!important;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important}'+
 '.vpqCatGlassEntry{left:83%!important;top:24%!important;width:12.2%!important;height:36%!important;min-width:0!important;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important}'+
 '.vpqYardWindowEntry span,.vpqCatGlassEntry span{position:absolute;right:3px;top:3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #ad9abe;background:#fffdf6e8;color:#5e537c;font-size:12px;box-shadow:0 2px 5px #51486d33}'+
@@ -233,6 +239,11 @@ function refresh(){
  existing?.remove();extras?.remove();
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
  if(slots[room])div.innerHTML=slots[room].map(([label,action,x])=>'<button type="button" class="vpqWingHit" data-vpqwingaction="'+action+'" style="left:'+(x-7)+'%;top:'+(room==='catcorner'?42:38)+'%;width:14%;height:'+(room==='catcorner'?35:41)+'%" aria-label="'+label+'"><span>'+label+'</span></button>').join('');
+ // Four help markers match the four learning zones. They use the same actions as the bottom buttons.
+ if(room==='yardview'){
+  const yardHelp=[['vpqDogSniff','Sniff Garden',21,56],['vpqDogMove','Agility Zone',42,58],['vpqDogOpen','Open Play',65,56],['vpqDogRest','Rest & Tunnel',86,55]];
+  div.innerHTML+=yardHelp.map(([action,label,x,y])=>'<button type="button" class="vpqYardHelp" data-vpqwingaction="'+action+'" style="left:'+x+'%;top:'+y+'%" aria-label="Learn about '+label+'" title="Explore '+label+'">?</button>').join('');
+ }
  if(room==='catcorner')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqCatPlacePets" aria-label="Place purchased cats">🐈 Place Cats</button>';
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqYardPlaceDogs" aria-label="Place owned dog companions in yard">🐕 Place Dogs</button>';
  if(room==='hallway')div.innerHTML+='<button type="button" class="vpqReceptionExtra" data-vpqwingaction="vpqWingLobby" style="left:2%;top:4%;z-index:8">← Reception Lobby</button>';
