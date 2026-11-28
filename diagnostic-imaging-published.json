@@ -14072,6 +14072,712 @@
       },
       "updated": "2026-11-26T18:00:00Z",
       "answer": "Cardiogenic pulmonary edema — cardiomyopathy (L-CHF)"
+    },
+    "exam5-mc3-condylar": {
+      "id": "exam5-mc3-condylar",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 3 yr TB stallion · off after fast work",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Fetlock / MC III",
+      "history": "Case #13A. 3-year-old Thoroughbred stallion came back from his morning work a little off. Work was at speed.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: soft-tissue swelling on the lateral side. Simple, closed, complete, long oblique lateral condylar fracture of MC III; enters the articular surface; minimally displaced. Very common racehorse injury; sometimes cannot be seen unless the horse is not bearing weight on the limb. Recovery film: new fracture, distal fragment displaced medially and proximally.",
+      "interpretation": "Lateral condylar fracture of MC III (repaired with lag screws); catastrophic fracture during recovery — be very careful with recovery (rope recovery: head and tail).",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Lateral condylar fracture of MC III",
+      "exam5Section": "cases",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p02-1.jpg",
+          "view": "View A",
+          "caption": "Dorsopalmar, right fore fetlock/cannon"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p04-1.jpg",
+          "view": "View B",
+          "caption": "After repair, film taken after anaesthetic recovery"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p02.jpg",
+          "view": "Annotated teaching key · case lab slide 2",
+          "caption": "Case lab slide 2 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p04.jpg",
+          "view": "Annotated teaching key · case lab slide 4",
+          "caption": "Case lab slide 4 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-scint-mare": {
+      "id": "exam5-scint-mare",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 10 yr WB mare · \"just not right\"",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Foot",
+      "history": "Case #6. 10-year-old Warmblood mare. She is just not right; does not want to work, especially in tight turns.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: single scintigraphic image of the distal limbs; cannot tell hind or fore without markers. Focus on the medial aspect of the hoof. This is the soft-tissue phase; the other is the bone phase.",
+      "interpretation": "Suspect medial collateral ligament injury. Scintigraphy is used for lesion localisation and in horses you do not want to block.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Increased uptake, medial hoof — suspect medial collateral ligament",
+      "exam5Section": "scint",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p06-1.jpg",
+          "view": "View A",
+          "caption": "Nuclear scintigraphy, distal limbs"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p06.jpg",
+          "view": "Annotated teaching key · case lab slide 6",
+          "caption": "Case lab slide 6 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-tarsus-dirt-arab": {
+      "id": "exam5-tarsus-dirt-arab",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 3 yr Arabian gelding · \"chip fracture\"",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Tarsus",
+      "history": "Case #10. 3-year-old Arabian gelding, previously diagnosed with a chip fracture.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: great radiograph — trochlear ridges not superimposed. DIRT lesion: distal intermediate ridge of the tibia. On the DLPMO the splint bone names the oblique.",
+      "interpretation": "Osteochondral fragment of the distal intermediate ridge of the tibia (DIRT) — OCD.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "OCD of the distal intermediate ridge of the tibia (DIRT)",
+      "exam5Section": "cases",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p08-1.jpg",
+          "view": "View A",
+          "caption": "Lateromedial, left tarsus"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p08-2.jpg",
+          "view": "View B",
+          "caption": "DLPMO, left tarsus"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p08.jpg",
+          "view": "Annotated teaching key · case lab slide 8",
+          "caption": "Case lab slide 8 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-foal-meconium": {
+      "id": "exam5-foal-meconium",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 4 day TB filly · day 1 abdomen",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine (foal)",
+      "region": "Abdomen",
+      "history": "Case #12A–B. 4-day-old Thoroughbred filly, HIE since birth, unable to stand without assistance. Most recent defecation was last night.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: diffuse gas opacities in the entire GI tract with clear margins → serosal detail is good = no fluid. Multiple loops present. Open physes consistent with age.",
+      "interpretation": "Top differentials: meconium impaction, atresia ani/coli, mesenteric volvulus.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Meconium impaction",
+      "exam5Section": "foal",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p10-1.jpg",
+          "view": "View A",
+          "caption": "Left lateral abdomen, day 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p10-2.jpg",
+          "view": "View B",
+          "caption": "Right lateral abdomen, day 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p12-1.jpg",
+          "view": "View C",
+          "caption": "Thorax, day 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p12-2.jpg",
+          "view": "View D",
+          "caption": "Thorax, day 1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p10.jpg",
+          "view": "Annotated teaching key · case lab slide 10",
+          "caption": "Case lab slide 10 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-foal-pneumoperitoneum": {
+      "id": "exam5-foal-pneumoperitoneum",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · Same filly · day 3, septic and colicky",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine (foal)",
+      "region": "Abdomen",
+      "history": "Case #12C–D. Same filly: HIE, septic, colicky, distended abdomen, not responding to analgesics/sedation.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: you can see the diaphragm = free gas in the abdomen. Gas-distended loops; fecal material circled. Horizontal-beam view: fluid lines.",
+      "interpretation": "Pneumoperitoneum. Why gas in the abdomen: penetrating trauma, surgery, rupture of a viscus (stomach, SI, LI) or gas-producing bacteria in the abdomen.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Pneumoperitoneum",
+      "exam5Section": "foal",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p14-1.jpg",
+          "view": "View A",
+          "caption": "Right lateral abdomen, day 3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p14-2.jpg",
+          "view": "View B",
+          "caption": "Right lateral abdomen, day 3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p15-2.jpg",
+          "view": "View C",
+          "caption": "Retake right lateral"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p16-1.jpg",
+          "view": "View D",
+          "caption": "Left lateral abdomen, day 3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p18-1.jpg",
+          "view": "View E",
+          "caption": "Horizontal-beam lateral, day 3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p14.jpg",
+          "view": "Annotated teaching key · case lab slide 14",
+          "caption": "Case lab slide 14 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p16.jpg",
+          "view": "Annotated teaching key · case lab slide 16",
+          "caption": "Case lab slide 16 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p18.jpg",
+          "view": "Annotated teaching key · case lab slide 18",
+          "caption": "Case lab slide 18 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-navicular-40": {
+      "id": "exam5-navicular-40",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 8 yr WB dressage gelding · bilateral foot pain",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Foot",
+      "history": "Case #40. 8-year-old Warmblood upper-level dressage gelding, lame in the LF off and on for a year; currently 3/5 RF. PD block RF → blocked out and switched to 3/5 LF; PD block LF → essentially sound.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: skyline — circled abnormal area of the navicular bone; compare medulla vs cortex. Critical when evaluating the navicular bone.",
+      "interpretation": "Navicular disease (bilateral front feet), consistent with positive palmar digital blocks on both fronts.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Navicular disease",
+      "exam5Section": "cases",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p24-1.jpg",
+          "view": "View A",
+          "caption": "Lateromedial, right fore foot"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p25-1.jpg",
+          "view": "View B",
+          "caption": "Oblique, right fore foot"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p25-2.jpg",
+          "view": "View C",
+          "caption": "Oblique, right fore foot"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p26-1.jpg",
+          "view": "View D",
+          "caption": "Skyline, right fore"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p26-2.jpg",
+          "view": "View E",
+          "caption": "Skyline, right fore"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p29-1.jpg",
+          "view": "View F",
+          "caption": "Skyline, left fore"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p29-3.jpg",
+          "view": "View G",
+          "caption": "Lateromedial, left fore"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p30-1.jpg",
+          "view": "View H",
+          "caption": "Upright pedal, left fore"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p24.jpg",
+          "view": "Annotated teaching key · case lab slide 24",
+          "caption": "Case lab slide 24 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p26.jpg",
+          "view": "Annotated teaching key · case lab slide 26",
+          "caption": "Case lab slide 26 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p29.jpg",
+          "view": "Annotated teaching key · case lab slide 29",
+          "caption": "Case lab slide 29 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-foal-septic-fetlock": {
+      "id": "exam5-foal-septic-fetlock",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 1 month foal · swollen RF fetlock",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine (foal)",
+      "region": "Fetlock",
+      "history": "Case #9. 1-month-old foal; owner noticed fetlock swelling in the RF.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: a single, small, roughly round radiolucency at the dorsolateral aspect of the proximal physis of P1. Circumferential soft-tissue swelling. Very young foal with a lytic lesion.",
+      "interpretation": "Top differential: septic arthritis/physitis until proven otherwise. Look for the source: umbilical abscess, lungs, enteric.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Septic arthritis/physitis",
+      "exam5Section": "foal",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p33-1.jpg",
+          "view": "View A",
+          "caption": "DP, right fore fetlock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p33-2.jpg",
+          "view": "View B",
+          "caption": "DMPLO"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p33-3.jpg",
+          "view": "View C",
+          "caption": "Lateral"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p33-4.jpg",
+          "view": "View D",
+          "caption": "DLPMO"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p34-1.jpg",
+          "view": "View E",
+          "caption": "Left fore, slight DLPMO (comparison)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p34-2.jpg",
+          "view": "View F",
+          "caption": "Left fore DMPLO (comparison)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p33.jpg",
+          "view": "Annotated teaching key · case lab slide 33",
+          "caption": "Case lab slide 33 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-scint-racehorse": {
+      "id": "exam5-scint-racehorse",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 3 yr TB racehorse · carpal heat",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Carpus",
+      "history": "Case #5. 3-year-old male Thoroughbred racehorse; trainer says he is sore with filling and heat in the carpus.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: single NUC scan of both limbs; dark, roughly round, large focus of increased radiopharmaceutical uptake in the distal carpal region; cannot say right or left from the scan alone.",
+      "interpretation": "\"This is a fracture — hot!\" The only other thing that looks like this is infection (in small animals, metastatic lesions).",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Fracture (hot spot on scintigraphy)",
+      "exam5Section": "scint",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p40-1.jpg",
+          "view": "View A",
+          "caption": "Nuclear scintigraphy, both forelimbs"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p40.jpg",
+          "view": "Annotated teaching key · case lab slide 40",
+          "caption": "Case lab slide 40 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-hunter-baseline": {
+      "id": "exam5-hunter-baseline",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 5 yr TB hunter mare · 4th opinion",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Foot",
+      "history": "Bonus case. 5-year-old Thoroughbred hunter mare with chronic low-grade LF lameness that has been difficult to block out; 4th opinion, possible MRI. Full foot and fetlock set taken before the clinical exam.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: increased sclerosis in the medulla but a clear corticomedullary distinction (not discussed in class). Different blocks at trot.",
+      "interpretation": "No clear radiographic evidence to explain the lameness — next step advanced imaging (MRI).",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "No clear radiographic cause — needs MRI",
+      "exam5Section": "cases",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p42-1.jpg",
+          "view": "View A",
+          "caption": "Dorsopalmar"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p42-2.jpg",
+          "view": "View B",
+          "caption": "Fetlock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p42-3.jpg",
+          "view": "View C",
+          "caption": "Fetlock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p42-4.jpg",
+          "view": "View D",
+          "caption": "Blurry lateral (incomplete download)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p43-1.jpg",
+          "view": "View E",
+          "caption": "Lateromedial foot"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p43-2.jpg",
+          "view": "View F",
+          "caption": "Skyline"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p43-3.jpg",
+          "view": "View G",
+          "caption": "Upright pedal"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p43.jpg",
+          "view": "Annotated teaching key · case lab slide 43",
+          "caption": "Case lab slide 43 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-qh-dirt": {
+      "id": "exam5-qh-dirt",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · 1 yr QH colt · pre-training OCD screen",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Tarsus",
+      "history": "Case #5. 1-year-old Quarter Horse stud colt. Owner radiographs all young horses before training to check for OCD. Initial films 12/04/23; repeat 08/23/24 because he was not working the way the trainer expected.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: write sentence #1, then comment on positioning — not oblique enough; superimposed, could not see it well. Circled fragment at the distal intermediate ridge of the tibia on initial and repeat films.",
+      "interpretation": "Osteochondrosis of the distal intermediate ridge of the tibia (DIRT).",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "OCD of the distal intermediate ridge of the tibia (DIRT)",
+      "exam5Section": "cases",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p45-1.jpg",
+          "view": "View A",
+          "caption": "Right hock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p45-2.jpg",
+          "view": "View B",
+          "caption": "Right hock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p45-3.jpg",
+          "view": "View C",
+          "caption": "Right hock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p45-4.jpg",
+          "view": "View D",
+          "caption": "Right hock"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p49-1.jpg",
+          "view": "View E",
+          "caption": "Right hock oblique (initial)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p51-1.jpg",
+          "view": "View F",
+          "caption": "Right hock, repeat"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p52-2.jpg",
+          "view": "View G",
+          "caption": "Right hock, repeat"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p53-2.jpg",
+          "view": "View H",
+          "caption": "Right hock, repeat"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p45.jpg",
+          "view": "Annotated teaching key · case lab slide 45",
+          "caption": "Case lab slide 45 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p47.jpg",
+          "view": "Annotated teaching key · case lab slide 47",
+          "caption": "Case lab slide 47 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p49.jpg",
+          "view": "Annotated teaching key · case lab slide 49",
+          "caption": "Case lab slide 49 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p52.jpg",
+          "view": "Annotated teaching key · case lab slide 52",
+          "caption": "Case lab slide 52 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p53.jpg",
+          "view": "Annotated teaching key · case lab slide 53",
+          "caption": "Case lab slide 53 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-stifle-scl": {
+      "id": "exam5-stifle-scl",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · Same colt · stifle",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Stifle",
+      "history": "Case #5 continued. Caudocranial and oblique stifle films. If this was found on a pre-purchase exam, would you want your client to buy this horse?",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: small, round, clearly marginated lesion in the medial femoral condyle; mild flattening of the medial femoral condyle with a sclerotic rim. Cannot rule out that it is intra-articular.",
+      "interpretation": "Subchondral cystic lesion of the medial femoral condyle. Pre-purchase: no — risk of lameness/DJD.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Subchondral cystic lesion, medial femoral condyle",
+      "exam5Section": "cases",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p54-1.jpg",
+          "view": "View A",
+          "caption": "Caudocranial stifle"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p54-2.jpg",
+          "view": "View B",
+          "caption": "Caudocranial stifle"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p54-3.jpg",
+          "view": "View C",
+          "caption": "Oblique stifle"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p54.jpg",
+          "view": "Annotated teaching key · case lab slide 54",
+          "caption": "Case lab slide 54 with your class notes. Answer key. "
+        }
+      ]
+    },
+    "exam5-wobbler": {
+      "id": "exam5-wobbler",
+      "kind": "case",
+      "modality": "X-ray",
+      "title": "Exam 5 · Equine · Weanling colt · \"moves really off\"",
+      "lecture": "CVM 743 · Exam 5 · Equine cases lab",
+      "species": "Equine",
+      "region": "Cervical spine",
+      "history": "Weanling colt; owner reports he intermittently \"moves really off compared to the rest of the weanlings.\" Survey films, then myelogram neutral, flexed and extended.",
+      "lookFor": "Rule out positioning, artifact, normal variant and technique; then describe everything.",
+      "quality": "",
+      "findings": "Class notes: gait — swings wide, bunny hops, irregular = neuro; head bobbing. Survey: C1, C2, guttural pouch; C6 prominent ventral projection; C7 dorsally displaced. Myelogram: look for thinning of the dorsal and ventral columns; compression on the spinal cord circled. Wobblers is dynamic.",
+      "interpretation": "Cervical vertebral compressive myelopathy (wobbler) with spinal cord compression on the myelogram.",
+      "differentials": "",
+      "why": "",
+      "next": "",
+      "source": "LMU Second Year Equine Cases Lab (CVM 743, Exam 5) · course material used with LMU permission (non-commercial)",
+      "credit": "LMU CVM equine cases lab",
+      "answer": "Cervical vertebral compressive myelopathy (wobbler)",
+      "exam5Section": "neck",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p61-1.jpg",
+          "view": "View A",
+          "caption": "Survey: C1–C2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p62-1.jpg",
+          "view": "View B",
+          "caption": "Survey: C2–C3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p64-1.jpg",
+          "view": "View C",
+          "caption": "Survey: mid neck"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p66-1.jpg",
+          "view": "View D",
+          "caption": "Survey: C6–C7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p71-1.jpg",
+          "view": "View E",
+          "caption": "Myelogram, neutral"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p73-1.jpg",
+          "view": "View F",
+          "caption": "Myelogram, neutral"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p74-1.jpg",
+          "view": "View G",
+          "caption": "Myelogram, neutral"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p77-1.jpg",
+          "view": "View H",
+          "caption": "Myelogram, flexed"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/lab/e5-lab-p84-1.jpg",
+          "view": "View I",
+          "caption": "Myelogram, extended"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p56.jpg",
+          "view": "Annotated teaching key · case lab slide 56",
+          "caption": "Case lab slide 56 with your class notes. Answer key. gait video"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p58.jpg",
+          "view": "Annotated teaching key · case lab slide 58",
+          "caption": "Case lab slide 58 with your class notes. Answer key. gait"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p61.jpg",
+          "view": "Annotated teaching key · case lab slide 61",
+          "caption": "Case lab slide 61 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p64.jpg",
+          "view": "Annotated teaching key · case lab slide 64",
+          "caption": "Case lab slide 64 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p66.jpg",
+          "view": "Annotated teaching key · case lab slide 66",
+          "caption": "Case lab slide 66 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p67.jpg",
+          "view": "Annotated teaching key · case lab slide 67",
+          "caption": "Case lab slide 67 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p71.jpg",
+          "view": "Annotated teaching key · case lab slide 71",
+          "caption": "Case lab slide 71 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p73.jpg",
+          "view": "Annotated teaching key · case lab slide 73",
+          "caption": "Case lab slide 73 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p74.jpg",
+          "view": "Annotated teaching key · case lab slide 74",
+          "caption": "Case lab slide 74 with your class notes. Answer key. "
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/radiology-course-photos/exam5/notes/e5-notes-p75.jpg",
+          "view": "Annotated teaching key · case lab slide 75",
+          "caption": "Case lab slide 75 with your class notes. Answer key. "
+        }
+      ]
     }
   }
 }
