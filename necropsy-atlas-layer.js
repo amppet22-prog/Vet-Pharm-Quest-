@@ -12,7 +12,7 @@
 (function(){'use strict';
 const ROOT='https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/pathology-course-photos/';
 const EXAM=l=>{l=+l;return l>=67?7:l>=59?6:l>=50?5:l>=42?4:l>=31?3:l>=17?2:1};
-const LECTURER=l=>(+l>=31?'Dr. Andersson':'lecturer');
+const LECTURER=l=>(+l>=25?'Dr. Andersson':'lecturer');
 const BOOK='Zachary & McGavin, Pathologic Basis of Veterinary Disease (7th ed.)';
 const pending={};let applied=false;
 const TEXT=['title','species','gross','dx','histo','why','notes','visualClue','compare'];
@@ -21,7 +21,7 @@ function apply(){
  for(const [lec,cards] of Object.entries(pending)){
   for(const [id,p] of Object.entries(cards)){
    let x=data.find(c=>c.id===id);
-   if(!x&&p.like){const sib=data.find(c=>c.id===p.like);if(sib){x=JSON.parse(JSON.stringify(sib));x.id=id;for(const k of ['gross','dx','histo','why','notes','visualClue','compare','image','publicLecturePhotos','canonicalDuplicateOf','duplicateReason','species','mechanismSummary'])delete x[k];x.species=p.species||'';x.claudeAdded=true;x.lectureAtlasId=lec+'|'+(p.title||id);x.source='Pathology Lecture '+lec;const at=data.indexOf(sib);data.splice(at+1,0,x)}}
+   if(!x&&p.like){const sib=data.find(c=>c.id===p.like);if(sib){x=JSON.parse(JSON.stringify(sib));x.id=id;for(const k of ['gross','dx','histo','why','notes','visualClue','compare','image','publicLecturePhotos','canonicalDuplicateOf','duplicateReason','species','mechanismSummary'])delete x[k];x.species=p.species||'';x.claudeAdded=true;x.lecture=String(lec);x.lectureAtlasId=lec+'|'+(p.title||id);x.source='Pathology Lecture '+lec;const at=data.indexOf(sib);data.splice(at+1,0,x)}}
    if(!x)continue;n++;
    if(p.dup){x.canonicalDuplicateOf=p.dup;x.duplicateReason='Same topic as '+p.dup+' (Claude atlas pass)';continue}
    let rewrote=false;
