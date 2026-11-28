@@ -32,13 +32,12 @@
 <!-- Turf strips recede toward the fence; soft textured path edges remain unobstructed -->
 <path d="M264 233L230 475M487 231L484 474M752 234L782 473" stroke="#f5f4db" stroke-width="3" stroke-dasharray="7 11" opacity=".65"/>
 <path d="M72 330L0 500M930 330L1000 500" stroke="#fcfce5" stroke-width="3" opacity=".55"/>
-<!-- Rear kennel access with 2.5D shadowed gate: distinct secure separation from play zones -->
-<g aria-label="Double-gated kennel yard entry">
- <polygon points="746,147 821,145 835,206 738,209" fill="#d5eadf" stroke="#6f978d" stroke-width="4"/>
- <polygon points="754,154 813,153 823,199 750,202" fill="#b5d7c7" opacity=".42"/>
- <path d="M768 152l-5 49M793 150l4 52M818 155l6 45" stroke="#668f82" stroke-width="4"/>
- <path d="M746 177l80 -1" stroke="#68968a" stroke-width="4"/>
- <circle cx="801" cy="179" r="5" fill="#f7e2ad" stroke="#9cae9d" stroke-width="2"/>
+<!-- Rear safe entry: double-gate vestibule; no misleading extra kennel roof -->
+<g aria-label="Secure double-gated dog yard entrance" pointer-events="none">
+ <rect x="754" y="157" width="68" height="52" rx="3" fill="#dcece0" stroke="#668c81" stroke-width="3.5"/>
+ <rect x="762" y="163" width="53" height="41" rx="2" fill="#b6d5c6" fill-opacity=".35" stroke="#8db6a5" stroke-width="2"/>
+ <path d="M778 163v41M798 163v41M762 184h53" stroke="#759d91" stroke-width="3"/>
+ <circle cx="807" cy="184" r="3.5" fill="#f6d6a4" stroke="#789889" stroke-width="1.5"/>
 </g>
 <!-- Real kennel runs beyond the fenced exercise yard: enclosed stalls stay behind the play surface -->
 <g aria-label="Rear indoor kennel stalls, doors, raised beds and washable partitions" filter="url(#yardShadow)">
@@ -66,20 +65,11 @@
  <rect x="835" y="304" width="57" height="21" rx="6" fill="#c8ddd5" stroke="#7ba69d" stroke-width="3"/>
  <ellipse cx="863" cy="307" rx="26" ry="6" fill="#91ccd4" stroke="#6fa7b1" stroke-width="3"/>
 </g>
-<!-- Pass 8B + 8F: clarify right-side service structure as a secured double gate and tidy wash station -->
-<g aria-label="Double-gate utility vestibule, latched panel and cleaning fixtures" pointer-events="none">
- <path d="M748 153L825 148L835 211L740 211Z" fill="#c3ddd0" opacity=".32"/>
- <path d="M751 156l76-3" stroke="#f0f7ea" stroke-width="3"/>
- <path d="M760 163l4 40M779 160l2 44M801 158l4 47M821 161l5 42" stroke="#658e83" stroke-width="3"/>
- <path d="M742 211l12 23 76 0 12-23" fill="#b4d4c7" stroke="#6f9d8f" stroke-width="3"/>
- <circle cx="812" cy="187" r="4.8" fill="#f3d39f" stroke="#8ea998" stroke-width="2"/>
- <path d="M814 183v9" stroke="#857c5e" stroke-width="1.3"/>
- <!-- rack and hose loop identify this as a cleaning/secure entrance, not an extra kennel -->
- <rect x="879" y="166" width="38" height="43" rx="5" fill="#dff0e9" stroke="#729e95" stroke-width="3"/>
- <circle cx="899" cy="187" r="12" fill="none" stroke="#65a8a2" stroke-width="4"/>
- <circle cx="899" cy="187" r="6" fill="none" stroke="#96c9bf" stroke-width="3"/>
- <path d="M900 198q11 6 8 13" stroke="#4b8f89" stroke-width="2.5" fill="none"/>
- <rect x="885" y="203" width="27" height="5" rx="2" fill="#b5d3c7"/>
+<!-- Minimal entrance-wall fixture: only one sanitation unit, avoiding a second phantom enclosure -->
+<g aria-label="Yard entrance sanitation supply fixture" pointer-events="none">
+ <rect x="896" y="163" width="34" height="40" rx="6" fill="#e6f4ec" stroke="#8cb1a6" stroke-width="2.4"/>
+ <rect x="902" y="172" width="22" height="18" rx="3" fill="#cbe4da"/>
+ <path d="M913 175v12M907 181h12" stroke="#6ba69a" stroke-width="2.2"/>
 </g>
 <!-- Back fence casts a narrow shadow onto grass, keeping the yard feeling enclosed -->
 <path d="M72 231Q470 225 932 229" stroke="#5e9080" stroke-width="11" fill="none" opacity=".13"/>
@@ -159,41 +149,20 @@
  </g>
  <g fill="#e8b6d1"><circle cx="83" cy="217" r="4"/><circle cx="126" cy="210" r="4"/><circle cx="177" cy="218" r="4"/><circle cx="868" cy="219" r="4"/><circle cx="914" cy="216" r="4"/></g>
 </g>
-<!-- Double-gate vestibule to stop accidental escape from the exercise yard -->
-<g aria-label="Kennel access airlock with two closing gates">
- <path d="M738 210L750 232L834 231L842 207" fill="#c8dfd1" fill-opacity=".56" stroke="#6a968b" stroke-width="4"/>
- <path d="M750 233V267M833 232V267" stroke="#5c8c80" stroke-width="6"/>
- <path d="M751 267L833 267" stroke="#5c8c80" stroke-width="5"/>
- <path d="M761 235v30M775 235v30M790 234v31M806 235v30M821 234v31" stroke="#8bb4a4" stroke-width="2.5"/>
- <rect x="770" y="246" width="45" height="14" rx="5" fill="#f9f4de" stroke="#95bba8" stroke-width="2"/>
- <text x="792" y="256" font-size="8" font-family="Arial" text-anchor="middle" font-weight="bold" fill="#577d72">AIRLOCK</text>
+<!-- Compact dual-gate entry, clearly distinct from the three kennels -->
+<g aria-label="Two self-closing gates for safe entrance" pointer-events="none">
+ <path d="M756 206L753 234L826 234L823 206" fill="#d5e8d7" fill-opacity=".45" stroke="#739c8d" stroke-width="3"/>
+ <path d="M755 233V253H827V233" fill="none" stroke="#527f72" stroke-width="4"/>
+ <path d="M768 233v20M781 233v20M795 233v20M809 233v20" stroke="#88ac9e" stroke-width="2"/>
+ <rect x="773" y="243" width="43" height="11" rx="4" fill="#f7f5e9" stroke="#9eb8a7" stroke-width="1"/>
+ <text x="794.5" y="251" text-anchor="middle" fill="#54796f" font-family="Arial" font-size="7" font-weight="bold">2 GATES</text>
 </g>
 <!-- top sign, above room equipment -->
 <rect x="277" y="10" width="446" height="60" rx="20" fill="#fffbf2" stroke="#96c6bf" stroke-width="5" filter="url(#yardShadow)"/>
 <text x="500" y="34" font-family="Arial,sans-serif" font-size="25" text-anchor="middle" fill="#477e7c" font-weight="900">HAPPY PAWS · KENNEL YARD</text>
 <text x="500" y="53" font-family="Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" fill="#8b829e">EXPLORE  •  PLAY  •  ENRICH  •  REST</text>
-<!-- Fence-mounted shade/safety station set back from the dogs' play route -->
-<g filter="url(#yardShadow)">
- <polygon points="103,193 219,193 229,208 111,208" fill="#d1a9d2" stroke="#b08eb7" stroke-width="3"/>
- <rect x="111" y="208" width="106" height="16" rx="4" fill="#faf8ee" stroke="#b5a4bb" stroke-width="2"/>
- <text x="164" y="220" text-anchor="middle" font-size="9" font-family="Arial" font-weight="800" fill="#7c7898">WATER • SHADE</text>
-</g>
-<!-- Quiet wall niches: bag dispenser and wash-down hose on kennel boundary, not on play floor -->
-<g aria-label="Yard sanitation station">
- <rect x="898" y="153" width="39" height="49" rx="7" fill="#e9f8ed" stroke="#8dbab0" stroke-width="3"/>
- <rect x="906" y="166" width="22" height="19" rx="3" fill="#c4d9dd" stroke="#78a9a6" stroke-width="2"/>
- <path d="M910 175h14M916 169v13" stroke="#79aaa4" stroke-width="2"/>
- <rect x="909" y="188" width="16" height="5" rx="2" fill="#85c5b1"/>
-</g>
-
-<!-- Practical wall-mounted enrichment / cleanup storage; supplies stay away from loose dogs -->
-<g aria-label="Secured dog care supply cabinet and enrichment storage">
- <rect x="74" y="157" width="86" height="42" rx="7" fill="#e8f2ed" stroke="#719d94" stroke-width="4"/>
- <path d="M117 161v34" stroke="#9cbeb2" stroke-width="3"/>
- <g fill="#bcdbce" stroke="#6b9991" stroke-width="2"><rect x="88" y="172" width="19" height="16" rx="3"/><rect x="127" y="172" width="19" height="16" rx="3"/></g>
- <path d="M91 181h12M130 181h12" stroke="#faf8ee" stroke-width="2.5"/>
- <text x="117" y="167" text-anchor="middle" font-size="7" font-family="Arial" font-weight="bold" fill="#567c75">SUPPLIES</text>
-</g>
+<!-- The new bench pavilion itself provides shade: no redundant sign mounted across its cushions. -->
+<!-- Existing entry-wall fixtures are handled by the compact single sanitation unit above. -->
 <!-- Turf depth markers and light paw tracks are background marks, not actual dogs -->
 <g fill="none" stroke="#7dbb8c" stroke-width="2" opacity=".28" stroke-linecap="round">
  <path d="M64 454l-5-11m6 11 7-8M224 459l-5-9m5 9 6-7M280 474l-4-10m4 10 7-6M461 465l-4-8m4 8 7-8M562 471l-5-10m5 10 6-8M701 462l-3-9m3 9 7-6M814 466l-4-10m4 10 6-7M948 451l-4-8m4 8 7-6"/>
@@ -348,45 +317,33 @@
  <!-- quiet paw-print texture, not an extra floating label -->
  <g fill="#e9d9a9" opacity=".60"><ellipse cx="650" cy="409" rx="14" ry="8"/><circle cx="638" cy="396" r="4"/><circle cx="647" cy="392" r="4"/><circle cx="657" cy="393" r="4"/><circle cx="665" cy="397" r="4"/></g>
 </g>
-<!-- Quiet-zone shade: small rear awning and drinking station, separated from agility lane -->
-<g filter="url(#yardShadow)">
- <polygon points="800,268 939,266 963,286 811,288" fill="#edc9d9" stroke="#bda7b5" stroke-width="4"/>
- <path d="M820 285v43M947 286v41" stroke="#98b6a0" stroke-width="6"/>
- <ellipse cx="938" cy="342" rx="18" ry="6" fill="#9dced1" stroke="#5c9ca4" stroke-width="3"/>
-</g>
-
-<!-- 4: tunnel, separate sensory and hide corner -->
-<path d="M769 338q59-95 185-8l18 101H758Z" fill="#b5d2a4" stroke="#88b298" stroke-width="6"/>
-<path d="M792 367q63-75 151 0v53H792Z" fill="#a9c9a2" stroke="#83ae91" stroke-width="5"/>
-<ellipse cx="875" cy="397" rx="70" ry="15" fill="#5f7d74" opacity=".18"/>
-<path d="M807 358q60-79 136 0l21 38q-72-47-155 2Z" fill="#8fb9a6" stroke="#78a38f" stroke-width="4"/>
-<ellipse cx="875" cy="389" rx="53" ry="41" fill="#bca4a0" stroke="#a48b81" stroke-width="10"/>
-<ellipse cx="874" cy="390" rx="38" ry="31" fill="#776f77" stroke="#d4b7a3" stroke-width="6"/>
-<ellipse cx="872" cy="394" rx="26" ry="22" fill="#524f5a"/>
-<path d="M798 340l17-21M814 328l16-21M835 313l10-11M929 324l20 16" stroke="#dceecb" stroke-width="7" stroke-linecap="round"/>
-<!-- PHASE D: cushioned sheltered rest nook and tunnel safety finish -->
-<g aria-label="Quiet retreat tunnel and rest mat" pointer-events="none">
- <path d="M808 361q62-81 129 0" fill="none" stroke="#d7e6cb" stroke-width="5" opacity=".75"/>
- <ellipse cx="873" cy="389" rx="52" ry="40" fill="none" stroke="#e3d4bf" stroke-width="2" opacity=".65"/>
- <path d="M786 427q24-11 48 0v14q-24 7-48 0Z" fill="#dcc5d9" stroke="#af9ab8" stroke-width="2.2"/>
- <path d="M794 435h30" stroke="#f6e9f4" stroke-width="3" stroke-linecap="round"/>
- <path d="M768 447h180" stroke="#81a78e" stroke-width="2.5" stroke-dasharray="7 7" opacity=".6"/>
-</g>
-<!-- Pass 8E: soft tunnel, decompression mat and accessible quiet hydration -->
-<g aria-label="Quiet recovery zone finishes" pointer-events="none">
- <ellipse cx="880" cy="448" rx="94" ry="12" fill="#567b6c" opacity=".18"/>
- <path d="M785 430Q834 418 860 432L863 451Q827 461 786 450Z" fill="#d4c3d7" stroke="#ac97b1" stroke-width="3"/>
- <path d="M792 433q28-7 62 0" stroke="#f6e9f1" stroke-width="3" fill="none"/>
- <!-- tunnel outer seams read as fabric, with rounded tunnel opening -->
- <path d="M815 355q60-70 119-3" stroke="#e3edda" stroke-width="4" fill="none" opacity=".85"/>
- <path d="M827 351q8-14 18-22M898 324q15 8 23 20" stroke="#b7d0b4" stroke-width="3" fill="none"/>
- <path d="M839 364q38-31 73 1" stroke="#eadccf" stroke-width="3" fill="none" opacity=".7"/>
- <!-- supportive soft resting cushion outside tunnel -->
- <path d="M784 438Q812 426 844 439L847 451Q813 460 781 450Z" fill="#eadde8" stroke="#b8a3ba" stroke-width="2.5"/>
- <path d="M790 442q27-8 49 1" fill="none" stroke="#fff6f5" stroke-width="2.5"/>
- <path d="M938 433h31l-4 12h-23Z" fill="#8cb7b9" stroke="#4c888d" stroke-width="2"/>
- <ellipse cx="954" cy="433" rx="15" ry="4.5" fill="#c4eef0" stroke="#5f9da1" stroke-width="2"/>
- <path d="M772 458q72-8 178 0" stroke="#719d84" stroke-width="2" stroke-dasharray="5 9" opacity=".55" fill="none"/>
+<!-- Rest-and-tunnel rebuilding: one continuous cushioned fabric tunnel, a cool-down mat and shelter -->
+<g aria-label="Shaded fabric enrichment tunnel with unobstructed entrance" pointer-events="none">
+ <!-- Dedicated turf platform and soft landing -->
+ <path d="M759 351Q854 303 979 348L982 450Q877 470 758 450Z" fill="#afd3a5" stroke="#83a994" stroke-width="3"/>
+ <ellipse cx="871" cy="432" rx="100" ry="17" fill="#4f7569" opacity=".18"/>
+ <!-- simple canopy that no longer resembles a second roof over the tunnel -->
+ <path d="M808 306L941 305L963 324L789 326Z" fill="#e8c7d8" stroke="#b29dae" stroke-width="3.5"/>
+ <path d="M815 324v26M948 323v27" stroke="#8bada0" stroke-width="4"/>
+ <path d="M816 312H940" stroke="#fff0f5" stroke-width="2"/>
+ <!-- arched ribbed fabric tunnel: visibly hollow at the mouth -->
+ <path d="M794 408Q795 335 858 332Q928 330 951 413L939 433L792 434Z" fill="#7cb8a9" stroke="#4a8f87" stroke-width="5"/>
+ <path d="M794 407Q808 346 858 343Q907 343 943 407" fill="none" stroke="#c8e6d7" stroke-width="7"/>
+ <path d="M802 409Q810 351 858 351Q906 351 935 410" fill="none" stroke="#5b9d91" stroke-width="2.5"/>
+ <!-- segmented, intentionally soft outer ribs -->
+ <path d="M803 383q7-19 19-29M829 342l12-7M875 337l13 6M914 356q13 15 18 27" fill="none" stroke="#b3d7c7" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="870" cy="399" rx="65" ry="44" fill="#b69ea0" stroke="#d8c3ba" stroke-width="9"/>
+ <ellipse cx="870" cy="400" rx="49" ry="33" fill="#6d7078" stroke="#bea9ab" stroke-width="7"/>
+ <ellipse cx="869" cy="403" rx="36" ry="24" fill="#454e58"/>
+ <path d="M835 390q25-22 64 0" stroke="#83858b" stroke-width="2" fill="none" opacity=".6"/>
+ <ellipse cx="870" cy="434" rx="68" ry="8" fill="#536d66" opacity=".19"/>
+ <!-- resting mat to the left, fully outside tunnel opening -->
+ <path d="M765 434Q783 427 809 434L815 452Q788 461 765 452Z" fill="#d7c2d6" stroke="#a18ca8" stroke-width="2.6"/>
+ <path d="M773 440q18-5 31 1" fill="none" stroke="#fff0f5" stroke-width="3"/>
+ <!-- separate stainless water bowl on right perimeter -->
+ <path d="M940 435h34l-4 11h-26Z" fill="#9cc9ca" stroke="#609b9d" stroke-width="2.7"/>
+ <ellipse cx="957" cy="435" rx="17" ry="5" fill="#d3eff2" stroke="#609b9d" stroke-width="2"/>
+ <path d="M762 458Q871 469 973 454" stroke="#7eaa92" stroke-width="2.5" fill="none" opacity=".65"/>
 </g>
 <!-- Pass 8A: unmistakable shaded rest pavilion; architectural timber bench, cushion, storage, ground pad -->
 <g aria-label="Shaded rest pavilion with cushioned bench and hydration" pointer-events="none">
@@ -417,10 +374,10 @@
  <path d="M215 232l22-2M215 238l23-2" stroke="#e7d6b6" stroke-width="2"/>
  <path d="M219 226q5-12 12-2" stroke="#977d69" stroke-width="3" fill="none"/>
  <!-- stable drinking bowl sits outside main travel way -->
- <ellipse cx="257" cy="247" rx="28" ry="8.5" fill="#5f8277" opacity=".2"/>
- <path d="M236 238h42l-5 11h-32Z" fill="#8cbcc3" stroke="#4e939a" stroke-width="3"/>
- <ellipse cx="257" cy="238" rx="21" ry="6" fill="#dff7f3" stroke="#5b999e" stroke-width="2"/>
- <ellipse cx="257" cy="238" rx="14" ry="3" fill="#89c8d5"/>
+ <ellipse cx="231" cy="243" rx="22" ry="6.5" fill="#5f8277" opacity=".2"/>
+ <path d="M215 237h31l-4 10h-23Z" fill="#8cbcc3" stroke="#4e939a" stroke-width="3"/>
+ <ellipse cx="231" cy="237" rx="15" ry="4.5" fill="#dff7f3" stroke="#5b999e" stroke-width="2"/>
+ <ellipse cx="231" cy="237" rx="10" ry="2.5" fill="#89c8d5"/>
 </g>
 <!-- rear dividers and open fencing for independent future dog placements -->
 <path d="M498 241v-32M754 242v-32" stroke="#587d76" stroke-width="9" stroke-linecap="round"/>
