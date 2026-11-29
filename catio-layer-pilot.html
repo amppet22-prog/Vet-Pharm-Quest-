@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vet Pharm Quest | Catio Layer Pilot</title>
+<style>
+:root{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#513e61;background:#f8f1fb}
+*{box-sizing:border-box}body{margin:0}header{padding:14px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#eee0f4;flex-wrap:wrap}
+h1{font-size:1.3rem;margin:0}header small{color:#795d84}main{max-width:1400px;margin:auto;padding:14px} .layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:16px;align-items:start}
+#scene{position:relative;width:100%;aspect-ratio:1774/887;overflow:hidden;border:5px solid #bd99cd;border-radius:15px;background:#eed9e9;box-shadow:0 12px 30px #81608b30;touch-action:none}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.sprite{position:absolute;pointer-events:none;transform:translate(-50%,-100%);transform-origin:bottom center;object-fit:contain;filter:drop-shadow(1px 3px 2px #634f5f52);user-select:none}
+#tower{pointer-events:auto;cursor:grab;touch-action:none}#tower:focus-visible{outline:4px solid #692a99;border-radius:12px}
+#avatar{position:absolute;width:3.1%;height:14%;border-radius:37% 37% 16% 16%;transform:translate(-50%,-100%);background:linear-gradient(#f6d9c9 0 22%,#805baf 22% 77%,#4b467f 77%);border:2px solid #5b4a7c;pointer-events:none;box-shadow:0 4px 8px #0003}
+#avatar:before{content:"";position:absolute;left:24%;top:-15%;width:52%;height:30%;border-radius:50%;background:#d89b7f;border:2px solid #624958}
+#avatar:after{content:"YOU";position:absolute;left:-25%;top:25%;width:150%;text-align:center;font-weight:900;font-size:9px;color:#fff}
+.hotspot{position:absolute;left:1.8%;top:12%;width:18%;height:56%;border:2px dashed #8252a2;background:#fdf7ff24;border-radius:16px;display:none;align-items:center;justify-content:center;text-align:center;font-weight:900;cursor:pointer;color:#5e3e78}
+#scene.debug .hotspot{display:flex}.hotspot:focus-visible{outline:3px solid #70439e}
+#zone{position:absolute;left:37%;top:61%;height:32%;width:59%;border:3px dashed #a866bf;display:none;pointer-events:none;border-radius:28px;background:#f8eaff24}
+#scene.debug #zone{display:block}
+#floorToy{position:absolute;left:67%;top:88%;border-radius:50%;width:5%;height:3%;background:repeating-radial-gradient(circle,#b58ccc 0 4px,#eec7de 5px 9px);transform:translate(-50%,-50%);pointer-events:none}
+aside{background:#fff;border:1px solid #ebd8ef;border-radius:16px;padding:15px;box-shadow:0 6px 20px #674b7410}
+fieldset{border:1px solid #e1cce9;border-radius:10px;padding:10px;margin:10px 0}legend{font-weight:bold}label{display:block;margin:7px 0;font-size:.9rem}select,button,input{font:inherit}select{width:100%;border-radius:8px;padding:8px;border:1px solid #ac91bb;background:#fff}button{background:#8455ab;color:white;border:0;border-radius:9px;padding:9px 12px;cursor:pointer;margin:4px 3px 4px 0}button.secondary{background:#efe2f7;color:#5a3e77;border:1px solid #cbb0d7}
+.hint{font-size:.83rem;color:#74647b;line-height:1.45}output{font-weight:bold}#status{margin-top:10px;background:#f8effb;border-radius:8px;padding:10px;font-size:.87rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}aside h2,aside #status,aside .hint{grid-column:1/-1}}
+@media(max-width:560px){aside{display:block}.hotspot{font-size:8px}}
+</style></head><body><header><div><h1>🐈 Cat Studio & Catio — Layer Pilot</h1><small>Separate visual testing page • not the live hospital room</small></div><a href="docs/LAYERED_ROOM_CUSTOMIZATION_STANDARD_CAT_PILOT_2026-11-29.md">Design standard</a></header>
+<main><div class="layout"><div>
+<div id="scene" aria-label="Interactive cat lounge layer preview"><img id="bg" src="catio_approved_base_reference.png" alt="Approved Cat Studio room artwork">
+<div id="zone" aria-hidden="true"></div>
+<img id="tower" class="sprite" alt="Selected customizable cat tower" tabindex="0" title="Drag to move tower. Arrow keys move it while focused.">
+<div id="floorToy" title="Temporary toy placement marker"></div><div id="avatar" title="Movement-depth test avatar"></div>
+<button class="hotspot" type="button" id="reception" title="Reception exit alignment test">Reception<br>door hotspot</button></div>
+<p class="hint">Drag the cat tower inside the allowed floor zone. Click the floor to move the test avatar. When the avatar's feet pass the tower's base, it will render in front; when behind, it will render behind. This tests artwork layering and scaling only.</p>
+</div><aside>
+<h2 style="margin:0;font-size:1.13rem">Customization test</h2>
+<label for="towerTheme">Cat tower artwork</label><select id="towerTheme">
+<option value="cat_tower_classic_lavender.png">Classic Lavender</option><option value="cat_tower_sage_cream.png">Sage & Cream</option><option value="cat_tower_pink_blossom.png">Pink Blossom</option><option value="cat_tower_teal_oasis.png">Teal Oasis</option><option value="cat_tower_rustic_woodland.png">Woodland</option><option value="cat_tower_night_sky.png">Night Sky</option><option value="cat_tower_autumn_harvest.png">Autumn Harvest</option><option value="cat_tower_rainbow_pride.png">Rainbow Pride</option>
+</select>
+<fieldset><legend>Visual overlays</legend><label><input id="showTower" type="checkbox" checked> Display tower</label><label><input id="showToy" type="checkbox"> Show toy position marker</label><label><input id="showDebug" type="checkbox"> Show usable zones / door hotspot</label></fieldset>
+<fieldset><legend>Depth / scale</legend><label for="towerScale">Tower size: <output id="sizeValue">100%</output></label><input id="towerScale" type="range" min="55" max="145" value="100" step="5" style="width:100%"><button id="front" class="secondary">Avatar in front</button><button id="back" class="secondary">Avatar behind</button></fieldset>
+<div><button id="save">Save pilot layout</button><button id="reset" class="secondary">Reset preview</button></div>
+<p class="hint">This is an isolated test: it never spends coins, unlocks anything, changes companions, or edits cloud/player saves. The existing shop items remain unchanged.</p><div id="status" role="status">Ready for a layering test.</div>
+</aside></div></main>
+<script>
+'use strict';
+(()=>{const $=id=>document.getElementById(id);const scene=$('scene'),tower=$('tower'),avatar=$('avatar'),selector=$('towerTheme'),scale=$('towerScale');const key='vpq_catio_layer_pilot_v1';const defaults={tower:'cat_tower_classic_lavender.png',x:77,y:85,ax:48,ay:88,scale:100,showTower:true,showToy:false,showDebug:false};let s={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')s={...s,...saved}}catch{}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));const setStatus=x=>$('status').textContent=x;
+const towerSet=new Set(Array.from(selector.options,o=>o.value));if(!towerSet.has(s.tower))s.tower=defaults.tower;
+function render(){selector.value=s.tower;scale.value=s.scale;$('sizeValue').textContent=s.scale+'%';$('showTower').checked=s.showTower;$('showToy').checked=s.showToy;$('showDebug').checked=s.showDebug;
+tower.src=s.tower;tower.style.display=s.showTower?'block':'none';tower.style.left=s.x+'%';tower.style.top=s.y+'%';tower.style.width=(16*s.scale/100)+'%';tower.style.height=(39*s.scale/100)+'%';
+avatar.style.left=s.ax+'%';avatar.style.top=s.ay+'%';
+tower.style.zIndex=String(100+Math.round(s.y));avatar.style.zIndex=String(100+Math.round(s.ay));
+$('floorToy').style.display=s.showToy?'block':'none';scene.classList.toggle('debug',s.showDebug);}
+function point(e){const b=scene.getBoundingClientRect();return {x:100*(e.clientX-b.left)/b.width,y:100*(e.clientY-b.top)/b.height}}
+let dragging=false;
+tower.addEventListener('pointerdown',e=>{dragging=true;tower.setPointerCapture(e.pointerId);e.preventDefault()});
+tower.addEventListener('pointermove',e=>{if(!dragging)return;let p=point(e);s.x=clamp(p.x,42,91);s.y=clamp(p.y,67,94);render()});
+tower.addEventListener('pointerup',()=>{dragging=false;setStatus('Tower moved. Save the pilot layout to keep the position.')});
+tower.addEventListener('pointercancel',()=>dragging=false);
+tower.addEventListener('keydown',e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!a)return;e.preventDefault();s.x=clamp(s.x+a[0],42,91);s.y=clamp(s.y+a[1],67,94);render()});
+scene.addEventListener('pointerdown',e=>{if(e.target===tower||e.target.closest('button'))return;const p=point(e);s.ax=clamp(p.x,12,94);s.ay=clamp(p.y,63,96);render()});
+selector.addEventListener('change',()=>{s.tower=selector.value;render()});
+scale.addEventListener('input',()=>{s.scale=Number(scale.value);render()});
+for(const [id,prop] of [['showTower','showTower'],['showToy','showToy'],['showDebug','showDebug']])$(id).addEventListener('change',e=>{s[prop]=e.target.checked;render()});
+$('front').onclick=()=>{s.ax=clamp(s.x,15,95);s.ay=clamp(s.y+6,65,97);render()};
+$('back').onclick=()=>{s.ax=clamp(s.x,15,95);s.ay=clamp(s.y-13,62,97);render()};
+$('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(s));setStatus('Pilot-only layout saved in this browser. No game save changed.')}catch{setStatus('Browser storage unavailable; preview still works.')}};
+$('reset').onclick=()=>{s={...defaults};render();setStatus('Preview reset; saved pilot layout unchanged until you select Save.')};
+$('reception').onclick=()=>setStatus('Reception doorway hotspot detected. In the live game this must call the existing reception navigation action.');
+render()})();
+</script></body></html>
