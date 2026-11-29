@@ -192,7 +192,7 @@ function habitat(){
 function svgDecor(){
  let s='<g class="vpqLoungeDecorScenery">'+botanicals();
  if(chosen('coffee')==='lounge-coffee-deluxe')s+='<g transform="translate(350 217) scale(.86)"><rect width="58" height="40" rx="7" fill="#9bb6b7" stroke="#718e97" stroke-width="4"/><rect x="9" y="9" width="40" height="11" rx="5" fill="#f1ebee"/><path d="M27 21v12" stroke="#fff" stroke-width="5"/><text x="29" y="8" text-anchor="middle" font-size="8" font-weight="800" fill="#4b6174">BARISTA</text></g>';
- if(chosen('microwave')==='lounge-microwave')s+='<g transform="translate(402 224) scale(.68)"><rect width="53" height="33" rx="5" fill="#e5c9dd" stroke="#ae92b4" stroke-width="3"/><rect x="7" y="6" width="31" height="20" rx="3" fill="#adcfda"/><circle cx="45" cy="11" r="3" fill="#fff"/><circle cx="45" cy="22" r="3" fill="#fff"/></g>';
+ if(chosen('microwave')==='lounge-microwave')s+='<g transform="translate(390 230)"><rect width="72" height="45" rx="6" fill="#e4c6d8" stroke="#ab89b2" stroke-width="3"/><rect x="7" y="7" width="47" height="30" rx="4" fill="#b6d7df" stroke="#8ea9b6" stroke-width="2"/><path d="M12 12h36" stroke="#e8f9fa" stroke-width="2"/><rect x="58" y="8" width="9" height="29" rx="2" fill="#f4e9ee"/><circle cx="62" cy="15" r="3" fill="#ad86ae"/><circle cx="62" cy="26" r="3" fill="#ad86ae"/><path d="M12 40h48" stroke="#8a788d" stroke-width="3"/><text x="35" y="53" font-family="Arial" text-anchor="middle" font-size="8" font-weight="900" fill="#765d81">MICROWAVE</text></g>';
  if(chosen('snack')==='lounge-snack-bin')s+='<g transform="translate(430 248) scale(.6)"><path d="M0 6H47L40 43H7Z" fill="#ddab85" stroke="#ab7a6a" stroke-width="3"/><text x="23" y="27" font-family="Arial" font-size="10" text-anchor="middle" fill="#fff" font-weight="900">SNACKS</text><text x="8" y="6" font-size="21">🍎</text><text x="22" y="6" font-size="20">🥨</text></g>';
  if(chosen('seating')==='lounge-egg-chair')s+='<g transform="translate(125 333) scale(.63)"><path d="M80 0v33" stroke="#806d8d" stroke-width="6"/><ellipse cx="80" cy="118" rx="70" ry="83" fill="#c39d7d" stroke="#8a6f65" stroke-width="8"/><ellipse cx="80" cy="125" rx="51" ry="63" fill="#f7e7dd"/><ellipse cx="80" cy="150" rx="49" ry="31" fill="#d8bcd9"/><path d="M80 201v21" stroke="#876b77" stroke-width="6"/></g>';
  if(chosen('seating')==='lounge-hanging-chair')s+='<g transform="translate(126 324) scale(.72)"><path d="M78 0v50" stroke="#876f99" stroke-width="6"/><path d="M18 83Q78 182 138 83" stroke="#a57cbe" stroke-width="13" fill="none"/><path d="M27 82Q78 151 131 82" stroke="#e8cfe5" stroke-width="18" fill="none"/><path d="M40 82Q78 117 118 82" stroke="#fff1de" stroke-width="18" fill="none"/></g>';
@@ -204,10 +204,10 @@ function svgDecor(){
  
  // Botanical accents use actual illustrated planters, anchored to corners and furniture.
  // Planters sit on the window ledge first, then the reading nook / arcade corners.
- const plantPositions=[[293,187],[340,187],[389,187],[75,319],[965,315],[251,318]];
+ const plantPositions=[[285,209],[405,209],[83,313],[917,310],[245,308],[874,310]]; // Sill ends and side-wall corners, never over glazing or walk lanes.
  const count=Math.min(6,Math.max(2,Number(bag().plantCount)||3));
  for(let i=0;i<count;i++){
- const [px,py]=plantPositions[i];const scale=i<3?.65:.9;
+ const [px,py]=plantPositions[i];const scale=i<2?.48:.67;
  s+='<g transform="translate('+px+' '+py+') scale('+scale+')"><rect x="-16" y="0" width="32" height="31" rx="5" fill="'+(i%2?'#b699c7':'#cba58d')+'" stroke="#988a9e" stroke-width="2"/><path d="M0 3Q-31 -23 -16 -42M0 4Q29 -32 17 -44M0 4V-51" stroke="#618e75" stroke-width="4" fill="none"/><ellipse cx="-16" cy="-32" rx="13" ry="7" fill="#80b293" transform="rotate(23 -16 -32)"/><ellipse cx="17" cy="-37" rx="13" ry="7" fill="#7fae88" transform="rotate(-27 17 -37)"/><ellipse cx="0" cy="-49" rx="10" ry="6" fill="#a6cba1"/></g>';
  }
 
