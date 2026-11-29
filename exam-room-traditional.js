@@ -22,9 +22,12 @@ function examPatientArt(){
  const path=String(p.image||'');
  if(!path||path.includes('..')||!(path.startsWith('assets/')?path.slice(7).indexOf('/')===-1:path.indexOf('/')===-1)||!/\.(png|jpe?g|webp)$/i.test(path))return '';
  const url=path.split('/').map(encodeURIComponent).join('/');
- return '<image href="'+escExam(url)+'" x="442" y="208" width="190" height="130" preserveAspectRatio="xMidYMax meet"/>';
+ return '<image href="'+escExam(url)+'" x="625" y="195" width="145" height="116" preserveAspectRatio="xMidYMax meet"/>';
 }
 function drawing(){
+ // Approved background replaces legacy SVG furniture; interactive stations remain independent.
+ return '<svg class="vpqExamRoomArt" viewBox="0 0 1000 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel veterinary examination room"><image href="exam-room-approved-background.png" width="1000" height="500" preserveAspectRatio="none" pointer-events="none"/>'+examPatientArt()+'</svg>';
+
  // Fully illustrated small animal examination room. Equipment is drawn as SVG,
  // not emoji: treat jar, stethoscope rack, wall-mounted otoscope/ophthalmoscope,
  // neonatal/small-pet scale, exam table, wash station and patient chart.
