@@ -47,20 +47,7 @@ function start(){
   pet?.style.setProperty('--vpq-depth-pet-scale',(yard?(0.55+depth*.64):(0.68+depth*.51)).toFixed(3));
   stage.dataset.depthBand=depth<.35?'back':depth>.7?'front':'middle';
  }
- function key(e,down){
-  const k=String(e.key||'').toLowerCase();
-  if(!['w','s','arrowup','arrowdown'].includes(k))return;
-  // The base game controls dog-yard W/S depth; don't run a second parallel yard controller.
-  if(room()==='yardview')return;
-  if(blocked(e))return;
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
-  e.preventDefault();
-  if(down)held=(k==='w'||k==='arrowup')?-1:1;
-  else if(held===((k==='w'||k==='arrowup')?-1:1))held=0;
- }
- document.addEventListener('keydown',e=>key(e,true),true);
- document.addEventListener('keyup',e=>key(e,false),true);
- window.addEventListener('blur',()=>held=0);
+ // Keyboard depth is now driven by the main game loop only; never compete for W/S keys.
  const style=document.createElement('style');
  style.id='vpqSharedHospitalDepthStyles';
  style.textContent=
@@ -75,18 +62,11 @@ function start(){
  document.head.appendChild(style);
  function tick(now){
   syncRoom();
-  const dt=last?Math.min(40,now-last):16;
-  last=now;
-  if(held&&room()!=='yardview'&&!document.querySelector('dialog[open],.modal.show,.modal.visible,.modal[aria-hidden="false"]')){
-   depth=Math.max(depthMin(),Math.min(max,depth+held*dt*(room()==='yardview'?.00074:.00063)));
-   roomDepths[currentRoom]=depth;
-  }
-  // Updating every few frames avoids needless inline styles every animation frame.
-  if(held||++frame%5===0)render();
+  if(++frame%6===0)render();
   requestAnimationFrame(tick);
  }
  render();requestAnimationFrame(tick);
- window.VPQ_HOSPITAL_DEPTH={version:'2026-11-28-yard-depth-unified-4',getDepth:()=>depth,setDepth(value){syncRoom();const n=Number(value);depth=Math.max(depthMin(),Math.min(max,Number.isFinite(n)?n:.72));roomDepths[currentRoom]=depth;render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
+ window.VPQ_HOSPITAL_DEPTH={version:'2026-11-29-one-movement-controller-v5',getDepth:()=>depth,setDepth(value){syncRoom();const n=Number(value);depth=Math.max(depthMin(),Math.min(max,Number.isFinite(n)?n:.72));roomDepths[currentRoom]=depth;render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
 else start();
