@@ -260,5 +260,266 @@
       "enrichment_front"
     ],
     "notes": "Prototype supports multiple depth-sorted cat sprites with local-only placements. The real owned-cat catalog remains authoritative; binding to it must be verified before launch."
-  }
+  },
+  "layoutRevision": "2026-11-29-catio-positions-v3",
+  "ownedCatSpots": [
+    {
+      "id": "perch-left",
+      "label": "Left climbing perch",
+      "group": "climbing",
+      "xPercent": 27,
+      "yPercent": 38,
+      "scale": 0.7
+    },
+    {
+      "id": "perch-center",
+      "label": "Cat tower perch",
+      "group": "climbing",
+      "xPercent": 79,
+      "yPercent": 61,
+      "scale": 0.69
+    },
+    {
+      "id": "window",
+      "label": "Window cushion",
+      "group": "window",
+      "xPercent": 52,
+      "yPercent": 62,
+      "scale": 0.75
+    },
+    {
+      "id": "rest-left",
+      "label": "Left resting floor",
+      "group": "rest",
+      "xPercent": 33,
+      "yPercent": 83,
+      "scale": 0.84
+    },
+    {
+      "id": "floor",
+      "label": "Open exploration floor",
+      "group": "floor",
+      "xPercent": 45,
+      "yPercent": 90,
+      "scale": 0.86
+    },
+    {
+      "id": "rest-right",
+      "label": "Right quiet corner",
+      "group": "rest",
+      "xPercent": 91,
+      "yPercent": 84,
+      "scale": 0.84
+    },
+    {
+      "id": "bridge",
+      "label": "Right bridge",
+      "group": "climbing",
+      "xPercent": 79,
+      "yPercent": 42,
+      "scale": 0.66
+    },
+    {
+      "id": "window-low",
+      "label": "Window-seat side",
+      "group": "window",
+      "xPercent": 63,
+      "yPercent": 65,
+      "scale": 0.7
+    },
+    {
+      "id": "hide-left",
+      "label": "Left hideaway",
+      "group": "rest",
+      "xPercent": 27,
+      "yPercent": 75,
+      "scale": 0.7
+    },
+    {
+      "id": "play-right",
+      "label": "Toy/enrichment floor",
+      "group": "floor",
+      "xPercent": 67,
+      "yPercent": 88,
+      "scale": 0.82
+    }
+  ],
+  "equippedDecorSlots": {
+    "windowAccent": {
+      "ids": [
+        "cat-room-window"
+      ],
+      "rect": [
+        573,
+        174,
+        93,
+        72
+      ]
+    },
+    "quietHide": {
+      "ids": [
+        "cat-hide-mushroom",
+        "cat-hide-cottage",
+        "cat-hide-pumpkin"
+      ],
+      "rect": [
+        318,
+        359,
+        127,
+        84
+      ]
+    },
+    "upperSteps": {
+      "ids": [
+        "cat-enrich-stairs",
+        "cat-enrich-ramp",
+        "cat-climb-cloudsteps",
+        "cat-climb-rainbowladder"
+      ],
+      "rect": [
+        335,
+        159,
+        107,
+        65
+      ]
+    },
+    "upperBridge": {
+      "ids": [
+        "cat-enrich-bridge",
+        "cat-climb-flowerbridge",
+        "cat-climb-starbridge"
+      ],
+      "rect": [
+        293,
+        195,
+        119,
+        59
+      ]
+    },
+    "tunnel": {
+      "ids": [
+        "cat-enrich-tunnel"
+      ],
+      "rect": [
+        855,
+        406,
+        96,
+        55
+      ]
+    },
+    "puzzle": {
+      "ids": [
+        "cat-enrich-puzzle"
+      ],
+      "rect": [
+        615,
+        430,
+        73,
+        43
+      ]
+    },
+    "wand": {
+      "ids": [
+        "cat-enrich-wand"
+      ],
+      "rect": [
+        650,
+        304,
+        56,
+        75
+      ]
+    },
+    "hammock": {
+      "ids": [
+        "cat-enrich-hammock",
+        "cat-hide-leafpod"
+      ],
+      "rect": [
+        344,
+        209,
+        114,
+        69
+      ]
+    },
+    "scratchboard": {
+      "ids": [
+        "cat-enrich-scratchboard"
+      ],
+      "rect": [
+        334,
+        422,
+        80,
+        44
+      ]
+    },
+    "scratcher": {
+      "ids": [
+        "cat-room-scratcher"
+      ],
+      "rect": [
+        692,
+        308,
+        61,
+        88
+      ]
+    },
+    "toy": {
+      "ids": [
+        "cat-room-toy"
+      ],
+      "rect": [
+        565,
+        433,
+        76,
+        38
+      ]
+    },
+    "bed": {
+      "ids": [
+        "decor-moon-cat-bed"
+      ],
+      "rect": [
+        213,
+        406,
+        97,
+        56
+      ]
+    },
+    "seasonal": {
+      "ids": [
+        "cataccent-halloween",
+        "cataccent-winter",
+        "cataccent-pride",
+        "cataccent-spring"
+      ],
+      "rect": [
+        850,
+        336,
+        89,
+        57
+      ]
+    },
+    "tower": {
+      "ids": [
+        "decor-cat-tree",
+        "decor-cat-tree-cloud",
+        "decor-cat-tree-castle",
+        "decor-cat-tree-forest",
+        "decor-cat-tree-moon"
+      ],
+      "rect": [
+        691,
+        238,
+        129,
+        166
+      ]
+    }
+  },
+  "notes": [
+    "Cat position IDs have not been renamed: preexisting player assignments remain valid.",
+    "The old renderer remains available by ?catio=classic.",
+    "The new Decorate view uses the actual owned inventory and existing placement system.",
+    "Artwork for remaining non-tower items is currently the prior catalog art; replace by individual transparent sprites after approval.",
+    "Location coordinates are first-pass staging positions and require in-browser overlap tests for heavily decorated rooms."
+  ]
 }
