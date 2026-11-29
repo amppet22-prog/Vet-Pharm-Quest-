@@ -1,26 +1,19 @@
-# Vet Pharm Quest — Student Preview
+# Vet Pharm Quest — Cat Studio & Catio asset pack (mockup stage)
 
-A free educational 2D veterinary clinic study game.
+## Included
+- `background/catio_approved_base_reference.png`: latest discussed catio base illustration with reception doors, reduced central window, feeding spot and built-in shelves. **This image includes some illustrated shelving, hideouts, bowls and a rug**; a production-ready clean base will require separating/removing those if meant to be purchasable replacements.
+- `assets/cat_towers/`: eight individually cropped, alpha-transparent color-theme tower sprites from the latest approved color sheet. Shapes are concept-stage and have not been tested against the game canvas.
+- `source_sheets/`: two early cat-item sprite sheets and the colored tower sheet, preserved at original resolution. Early sheets are alpha-transparent but tightly packed, so **individual objects in them are NOT all separated**; do not integrate these as cropped shop items without reviewing overlap/boundaries.
+- `previews/`: approximate image composites to check artwork scale. These are NOT screenshots of the game, collision tests or approved placements.
+- `docs/manifest.json`: crop outputs, source grid positions and proposed rendering metadata.
 
-## Start playing
-Open the published website, or open `index.html` locally in a browser.
+## Important
+- No GitHub gameplay files, assets, purchases, cloud saves, level unlocks or cat-studio code were changed for this ZIP.
+- The pack does not contain the whole game ZIP or original game source. It is an artwork packaging deliverable.
+- Preserve pre-existing shop IDs and prices; map concepts to existing items only after catalog audit.
+- Use a shared coordinate reference, anchor/baseline depth sorting, distinct wall and floor slots, and optional foreground masking for props the avatar can pass behind.
+- Food and water may be spaced separately in the final implementation for feline welfare.
+- Asset alpha is genuine RGBA from source generation (not a painted checkerboard); sprites still need visual edge and perspective QA.
 
-## Saving
-The game attempts to save progress in local browser storage. Download a complete save backup from the in-game Save / Reset menu before moving between browsers, files, or devices. Browser preview windows and private browsing may not persist saved data.
-
-## For contributors
-Please do not upload copyrighted lecture slides, textbook chapters, private student information, or patient-identifying records to this public repository.
-
-To suggest a correction, open a GitHub issue describing the precise question or card, the problem, a proposed correction, and your reference. Submitting GitHub issues requires an account; a no-login feedback form can be added later.
-
-## Clinical safety
-This is an educational prototype. Not for diagnosis, treatment, or real-world reporting decisions. Drug labels, species warnings, and reporting obligations require independent verification. The case bank has not undergone full faculty or medical review.
-
-## Learning structure and ongoing development
-The main Teaching Hospital is `index.html`; the Arcade is embedded from `pharm-arcade.html` and is reachable from the Study Lounge. They share pharmacology lecture selections through `curriculum.js`.
-
-`one-health-data.js` is the authoritative One Health disease/question/case library. `bug-library.js` derives tagged bacterial challenges from it. `drug-stewardship.js` holds human-versus-veterinary clinical-use distinctions and source links. Five distinct original Arcade patient cases have been moved into the main Examination Room; the other two were already represented there.
-
-See [Learning Modes & Content Routing](docs/GAME_LEARNING_MODES_AND_CONTENT_ROUTING.md) before adding new material, and [Exam 1 186-Prompt Audit](docs/PHARM_EXAM1_186_QUESTION_AUDIT.md) for outstanding coverage verification. Existing professor-guide questions are paraphrases and have **not** yet been certified as covering all 186 original study prompts.
-
-The game saves progress locally in the user's browser. The simulator is still undergoing medical content and browser interaction review.
+## Approval
+Current art is the latest discussed concept; not a final production scene approval or license to merge to the live room. Verify actual in-game screenshots before deploy.
