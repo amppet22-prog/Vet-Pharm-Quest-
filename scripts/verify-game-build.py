@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Static regression verification for Vet Pharm Quest's navigable hospital rooms."""
+from pathlib import Path
+import re, subprocess, tempfile, xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+errors = []
+def require(condition, description):
+    if not condition:
+        errors.append(description)
+
+def check_js(path):
+    result = subprocess.run(["node", "--check", str(path)], capture_output=True, text=True)
+    require(result.returncode == 0, f"JS syntax: {path.name}: {result.stderr.strip()[:240]}")
+
+changed_files = [
+    "collection-v2.js", "owner-collection-qa.js", "farm-campus-live.js",
+    "study-lounge-phase-a3.js", "study-lounge-decor.js",
+    "reception-shadowbox-phase-a.js", "hospital-depth-movement.js",
+    "level-reward-art.js"
+]
+for name in changed_files:
+    p = ROOT / name
+    require(p.exists(), f"Missing required script: {name}")
+    if p.exists():
+        check_js(p)
+    require(name in HTML, f"index.html must load {name}")
+
+scripts = [
+    m.group(2) for m in re.finditer(
+        r"<script([^>]*)>([\s\S]*?)</script>", HTML, re.IGNORECASE
+    ) if "src=" not in m.group(1) and m.group(2).strip()
+]
+with tempfile.TemporaryDirectory() as temp:
+    for i, js in enumerate(scripts, start=1):
+        p = Path(temp) / f"inline_{i:02d}.js"
+        p.write_text(js, encoding="utf-8")
+        check_js(p)
+
+require("vpqFarmTravel" in HTML, "Missing farm navigation")
+require("vpqShiftGuide" in HTML, "Missing journey guidance")
+require("vpqFarmPatients" in HTML, "Missing farm patient selection state")
+require("window.VPQ_FARM_OWNED_ANIMALS" in HTML, "Missing purchased-companion farm source")
+require("vpqKeysHeld" in HTML, "Missing keyboard input-state fix")
+require("farm_" in HTML, "Missing farm subroom registration")
+require("VPQ_OPEN_MY_COLLECTION" in HTML, "Missing unified inventory launcher")
+require("VPQ_OPEN_OWNER_COLLECTION_AUDIT" in HTML, "Missing owner QA launcher")
+require("game-experience-polish.css" in HTML, "Missing shared styling")
+
+for path in (ROOT / "assets" / "rooms").glob("*.svg"):
+    try:
+        ET.parse(path)
+    except Exception as exc:
+        errors.append(f"Invalid SVG XML: {path.name}: {exc}")
+
+for filename in ("farm-campus-live.js", "game-experience-polish.css"):
+    require((ROOT / filename).exists(), f"Missing {filename}")
+
+if errors:
+    print("Game build verification FAILED:")
+    for issue in errors:
+        print(" -", issue)
+    raise SystemExit(1)
+print(f"PASS: {len(changed_files)} JavaScript modules, {len(scripts)} inline scripts, "
+      "farm/navigation/inventory bindings and room SVG XML.")
