@@ -19,7 +19,7 @@ function start(api,chosen='all'){
 }
 function shuffleArray(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function caseSequence(){
- const filtered=allCases().filter(x=>(!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(practiceMode==='all'||practiceMode==='DDx'&&x.sourceType!=='SBA'||practiceMode==='clinical'&&!x.sourceType)&&(filter==='all'||x.lecture===filter));
+ const filtered=allCases().filter(x=>drillMode?(x.drill||[]).includes(drillMode):((!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(practiceMode==='all'||practiceMode==='DDx'&&x.sourceType!=='SBA'||practiceMode==='clinical'&&!x.sourceType)&&(filter==='all'||x.lecture===filter)));
  // Start in a randomized order, rather than showing cases in source/best-first order.
  // Keep that order stable while reviewing an individual session.
  const ids=filtered.map(x=>x.id),existing=new Set(shuffledIds);
@@ -28,7 +28,7 @@ function caseSequence(){
  const order=new Map(shuffledIds.map((id,i)=>[id,i]));
  return filtered.sort((a,b)=>(order.get(a.id)??Infinity)-(order.get(b.id)??Infinity));
 }
-function shuffleCases(){shuffledIds=shuffleArray(allCases().filter(x=>(!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(filter==='all'||x.lecture===filter)).map(x=>x.id));current=null;phase=0;leading=-1;grossLeading=-1;shortlist=[];leadHint=false;caseReward=null;optionOrder=[];return menu();}
+function shuffleCases(){shuffledIds=shuffleArray(allCases().filter(x=>drillMode?(x.drill||[]).includes(drillMode):((!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(filter==='all'||x.lecture===filter))).map(x=>x.id));current=null;phase=0;leading=-1;grossLeading=-1;shortlist=[];leadHint=false;caseReward=null;optionOrder=[];return menu();}
 function prepareCase(id){current=id;morphDraft='';extraAnswer=-1;extraOpen=false;extraAnswer=-1;extraOpen=false;phase=0;leading=-1;grossLeading=-1;leadHint=false;shortlist=[];caseReward=null;const found=allCases().find(x=>x.id===id);optionOrder=shuffleArray((found?.options||[]).map((_,i)=>i));return view();}
 function caseDisplay(x){return {...x,...(window.VPQ_NECROPSY_OWNER_PUBLISH?.getText?.('case',x.id)||{})}}
 function signalment(x){
@@ -48,7 +48,7 @@ function menu(){
  '<div class="buttonrow" style="margin-top:8px"><button data-pathdiff-study-start="1">🧠 Flashcards</button><button data-pathdiff-navle-quiz="'+safe(conditionLecture)+'">📝 Multiple choice</button><button data-pathdiff-condition-index="1">📚 Lecture notes</button><button data-pathdiff-return="1">🔬 Specimen atlas</button></div></div>'+
  '<div style="display:flex;align-items:center;justify-content:space-between;gap:7px;margin:13px 0 7px"><b>🩺 Patient cases</b><button data-pathdiff-create="1" style="font-size:12px">＋ Add case</button></div>'+
  '<p class="tiny" style="margin:4px 0 9px">Choose a patient for clinical reasoning. Optional extra questions appear in a collapsed dropdown inside related cases.</p>'+
- '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 9px"><button data-pathdiff-list-lecture="1">L'+safe(conditionLecture)+' only</button><button data-pathdiff-list-exam="1">Entire exam</button><button data-pathdiff-all-rounds="1">All exams</button><button data-pathdiff-shuffle="1">🔀 Shuffle</button></div>'+
+ '<div style="padding:9px;border:1px solid #d9c9ec;border-radius:10px;background:#faf6ff;margin:0 0 10px"><b style="font-size:13px">🧭 Reasoning drills (all exams)</b><small style="display:block;margin:3px 0 7px;color:#5e5274">Practise the skill, not the lecture: where the lesion is, which agent is most likely, which tumour fits.</small><div style="display:flex;gap:7px;flex-wrap:wrap">'+DRILLS.map(([k,l])=>'<button data-pathdiff-drill="'+k+'"'+(drillMode===k?' style="background:#5b3f8c;color:white"':'')+'>'+l+' · '+drillCount(k)+'</button>').join('')+'</div>'+(drillMode?'<small style="display:block;margin-top:6px">Showing the <b>'+safe((DRILLS.find(d=>d[0]===drillMode)||[])[1])+'</b> drill across every exam — tap it again (or a lecture button) to go back.</small>':'')+'</div>'+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 9px"><button data-pathdiff-list-lecture="1">L'+safe(conditionLecture)+' only</button><button data-pathdiff-list-exam="1">Entire exam</button><button data-pathdiff-all-rounds="1">All exams</button><button data-pathdiff-shuffle="1">🔀 Shuffle</button></div>'+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px">'+matched.map((item,i)=>{const x=caseDisplay(item);return '<div class="vpq-ddx-menu-card" style="padding:10px;border:1px solid #bacde2;border-radius:10px;background:#fff;min-width:0"><button data-pathdiff-open="'+safe(x.id)+'" style="display:block;text-align:left;width:100%;border:0;background:transparent;padding:2px;font-weight:900;color:#244a73;white-space:normal;overflow-wrap:anywhere">'+safe(x.title||signalment(x))+'</button><small style="display:block;margin:6px 0;color:#566f88">'+safe(signalment(x))+' · L'+safe(x.lecture)+'</small></div>'}).join('')+'</div>'+
  (!matched.length?'<p style="padding:10px;border:1px dashed #c8d6e4;border-radius:9px">No cases in this selection yet. Choose another lecture or add one.</p>':'')+
  '<details style="margin-top:13px"><summary style="cursor:pointer;font-size:12px">More resources and editing</summary><div class="buttonrow" style="margin-top:8px"><button data-pathdiff-umbrella="1">Pathology patterns</button><button data-pathdiff-library="1">Photo library</button><button data-pathdiff-condition-index="1">Full lecture inventory</button><a href="https://slides.davisthompsonfoundation.org/arkive?image=4" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px;border:1px solid #c2d3e7;border-radius:8px;background:white;color:#314f77">🖼️ Davis–Thompson Arkive</a></div></details>');
@@ -92,7 +92,7 @@ const EXAM_GROUPS=[
  {id:'7',label:'Exam 7 · Neuro, skin, reproduction & sensory',start:67,end:79,short:'Neuro · Skin · Repro · Ears · Eyes'}
 ];
 const LECTURES=Array.from({length:79},(_,i)=>String(i+1));
-let selectedExam='7',caseExam='all',practiceMode='all';
+let selectedExam='7',caseExam='all',practiceMode='all';let drillMode='';const DRILLS=[['location','📍 Where is it? (location → differentials)'],['pathogen','🦠 Most likely pathogen'],['neoplasia','🎗 Neoplasia differentials']];const drillCount=k=>allCases().filter(x=>(x.drill||[]).includes(k)).length;
 const groupForLecture=lecture=>EXAM_GROUPS.find(g=>Number(lecture)>=g.start&&Number(lecture)<=g.end);
 const caseInExam=x=>caseExam==='all'||groupForLecture(x.lecture)?.id===caseExam;
 
@@ -786,15 +786,16 @@ function init(api){
  const button=ev.target.closest('[data-pathdiff-flash-flip],button');if(!button||!Object.keys(button.dataset).some(k=>k.startsWith('pathdiff')))return;
  ev.preventDefault();ev.stopImmediatePropagation();
  const d=button.dataset;
- if(d.pathdiffListLecture!==undefined){filter=conditionLecture;caseExam=groupForLecture(conditionLecture)?.id||'all';roundsOnly=false;practiceMode='all';shuffledIds=[];return menu();}
- if(d.pathdiffListExam!==undefined){filter='all';caseExam=groupForLecture(conditionLecture)?.id||'all';roundsOnly=false;practiceMode='all';shuffledIds=[];return menu();}
+ if(d.pathdiffListLecture!==undefined){drillMode='';filter=conditionLecture;caseExam=groupForLecture(conditionLecture)?.id||'all';roundsOnly=false;practiceMode='all';shuffledIds=[];return menu();}
+ if(d.pathdiffListExam!==undefined){drillMode='';filter='all';caseExam=groupForLecture(conditionLecture)?.id||'all';roundsOnly=false;practiceMode='all';shuffledIds=[];return menu();}
  if(d.pathdiffRenameCase!==undefined)return window.VPQ_NECROPSY_OWNER_PUBLISH?.renameCaseEditor?.(d.pathdiffRenameCase);
  if(d.pathdiffEditCase!==undefined)return window.VPQ_NECROPSY_OWNER_PUBLISH?.editor?.('case',d.pathdiffEditCase);
  if(d.pathdiffExtraAnswer!==undefined){if(extraAnswer<0){extraAnswer=Number(d.pathdiffExtraAnswer);extraOpen=true;return view()}return;}
  if(d.pathdiffExtraReset!==undefined){extraAnswer=-1;extraOpen=true;return view();}
  if(d.pathdiffNavleQuiz!==undefined)return window.VPQ_NECROPSY_QUIZ?.start?.(d.pathdiffNavleQuiz==='1'?null:d.pathdiffNavleQuiz);
  if(d.pathdiffExam7Rounds!==undefined)return openExam7Rounds(d.pathdiffExam7Rounds==='all'?null:d.pathdiffExam7Rounds);
- if(d.pathdiffAllRounds!==undefined){roundsOnly=false;caseExam='all';practiceMode='all';filter='all';shuffledIds=[];return menu();}
+ if(d.pathdiffDrill!==undefined){drillMode=d.pathdiffDrill===drillMode?'':String(d.pathdiffDrill);shuffledIds=[];menu();api.body.querySelector('#vpq-necro-case-list')?.setAttribute('open','');return;}
+ if(d.pathdiffAllRounds!==undefined){drillMode='';roundsOnly=false;caseExam='all';practiceMode='all';filter='all';shuffledIds=[];return menu();}
  if(d.pathdiffExam7Lecture!==undefined)return openExam7Lecture(d.pathdiffExam7Lecture);
  if(d.pathdiffExam7Atlas!==undefined){const x=allCases().find(c=>c.id===d.pathdiffExam7Atlas);if(!x)return view();const specimen=exam7Specimen(x);return specimen?window.VPQ_PATH_EXAM7?.openCard?.(specimen.id):window.VPQ_PATH_EXAM7?.studyLecture?.(x.lecture);}
  if(d.pathdiffStudyStart!==undefined)return startFlash('lecture');
