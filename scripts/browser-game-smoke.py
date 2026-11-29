@@ -40,7 +40,7 @@ def shot(label):
     driver.save_screenshot(str(OUT / (label + ".png")))
 
 try:
-    driver.get(BASE + "?room=reception")
+    driver.get(BASE + "?vpq_enter=1&room=reception")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#roomnav button[data-room=study]')"))
     shot("reception")
     travel("study")
