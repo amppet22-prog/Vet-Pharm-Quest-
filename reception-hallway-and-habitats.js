@@ -191,18 +191,25 @@ if(room==='catcorner'){
 if(room==='yardview'){
  // The real yard is a zoned 1000×500 SVG, not a flattened screenshot.
  // Owned, transparent dog companion art is populated at the saved user-selected positions.
- s='<svg class="vpqWingArt" viewBox="0 0 1000 610" preserveAspectRatio="none" role="img" aria-label="Full-size kennel yard with extended front lawn for walking, sniffing, agility, play, and rest">'+
- // Keep the existing art at its real 1000 x 500 dimensions. Extend only the foreground beneath it.
- '<rect width="1000" height="610" fill="#b0d6a7"/>'+
+ s='<svg class="vpqWingArt" viewBox="0 0 1000 730" preserveAspectRatio="none" role="img" aria-label="Full-size kennel scenery with an extended open front lawn for dog walking and play">'+
+ // The kennel, flowerbed and equipment keep their ORIGINAL SVG coordinates and proportions.
+ // The yard viewport grows only downward: 500 units of scene plus 230 units of extra lawn.
+ '<rect width="1000" height="730" fill="#a9d6a0"/>'+
  '<image href="assets/reception/dog-yard-enrichment.svg?v=20261128-front-yard-open-lawn-v17" x="0" y="0" width="1000" height="500" preserveAspectRatio="none" pointer-events="none"/>'+
- '<path d="M0 497Q250 493 510 497T1000 496V610H0Z" fill="#acd69f"/>'+
- '<path d="M0 504Q251 497 498 505T1000 501" stroke="#b9dfa9" stroke-width="5" opacity=".7" fill="none"/>'+
- '<g fill="none" stroke="#7eaf82" stroke-width="2" opacity=".43" stroke-linecap="round">'+
- '<path d="M61 539l-5-10m5 10 7-9M144 565l-5-9m5 9 7-7M267 535l-5-8m5 8 6-7M386 574l-6-10m6 10 8-8M515 540l-5-9m5 9 7-7M649 572l-5-9m5 9 7-7M777 536l-5-8m5 8 7-8M904 562l-5-9m5 9 7-7"/>'+
+ // A broad, continuous front grass run starts immediately past the original scene.
+ '<path d="M0 488Q220 482 465 488T1000 487V730H0Z" fill="#add7a4"/>'+
+ '<path d="M0 495Q235 488 505 496T1000 493" fill="none" stroke="#d2e7b9" stroke-width="6" opacity=".65"/>'+
+ '<path d="M0 544Q190 526 372 549T723 537T1000 542" fill="none" stroke="#83b98d" stroke-width="3" opacity=".3"/>'+
+ '<path d="M0 632Q220 616 470 634T1000 631" fill="none" stroke="#88be92" stroke-width="4" opacity=".28"/>'+
+ '<g fill="none" stroke="#7baa83" stroke-linecap="round" stroke-width="2.5" opacity=".5">'+
+ '<path d="M53 547l-5-12m5 12 7-10M143 597l-6-13m6 13 8-9M256 559l-6-12m6 12 7-10M379 630l-6-12m6 12 7-9M516 562l-6-13m6 13 8-10M642 625l-6-13m6 13 8-9M785 562l-6-12m6 12 7-9M913 614l-6-12m6 12 8-10"/>'+
  '</g>'+
- '<path d="M0 585Q250 580 510 586T1000 583V610H0Z" fill="#c5dfb5" opacity=".47"/>'+
- '<path d="M0 595H1000" stroke="#638f82" stroke-width="6" opacity=".55"/>'+
- '<path d="M20 590v20M125 590v20M220 590v20M780 590v20M875 590v20M980 590v20" stroke="#638f82" stroke-width="7"/>';
+ // One winding trail hints at the open walking space without adding large props.
+ '<path d="M108 693Q269 645 435 668T748 669T928 635" stroke="#e1ebc3" stroke-width="15" stroke-linecap="round" opacity=".4" fill="none"/>'+
+ '<path d="M107 693Q269 645 435 668T748 669T928 635" stroke="#f1f5d8" stroke-width="2.5" stroke-dasharray="16 20" opacity=".72" fill="none"/>'+
+ // Foreground fence is now truly at the bottom of the expanded playable area.
+ '<path d="M0 713H1000" stroke="#709e89" stroke-width="6" opacity=".75"/>'+
+ '<path d="M28 704v26M130 704v26M238 704v26M764 704v26M870 704v26M972 704v26" stroke="#648f83" stroke-width="7" opacity=".75"/>';
  const placed=state.receptionHabitats?.placed||[];
  if(placed.includes('yard-toys')){
   s+='<g aria-label="Extra enrichment toys"><circle cx="573" cy="412" r="13" fill="#efbc87" stroke="#b98e7d" stroke-width="4"/><path d="M564 403l18 18M582 403l-18 18" stroke="#fff9ef" stroke-width="3"/><circle cx="193" cy="407" r="9" fill="#b5ade4"/></g>';
@@ -217,7 +224,7 @@ return s+'</svg>';
 }
 window.VPQ_SCENERY.roomArt=k=>slots[k]?scene(k):prior(k);
 const style=document.createElement('style');
-style.textContent='.stage[data-room="yardview"]{height:clamp(420px,54vw,590px)!important}'+
+style.textContent='.stage[data-room="yardview"]{height:clamp(580px,70vw,710px)!important}'+
 '.vpqWingArt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.stage[data-room="hallway"] .prop,.stage[data-room="catcorner"] .prop,.stage[data-room="yardview"] .prop,.stage[data-room="hallway"] .roomBanner,.stage[data-room="catcorner"] .roomBanner,.stage[data-room="yardview"] .roomBanner{display:none!important}'+
 '.stage[data-room="yardview"] .vpqWingHit:hover,.stage[data-room="yardview"] .vpqWingHit:focus-visible,.stage[data-room="yardview"] .vpqWingHit.vpqWingNear{border:0;outline:0;background:linear-gradient(to top,#dcf9ed44,transparent 32%);box-shadow:inset 0 -3px 0 #84c5b4}'+
 '.vpqYardPlaceBtn{position:absolute;left:76%;top:3%;padding:7px 11px;z-index:12;border:2px solid #8dbbae;border-radius:13px;background:#f9fffbf0;box-shadow:0 2px 6px #577a7740;font-weight:900;color:#4b766e;pointer-events:auto;cursor:pointer}'+
