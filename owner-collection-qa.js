@@ -13,7 +13,7 @@ const wallpapers={
  'wall-boho':'wallpaper-boho-theme.svg','wall-coffee':'wallpaper-coffee-theme.svg','wall-scifi':'wallpaper-scifi-theme.svg'
 };
 function inventory(){
- const base=originals().map(x=>({x,origin:'Reception Studio',room:x.id.startsWith('lounge-')?'study':x.type?.startsWith('cat')?'catcorner':'reception',owned:(state.receptionCollection?.owned||[]).includes(x.id)}));
+ const base=originals().map(x=>({x,origin:'Reception Studio',room:x.id.startsWith('lounge-')?'study':(x.type==='dogBed'||x.id.startsWith('yard-'))?'yardview':(x.type==='catBed'||x.type?.startsWith('cat'))?'catcorner':'reception',owned:(state.receptionCollection?.owned||[]).includes(x.id)}));
  const level=rewards().map(x=>({x,origin:'Level Rewards',room:x.levelRoom||'reception',owned:(state.upgrades||[]).includes(x.id)}));
  return [...base,...level];
 }
