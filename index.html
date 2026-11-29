@@ -1716,8 +1716,8 @@ if(farmTravel){
  }
 }
 updatePosition()}
-function updatePosition(){avatarX=Math.min(93,Math.max(7,avatarX));avatarDepth=activeRoom==='yardview'?Math.min(19,Math.max(-8,avatarDepth)):Math.min(8,Math.max(-8,avatarDepth));$('avatarSprite').style.left=`calc(${avatarX}% - 28px)`;$('petSprite').style.left=`calc(${avatarX}% - 28px)`;const sharedFloor=`${17+avatarDepth}%`;$('avatarSprite').style.bottom=sharedFloor;$('petSprite').style.bottom=sharedFloor;if(window.VPQ_HOSPITAL_DEPTH?.setDepth)window.VPQ_HOSPITAL_DEPTH.setDepth(activeRoom==='yardview'?(19-avatarDepth)/27:(8-avatarDepth)/16);const nearest=ROOMS[activeRoom].props.reduce((a,p,i)=>Math.abs(p.x-avatarX)<a.dist?{idx:i,dist:Math.abs(p.x-avatarX)}:a,{idx:-1,dist:999});document.querySelectorAll('.prop').forEach((el,i)=>el.classList.toggle('near',i===nearest.idx&&nearest.dist<14));$('interactToast').textContent=nearest.dist<14?`Press E: ${ROOMS[activeRoom].props[nearest.idx].label}`:'Move near a station • WASD / arrows';}
-function move(delta,depthDelta=0){if(modalVisible)return;avatarX=Math.min(93,Math.max(7,avatarX+delta));avatarDepth=activeRoom==='yardview'?Math.min(19,Math.max(-8,avatarDepth+depthDelta)):Math.min(8,Math.max(-8,avatarDepth+depthDelta));/* Pet shares both coordinates; never reintroduce independent interpolation. */if(delta!==0)$('avatarSprite').classList.toggle('left',delta<0);$('avatarSprite').classList.add('walking');updatePosition()}
+function updatePosition(){avatarX=Math.min(93,Math.max(7,avatarX));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='yardview'?Math.min(19,Math.max(-8,avatarDepth)):Math.min(8,Math.max(-8,avatarDepth));$('avatarSprite').style.left=`calc(${avatarX}% - 28px)`;$('petSprite').style.left=`calc(${avatarX}% - 28px)`;const sharedFloor=`${17+avatarDepth}%`;$('avatarSprite').style.bottom=sharedFloor;$('petSprite').style.bottom=sharedFloor;if(window.VPQ_HOSPITAL_DEPTH?.setDepth)window.VPQ_HOSPITAL_DEPTH.setDepth(activeRoom==='farm'?(53-avatarDepth)/61:activeRoom==='yardview'?(19-avatarDepth)/27:(8-avatarDepth)/16);const nearest=ROOMS[activeRoom].props.reduce((a,p,i)=>Math.abs(p.x-avatarX)<a.dist?{idx:i,dist:Math.abs(p.x-avatarX)}:a,{idx:-1,dist:999});document.querySelectorAll('.prop').forEach((el,i)=>el.classList.toggle('near',i===nearest.idx&&nearest.dist<14));$('interactToast').textContent=nearest.dist<14?`Press E: ${ROOMS[activeRoom].props[nearest.idx].label}`:'Move near a station • WASD / arrows';}
+function move(delta,depthDelta=0){if(modalVisible)return;avatarX=Math.min(93,Math.max(7,avatarX+delta));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth+depthDelta)):activeRoom==='yardview'?Math.min(19,Math.max(-8,avatarDepth+depthDelta)):Math.min(8,Math.max(-8,avatarDepth+depthDelta));/* Pet shares both coordinates; never reintroduce independent interpolation. */if(delta!==0)$('avatarSprite').classList.toggle('left',delta<0);$('avatarSprite').classList.add('walking');updatePosition()}
 function interact(){const props=ROOMS[activeRoom].props,nearest=props.reduce((a,p,i)=>Math.abs(p.x-avatarX)<a.dist?{idx:i,dist:Math.abs(p.x-avatarX)}:a,{idx:-1,dist:999});if(nearest.dist<17)doAction(props[nearest.idx].action);else showModal('Find a station',`<p>Move closer to one of the labeled clinic stations or tap the object to open it.</p>`)}
 function doAction(action){
  if(typeof action==='string'&&action.startsWith('vpqFarmRoom:'))return changeRoom('farm_'+action.slice('vpqFarmRoom:'.length));
@@ -5299,17 +5299,33 @@ const vpqImageBackgrounds=window.VPQ_IMAGE_BACKGROUNDS({state});
 // Use the SAME station activation for walking up with E and clicking an illustrated object.
 // The campus has two rows of buildings. E uses walking depth to choose a
 // visible row; bottom clinical facilities are an independent foreground zone.
-function vpqFarmApproachZone(){
- if(avatarDepth<-4&&avatarX>=35&&avatarX<=65)return 'clinical';
- const col=avatarX<35?0:avatarX>66?2:1;
- return (avatarDepth>0?['equine','bovine','ruminants']:['swine','poultry','pasture'])[col];
+/* Farm-only approach map mirrors the approved image's building doors.
+ * x is stage percent; depth 0=foreground, 53=rear buildings.
+ * Every clickable destination has an E-key approach position.
+ */
+const vpqFarmEntrances=[
+ {label:'Equine Center',room:'farm_equine',x:22,depth:45},
+ {label:'Main Teaching Barn',room:'farm_clinical',x:50,depth:47},
+ {label:'Bovine Center',room:'farm_bovine',x:82,depth:45},
+ {label:'Farrier & Hoof Care',room:'farm_equine',x:14,depth:24},
+ {label:'Clinical Skills & Procedures',room:'farm_clinical',x:35,depth:24},
+ {label:'Grooming & Care',room:'farm_pasture',x:66,depth:24},
+ {label:'Small Ruminants',room:'farm_ruminants',x:88,depth:24},
+ {label:'Swine Center',room:'farm_swine',x:16,depth:3},
+ {label:'Poultry Center',room:'farm_poultry',x:83,depth:3}
+];
+function vpqFarmNearestEntrance(){
+ const candidates=vpqFarmEntrances.map(e=>({...e,dx:Math.abs(avatarX-e.x),dd:Math.abs(avatarDepth-e.depth)}));
+ candidates.sort((a,b)=>(a.dx*a.dx+a.dd*a.dd)-(b.dx*b.dx+b.dd*b.dd));
+ const closest=candidates[0];
+ return closest.dx<=16&&closest.dd<=11?closest:null;
 }
 const vpq25PriorPosition=updatePosition;
 updatePosition=function(){
  vpq25PriorPosition();
  if(activeRoom==='farm'){
-  const z=vpqFarmZones.find(x=>x.key===vpqFarmApproachZone());
-  $('interactToast').textContent='Press E: '+(z?.name||'Farm building')+' · W/S changes the building row';
+  const near=vpqFarmNearestEntrance();
+  $('interactToast').textContent=near?'Press E: '+near.label:'Walk toward a barn doorway · W/S moves deeper into campus';
   return;
  }
  const near=(['hallway','catcorner','yardview'].includes(activeRoom))?vpqReceptionWings.near(activeRoom,avatarX):
@@ -5324,7 +5340,12 @@ updatePosition=function(){
 };
 const vpq25PriorInteract=interact;
 interact=function(){
- if(activeRoom==='farm'){changeRoom('farm_'+vpqFarmApproachZone());return}
+ if(activeRoom==='farm'){
+  const entrance=vpqFarmNearestEntrance();
+  if(entrance)changeRoom(entrance.room);
+  else $('interactToast').textContent='Move closer to a barn entrance, then press E';
+  return;
+ }
  if(['hallway','catcorner','yardview'].includes(activeRoom)&&vpqReceptionWings.interact(activeRoom,avatarX))return;
  if((activeRoom==='treatment'||activeRoom==='imaging')&&vpqWalkableClinicArt.interactNearest(activeRoom,avatarX))return;
  if(['clinpath','isolation','necropsy','surgery','skills'].includes(activeRoom)&&vpqSpecialistWings.interactNearest(activeRoom,avatarX))return;
