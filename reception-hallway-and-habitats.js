@@ -181,7 +181,8 @@ if(room==='catcorner'){
  s+=choose(['cat-room-toy'],711,308,123,66);
  s+=choose(['decor-moon-cat-bed'],141,273,143,84);
  s+=choose(['cataccent-halloween','cataccent-winter','cataccent-pride','cataccent-spring'],156,285,132,71);
- s+=choose(['decor-cat-tree','decor-cat-tree-cloud','decor-cat-tree-castle','decor-cat-tree-forest','decor-cat-tree-moon'],426,173,147,192);
+ const liveTower=window.VPQ_CATIO_LIVE_LAYER?.treeArt(placed);
+ s+=liveTower===null?choose(['decor-cat-tree','decor-cat-tree-cloud','decor-cat-tree-castle','decor-cat-tree-forest','decor-cat-tree-moon'],426,173,147,192):liveTower;
  // Legacy decorative cat stickers stay in inventory; purchased residents are now the visible cats.
  // Purchased cat residents replace preselected decorative cats.
  s+=catArt();
