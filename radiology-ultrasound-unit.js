@@ -29,6 +29,7 @@ const SL=tag('SLIDE','#e8f4ff','#2f5f9a'),SAID=tag('SAID IN LECTURE','#e9f7ff','
  LABT=tag('LAB / PRIOR-YEAR NOTES','#fff6d6','#7a5d00'),TB=tag('TEXTBOOK','#fff1dc','#9a5a12'),AID=tag('STUDY AID','#f4ecff','#7d4fb0'),CAU=tag('⚠ CHECK','#ffe9e6','#a33a2a');
 const ul=a=>'<ul style="margin:4px 0;padding-left:18px">'+a.map(x=>'<li style="margin:3px 0">'+x+'</li>').join('')+'</ul>';
 const table=(head,rows)=>'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr>'+head.map(h=>'<th style="text-align:left;font-size:11px;color:#7d6595;padding:4px 6px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td style="border-top:1px solid #ece7f4;padding:5px 6px;vertical-align:top'+(i===0?';font-weight:700':'')+'">'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const TBX=(t,h)=>box('📘 Beyond the slides — '+t+TB,h,'#fff8ec','#f1d9b5');
 const cmp=h=>box('🔀 Don\'t confuse with',h,'#fff8ef','#f1dcc0');
 const q=(t,a,o,ex)=>({q:t,a,o,ex});
 const BK='Mattoon, Sellon & Berry · Small Animal Diagnostic Ultrasound, 4th ed. (2021)';
@@ -124,6 +125,7 @@ const LESSONS=[
    box('Sediment vs slice-thickness artifact'+SAID+NT,ul(['Your note: if crystals or blood clots settle in the bladder, they can look <b>exactly</b> like slice-thickness artifact.','How to tell: (1) <b>change the angle</b> — if it disappears it isn\'t there; (2) <b>compress</b> the bladder with the probe — real crystals/clots dislodge and "snow-globe."','Near the trigone, think of TCC: if it is truly adhered to the wall, you see it at every angle.']))+
    grid(P1(36,'edge shadowing & comet tail, with your notes'),P1(37,'acoustic shadowing & slice thickness, with your notes'))+
    box('Textbook examples'+TB,grid(TBF('mattoon-f1-42-mirror.jpg','1.42','mirror image of the liver/gallbladder cranial to the diaphragm'),TBF('mattoon-f1-40-reverberation.jpg','1.40','reverberation artifact'),TBF('mattoon-f1-46-shadowing-calculi.jpg','1.46','acoustic shadowing deep to cystic calculi')))+
+   TBX('two more artifacts',table(['Artifact','What you see','Example'],[['Propagation speed error','Organ borders slightly displaced or uneven; measurements off','Sound is slower in fat (~1450 m/s) than in spleen (~1540 m/s), so the part of the left kidney deep to fat is drawn slightly deeper → uneven kidney margin (Mattoon Fig. 1.44).'],['Side (grating) lobe','"Ghost" echoes inside a fluid-filled organ','Off-axis beams hit a strong curved reflector (diaphragm, bladder, gallbladder + air) — can mimic sludge, like slice thickness.']]))+
    cmp('<b>Enhancement</b> (bright deep to fluid) vs <b>shadowing</b> (black deep to stone/gas/bone). <b>Edge shadowing</b> = black at the <i>sides</i> of a round structure; <b>acoustic shadowing</b> = black <i>deep</i> to a dense one.')
   ,check:[q('Brightening of tissue deep to the gallbladder is…','Acoustic enhancement',['Acoustic enhancement','Acoustic shadowing','Mirror image','Slice thickness'],'Fluid barely attenuates.'),
    q('In a mirror-image artifact, which copy is real?','The more superficial one',['The more superficial one','The deeper one','Both','Neither — it\'s all artifact'],'Lecture: superficial = true image.'),
@@ -153,6 +155,12 @@ const LESSONS=[
   body:()=>box('How to scan the liver'+SL+SAID+NT,ul(['Image <b>each lobe</b> (3–4 views in a dog, maybe 2 in a small cat), <b>sagittal + transverse</b> each.','Mostly <b>subxiphoid</b>, angling the beam cranially under the ribs. Deep-chested dogs (Great Danes, big Labs, GSDs): go <b>intercostal</b>, especially for the gallbladder (your note: you know there will be artifacts, but you still have to do it).','Fan cranially and caudally until the image disappears. Landmark: the <b>hyperechoic lung-interface line deep</b> — if you don\'t see it, you don\'t have the entire liver.']),'linear-gradient(120deg,#e9f7ff,#f4eaff)')+
    box('Normal liver'+SL+SAID,ul(['<b>Coarse</b> echotexture — from the fibrous tissue around the <b>portal triads</b>.','Homogeneous apart from vessels.','<b>Hypoechoic to the spleen.</b>']))+
    box('Abnormal liver'+SL+SAID,ul(['Masses (often mixed echogenicity)','Congestion with dilated vessels — colour Doppler helps','Diffuse echogenicity change from toxins (e.g., copper)']))+
+   TBX('reading diffuse liver change',ul(['Compare at the same depth and gain: normal liver ≈ <b>right kidney cortex</b> (slightly more or less), and <b>less echogenic than spleen</b> in dogs. In cats the renal cortex is often brighter because of fat, and the liver–spleen rule doesn\'t always hold.','Changes must be <b>substantial</b> to call; a normal-looking liver does <b>not</b> rule out disease — cytology/biopsy is usually needed.'])+table(['Pattern','Clues','Main differentials'],[
+    ['Diffusely <b>hyperechoic</b>','Liver brighter than the right kidney cortex; portal vein walls fade; deep liver poorly seen (attenuation); often enlarged','<b>Vacuolar hepatopathy</b> — steroid hepatopathy (dog, Cushing\'s), <b>hepatic lipidosis</b> (cat; liver brighter than falciform fat); chronic hepatitis; cirrhosis; mast cell disease; less often lymphoma'],
+    ['Diffusely <b>hypoechoic</b>','Portal vein walls look extra bright ("starry")','Acute hepatitis (often looks normal), lymphoma, leukemia, amyloidosis'],
+    ['Small, irregular, nodular','Irregular margins, bright fibrous bands, regenerative nodules','<b>Cirrhosis</b> / end-stage chronic hepatitis'],
+    ['Mottled','Mixed bright and dark areas','Chronic hepatitis, infiltrative neoplasia'],
+    ['<b>Target lesions</b>','Nodule with a hypoechoic rim and an echogenic/isoechoic centre','Often neoplasia (carcinoma, HSA, lymphoma): ≥1 target lesion in liver/spleen → 74% malignant; multiple organs → 81%. Benign nodular hyperplasia and hepatitis can do it too.']]))+
    box('Gallbladder'+SL+SAID+NT,table(['Finding','Meaning'],[
     ['Thin wall, isoechoic to liver','Normal — you won\'t routinely see the wall at all. (Textbook: normal dog wall ≈1 mm, 0.9–1.35 mm; cat &lt;1 mm.'+TB+')'],
     ['Anechoic contents','Normal'],
@@ -163,6 +171,13 @@ const LESSONS=[
     ['Distension','Volume or back pressure']]))+
    grid(P2(10,'gallbladder, with your notes'),P2(13,'normal canine gallbladder'),P2(14,'normal liver (square) and stomach (circle)'))+
    box('Textbook comparison'+TB,grid(TBF('mattoon-f9-46-mucocele.jpg','9.46','gallbladder mucocele — radiating echogenic striations, contents don\'t move'),TBF('mattoon-f9-41-sludge.jpg','9.41','gallbladder sediment (sludge)')))+
+   TBX('more gallbladder & bile duct',table(['Finding','Think'],[
+    ['Layered ("halo") wall thickening','Acute cholecystitis <i>or</i> edema: anaphylaxis, right-sided CHF, hypoproteinemia, portal hypertension, hepatitis/cirrhosis, nearby pancreatitis. Don\'t confuse with peri-gallbladder fluid.'],
+    ['Thick, irregular, hyperechoic wall','Chronic cholecystitis'],
+    ['Gas in wall/lumen: bright, "dirty" shadowing + reverberation that rises to the non-dependent side','<b>Emphysematous cholecystitis</b> — diabetics, ischemia, mucocele, neoplasia. (Stones/sludge sink; gas floats.)'],
+    ['Irregular/discontinuous wall + fluid around the gallbladder','Necrotizing cholecystitis / rupture'],
+    ['Dilated common bile duct','<b>Extrahepatic biliary obstruction</b> — pancreatitis, calculi, mucocele, neoplasia. Normal cat bile duct ≤4 mm. In dogs a markedly distended gallbladder is an early sign; less consistent in cats.'],
+    ['Safety','Avoid cholecystocentesis if a mucocele or emphysematous cholecystitis is suspected, or with coagulopathy.']]))+
    cmp('<b>Sludge</b> (gravity-dependent, moves) vs <b>mucocele</b> (organised, stellate/kiwi, immobile) vs <b>slice-thickness artifact</b> (disappears with a new angle).')
   ,check:[q('The coarse echotexture of the liver comes from…','Fibrous tissue around the portal triads',['Fibrous tissue around the portal triads','Fat in hepatocytes','The liver capsule','Biliary sludge'],'Lecture.'),
    q('A "wagon-wheel" gallbladder in a dog suggests…','Mucocele — an emergency',['Mucocele — an emergency','Normal post-meal sludge','Anaphylaxis','Edge shadowing'],'Can rupture → septic abdomen.'),
@@ -176,6 +191,12 @@ const LESSONS=[
    box('Abnormal'+SL+SAID+NT,ul(['"Lace-like" echotexture → <b>lymphoma</b>.','Nodules: neoplasia (e.g., hemangiosarcoma — tends to be hypoechoic) vs benign nodular change (tends hyperechoic) vs hematoma vs abscess.','They can look very similar — your note: biopsy/histopathology to tell them apart.','Sedation enlarges the spleen.']))+
    box('Feline spleen'+SL+SAID+NT,ul(['Finely textured, echogenic; smaller length, width and thickness than a dog\'s.','Along the left body wall. <b>Linear probe</b> works best (superficial).','<b>Light pressure</b> — too much and it slides out from under the probe.']))+
    grid(P2(16,'spleen, with your notes'),P2(19,'feline spleen'),CF(24,'Normal spleen body, transverse — the curved anechoic band is the splenic hilus (Maverick)'))+
+   TBX('reading the spleen',ul(['Ultrasound <b>cannot</b> tell malignant from benign: in one study of dogs with incidental splenic nodules/masses <b>without</b> hemoabdomen, <b>70% were benign</b>. Aspirate or remove.'])+table(['Pattern','Think'],[
+    ['Cavitary/complex mass ± free fluid','<b>Hemangiosarcoma</b> (can look solid, complex, hypo- or even isoechoic); hematoma'],
+    ['Markedly enlarged, diffusely hypoechoic/anechoic with <b>parallel echogenic lines</b> (dilated vessels); hilus may point the wrong way','<b>Splenic torsion</b> (Great Danes, GSDs; with or without GDV) — confirm absent flow with Doppler'],
+    ['Peripheral wedge-shaped hypoechoic areas with no Doppler flow','Infarcts (thrombosis, partial torsion)'],
+    ['Enlarged, diffuse change ± hypoechoic nodules','Lymphoma, mast cell tumour (dogs: often diffusely brighter + hypoechoic nodules), EMH, congestion (sedation!)'],
+    ['Echogenic material in the splenic vein, no colour flow','Splenic vein thrombus (sluggish flow can mimic one — use Doppler)']]))+
    cmp('<b>Spleen</b>: fine, hyperechoic, no portal triads. <b>Liver</b>: coarse, hypoechoic, portal triads.')
   ,check:[q('Normal spleen vs liver:','Spleen hyperechoic to liver',['Spleen hyperechoic to liver','Spleen hypoechoic to liver','They are isoechoic','Spleen is anechoic'],'Slide.'),
    q('A lacy splenic echotexture suggests…','Lymphoma',['Lymphoma','Normal sedation','Hematoma','Mirror artifact'],'Slide.'),
@@ -199,8 +220,23 @@ const LESSONS=[
     ['Tumour','Mixed echogenicity along the border or in cortex/medulla'],
     ['CKD','Smaller kidney, loss of architecture, loss of corticomedullary distinction']]))+
    box('Textbook comparison'+TB,grid(TBF('mattoon-f16-25a-ckd-small-kidney.jpg','16.25A','small hyperechoic kidney, cat with CKD'),TBF('mattoon-f16-25c-hydronephrosis.jpg','16.25C','other kidney: dilated renal pelvis (hydronephrosis)'),TBF('mattoon-f16-8-renal-cyst.jpg','16.8','small cortical renal cyst')))+
+   TBX('more kidney patterns',table(['Finding','Think'],[
+    ['Renal pelvis 1–3 mm','Can be normal or from IV fluids/diuresis'],
+    ['Pelvis <b>&gt;3–4 mm</b>','Diuresis less likely → pyelonephritis, obstruction (urolith), congenital. Male cats with urethral obstruction often have bilateral pelvic dilation.'],
+    ['Big kidneys, smooth','Acute injury (e.g., <b>ethylene glycol</b> — very bright cortex), acute nephritis, amyloidosis, glomerulonephritis, infiltrative disease/lymphoma, PSS, hydronephrosis'],
+    ['Big kidneys, irregular','Cysts/PKD, abscess, granuloma, neoplasia (FIP and lymphoma can be either)'],
+    ['Small, bright, irregular','CKD (also amyloidosis in Shar Peis)'],
+    ['Cat: bright cortex ± <b>hypoechoic subcapsular rim</b>','<b>Renal lymphoma</b> (also hypoechoic nodules) — aspirate'],
+    ['Cat: anechoic fluid wrapped around the kidney','<b>Perinephric pseudocyst</b> (also urine leak, hemorrhage, abscess)'],
+    ['Thin bright line at the corticomedullary junction ("medullary rim sign")','Nonspecific — most dogs with it have no detectable renal dysfunction']]))+
    box('Urinary bladder'+SL+SAID,ul(['Image apex, body and trigone, sliding caudally to the prostate in males. Transverse + sagittal.','Normal: anechoic urine. Measurements add little — it stretches like a balloon.','Hyperechoic material: high USG or proteinuria. Blood clots: mixed echogenicity. <b>TCC</b>: arises from the wall, likely the trigone, fixed. <b>Stones</b>: shadow regardless of composition.']))+
    grid(P2(29,'normal urinary bladder, sagittal'),TBF('mattoon-f16-39-cystolith.jpg','16.39A','large smooth cystolith with strong acoustic shadowing'))+
+   TBX('more bladder patterns',table(['Finding','Think'],[
+    ['Thick wall + several small polyps, usually <b>cranioventral</b>','Polypoid cystitis'],
+    ['Single or broad-based (sessile) mass, often trigone','Neoplasia (TCC/urothelial carcinoma) more likely'],
+    ['Bright gas in the wall/lumen with reverberation','<b>Emphysematous cystitis</b> — diabetics, glucose-fermenting <i>E. coli</i>'],
+    ['Dependent echoes that swirl on compression','Sediment/crystals/blood — confirm with urinalysis'],
+    ['Thin triangle of anechoic fluid next to the bladder or between loops','Small-volume free peritoneal fluid']]))+
    cmp('<b>Stone</b> (bright + shadows) vs <b>blood clot</b> (mixed, lets some sound through, can move) vs <b>TCC</b> (attached to the wall at every angle) vs <b>slice thickness</b> (vanishes with a new angle).')
   ,check:[q('How many views of each kidney?','Three — sagittal, transverse, dorsal',['Three — sagittal, transverse, dorsal','One sagittal','Two — sagittal and transverse','Four, including oblique'],'Need all three.'),
    q('Where do you measure the renal pelvis?','Transverse view',['Transverse view','Sagittal view','Dorsal view','On the bladder image'],'Slide 21.'),
@@ -213,13 +249,28 @@ const LESSONS=[
    box('Small intestine'+SL+SAID,ul(['Sagittal + transverse of <b>several segments</b> — you can\'t follow the jejunum all the way.','Measure overall wall thickness (Dr. Morris: outer wall to lumen) vs layering. A curvilinear probe can\'t show the layers well.','Transverse view = "hamburger."','Abnormal: neoplasia (masses or layer thickening), obstruction (mass, foreign body), inflammation (IBD, enteritis, pancreatitis).']))+
    box('Normal wall thickness'+TB+CAU,'Jejunum (dog): ≤4.1 mm up to 20 kg · ≤4.4 mm at 20–39.9 kg · ≤4.7 mm over 40 kg (one study; another gives means of 3.0–3.8 mm). Cat intestine ≈2–2.5 mm; dog duodenum ≈5 mm. Numbers differ between studies and measuring methods.')+
    grid(P2(37,'jejunum: wall measured outer wall → lumen'),P2(41,'colon: hyperechoic gas line'))+
+   TBX('reading the gut wall',ul(['Normal wall = <b>5 alternating layers</b>: echogenic mucosal surface · <b>hypoechoic mucosa</b> (thickest SI layer) · echogenic submucosa · hypoechoic muscularis · echogenic serosa. Measure the <b>near wall</b> (gas hides the far wall).'])+table(['Finding','Think'],[
+    ['<b>Loss of wall layering</b>, focal thickening','<b>Neoplasia</b> (lymphoma, adenocarcinoma, etc.) — inflammation usually keeps the layers'],
+    ['Cat: thick <b>muscularis</b>','Small-cell lymphoma or IBD (also MCT)'],
+    ['Bright curved surface with strong <b>shadowing</b> in the lumen','Foreign body (balls, rocks, pits); fluid proximally helps outline it'],
+    ['Bunched, pleated ("accordion") bowel','<b>Plication</b> — linear foreign body'],
+    ['Multiple <b>complete</b> concentric rings in transverse (bowel within bowel, separated by fat)','<b>Intussusception</b> (young animals, enteritis; FB/neoplasia). Check several planes; incomplete rings → widen the list.'],
+    ['Wavy, corrugated duodenum/SI','Corrugation — pancreatitis, enteritis, peritonitis'],
+    ['Fluid-distended loops','Mechanical obstruction (FB, stricture, intussusception, tumour) vs functional ileus (parvo, pancreatitis, peritonitis) — look for motility']]))+
    box('Large intestine'+SL+SAID,ul(['Thin, usually hyperechoic wall; contents decide what you see — feces vary, gas reflects/scatters.','Abnormal: masses, foreign body, colitis.']))+
    box('Pancreas'+SL+SAID+LABT+NT,ul(['Right (duodenal) and left (gastric) limbs. Find it by tracing from the proximal duodenum: start in the right cranial quadrant, find the duodenum (the last loop before the body wall), go transverse and follow it cranially. The pancreas sits in the triangle between the duodenum, stomach and liver; the hyperechoic duct walls run through its middle.','<b>Normally isoechoic to the surrounding fat — you only see it well if it\'s abnormal.</b> Pancreatitis "will jump out and slap you in the face": hyperechoic surrounding fat, intestinal thickening, ileus.','Your note: "should never be able to see the pancreas this well!" "I do not expect you to see a pancreas on the first hundred dogs you scan."']))+
    grid(P2(44,'abnormal pancreas'),P2(45,'normal pancreas (arrows) — high-end machine + linear probe'),TBF('mattoon-f11-7-pancreatitis.jpg','11.7','acute pancreatitis'))+
+   TBX('pancreatitis checklist',ul(['Enlarged, <b>hypoechoic</b>, irregular pancreas · <b>hyperechoic</b> surrounding fat (saponification) · local fluid · thick/corrugated duodenum or stomach wall · ± bile duct obstruction.','<b>Cats</b>: signs are subtle (anorexia, lethargy) and the pancreas looks normal more often — a normal scan doesn\'t rule it out. Watch for concurrent IBD, hepatic lipidosis, cholangitis ("triaditis").']))+
    box('Adrenal glands'+SL+SAID+LABT,ul(['Medial and cranial to each kidney; usually found in a <b>dorsal</b> plane by "scooping" medially from the kidney (very slowly).','Hypoechoic "peanut" / "lounge (beach) chair."','<b>Left</b>: lateral to the aorta; cranial landmarks = cranial mesenteric & celiac arteries ("<b>snake eyes</b>"); caudal landmark = left renal artery/vein.','<b>Right</b>: alongside the caudal vena cava, between it and the aorta; harder to find.','Measure <b>cranial and caudal poles</b>; compare to reference charts (cats vs dogs, large vs small breeds). In the lecture images ~0.5 cm was a normal gauge.','Abnormal: bilateral enlargement → <b>hyperadrenocorticism (Cushing\'s)</b>; mass → <b>pheochromocytoma</b>.']))+
    box('Textbook numbers'+TB+CAU,'Classic upper limit for adrenal thickness in dogs: <b>7.4 mm</b>. Weight-based limits are smaller in small dogs (≈5.4–6.2 mm under 10–12 kg; ≈6.8 mm at 10–30 kg; ≈8 mm over 30 kg).')+
    grid(P2(49,'normal left & right adrenals (~0.5 cm gauge)'),TBF('mattoon-f15-6-pdh-adrenal.jpg','15.6','bilateral adrenal enlargement — pituitary-dependent hyperadrenocorticism'))+
+   TBX('more adrenal patterns',table(['Finding','Think'],[
+    ['Both glands enlarged, symmetric, normal shape','PDH (pituitary-dependent Cushing\'s)'],
+    ['One gland mass, other small/normal','Functional adrenal tumour (other gland atrophied) or pheochromocytoma — check the <b>caudal vena cava</b> for tumour invasion'],
+    ['Both glands very small and hard to find (e.g., 0.3–0.4 cm)','Hypoadrenocorticism (Addison\'s) — supportive only; confirm with ACTH stimulation'],
+    ['Deep-chested dog, right adrenal hidden','Scan from the right side or the right 11th–12th intercostal space']]))+
    box('Lymph nodes'+SL+SAID,ul(['<b>One (sagittal) view only.</b> Found throughout the abdomen; omental nodes during the scan.','Can look like a vessel → use colour Doppler.','Tend to be hypoechoic to surrounding tissue. Main abnormality = <b>enlargement</b>; compare with other nodes. Diffuse enlargement → lymphoma.']))+
+   TBX('lymph nodes & free fluid',ul(['<b>Heterogeneous</b> abdominal nodes are often malignant (91% in dogs, 63% in cats in one study). Rounded, enlarged nodes raise suspicion; hyperechoic fat around a node is <b>not</b> a reliable malignancy sign.','Free fluid: anechoic triangles between loops/at the bladder apex. More echogenic or swirling fluid suggests cells/protein/blood (exudate, hemorrhage) — always tap it.','Gallbladder wall edema can mimic fluid around the gallbladder.']))+
    cmp('<b>Lymph node</b> vs <b>vessel</b> (Doppler flow) vs <b>adrenal</b> (peanut by the aorta/CVC) vs <b>intestine in transverse</b> ("hamburger" with layers).')
   ,check:[q('Why is a normal pancreas hard to see?','It is isoechoic to the surrounding fat',['It is isoechoic to the surrounding fat','It is always behind gas','It is anechoic','It shadows'],'Only seen well if abnormal.'),
    q('Hyperechoic fat around a thick, hypoechoic pancreas with ileus suggests…','Pancreatitis',['Pancreatitis','Normal pancreas','Adrenal tumour','Mucocele'],'Lecture.'),
@@ -354,7 +405,24 @@ function skills(){
   T('e12','Lesion = 10% of tendon CSA:','Mild',['Mild','Moderate','Severe','Normal'],'Mild <15%, severe >30%.'),
   T('e13','Gastrosplenic window intercostal spaces:','10th–15th',['10th–15th','3rd–6th','16th–17th','1st–3rd'],'Slide 47.'),
   T('e14','Prep for equine abdominal/thoracic ultrasound when you don\'t clip:','Isopropyl alcohol',['Isopropyl alcohol','Chlorhexidine scrub only','Nothing','Mineral oil'],'Slides 42/54.')];
- return {art:{title:'Name the artifact',icon:'🪞',items:art},organ:{title:'Name the organ / plane',icon:'🫘',items:organ},words:{title:'Probes, knobs & words',icon:'🎛️',items:words},dx:{title:'Normal or abnormal? Name it',icon:'🩺',items:dx},eq:{title:'Equine ultrasound',icon:'🐎',items:eq}};
+ const tbq=[T('t1','Liver brighter than the right kidney cortex, faint portal walls, poor far-field penetration in a dog on prednisone:','Steroid (vacuolar) hepatopathy',['Steroid (vacuolar) hepatopathy','Acute hepatitis','Normal liver','Hepatic lymphoma — always hypoechoic'],'Mattoon Ch. 9: diffuse hyperechoic liver = vacuolar hepatopathy, lipidosis, chronic hepatitis, cirrhosis, MCT.',[],null,'Mattoon Ch. 9'),
+  T('t2','Obese anorexic cat; liver brighter than the falciform fat:','Hepatic lipidosis',['Hepatic lipidosis','Normal cat liver','Acute hepatitis','Portosystemic shunt'],'Mattoon Ch. 9.',[],null,'Mattoon Ch. 9'),
+  T('t3','Liver nodule with a hypoechoic rim and an echogenic centre is a…','Target lesion — often neoplasia',['Target lesion — often neoplasia','Always a benign cyst','Mirror artifact','Normal portal triad'],'≥1 target lesion → 74% malignant; multiple organs → 81%.',[],null,'Mattoon Ch. 9'),
+  T('t4','Gallbladder gas: bright, dirty shadowing that rises to the non-dependent wall in a diabetic dog:','Emphysematous cholecystitis',['Emphysematous cholecystitis','Cholelithiasis','Mucocele','Normal sludge'],'Gas floats; stones and sludge sink.',[],null,'Mattoon Ch. 9'),
+  T('t5','Upper limit of a normal cat common bile duct:','4 mm',['4 mm','1 mm','10 mm','There is no limit'],'Mattoon Ch. 9.',[],null,'Mattoon Ch. 9'),
+  T('t6','Great Dane: huge, diffusely hypoechoic spleen with parallel echogenic lines and no Doppler flow:','Splenic torsion',['Splenic torsion','Normal sedated spleen','Myelolipoma','Splenic lymphoma'],'Mattoon Ch. 10.',[],null,'Mattoon Ch. 10'),
+  T('t7','Incidental splenic nodule, no hemoabdomen. In one study, what fraction were benign?','About 70%',['About 70%','About 10%','None','100%'],'Ultrasound can\'t tell benign from malignant — aspirate.',[],null,'Mattoon Ch. 10'),
+  T('t8','Renal pelvis 6 mm in a dog not on fluids:','Investigate — pyelonephritis, obstruction or congenital',['Investigate — pyelonephritis, obstruction or congenital','Normal diuresis','Normal for all dogs','Medullary rim sign'],'>3–4 mm makes diuresis alone unlikely.',[],null,'Mattoon Ch. 16'),
+  T('t9','Cat: bright renal cortex with a hypoechoic subcapsular rim:','Renal lymphoma',['Renal lymphoma','Normal fat in the cortex','Perinephric pseudocyst','Hydronephrosis'],'Mattoon Ch. 16 — aspirate.',[],null,'Mattoon Ch. 16'),
+  T('t10','Cat: anechoic fluid completely surrounding one kidney:','Perinephric pseudocyst',['Perinephric pseudocyst','Hydronephrosis','Renal cyst','Acoustic enhancement'],'Mattoon Ch. 16.',[],null,'Mattoon Ch. 16'),
+  T('t11','Several small cranioventral bladder-wall polyps with a thick wall:','Polypoid cystitis',['Polypoid cystitis','Transitional cell carcinoma at the trigone','Emphysematous cystitis','Slice-thickness artifact'],'A single sessile mass favours neoplasia.',[],null,'Mattoon Ch. 16'),
+  T('t12','Intestinal mass with loss of wall layering:','Neoplasia (e.g., lymphoma, adenocarcinoma)',['Neoplasia (e.g., lymphoma, adenocarcinoma)','Enteritis — layers always lost','Normal peristalsis','Corrugation'],'Inflammation usually preserves layering.',[],null,'Mattoon Ch. 12'),
+  T('t13','Bunched, pleated small intestine:','Linear foreign body (plication)',['Linear foreign body (plication)','Intussusception','Normal jejunum','Pancreatitis'],'Mattoon Ch. 12.',[],null,'Mattoon Ch. 12'),
+  T('t14','Multiple complete concentric rings in transverse, bowel within bowel:','Intussusception',['Intussusception','Linear foreign body','Normal "hamburger" jejunum','Lymph node'],'Confirm complete rings in more than one plane.',[],null,'Mattoon Ch. 12'),
+  T('t15','Which intestinal layer is thickened in many cats with small-cell lymphoma?','Muscularis',['Muscularis','Serosa','Submucosa','Mucosal surface'],'Mattoon Ch. 12.',[],null,'Mattoon Ch. 12'),
+  T('t16','Both adrenals tiny and hard to find in a collapsed, hyperkalemic dog:','Supports hypoadrenocorticism — confirm with ACTH stim',['Supports hypoadrenocorticism — confirm with ACTH stim','Diagnoses Cushing\'s','Pheochromocytoma','Normal — ignore'],'Mattoon Ch. 15.',[],null,'Mattoon Ch. 15'),
+  T('t17','Kidney margin looks stepped where it lies deep to fat:','Propagation speed error',['Propagation speed error','Mirror image','Renal infarct','Edge shadowing'],'Sound is slower in fat — Mattoon Fig. 1.44.',[],null,'Mattoon Ch. 1')];
+ return {art:{title:'Name the artifact',icon:'🪞',items:art},organ:{title:'Name the organ / plane',icon:'🫘',items:organ},words:{title:'Probes, knobs & words',icon:'🎛️',items:words},dx:{title:'Normal or abnormal? Name it',icon:'🩺',items:dx},eq:{title:'Equine ultrasound',icon:'🐎',items:eq},tb:{title:'📘 Textbook extras (beyond the slides)',icon:'📘',items:tbq}};
 }
 
 /* ================================================================== step-by-step cases */
