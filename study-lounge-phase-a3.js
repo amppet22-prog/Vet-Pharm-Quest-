@@ -133,7 +133,7 @@ const libraryWing='<g aria-label="Clinical resources and NAVLE bookcase" pointer
 '<rect x="298" y="211" width="103" height="13" rx="4" fill="#fdf6f0" stroke="#ad938a" stroke-width="2"/>'+
 '<text x="350" y="221" text-anchor="middle" font-family="Arial" font-size="9" font-weight="900" fill="#745c74">STUDY GUIDES</text>'+
 '</g>';
-art.roomArt=function(k){return k==='study'?lounge().replace('</svg>',libraryWing+'</svg>'):previous(k)};
+art.roomArt=function(k){return k==='study'?lounge():previous(k)}; // Existing left-wall shelf already holds the study guides; keep the greenhouse window fully visible.
 // Hidden legacy .prop markers were not aligned to the visible workstations:
  // E/Interact now targets the same real activities as clicking the SVG equipment.
 rooms.study.props=[
