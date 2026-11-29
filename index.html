@@ -2254,26 +2254,20 @@ function vpqDrawFurniture(){
 function vpqOpenFurnitureStudio(room){
  if(vpqFurnitureRoomList.some(x=>x[0]===room))vpqFurnitureRoom=room;
  const level=Math.floor((Number(state.xp)||0)/LEVEL_THRESH)+1;
- const selected=vpqFurnitureItems.filter(x=>x.levelRoom===vpqFurnitureRoom&&x.furnitureKind!=='flag');
- const buttons=vpqFurnitureRoomList.map(([id,name])=>'<button data-furniture-room="'+id+'" '+(id===vpqFurnitureRoom?'style="background:#d7ebff;border:2px solid #6c9ad4"':'')+'>'+name+'</button>').join('');
- const html='<div class="buttonrow"><button data-furniture-exit="1">← Return to room</button><button data-furniture-shop="1">🪙 Furniture shop</button></div><p>Choose a room. Earn the required level, buy furniture with coins, then choose visible, fixed spots for your purchased pieces. No tiny invisible arrow movements; placements save and take you back to the room.</p><div class="buttonrow">'+buttons+'</div><p><b>⭐ Level '+level+' · '+state.coins+' coins</b></p>'+
- selected.map(u=>{
- const owned=state.upgrades.includes(u.id),hidden=state.furnitureHidden.includes(u.id);
- const action=owned&&u.furnitureKind==='sofa'&&u.levelRoom==='reception'?'<div class="buttonrow"><button data-furniture-sofa="'+u.id+'">'+(state.activeReceptionLevelSofa===u.id?'✓ Equipped on Reception Couch':'🛋️ Equip on Reception Couch')+'</button></div>':owned?(()=>{
-  const current=vpqSlotMatch(u),taken=vpqOccupiedFurnitureSlots(u);
-  const choices=vpqFurnitureSlotsFor(u.levelRoom).map(slot=>'<option value="'+slot.id+'" '+(current?.id===slot.id?'selected ':'')+(taken.has(slot.id)?'disabled ':'')+'>'+slot.label+(taken.has(slot.id)?' · occupied':'')+'</option>').join('');
-  return '<div class="buttonrow vpq-furniture-slot-controls"><label style="font-size:12px;font-weight:800" for="vpqslot-'+u.id+'">Position</label><select id="vpqslot-'+u.id+'" data-furniture-spot-select="'+u.id+'" style="max-width:215px;padding:7px;border:1px solid #bca8d0;border-radius:9px">'+
-   (!current?'<option value="" selected>Choose an available fixed spot</option>':'')+choices+'</select>'+
-   '<button data-furniture-place="'+u.id+'">📍 Place &amp; view</button>'+
-   '<button data-furniture-toggle="'+u.id+'">'+(hidden?'Show':'Hide')+'</button>'+
-   '<button data-furniture-reset="'+u.id+'">Auto-place</button></div>';
- })():
- '<button data-furniture-buy="'+u.id+'" '+(level<u.levelRequired||state.coins<u.price?'disabled':'')+'>'+(level<u.levelRequired?'🔒 Level '+u.levelRequired:'Buy '+u.price+' 🪙')+'</button>';
- return '<article class="vpq-furniture-shoprow"><b>'+escapeHtml(u.label)+'</b><small>'+escapeHtml(u.themeGroup)+' · '+escapeHtml(u.levelRoom)+' · Level '+u.levelRequired+' · '+u.price+' 🪙</small>'+action+'</article>';
+ const chosen=vpqFurnitureItems.filter(x=>x.levelRoom===vpqFurnitureRoom&&x.furnitureKind!=='flag');
+ const tabs=vpqFurnitureRoomList.map(([id,name])=>'<button data-furniture-room="'+id+'" '+(id===vpqFurnitureRoom?'class="selected"':'')+'>'+name+'</button>').join('');
+ const cards=chosen.map(u=>{
+  const owned=state.upgrades.includes(u.id),hidden=state.furnitureHidden.includes(u.id);
+  const active=u.furnitureKind==='sofa'&&u.levelRoom==='reception'?state.activeReceptionLevelSofa===u.id:owned&&!hidden;
+  const art=window.VPQ_REWARD_ART?.art?.(u)||'<span>Artwork pending</span>';
+  const action=owned?u.furnitureKind==='sofa'&&u.levelRoom==='reception'
+   ?'<button data-furniture-sofa="'+escapeHtml(u.id)+'">'+(active?'✓ Equipped · choose another':'Equip on reception couch')+'</button>'
+   :'<button data-furniture-toggle="'+escapeHtml(u.id)+'">'+(active?'✓ Unequip':'Equip')+'</button>'
+   :'<button data-furniture-buy="'+escapeHtml(u.id)+'" '+(level<u.levelRequired||state.coins<u.price?'disabled':'')+'>'+(level<u.levelRequired?'🔒 Level '+u.levelRequired:state.coins<u.price?'Need '+u.price+' coins':'Unlock · '+u.price+' 🪙')+'</button>';
+  return '<article class="vpqV2Card"><div class="vpqV2Art">'+art+'</div><b>'+escapeHtml(u.label)+'</b><small>⭐ Level '+u.levelRequired+' · '+escapeHtml(u.themeGroup||'Classic')+'</small>'+action+'</article>';
  }).join('');
- showModal('🛋️ Furniture Studio',html);
+ showModal('🛋️ Furniture & Display Slots','<p class="vpqV2Hint"><b>Fixed placements only.</b> Owned furniture automatically uses a safe preset position in its assigned room. One-click equip or unequip; no dragging, coordinates, or manual positioning.</p><div class="vpqV2Toolbar"><button data-furniture-exit="1">← Close</button><button data-furniture-shop="1">⭐ Browse rewards</button></div><div class="vpqV2Tabs">'+tabs+'</div><p>Level '+level+' · '+state.coins+' 🪙</p><div class="vpqV2Grid">'+cards+'</div>');
 }
-
 /* Dedicated Level Rewards showroom: visible from Reception; supports thematic collection browsing,
    directly purchasing earned cosmetics, and free Pride/national flags. */
 let vpqRewardShowroomTheme='🍄 Mushroom Cottage';
@@ -2301,7 +2295,7 @@ function vpqRewardShowroom(theme){
  const heading='<h3 class="vpq-lvl-theme-title">'+escapeHtml(vpqRewardShowroomTheme)+'</h3>'+(flagSection?'<p>Flags are free and available at Level 1, regardless of study progress. Claim any flag and display one at a time in Reception.</p>':classicSection?'<p>These are the original level-up decorations plus selected existing shop items now marked as level exclusives. Previously purchased items stay owned.</p>':'<p>These are <strong>level-unlock exclusives</strong>, not ordinary shop furniture. Purchased items can be positioned in their designated room.</p>');
  const cards=group.map(u=>{
  const owned=state.upgrades.includes(u.id),locked=level<(u.levelRequired||1),short=state.coins<u.price,flag=u.furnitureKind==='flag';
- let action=owned?(flag?'<button data-vpqlvl-flag="'+u.id+'">'+(state.activeFlag===u.id?'✓ Displayed':'Display flag')+'</button>':u.furnitureKind==='sofa'&&u.levelRoom==='reception'?'<button data-vpqlvl-sofa="'+u.id+'">'+(state.activeReceptionLevelSofa===u.id?'✓ On Reception Couch':'🛋️ Equip on Couch')+'</button>':u.furnitureKind?'<button data-vpqlvl-place="'+u.levelRoom+'">🛋️ Arrange room</button>':'<button disabled>✓ Owned · in your clinic</button>'):
+ let action=owned?(flag?'<button data-vpqlvl-flag="'+u.id+'">'+(state.activeFlag===u.id?'✓ Displayed':'Display flag')+'</button>':u.furnitureKind==='sofa'&&u.levelRoom==='reception'?'<button data-vpqlvl-sofa="'+u.id+'">'+(state.activeReceptionLevelSofa===u.id?'✓ On Reception Couch':'🛋️ Equip on Couch')+'</button>':u.furnitureKind?'<button data-vpqlvl-place="'+u.levelRoom+'">Equip / Unequip</button>':'<button disabled>✓ Owned · in your clinic</button>'):
  '<button data-vpqlvl-buy="'+u.id+'" '+(locked||short?'disabled':'')+'>'+(locked?'🔒 Reach Level '+u.levelRequired:short?'Earn '+u.price+' coins':u.price?'Unlock · '+u.price+' 🪙':'Claim free')+'</button>';
  const swatch=vpqCollectiblePreview(u);
  return '<article class="vpq-lvl-reward-card"><div class="vpq-lvl-thumb">'+swatch+'</div><div class="vpq-lvl-item-info"><b>'+escapeHtml(u.label)+'</b><small>'+escapeHtml(u.levelRoom?vpqRewardRoomLabel(u.levelRoom):'Clinic decoration')+' · '+(flag?'Free for everyone':'⭐ Level '+u.levelRequired+' exclusive · '+u.price+' 🪙')+'</small><small>'+(owned?'✅ Owned':locked?'🔒 Level locked':short?'🪙 Need more coins':'✨ Available to unlock')+'</small></div>'+action+'</article>';
@@ -2370,7 +2364,7 @@ $('modalBody').addEventListener('click',ev=>{
  if(d.furnitureBuy){buyUpgrade(id);return vpqOpenFurnitureStudio()}
  if(!state.upgrades.includes(id))return;
  if(d.furnitureSofa){state.activeReceptionLevelSofa=id;state.furnitureHidden=state.furnitureHidden.filter(x=>x!==id);persist();renderRoom();return vpqOpenFurnitureStudio('reception')}
- if(d.furnitureToggle)state.furnitureHidden=state.furnitureHidden.includes(id)?state.furnitureHidden.filter(x=>x!==id):[...state.furnitureHidden,id];
+ if(d.furnitureToggle){const hidden=state.furnitureHidden.includes(id);state.furnitureHidden=hidden?state.furnitureHidden.filter(x=>x!==id):[...state.furnitureHidden,id];if(hidden)delete state.furniturePositions[id];}
  if(d.furnitureReset)delete state.furniturePositions[id];
  // Retired invisible 5% furniture nudges; choose a fixed spot and view it directly instead.
  persist();renderRoom();vpqOpenFurnitureStudio();
