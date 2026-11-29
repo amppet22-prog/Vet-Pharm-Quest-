@@ -87,6 +87,16 @@ try:
     driver.execute_script("document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=masterDiseaseLibrary]').click()")
     wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
     driver.execute_script("document.querySelector('#closeModal').click()")
+    # Phase 9: the Arcade cabinet must open the actual games, not the general study menu.
+    assert driver.execute_script("return !!document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=pharmArcade]')"), "Arcade cabinet has incorrect route"
+    driver.execute_script("document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=pharmArcade]').click()")
+    wait.until(lambda _: 'Arcade' in driver.find_element(By.ID, "modalTitle").text)
+    assert driver.execute_script("return !!document.querySelector('#modalBody [data-vpqsharedgame=battle]') && !!document.querySelector('#modalBody [data-vpqsharedgame=match]')"), "Arcade games missing from cabinet menu"
+    driver.execute_script("document.querySelector('#modalBody [data-vpqsharedgame=match]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#modalBody iframe[src*=\"pharm-arcade.html\"]')"))
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    assert room() == 'study', "Closing the Arcade did not return to the Student Lounge"
+
 
     travel("treatment")
     shot("treatment-ward")
