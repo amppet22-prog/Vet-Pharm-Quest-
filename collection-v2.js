@@ -7,7 +7,10 @@ let room='all';
 const esc=x=>escapeHtml(String(x??''));
 const roomNames={all:'All owned',reception:'Reception',catcorner:'Cat Studio',yardview:'Dog Yard',treatment:'Treatment',study:'Student Lounge'};
 const loungeSlots={'lounge-coffee-deluxe':'coffee','lounge-microwave':'microwave','lounge-snack-bin':'snack','lounge-egg-chair':'seating','lounge-hanging-chair':'seating','lounge-stools':'stools','lounge-vines':'vines','lounge-planter-pack':'plants','lounge-reptile-deluxe':'habitat','lounge-magazines':'magazines','lounge-coffee-table':'table'};
-const stock=()=>[...originals().filter(x=>(state.receptionCollection?.owned||[]).includes(x.id)).map(x=>({x,original:true,room:x.id.startsWith('lounge-')?'study':x.type?.startsWith('cat')?'catcorner':'reception'})),...rewards().filter(x=>(state.upgrades||[]).includes(x.id)).map(x=>({x,original:false,room:x.levelRoom||'reception'}))];
+const sourceRoom=x=>x.id.startsWith('lounge-')?'study':
+ x.type==='dogBed'||x.id.startsWith('yard-')?'yardview':
+ x.type==='catBed'||x.type?.startsWith('cat')?'catcorner':'reception';
+const stock=()=>[...originals().filter(x=>(state.receptionCollection?.owned||[]).includes(x.id)).map(x=>({x,original:true,room:sourceRoom(x)})),...rewards().filter(x=>(state.upgrades||[]).includes(x.id)).map(x=>({x,original:false,room:x.levelRoom||'reception'}))];
 function active(x,original){
  const bag=state.receptionCollection||{};
  if(original){if(x.id.startsWith('lounge-'))return state.studyLoungeDecor?.[loungeSlots[x.id]]===x.id;return x.type==='wall'?bag.equippedWall===x.id:(bag.placed||[]).includes(x.id)}
@@ -15,7 +18,7 @@ function active(x,original){
  if(x.furnitureKind==='sofa'&&x.levelRoom==='reception')return state.activeReceptionLevelSofa===x.id;
  if(x.theme)return state.activeTheme===x.theme;
  if(!x.furnitureKind)return !(state.classicRewardHidden||[]).includes(x.id);
- return !state.furnitureHidden.includes(x.id)&&!!slotMatch(x);
+ return !(state.furnitureHidden||[]).includes(x.id)&&!!slotMatch(x);
 }
 function visual(x,original){
  if(x.id.startsWith('lounge-'))return window.VPQ_STUDY_LOUNGE_THUMB?.(x)||'<span class="vpqV2Pending">Lounge illustration loading</span>';
