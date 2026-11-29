@@ -133,3 +133,30 @@
  .controls #interactBtn{grid-column:1;grid-row:2}
  .controls #controlHelpBtn{grid-column:3;grid-row:2}
 }
+
+/* Phase 5/8 catalog and lesson presentation: uniform card heights, fewer layout jumps,
+   readable modal actions, without altering ownership or item-selection logic. */
+.modalwrap .modal{min-width:0;max-height:min(92vh,980px)}
+.modalwrap .modalhead{gap:12px}
+.modalwrap .modalhead h2{font-size:clamp(17px,2vw,22px);line-height:1.3;overflow-wrap:anywhere}
+.modalwrap #modalBody{overscroll-behavior:contain;scrollbar-gutter:stable;line-height:1.48}
+.modalwrap #modalBody button{line-height:1.3;min-height:38px}
+.modalwrap #modalBody button:focus-visible,.modalwrap .close:focus-visible{
+  outline:3px solid #377f87;outline-offset:2px
+}
+.vpqV2Grid,.vpqQAGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:stretch}
+.vpqV2Card,.vpqQACard{min-width:0;overflow-wrap:anywhere;border-radius:14px}
+.vpqV2Art,.vpqQAArt{display:grid;place-items:center;min-width:0;overflow:hidden;border-radius:11px}
+.vpqV2Art img,.vpqQAArt img{max-width:100%;object-fit:contain}
+.vpqV2Toolbar,.vpqV2Tabs{gap:7px}
+.vpqV2Tabs{flex-wrap:wrap}
+.vpqV2Toolbar input,.vpqV2Toolbar select{min-width:0}
+@media(max-width:600px){
+ .modalwrap{padding:6px}
+ .modalwrap .modal{max-height:96dvh;border-width:2px;border-radius:17px}
+ .modalwrap .modalhead{padding:11px 12px}
+ .modalwrap #modalBody{padding:12px;scrollbar-gutter:auto}
+ .vpqV2Grid,.vpqQAGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .modalwrap #modalBody button{min-height:44px}
+}
+@media(max-width:360px){.vpqV2Grid,.vpqQAGrid{grid-template-columns:minmax(0,1fr)}}
