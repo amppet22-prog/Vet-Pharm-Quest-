@@ -91,26 +91,28 @@ function yardAssign(slot,id){
  yardPlaceModal();
 }
 // Cat Studio displays only cats the player has purchased or unlocked.
+// Positions are aligned to the approved 1000×500 Catio background.
 const catSpots=[
- {id:'perch-left',label:'Upper left perch',x:23,y:39,scale:.82},
- {id:'perch-center',label:'Center cat tower',x:49,y:40,scale:.82},
- {id:'window',label:'Window perch',x:84,y:50,scale:.82},
- {id:'rest-left',label:'Quiet rest · left',x:22,y:76,scale:1},
- {id:'floor',label:'Exploration floor',x:50,y:79,scale:1},
- {id:'rest-right',label:'Quiet rest · right',x:76,y:77,scale:.94},
- {id:'bridge',label:'Bridge perch',x:61,y:38,scale:.72},
- {id:'window-low',label:'Lower window cushion',x:84,y:66,scale:.78},
- {id:'hide-left',label:'Left hideaway',x:13,y:72,scale:.84},
- {id:'play-right',label:'Right play corner',x:91,y:82,scale:.84}
+ {id:'perch-left',label:'Left climbing perch',group:'Climbing & window',x:27,y:38,scale:.70},
+ {id:'perch-center',label:'Cat tower perch',group:'Climbing & window',x:79,y:61,scale:.69},
+ {id:'window',label:'Window cushion',group:'Climbing & window',x:52,y:62,scale:.75},
+ {id:'rest-left',label:'Left resting floor',group:'Quiet spots',x:33,y:83,scale:.84},
+ {id:'floor',label:'Open exploration floor',group:'Floor & enrichment',x:45,y:90,scale:.86},
+ {id:'rest-right',label:'Right quiet corner',group:'Quiet spots',x:91,y:84,scale:.84},
+ {id:'bridge',label:'Right bridge',group:'Climbing & window',x:79,y:42,scale:.66},
+ {id:'window-low',label:'Window-seat side',group:'Climbing & window',x:63,y:65,scale:.7},
+ {id:'hide-left',label:'Left hideaway',group:'Quiet spots',x:27,y:75,scale:.70},
+ {id:'play-right',label:'Toy / enrichment floor',group:'Floor & enrichment',x:67,y:88,scale:.82}
 ];
 function ownedCats(){return window.VPQ_STUDIO_OWNED_CATS?.()||[]}
 function catSaved(){if(!state.vpqStudioCats||typeof state.vpqStudioCats!=='object'||Array.isArray(state.vpqStudioCats))state.vpqStudioCats={};return state.vpqStudioCats}
 function catArt(){
  const cats=new Map(ownedCats().map(c=>[c.id,c])),saved=catSaved(),active=window.VPQ_STUDIO_ACTIVE_CAT_ID?.();
+ const layered=!!window.VPQ_CATIO_LIVE_LAYER?.enabled();
  return catSpots.map(p=>{
   const c=cats.get(saved[p.id]);if(!c||c.id===active)return '';
-  const x=p.x*10,y=p.y*5,w=Math.round(68*p.scale),h=Math.round(77*p.scale),name=yardEsc(c.name.slice(0,18));
-  return '<g pointer-events="none" aria-label="Selected cat '+name+'"><ellipse cx="'+x+'" cy="'+(y+4)+'" rx="'+Math.round(w*.38)+'" ry="7" fill="#786985" opacity=".18"/><image href="'+yardEsc(c.src)+'" x="'+(x-w/2)+'" y="'+(y-h+6)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet"/><rect x="'+(x-38)+'" y="'+(y+5)+'" width="76" height="16" rx="8" fill="#fffaf8" fill-opacity=".95" stroke="#baa7c2"/><text x="'+x+'" y="'+(y+17)+'" font-size="10" font-family="Arial" font-weight="800" text-anchor="middle" fill="#6d597a">'+name+'</text></g>';
+  const x=p.x*10,y=p.y*5,w=Math.round((layered?76:68)*p.scale),h=Math.round((layered?86:77)*p.scale),name=yardEsc(c.name.slice(0,18));
+  return '<g pointer-events="none" aria-label="Selected cat '+name+'"><title>'+name+' · '+yardEsc(p.label)+'</title><ellipse cx="'+x+'" cy="'+(y+3)+'" rx="'+Math.round(w*.32)+'" ry="4" fill="#786985" opacity=".15"/><image href="'+yardEsc(c.src)+'" x="'+(x-w/2)+'" y="'+(y-h+4)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet"/></g>';
  }).join('');
 }
 function catUpdatePreview(select){
@@ -123,15 +125,19 @@ function catUpdatePreview(select){
 }
 function catPlaceModal(){
  const cats=ownedCats(),saved=catSaved(),active=window.VPQ_STUDIO_ACTIVE_CAT_ID?.();
- const opts=cats.map(c=>'<option value="'+yardEsc(c.id)+'">'+yardEsc(c.name)+(c.id===active?' (active follower)':'')+'</option>').join('');
- const cards=catSpots.map(p=>'<div data-vpqcatrow="'+p.id+'" style="display:grid;grid-template-columns:84px minmax(145px,1fr) auto;align-items:center;gap:9px;padding:10px;background:#fbf5fa;border:1px solid #dbc5dd;border-radius:12px">'+
- '<div style="height:90px;width:80px;display:grid;place-items:center;background:#f1e6f3;border-radius:12px;overflow:hidden"><img data-vpqcatpreview="'+p.id+'" hidden alt="Cat artwork preview" style="width:75px;height:82px;object-fit:contain"/></div>'+
- '<label style="font-size:12px;font-weight:800">'+yardEsc(p.label)+'<small data-vpqcatname="'+p.id+'" style="display:block;color:#806b88;font-size:11px">Empty spot</small><select data-vpqcatselect="'+p.id+'" style="display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #c9b7d0;border-radius:8px"><option value="">Empty / remove</option>'+opts+'</select></label>'+
- '<button type="button" data-vpqcatassign="'+p.id+'" style="padding:8px;border-radius:9px">Save spot</button></div>').join('');
+ const opts=cats.map(c=>'<option value="'+yardEsc(c.id)+'">'+yardEsc(c.name)+(c.id===active?' (active follower — not duplicated)':'')+'</option>').join('');
+ const groups=['Climbing & window','Quiet spots','Floor & enrichment'];
+ const cards=groups.map(group=>'<section style="margin:12px 0"><h3 style="margin:8px 0;color:#73528b;font-size:15px">'+yardEsc(group)+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:9px">'+catSpots.filter(p=>p.group===group).map(p=>
+ '<div data-vpqcatrow="'+p.id+'" style="padding:10px;background:#fcf7fd;border:1px solid #dbc5dd;border-radius:13px;display:grid;grid-template-columns:63px minmax(0,1fr);gap:8px;align-items:center">'+
+ '<div style="height:74px;width:62px;background:#eee3f2;border-radius:12px;display:grid;place-items:center"><img data-vpqcatpreview="'+p.id+'" hidden alt="Cat artwork preview" style="width:58px;height:70px;object-fit:contain"/></div>'+
+ '<div style="min-width:0"><label style="display:block;font-size:12px;font-weight:900;color:#674980">'+yardEsc(p.label)+'</label>'+
+ '<small data-vpqcatname="'+p.id+'" style="display:block;color:#806b88;font-size:11px;margin:2px 0">Empty spot</small>'+
+ '<select aria-label="'+yardEsc(p.label)+' cat" data-vpqcatselect="'+p.id+'" style="width:100%;max-width:100%;min-width:0;padding:7px;border:1px solid #c9b7d0;border-radius:8px;font-size:12px"><option value="">Empty / remove</option>'+opts+'</select>'+
+ '<button type="button" data-vpqcatassign="'+p.id+'" style="margin-top:6px;padding:6px 10px;border-radius:9px;font-size:12px">Save spot</button></div></div>').join('')+'</div></section>').join('');
  api.showModal('🐈 Place Your Purchased Cats',
- '<p>Choose and preview an existing owned cat for each resting or climbing space. Only cats with available game artwork are listed.</p>'+
- (!cats.length?'<p>No owned cats with ready artwork were found. Unlock a cat in Companions first.</p>':'<div style="display:grid;gap:9px">'+cards+'</div>')+
- '<p class="tiny">'+catSpots.length+' saved spaces. Cats are room residents, not extra active followers. Housing and introductions need individual welfare assessment.</p>');
+ '<p>Choose from your <b>owned cats</b> and place them on actual shelves, cushions, and open floor spots in the new Cat Studio. A cat can occupy only one spot at a time. Your active following companion is never duplicated.</p>'+
+ (!cats.length?'<p>No owned cats with ready artwork were found. Unlock a cat in Companions first.</p>':cards)+
+ '<p class="tiny">These are saved room residents, not extra active followers. Placements are cosmetic and do not change ownership or coin balances.</p>');
  api.modalBody.querySelectorAll('[data-vpqcatselect]').forEach(el=>{
   if(cats.some(c=>c.id===saved[el.dataset.vpqcatselect]))el.value=saved[el.dataset.vpqcatselect];
   catUpdatePreview(el);
@@ -273,8 +279,9 @@ function refresh(){
  existing?.remove();extras?.remove();
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
  if(slots[room])div.innerHTML=slots[room].map(([label,action,x])=>'<button type="button" class="vpqWingHit" data-vpqwingaction="'+action+'" style="left:'+(x-7)+'%;top:'+(room==='catcorner'?42:38)+'%;width:14%;height:'+(room==='catcorner'?35:41)+'%" aria-label="'+(room==='yardview'?'Open '+label+' learning activity':label)+'"><span class="'+(room==='yardview'?'vpqYardButtonLabel':'')+'">'+label+'</span>'+((room==='yardview'||room==='catcorner')?'<span class="vpqYardButtonQuestion" aria-hidden="true">?</span>':'')+'</button>').join('');
- if(room==='catcorner')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqCatPlacePets" aria-label="Place purchased cats">🐈 Place Cats</button>';;
+ if(room==='catcorner')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqCatPlacePets" aria-label="Place purchased cats">🐈 Place Cats</button>';
  if(room==='catcorner'&&window.VPQ_CATIO_LIVE_LAYER?.enabled())div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" style="left:56%;border-color:#b99bd2;color:#6b4c85" data-vpqwingaction="vpqCatTowerSkins" aria-label="Preview cat tower colors">🎨 Test Towers</button>';
+ if(room==='catcorner'&&window.VPQ_CATIO_LIVE_LAYER?.enabled())div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" style="left:41%;border-color:#b99bd2;color:#6b4c85" data-vpqwingaction="vpqCatDecor" aria-label="Decorate Cat Studio using your collection">🧸 Decorate</button>';
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqYardPlaceDogs" aria-label="Place owned dog companions in yard">🐕 Place Dogs</button>';
  if(room==='hallway')div.innerHTML+='<button type="button" class="vpqReceptionExtra" data-vpqwingaction="vpqWingLobby" style="left:2%;top:4%;z-index:8">← Reception Lobby</button>';
  div.addEventListener('click',e=>{const b=e.target.closest('[data-vpqwingaction]');if(b)route(b.dataset.vpqwingaction)});
@@ -376,6 +383,7 @@ function route(cmd){
   api.showModal('🎨 Cat Tower Design Test','<p>Try any of the eight new tower looks <b>without purchasing or spending coins</b>. This affects only the catio visual preview on this device; owned shop items and coins stay unchanged.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px">'+grid+'</div><p><button type="button" data-vpqcat-towerskin="">Reset to owned tower</button></p><p class="tiny">Once we approve the placement and scale, these designs can be mapped into the real collection as appropriate.</p>');
   return true;
  }
+ if(cmd==='vpqCatDecor'){api.doAction?.('catLounge');return true}
  if(cmd==='vpqCatPlacePets'){catPlaceModal();return true}
  if(cmd==='vpqYardPlaceDogs'){yardPlaceModal();return true}
  if(cmd==='vpqYardShop'){shop('yardview');return true}
