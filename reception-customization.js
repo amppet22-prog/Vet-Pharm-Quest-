@@ -146,6 +146,21 @@ const wallpaperArt={
 };
 const modularArt=window.VPQ_RECEPTION_MODULAR_ASSETS;
 const itemArt={...modularArt.manifest};
+// Production-ready transparent tower PNGs from the approved Cat Studio asset ZIP.
+// New shop IDs preserve the existing tree purchases and all original collection IDs.
+const catioTowerNew=[
+ ['catio-tower-lavender','Classic Lavender',85,'cat_tower_classic_lavender.png'],
+ ['catio-tower-sage','Sage & Cream',88,'cat_tower_sage_cream.png'],
+ ['catio-tower-pink','Pink Blossom',90,'cat_tower_pink_blossom.png'],
+ ['catio-tower-teal','Teal Oasis',90,'cat_tower_teal_oasis.png'],
+ ['catio-tower-woodland','Rustic Woodland',105,'cat_tower_rustic_woodland.png'],
+ ['catio-tower-night','Night Sky',110,'cat_tower_night_sky.png'],
+ ['catio-tower-autumn','Autumn Harvest',105,'cat_tower_autumn_harvest.png'],
+ ['catio-tower-rainbow','Rainbow Pride',115,'cat_tower_rainbow_pride.png']
+];
+catalog.push(...catioTowerNew.map(([id,name,price,src])=>({id,name:name+' cat tower',type:'catTower',price,icon:'🌳',detail:'Individual transparent illustrated Cat Studio tower. Fits the right-side climbing zone. Purchase once and swap freely.'})));
+for(const [id,name,price,src] of catioTowerNew)itemArt[id]={src,kind:'catLounge'};
+
 catalog.push(
 {"id":"lounge-coffee-deluxe","name":"Barista espresso machine","type":"decor","price":65,"icon":"☕","detail":"Study Lounge coffee counter upgrade; reusable alongside Reception pieces."},
 {"id":"lounge-microwave","name":"Pastel microwave","type":"decor","price":35,"icon":"🍲","detail":"An extra study lounge kitchen appliance."},
@@ -166,7 +181,7 @@ const free=catalog.filter(x=>x.price===0).map(x=>x.id);
 const sofaIds=catalog.filter(x=>x.type==='furniture').map(x=>x.id);
 const singleSlotTypes=new Set(['catHide','catAccess','catBridge','catTunnel','catPuzzle','catWand','catHammock','catScratch','catCompanion','catRoomToy','catRoomWindow','catRoomBasket','floorLamp','tableLamp','ottoman','dogBed','catBed','tableTop','coffeeTable','furniture','rug','deskAccent','hanging','catAccent','themeDisplay','plantFloor']);
 const catCarrierIds=['decor-carrier','decor-cat-carrier-cozy'];
-const catTreeIds=['decor-cat-tree','decor-cat-tree-cloud','decor-cat-tree-castle','decor-cat-tree-forest','decor-cat-tree-moon'];
+const catTreeIds=['decor-cat-tree','decor-cat-tree-cloud','decor-cat-tree-castle','decor-cat-tree-forest','decor-cat-tree-moon',...catioTowerNew.map(x=>x[0])];
 const floorPlantIds=['decor-planter',...catalog.filter(x=>x.type==='plantFloor').map(x=>x.id)];
 const exclusiveIds=type=>catalog.filter(x=>x.type===type).map(x=>x.id);
 if(!state.receptionCollection||typeof state.receptionCollection!=='object')state.receptionCollection={owned:[],equippedWall:'paint-peach',placed:[],transactions:[]};
@@ -276,7 +291,7 @@ else if(singleSlotTypes.has(x.type)&&x.type!=='furniture'&&bag.placed.includes(i
 else if(floorPlantIds.includes(id))bag.placed=bag.placed.includes(id)?bag.placed.filter(v=>v!==id):[...bag.placed.filter(v=>!floorPlantIds.includes(v)),id];
 else if(singleSlotTypes.has(x.type))bag.placed=[...bag.placed.filter(v=>!exclusiveIds(x.type).includes(v)),id];
 else if(catCarrierIds.includes(id))bag.placed=bag.placed.includes(id)?bag.placed.filter(v=>v!==id):[...bag.placed.filter(v=>!catCarrierIds.includes(v)),id];
-else if(catTreeIds.includes(id))bag.placed=bag.placed.includes(id)?bag.placed.filter(v=>v!==id):[...bag.placed.filter(v=>!catTreeIds.includes(v)),id];
+else if(catTreeIds.includes(id)){bag.placed=bag.placed.includes(id)?bag.placed.filter(v=>v!==id):[...bag.placed.filter(v=>!catTreeIds.includes(v)),id];window.VPQ_CATIO_LIVE_LAYER?.setPreview?.('');}
 else if(bag.placed.includes(id))bag.placed=bag.placed.filter(v=>v!==id);else bag.placed.push(id);
 persistLocal();preview(id);
 }
@@ -286,7 +301,7 @@ if(item.type==='wall')bag.equippedWall=id;
 else if(floorPlantIds.includes(id))bag.placed=[...bag.placed.filter(v=>!floorPlantIds.includes(v)),id];
 else if(singleSlotTypes.has(item.type))bag.placed=[...bag.placed.filter(v=>!exclusiveIds(item.type).includes(v)),id];
 else if(catCarrierIds.includes(id))bag.placed=[...bag.placed.filter(v=>!catCarrierIds.includes(v)),id];
-else if(catTreeIds.includes(id))bag.placed=[...bag.placed.filter(v=>!catTreeIds.includes(v)),id];
+else if(catTreeIds.includes(id)){bag.placed=[...bag.placed.filter(v=>!catTreeIds.includes(v)),id];window.VPQ_CATIO_LIVE_LAYER?.setPreview?.('');}
 else if(item.type==='decor'&&!bag.placed.includes(id))bag.placed.push(id);
 appendTransaction(item);preview(id);
 }
