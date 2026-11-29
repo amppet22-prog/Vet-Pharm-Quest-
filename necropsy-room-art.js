@@ -68,5 +68,15 @@ s=s.replace('</svg>', `<g aria-label="Necropsy lab workstations" pointer-events=
 <text x="885" y="485" font-family="Arial" text-anchor="middle" font-size="12" font-weight="900" fill="#587889">CLEANING &amp; PPE</text>
 </g>`+'</svg>');
 s=s.replace('</svg>',"\n<g pointer-events=\"none\" aria-label=\"Wall-mounted instrument rack and mobile bench stools\">\n<rect x=\"599\" y=\"111\" width=\"160\" height=\"37\" rx=\"10\" fill=\"#fff7e8\" stroke=\"#c8b4ba\" stroke-width=\"3\"/>\n<path d=\"M617 124h121\" stroke=\"#a7a9b6\" stroke-width=\"5\"/>\n<g stroke=\"#7998a5\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M628 127v14l8 7m-8-7-7 7\"/><path d=\"M661 127v16m-7 0h14\"/><path d=\"M697 127v14m-5-6 11 11m-1-11-12 11\"/><path d=\"M727 127v13\"/></g>\n<rect x=\"137\" y=\"355\" width=\"58\" height=\"12\" rx=\"5\" fill=\"#bfcfcb\" stroke=\"#8ba7aa\" stroke-width=\"3\"/><path d=\"M167 367v14M146 382h42\" stroke=\"#8199a4\" stroke-width=\"6\"/>\n</g>"+'</svg>');
+// Fixed specimen handling detail: labeled racks and microscope accessories are scenic,
+ // not separate answer hotspots or permanent diagnostic specimens.
+s=s.replace('</svg>','<g pointer-events="none" aria-label="Pathology slide storage and specimen handling details">'+
+'<rect x="555" y="154" width="68" height="48" rx="7" fill="#f9f3e6" stroke="#bfa3af" stroke-width="3"/>'+
+'<rect x="565" y="161" width="48" height="9" rx="3" fill="#c6dcd7"/>'+
+'<path d="M563 179h52M563 188h52M563 196h52" stroke="#c4bbc6" stroke-width="3"/>'+
+'<rect x="636" y="155" width="55" height="39" rx="5" fill="#d1e5e0" stroke="#9eb9b5" stroke-width="3"/>'+
+'<path d="M649 168h29M649 177h29" stroke="#f9ffff" stroke-width="4"/>'+
+'<text x="670" y="208" text-anchor="middle" font-family="Arial" font-size="9" font-weight="900" fill="#74859a">HISTOLOGY</text>'+
+'</g></svg>');
 return s;
 };
