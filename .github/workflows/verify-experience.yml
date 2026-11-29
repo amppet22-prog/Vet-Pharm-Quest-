@@ -29,6 +29,9 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/vpq-server.log 2>&1 &
           sleep 2
           python scripts/browser-game-smoke.py
+      - name: Build room-by-room visual QA gallery
+        if: always()
+        run: python scripts/generate-visual-qa.py
       - name: Upload visual smoke screenshots
         if: always()
         uses: actions/upload-artifact@v4
