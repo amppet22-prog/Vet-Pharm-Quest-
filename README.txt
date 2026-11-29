@@ -1,15 +1,17 @@
-SMALL RUMINANTS & CAMELIDS | LAYER PACK
+POULTRY CENTER — GAME LAYER PACKAGE
 
-Three approved full-resolution room backgrounds, 1672x941.
-ROOMS: farm_ruminants (main), farm_ruminant_husbandry, farm_ruminant_handling.
+Approved final pastel-style Poultry Center artwork, 1671 x 941 px.
+Room ID: farm_poultry.
 
-backgrounds/: clean images, no newly added buttons or navigation.
-overlays/*_hotspots.svg: transparent station boxes sized to images, hidden by default.
-overlays/*_customization_empty.png: transparent sprite/decor template.
-overlays/*_foreground.png: preliminary rail crops; must be refined before actual avatar occlusion.
-guides/*debug_hotspots.svg: coordinates visible for checking.
-guides/*collision_guide.png: proposed blocked areas (NOT production collision map).
-room_manifest.json: ids, routes, click zones, rectangles, and guidance.
-preview/index.html: open locally to test click zones, route buttons and overlays.
+backgrounds/01_poultry_center_approved.png — exact approved art, no game buttons.
+overlays/poultry_hotspots_transparent.svg — separate transparent station hotspot boundaries.
+overlays/poultry_customization_EMPTY.png — optional decorative placement blank.
+overlays/poultry_foreground_mask_TEMPLATE.png — blank; foreground silhouettes require separate checking.
+guides/poultry_hotspots_DEBUG.svg — visible first-pass hotspot map.
+guides/poultry_collision_FIRST_PASS.png — walking/collision proposal, NOT verified.
+room_manifest.json — rooms, station and normalized coordinates, intended actions.
+preview/index.html — open in browser, toggle hitbox visibility, click station to inspect routes.
 
-This pack is NOT deployed to the GitHub game. No clinical content, progression, or cloud save is changed.
+All learning actions are integration hooks only. Existing course data, game saves and staff/avatars are unchanged.
+Do not embed overlay buttons into the source PNG.
+Not uploaded to GitHub; live implementation/viewport testing still needed.
