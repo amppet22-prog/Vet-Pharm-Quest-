@@ -223,13 +223,28 @@ showModal('🎨 Reception Studio · Shop & Collection','<div class="infobox"><b>
 '');
 }
 function catLounge(){
- const ids=bag.placed.filter(id=>['catAccess','catBridge','catTunnel','catPuzzle','catWand','catHammock','catScratch','catCompanion','catRoomToy','catRoomWindow','catRoomBasket','catAccent','catBed'].includes(find(id)?.type)||catTreeIds.includes(id));
- const selected=ids.map(id=>itemArt[id]?.src).filter(Boolean);
- const gallery=ids.map(id=>'<div style="display:flex;align-items:center;gap:8px;border:1px solid #e8d7ee;border-radius:12px;padding:5px;background:white"><img src="'+itemArt[id]?.src+'" alt="" style="height:65px;width:65px;object-fit:contain"><span><b>'+first(find(id)?.name||id)+'</b></span></div>').join('');
- showModal('🐈 Cat Lounge Studio','<p>Decorate the walkable Cat Corner with calm spaces to hide, climb, rest, watch the window, and play. Choose cottage or mushroom hideaways, ramps or stairs, elevated bridges, play tunnels, puzzle feeders, wand toys, hammocks, and scratching options alongside existing beds and cat trees. Each piece uses a planned space. Owned items remain reusable. These selections now decorate the existing walkable Cat Corner room. Return there after equipping an item to see it in place.</p>'+
- '<div style="position:relative;border-radius:18px;background:linear-gradient(160deg,#f4e7ff 0%,#fff3e9 60%,#e7f3e8 100%);padding:16px;border:4px solid #d2b3db;min-height:250px"><b style="color:#765b90">♡ THE COZY CAT LOUNGE ♡</b><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:center;min-height:165px">'+(selected.length?selected.map(src=>'<img src="'+src+'" alt="Equipped feline lounge decoration" style="width:115px;max-height:150px;object-fit:contain">').join(''):'<p>Equip a cat companion or lounge decoration to see it here.</p>')+'</div></div>'+
- '<h3>Your placed cat-lounge items</h3>'+(gallery||'<p>No cat lounge accessories equipped yet.</p>')+
- '<div class="buttonrow"><button data-vpqr-filter="catlounge">Shop cat lounge items</button><button data-vpqr-menu="1">← Reception shop</button></div>');
+ // An existing purchase remains the source of truth. The catio's visual
+ // placement map owns coordinates; this screen only manages real shop items.
+ const types=[
+  ['Climbing & wall access',['catAccess','catBridge','catHammock','catRoomWindow']],
+  ['Hideaways & quiet resting',['catHide','catBed','catAccent','catRoomBasket']],
+  ['Toys & enrichment',['catTunnel','catPuzzle','catWand','catScratch','catRoomToy']],
+  ['Cat towers & themed furniture',['__catTree__']]
+ ];
+ const show=x=>{const artSrc=itemArt[x.id]?.src;return '<div style="display:grid;grid-template-columns:70px 1fr;gap:9px;align-items:center;border:1px solid #e2cde8;border-radius:12px;background:#fff9fd;padding:8px;min-width:0">'+
+  (artSrc?'<img src="'+first(artSrc)+'" alt="" loading="lazy" style="width:70px;height:70px;object-fit:contain">':'<div style="height:70px;border-radius:10px;background:#eee2f1;display:grid;place-items:center;font-size:25px">'+first(x.icon||'🐈')+'</div>')+
+  '<div style="min-width:0"><b style="display:block;font-size:12px;line-height:1.3">'+first(x.name)+'</b><small style="display:block;color:#6a846d">'+(bag.placed.includes(x.id)?'✓ Placed in cat room':'✓ Owned · currently stored')+'</small>'+
+  '<button type="button" data-vpqr-preview="'+first(x.id)+'" style="font-size:12px;padding:6px 8px;margin-top:5px">View / '+(bag.placed.includes(x.id)?'remove':'place')+'</button></div></div>'};
+ const groups=types.map(([label,allowed])=>{
+  const items=catalog.filter(x=>bag.owned.includes(x.id)&&(allowed.includes(x.type)||allowed.includes('__catTree__')&&catTreeIds.includes(x.id)));
+  return '<section style="margin:13px 0"><h3 style="font-size:15px;color:#6d538a;margin:5px 0">'+label+'</h3>'+
+    (items.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px">'+items.map(show).join('')+'</div>':'<p style="font-size:12px;color:#806f83">No owned items in this section yet. You can browse the existing shop.</p>')+'</section>';
+ }).join('');
+ showModal('🐈 Cat Studio · Arrange Decorations',
+  '<p>Customize the new layered room using the items you already own. Each category has a planned area: climbing on the walls, hides in quiet corners, and toys on the floor. The background and reception doorway stay fixed.</p>'+
+  groups+
+  '<p style="font-size:12px;color:#7c6c83">Seasonal nooks, existing furniture, and additional room accessories are still available in the complete shop. New transparent replacements will inherit your original purchases.</p>'+
+  '<div class="buttonrow"><button data-vpqr-filter="catlounge">🛍️ Browse all Cat Studio items</button><button data-vpqr-owned="1">📦 My entire collection</button></div>');
 }
 function yard(){showModal('🐕 Kennel & Play Yard · Coming Soon','<h3>Planned veterinary learning expansion</h3><p>A 2.5D dog play yard with fenced areas, individual kennel runs, enrichment upgrades and clinical learning stations for canine behavior, triage, parasite control and infection prevention.</p><p><b>Not yet playable:</b> no kennels, dog housing, purchases or clinical cases are enabled in this preview.</p><button data-vpqr-menu="1">← Reception Studio</button>')}
 function apply(id){const x=find(id);if(!x||!bag.owned.includes(id))return;
