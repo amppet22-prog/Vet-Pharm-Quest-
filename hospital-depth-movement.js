@@ -40,7 +40,7 @@ function start(){
   // Farther back: smaller character, higher visible foot position; near: retain normal size.
   const yard=currentRoom==='yardview';
   const farm=currentRoom==='farm';
-  const h=yard?Math.round(130+depth*153):farm?Math.round(92+depth*115):Math.round(181+depth*102);
+  const h=yard?Math.round(130+depth*153):farm?Math.round(92+depth*115):currentRoom==='catcorner'?Math.round(228+depth*128):Math.round(181+depth*102);
   avatar.style.setProperty('--vpq-depth-height',h+'px');
   avatar.style.setProperty('--vpq-depth-width',Math.round(h*.55)+'px');
   avatar.style.setProperty('--vpq-depth-bottom',(yard?(44-depth*42):farm?(70-depth*61):(27-depth*24))+'%');
