@@ -1672,8 +1672,17 @@ const vpqShiftNext={
 };
 const vpqStep=activeRoom.startsWith('farm_')?['farm','Return to the Farm Campus']:vpqShiftNext[activeRoom]||['reception','Return to Reception'];
 const vpqJourney=$('vpqShiftGuide');
-if(vpqJourney)vpqJourney.innerHTML='<span><b>🗺️ Your learning journey</b> · '+escapeHtml(ROOMS[activeRoom].name)+'</span>'+
- '<button type="button" class="vpqNextBtn" data-vpq-journey="'+vpqStep[0]+'">Continue: '+escapeHtml(vpqStep[1])+'</button>';
+// A concrete "start here" action is always useful before the next-room shortcut.
+// Point only at existing station routes; new lessons and cosmetic unlocks are not fabricated.
+const vpqStartActions={
+ reception:'queue',study:'study',exam:'patients',treatment:'advancedPatientJourney',
+ pharmacy:'pharmacy',clinpath:'advancedCases',imaging:'imagingXray',
+ necropsy:'necroGross',surgery:'surgCases',isolation:'onehealth'
+};
+const vpqStartAction=vpqStartActions[activeRoom];
+if(vpqJourney)vpqJourney.innerHTML='<span><b>🗺️ Learning journey</b> · '+escapeHtml(ROOMS[activeRoom].name)+'</span>'+
+ (vpqStartAction?'<button type="button" class="vpqStartBtn" data-vpq-journey-start="1">✦ Start activity</button>':'')+
+ '<button type="button" class="vpqNextBtn" data-vpq-journey="'+vpqStep[0]+'">Next room: '+escapeHtml(vpqStep[1])+'</button>';
 $('stage').querySelectorAll('.vpqFarmPatientOverlay').forEach(node=>node.remove());
 if(activeRoom.startsWith('farm_')){
  const picked=window.VPQ_FARM_SELECTED_PATIENT?.(activeRoom);
@@ -1850,7 +1859,11 @@ function importJSON(file){if(!file)return;const reader=new FileReader;reader.onl
 function openHelp(){showModal('🎮 How to play Vet Pharm Quest 2D',`<div class="infobox"><h3>Movement</h3><p>Press <b>A/D</b> or <b>←/→</b> to walk left and right. Press <b>E</b> near a station to interact. On touch screens, use the Walk buttons. You can also tap a labeled object directly.</p><h3>Learning</h3><p>🩺 Exam Room: drug-selection cases. 💊 Pharmacy: searchable drug encyclopedia. 🛡️ Isolation: One Health and zoonosis cases. 📚 Study: spaced-like short practice sets.</p><h3>Study focus, reset & saves</h3><p>At the Study Desk, choose your lecture or One Health, start a shuffled round, and reset question history. Open Save & Reset in the dashboard to export a complete save or restore one on another browser.</p><h3>Progress</h3><p>Cases earn 45 XP + 20 coins the first time; correct study questions earn 6 XP + 2 coins. Coins buy cosmetic clinic upgrades. All rooms are open from the start.</p><h3>Corrections</h3><p>Visit the Study Lounge editor or the right sidebar to edit content. Export/import JSON corrections. Your progress is saved locally when browser storage permits.</p></div><p class="tiny">There is no online account, shared leaderboard or automatic updates in this prototype.</p>`)}
 function buyUpgrade(id){const u=upgrades.find(x=>x.id===id);if(!u||state.upgrades.includes(id)||state.coins<u.price||(u.levelRequired&&Math.floor((Number(state.xp)||0)/LEVEL_THRESH)+1<u.levelRequired))return;state.coins-=u.price;state.upgrades.push(id);if(u.furnitureKind&&u.furnitureKind!=='flag'){state.furnitureHidden=Array.isArray(state.furnitureHidden)?state.furnitureHidden:[];if(!state.furnitureHidden.includes(id))state.furnitureHidden.push(id)}persist();updateHUD();renderRoom()}
 $('scene').addEventListener('click',e=>{const p=e.target.closest('[data-prop]');if(p)doAction(ROOMS[activeRoom].props[Number(p.dataset.prop)].action)});
-$('vpqShiftGuide')?.addEventListener('click',e=>{const b=e.target.closest('[data-vpq-journey]');if(b)changeRoom(b.dataset.vpqJourney)});
+$('vpqShiftGuide')?.addEventListener('click',e=>{
+ const start=e.target.closest('[data-vpq-journey-start]');
+ if(start){const action=({reception:'queue',study:'study',exam:'patients',treatment:'advancedPatientJourney',pharmacy:'pharmacy',clinpath:'advancedCases',imaging:'imagingXray',necropsy:'necroGross',surgery:'surgCases',isolation:'onehealth'})[activeRoom];if(action)doAction(action);return}
+ const b=e.target.closest('[data-vpq-journey]');if(b)changeRoom(b.dataset.vpqJourney)
+});
 $('vpqFarmTravel')?.addEventListener('click',e=>{const btn=e.target.closest('[data-vpq-farmgo]');if(btn)changeRoom(btn.dataset.vpqFarmgo);const select=e.target.closest('[data-vpq-farmselect]');if(select)window.VPQ_FARM_OPEN_PATIENT_PICKER?.(select.dataset.vpqFarmselect)});
 $('stage').addEventListener('click',e=>{const target=e.target.closest?.('[data-vpq-farmgo]');if(target&&activeRoom==='farm')changeRoom(target.dataset.vpqFarmgo)});
 $('stage').addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;const target=e.target.closest?.('[data-vpq-farmgo]');if(target&&activeRoom==='farm'){e.preventDefault();changeRoom(target.dataset.vpqFarmgo)}});
