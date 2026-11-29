@@ -115,6 +115,12 @@ window.VPQ_SURGERY_ROOM_ART=function(){
  s+='<polygon points="401,115 425,121 425,325 401,332" fill="#f1ffff" opacity=".10"/>';
  s+=path('M398 342l28 -9M391 355l35 -12','#6d9eaa',2);
  s+='<ellipse cx="412" cy="360" rx="26" ry="7" fill="#678fa1" opacity=".14"/>';
+ // The prep/OR boundary now reads as a framed, cleanable pass-through with a handle.
+ s+='<path d="M402 93L429 101V335L402 342Z" fill="none" stroke="#7298a8" stroke-width="3"/>'+
+ '<path d="M406 103L424 108V328L406 333Z" fill="#dff6f5" opacity=".18"/>'+
+ '<path d="M419 250v27" stroke="#648b9a" stroke-width="5" stroke-linecap="round"/>'+
+ '<circle cx="417" cy="261" r="4" fill="#f4fbfa" stroke="#7197a5" stroke-width="1.5"/>'+
+ '<path d="M391 358L429 345" stroke="#e9f9f5" stroke-width="3"/>';
   // Header over OR area kept high, not over devices.
  // The page header already names this suite. A small theatre plaque avoids the lamp arms.
  s+=rect(472,80,146,25,'#f8fbff','#8bb5c8',11,2)+txt(545,97,'OPERATING ROOM',12,'#426b91',900);
