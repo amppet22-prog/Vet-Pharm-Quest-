@@ -44,7 +44,9 @@ function start(){
   avatar.style.setProperty('--vpq-depth-width',Math.round(h*.55)+'px');
   avatar.style.setProperty('--vpq-depth-bottom',(yard?(44-depth*42):(27-depth*24))+'%');
   pet?.style.setProperty('--vpq-depth-pet-bottom',(yard?(41-depth*38):(24-depth*21))+'%');
-  pet?.style.setProperty('--vpq-depth-pet-scale',(yard?(0.55+depth*.64):(0.68+depth*.51)).toFixed(3));
+  // Companion perspective follows the same measured avatar height rather than a separate scaling curve.
+  // Keep the back row smaller and the front row full-size in every walkable room.
+  pet?.style.setProperty('--vpq-depth-pet-scale',Math.max(.52,Math.min(1.04,h/283)).toFixed(3));
   stage.dataset.depthBand=depth<.35?'back':depth>.7?'front':'middle';
  }
  // Keyboard depth is now driven by the main game loop only; never compete for W/S keys.
