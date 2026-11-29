@@ -5343,7 +5343,10 @@ function vpqFarmNearestEntrance(){
 function vpqEquineFocusedStation(st){
  if(!st)return;
  if(st.action.startsWith('go:'))return changeRoom(st.action.slice(3));
- if(st.action==='patient')return window.VPQ_FARM_OPEN_PATIENT_PICKER?.('equine')||showModal('Select horse','<p>Choose an owned horse through the Farm Campus patient selector. Patient areas begin empty.</p>');
+ if(st.action==='patient'){
+  if(typeof window.VPQ_FARM_OPEN_PATIENT_PICKER==='function'){window.VPQ_FARM_OPEN_PATIENT_PICKER('equine');return;}
+  return showModal('Select horse','<p>Choose an owned horse through the Farm Campus patient selector. Patient areas begin empty.</p>');
+ }
  const links=st.action==='rads'||st.action==='ultrasound'
   ?'<button type="button" data-room="imaging">🩻 Open Diagnostic Imaging</button>'
   :st.action==='hoof'||st.action==='tools'||st.action==='stand'||st.action==='anvil'
