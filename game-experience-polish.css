@@ -434,3 +434,38 @@
    labels comfortably separated with their own attached help markers. */
 #stage[data-room="yardview"] #vpqWingHits>.vpqWingHit{min-width:0!important}
 #stage[data-room="yardview"] #vpqWingHits>.vpqWingHit .vpqYardButtonQuestion{pointer-events:none!important}
+
+/* Phase 8: farm campus map and interior navigation match the visual guide's
+   readable grouped destinations; no horizontal-only strip on mobile. */
+.vpqFarmTravel{
+ display:flex!important;flex-wrap:wrap!important;overflow-x:visible!important;
+ max-width:100%!important;align-items:stretch!important;gap:7px!important;
+ background:linear-gradient(125deg,#f8f2ff,#eef8ee)!important;
+ border:2px solid #b8c8bd!important;border-radius:16px!important;
+}
+.vpqFarmTravel>strong{
+ flex:1 1 100%!important;display:flex!important;align-items:center!important;
+ color:#5a467b!important;font-size:13px!important;
+}
+.vpqFarmTravel>button{
+ flex:1 1 130px!important;min-width:0!important;max-width:none!important;
+ white-space:normal!important;line-height:1.15!important;min-height:39px!important;
+ background:#fffdf9!important;border:2px solid #c3c8d5!important;
+ color:#405b6a!important;box-shadow:0 2px 0 #9eb3ab35;
+}
+.vpqFarmTravel>button[aria-current="page"]{
+ background:#e0f3e7!important;border-color:#679b80!important;
+ color:#2b6654!important;box-shadow:inset 0 0 0 1px #fafffb!important;
+}
+#stage[data-room="farm"] .vpqFarmLiveArt [data-vpq-farmgo]{
+ outline:none;cursor:pointer;
+}
+#stage[data-room="farm"] .vpqFarmLiveArt [data-vpq-farmgo]:focus-visible{
+ stroke:#ffe19e!important;stroke-width:7!important;stroke-opacity:1!important;
+}
+#stage[data-room^="farm_"] .prop .bubble{max-width:155px}
+@media(max-width:650px){
+ .vpqFarmTravel{flex-wrap:wrap!important}
+ .vpqFarmTravel>button{flex:1 1 125px!important;min-width:0!important;max-width:none!important;min-height:44px!important;font-size:11px!important}
+ #stage[data-room^="farm_"] .prop .sign{font-size:9px!important;max-width:112px!important}
+}
