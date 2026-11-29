@@ -138,7 +138,7 @@ try:
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
     assert room() == "farm", "Farm interaction entered a building from too far away"
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'w',bubbles:true}));")
-    wait.until(lambda _: driver.execute_script("return avatarDepth >= 44"))
+    wait.until(lambda _: driver.execute_script("return Number(document.querySelector('#stage').dataset.farmDepth) >= 44"))
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',bubbles:true}));")
     assert driver.execute_script("return parseFloat(document.querySelector('#avatarSprite').style.getPropertyValue('--vpq-depth-bottom')) >= 50"), "Farm avatar did not move deeper into the scene"
     shot("farm-hub-back-barn")
