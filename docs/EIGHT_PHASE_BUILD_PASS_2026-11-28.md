@@ -51,3 +51,19 @@ This is an implementation record, not a claim that all eight phases are visually
 **Phase status:** Phase 1 movement controls and station E targeting improved; Phase 2 visual coherence improved; Phase 3 room navigation improved; Phase 4 lounge library expanded; Phase 5 collection dialog styling improved (ownership regression not complete); Phase 6 expanded Imaging, Treatment, Surgery, Necropsy, Clinical Pathology details; Phase 7 Cat Studio, Dog Yard, Farm fixtures extended; Phase 8 automated test coverage expanded. These are partial phase implementations, not the approved final visual comparison or complete quality sign-off.
 
 **Outstanding gates:** actual screenshot comparison against approved room mockups at matched viewport, all equipment/tool hotspot positions, E-key and touch/hold across room boundaries, MRI lesson launches, 16-room Selenium result, dog/cat/farm purchased companion selection, collection ownership and scroll retention, cloud save/login, iPad responsiveness and a live first-time-player journey.
+
+
+## Continuation pass — input reliability, mobile QA, inventory and mechanism art
+
+Repository changes:
+- `a0238eb`: clear keyboard/touch walking holds when a clinical modal opens or a room changes; avoids continued movement after closing dialog.
+- `0a912e2`: Selenium smoke expanded with modal movement-reset check, direct Lounge library click, phone-sized (430×850) Study Lounge/Yard screenshots and controls/help visibility checks.
+- `a931c44`, `560b9ce`: added fixed reference/reagent shelf at the edge of the Mechanism & Physiology Lab; active version referenced by `index.html`.
+- `6865a8e`: player My Collection now groups dog beds under Dog Yard and cat beds under Cat Studio; null-safe handling for older saves lacking `furnitureHidden`.
+- `ee312d1`: owner-only collection audit uses matching room categories.
+- `088aceb`: refreshed collection and owner audit script references.
+- `9272175`: static build verification now guards movement reset and both inventory classification maps.
+
+The original purchase/owned arrays, lesson data, player identity, XP/coin logic, avatar and cloud storage schemas are not intentionally modified. Visual content is still to be checked in live browser screenshots and against approved mockups. New Selenium tests are committed but have **not been observed passing**; their execution is a separate release gate. Keep owner permissions server/authenticated rather than hidden-only client UI.
+
+Next acceptance targets: monitor GitHub Actions `Verify Game Experience`, inspect its screenshot artifact at desktop and mobile sizes, fix failed assertions if any, run one genuine first-player learning/quiz/reward/equip route, then verify logged-in cloud restore and purchased pets.
