@@ -61,10 +61,9 @@ function draw(){
  });
 }
 function controls(){
- const nav=document.getElementById('roomnav');
- if(nav&&!nav.querySelector('#vpqRoomStaffButton')){
-  const btn=document.createElement('button');btn.id='vpqRoomStaffButton';btn.type='button';btn.textContent='👩‍⚕️ Add Room Staff';btn.addEventListener('click',staffButtonClick);nav.append(btn)
- }
+ // Staff editing already has a button over the clinic scene.
+ // Do not duplicate it among bottom room-navigation destinations.
+ document.getElementById('vpqRoomStaffButton')?.remove();
  const frame=document.querySelector('.stageframe');
  if(frame&&!frame.querySelector('#vpqStaffRoomShortcut')){
   const btn=document.createElement('button');btn.id='vpqStaffRoomShortcut';btn.type='button';btn.textContent='👩‍⚕️ Staff +';btn.title='Add or change staff in this room';btn.addEventListener('click',staffButtonClick);frame.append(btn)
