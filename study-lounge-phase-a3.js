@@ -119,10 +119,15 @@ return '<svg class="vpqStudyLoungeArt" viewBox="0 0 1000 500" preserveAspectRati
 '<g aria-label="High study desk with two stools" pointer-events="none"><ellipse cx="380" cy="423" rx="63" ry="12" fill="#6c6171" opacity=".16"/><path d="M317 365L342 348H420L438 365L419 376H333Z" fill="#eed4b7" stroke="#ae897d" stroke-width="4"/><path d="M336 377v61M419 377v61" stroke="#9e7c72" stroke-width="7"/><rect x="349" y="331" width="40" height="27" rx="5" fill="#7697aa" stroke="#537b89" stroke-width="3"/><rect x="354" y="337" width="30" height="17" rx="2" fill="#e6f4ef"/><path d="M369 358v8m-15 0h30" stroke="#617a86" stroke-width="4"/><rect x="397" y="332" width="29" height="20" rx="4" fill="#cdb9d7" stroke="#9685aa" stroke-width="3"/><path d="M313 405h29m-15 4v33m-13 0h26M422 405h27m-14 4v33m-12 0h25" stroke="#a08b99" stroke-width="7" stroke-linecap="round"/><text x="381" y="324" font-size="10" font-weight="800" text-anchor="middle" fill="#776788">GROUP STUDY</text></g><g pointer-events="none"><rect x="112" y="290" width="60" height="12" rx="3" fill="#8da7bd"/><text x="142" y="299" font-size="8" text-anchor="middle" font-weight="800" fill="#fff">NAVLE BOOKS</text><rect x="181" y="291" width="67" height="12" rx="3" fill="#c2a4cd"/><text x="214" y="300" font-size="8" text-anchor="middle" font-weight="800" fill="#fff">STUDY GUIDES</text></g><text x="122" y="95" font-family="sans-serif" font-size="13" font-weight="800" fill="#736589">STUDENT LIBRARY</text></svg>';
 }
 art.roomArt=function(k){return k==='study'?lounge():previous(k)};
-const p=rooms.study.props;
-p[0].x=59;p[0].label='Study Computer · Pharm & Tox';p[0].action='study';
-p[1].x=30;p[1].label='Mastery Tracker';
-p[2].x=78;p[2].label='Game Arcade · Practice';
+// Hidden legacy .prop markers were not aligned to the visible workstations:
+ // E/Interact now targets the same real activities as clicking the SVG equipment.
+rooms.study.props=[
+ {x:18,emoji:'📚',label:'NAVLE Reference Library',action:'masterDiseaseLibrary',bubble:'Diseases & references'},
+ {x:49,emoji:'🏆',label:'Mastery Tracker',action:'masteryTracker',bubble:'Review progress'},
+ {x:62,emoji:'💻',label:'Study Computer',action:'study',bubble:'Lectures & questions'},
+ {x:78,emoji:'💉',label:'Clinical Skills Simulator',action:'skillsWing',bubble:'Hands-on practice'},
+ {x:91,emoji:'🎮',label:'Vet Pharm Arcade',action:'learningHub',bubble:'Learning games'}
+];
 function refresh(){
  stage.querySelector('#vpqLoungeHotspots')?.remove();
  if(stage.dataset.room!=='study')return;
