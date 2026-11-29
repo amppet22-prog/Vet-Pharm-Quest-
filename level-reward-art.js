@@ -262,7 +262,29 @@ function art(item){
 
  const flag=Array.isArray(item.flagPalette)&&item.flagPalette.length?'<rect x="43" y="48" width="154" height="78" rx="3" fill="url(#flag'+id+')"/><path d="M36 31v112" stroke="'+dark+'" stroke-width="6"/>':'';
  const paletteDef=Array.isArray(item.flagPalette)?'<linearGradient id="flag'+id+'" x1="0" y1="0" x2="0" y2="1">'+item.flagPalette.map((c,i)=>'<stop offset="'+(i*100/Math.max(1,item.flagPalette.length-1))+'%" stop-color="'+esc(c)+'"/>').join('')+'</linearGradient>':'';
- const body=item.flagPalette?shadow+flag:shadow+shape;
+ // Distinguish collectible variants that share the same furniture category.
+ // These details are original vector artwork rather than repeated emoji thumbnails.
+ let specific='';
+ if(kind==='plant'){
+  if(label.includes('mushroom'))specific+=mushroom(68,134,.42,'#db806d')+mushroom(170,136,.36,'#d7a182');
+  if(label.includes('hedgehog'))specific+=path('M91 116l-7 -13 13 5 4-13 12 12 10-9 6 13 12-4-7 16Z','#a68b70','#766856',2)+circle(112,116,3,'#4b3c3e')+circle(128,116,3,'#4b3c3e');
+  if(label.includes('horse-shoe')||label.includes('horseshoe'))specific+=path('M72 122V87Q72 62 97 62Q122 62 122 87V122l-16-2V87Q106 78 97 78Q88 78 88 87V120Z','#d2b785','#947859',3);
+  if(label.includes('hay bale'))specific+='<rect x="54" y="116" width="132" height="29" rx="7" fill="#d9b578" stroke="#a98953" stroke-width="3"/><path d="M66 119l12 20m6-20 14 20m8-20 14 20m9-20 14 20m9-20 13 20" stroke="#f1d8a3" stroke-width="3"/>';
+  if(label.includes('dairy')||label.includes('cow'))specific+=ellipse(92,114,17,10,'#5d5c61')+ellipse(148,125,13,8,'#5d5c61');
+  if(label.includes('sunflower'))specific+=flower(73,71,'#eec959')+flower(162,67,'#eec959');
+  if(label.includes('jungle')||label.includes('philodendron'))specific+=leaf(71,86,26)+leaf(158,85,-28);
+ }
+ if(kind==='terrarium'){
+  if(label.includes('reptile')||label.includes('gecko'))specific+=path('M76 105q18-22 44-6q18-20 31-8q9 15-9 19q-17-5-27 3q-21 8-39-8z','#7eab8f','#4e7d71',3)+circle(143,96,2.6,'#394e44');
+  if(label.includes('prehistoric')||label.includes('fossil'))specific+=path('M79 121q31-20 65-1M94 112l-5-13m19 11-3-12m19 12 6-12' ,'none','#9c886a',5);
+  if(item.id==='aquarium'||label.includes('fish tank'))specific+=path('M83 95q24-25 48 0q-24 25-48 0m48 0 13-14v29z','#85bbd0','#577f9c',3)+circle(100,93,3,'#345869');
+ }
+ if(kind==='rug'&&label.includes('gecko'))specific+=path('M76 102q20-16 42 1l23-7-7 10 8 12-22-9q-24 13-44-7z','#78bfa0','#537f71',3)+circle(129,100,3,'#45675d');
+ if(kind==='shelf'&&label.includes('turtle'))specific+=ellipse(134,103,31,17,'#7eaf93','#4b806d',3)+circle(171,102,9,'#7eaf93','#4b806d',2);
+ if(kind==='tree'&&label.includes('volcano'))specific+=path('M70 75l22-35 18 16 26-22 25 42Z','#bc8b70','#856b5a',3)+path('M110 55q4-22 18-26l5 20Z','#e9a579','#d28e70',2);
+ if(kind==='sofa'&&label.includes('brontosaurus'))specific+=path('M80 106q20-26 48-11q19-8 21-37q5-20 18-15q15 9 2 23l-3 39Z','#83ae98','#517e6d',3)+circle(169,52,2.5,'#3f5a52');
+ if(kind==='banner'&&label.includes('x-ray'))specific+=path('M74 77q18-12 22 4l-6 8 40 25 8-10q18-5 20 13q-5 18-20 12l-9-8-42-23-8 9q-21 4-22-14q1-14 17-16z','#e4f1fa','#8297b4',3);
+ const body=item.flagPalette?shadow+flag:shadow+shape+specific;
  return '<svg viewBox="0 0 240 165" role="img" aria-label="'+esc(item.label)+' illustrated collectible" xmlns="http://www.w3.org/2000/svg">'+
  '<defs>'+paletteDef+'</defs><g>'+body+'</g></svg>';
 }
