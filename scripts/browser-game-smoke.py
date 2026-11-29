@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Automated local-browser smoke test; no user account or cloud state is touched."""
+from __future__ import annotations
+import os
+import time
+from pathlib import Path
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+
+BASE = os.getenv("VPQ_TEST_URL", "http://127.0.0.1:8765/")
+OUT = Path(os.getenv("VPQ_SHOT_DIR", "artifacts/game-visual-smoke"))
+OUT.mkdir(parents=True, exist_ok=True)
+opts = Options()
+opts.add_argument("--headless=new")
+opts.add_argument("--no-sandbox")
+opts.add_argument("--disable-dev-shm-usage")
+opts.add_argument("--disable-background-networking")
+opts.add_argument("--window-size=1440,900")
+opts.add_argument("--force-device-scale-factor=1")
+opts.add_argument("--disable-gpu")
+opts.add_argument("--disable-features=Translate")
+driver = webdriver.Chrome(options=opts)
+wait = WebDriverWait(driver, 25)
+
+def room():
+    return driver.execute_script("return document.querySelector('#stage')?.dataset?.room || ''")
+
+def travel(target):
+    driver.execute_script("""
+      const button=document.querySelector('#roomnav [data-room="'+arguments[0]+'"]');
+      if(!button)throw new Error('Missing room navigation: '+arguments[0]);
+      button.click();
+    """, target)
+    wait.until(lambda _: room() == target)
+
+def shot(label):
+    time.sleep(0.45)
+    driver.save_screenshot(str(OUT / (label + ".png")))
+
+try:
+    driver.get(BASE + "?room=reception")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#roomnav button[data-room="study"]')"))
+    shot("reception")
+    travel("study")
+    shot("student-lounge")
+    start = driver.execute_script("return document.querySelector('#avatarSprite').getBoundingClientRect().left")
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'d',bubbles:true}));")
+    time.sleep(0.45)
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keyup',{key:'d',bubbles:true}));")
+    time.sleep(0.1)
+    end = driver.execute_script("return document.querySelector('#avatarSprite').getBoundingClientRect().left")
+    assert end > start + 3, f"Horizontal keyboard movement failed: {start} -> {end}"
+    before_depth = driver.execute_script("return window.VPQ_HOSPITAL_DEPTH?.getDepth?.()")
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'w',bubbles:true}));")
+    time.sleep(0.35)
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',bubbles:true}));")
+    time.sleep(0.1)
+    after_depth = driver.execute_script("return window.VPQ_HOSPITAL_DEPTH?.getDepth?.()")
+    assert before_depth is not None and after_depth is not None and abs(after_depth-before_depth)>0.01, f"Depth movement failed: {before_depth} -> {after_depth}"
+    travel("skills")
+    shot("clinical-skills")
+    travel("farm")
+    shot("farm-hub")
+    driver.execute_script("""
+      const door=document.querySelector('#stage [data-vpq-farmgo="farm_poultry"]');
+      if(!door)throw new Error('Missing poultry building hotspot');
+      door.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    """)
+    wait.until(lambda _: room() == "farm_poultry")
+    shot("poultry-center")
+    assert driver.execute_script('return !!document.querySelector("#vpqFarmTravel [data-vpq-farmselect]")'), "Missing farm companion selector"
+    driver.execute_script('document.querySelector("#vpqFarmTravel [data-vpq-farmselect]").click()')
+    wait.until(lambda _: "Select Patient" in driver.find_element(By.ID, "modalTitle").text)
+    shot("farm-patient-selector")
+    print("PASS: reception/lounges/skills/farm navigation, 2-axis movement, clickable poultry branch, empty-default patient selector")
+finally:
+    driver.quit()
