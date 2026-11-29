@@ -44,7 +44,9 @@ with tempfile.TemporaryDirectory() as temp:
         check_js(p)
 
 require("vpqFarmTravel" in HTML, "Missing farm navigation")
-require("vpqShiftGuide" in HTML, "Missing journey guidance")
+require('id="vpqShiftGuide"' in HTML, "Journey launcher DOM mount missing")
+require('data-vpq-journey-start="1"' in HTML, "Start activity action button missing")
+require('data-vpq-journey="' in HTML, "Next room action button missing")
 require("vpqStartBtn" in HTML, "Reception-to-learning start button missing")
 require("vpqFarmApproachZone" in HTML, "Farm depth-aware E navigation missing")
 require((ROOT / "scripts/test-collection-state.js").exists(), "Missing ownership-preserving collection unit test")
