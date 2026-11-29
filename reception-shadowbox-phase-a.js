@@ -249,8 +249,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<circle cx="906" cy="233" r="5" fill="#c6a46f" stroke="#fffdf5" stroke-width="2"/>'+
    '<rect x="828" y="94" width="127" height="27" rx="10" fill="#fffdf8" stroke="#a993bc" stroke-width="3"/>'+
    '<text x="891" y="112" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="13" font-weight="900" fill="#665579">CAT STUDIO</text></g>'+
-   // Welcome notice without an unexplained paw-print ornament.
-   '<g transform="translate(714 94)"><rect width="91" height="44" rx="11" fill="#fff9ee" stroke="'+c[4]+'" stroke-width="4"/><text x="45" y="19" font-size="12" font-family="Arial,sans-serif" font-weight="900" fill="#766a89" text-anchor="middle">WELCOME</text><text x="45" y="34" font-family="Arial,sans-serif" font-size="9" fill="#8c7797" text-anchor="middle">Check in here!</text></g>'+
+   // Unneeded Welcome/Check in here sign removed; live check-in remains on front desk.
    sofaVisual+plant+plantPair+catTree+catCarrier+dogCarrier+gallery+pawArt+
    flora+kids+decorations+holiday+rainbow+
    window.VPQ_RECEPTION_MODULAR_ASSETS.render(state,'isometric','nonrug')+
