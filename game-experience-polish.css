@@ -63,7 +63,7 @@
 .gamecol{min-width:0}
 .gamecol .stageframe{position:relative;isolation:isolate}
 #stage{touch-action:manipulation;isolation:isolate}
-#stage .scene,#stage .walls,#stage .floor,#stage .floorline{pointer-events:none}
+#stage .walls,#stage .floor,#stage .floorline{pointer-events:none}
 #stage .prop,#stage [role="button"],#stage button,#stage [data-vpq-farmgo]{pointer-events:auto}
 #stage .prop:focus-visible,#stage button:focus-visible,#roomnav button:focus-visible,
 .vpqShiftGuide button:focus-visible,.controls button:focus-visible{
