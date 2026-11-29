@@ -131,10 +131,19 @@ try:
         shot(screenshot)
     travel("farm")
     shot("farm-hub")
-    # At default foreground depth, E in the center approaches poultry rather than
-    # an unrelated back-row building. Clicking the building must give the same route.
+    # The approved farm PNG and transparent fence are distinct scene layers.
+    assert driver.execute_script("return !!document.querySelector('.vpqFarmImageScene image[href*=01_farm_background]')"), "Farm background layer missing"
+    assert driver.execute_script("return document.querySelectorAll('.vpqFarmImageScene [data-vpq-farmgo]').length >= 9"), "Farm entrance targets missing"
+    # E should not teleport from the foreground; walk deeper to the central barn.
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
-    wait.until(lambda _: room() == "farm_poultry")
+    assert room() == "farm", "Farm interaction entered a building from too far away"
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'w',bubbles:true}));")
+    wait.until(lambda _: driver.execute_script("return avatarDepth >= 44"))
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',bubbles:true}));")
+    assert driver.execute_script("return parseFloat(document.querySelector('#avatarSprite').style.getPropertyValue('--vpq-depth-bottom')) >= 50"), "Farm avatar did not move deeper into the scene"
+    shot("farm-hub-back-barn")
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
+    wait.until(lambda _: room() == "farm_clinical")
     travel("farm")
     driver.execute_script("""
       const door=document.querySelector('#stage [data-vpq-farmgo="farm_poultry"]');
