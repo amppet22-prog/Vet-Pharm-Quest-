@@ -18,10 +18,14 @@ const spec={
   {x:64,y:35,w:11,h:35,label:'🧲 MRI',action:'imagingMRI'},
   {x:77,y:35,w:19,h:34,label:'📋 Reading desk',action:'radiologyDesk'}],
  treatment:[
-  {x:9,y:33,w:18,h:41,label:'🐶 Patient',action:'hospitalFollowup'},
+  // The clickable scene and E-key nearest stations use the same existing actions.
+  // Keep the empty patient bed and all care stations independently accessible.
+  {x:9,y:33,w:18,h:41,label:'📋 Patient Records',action:'unifiedPatientRecords'},
+  {x:36,y:33,w:20,h:33,label:'🐾 Patient Journey',action:'advancedPatientJourney'},
   {x:63,y:57,w:9,h:22,label:'🚨 Crash Cart',action:'hospitalAdjust'},
   {x:59,y:34,w:14,h:22,label:'💗 Monitor',action:'hospitalMonitor'},
-  {x:88,y:49,w:9,h:22,label:'🧪 Send to Lab',action:'clinpathLabReferral'}]
+  {x:77,y:45,w:19,h:27,label:'🧪 In-house Lab',action:'treatmentDiagnostics'},
+  {x:88,y:74,w:10,h:16,label:'🔬 Microscope',action:'microscopeDetective'}]
 };
 
 /* Small informational ? targets, separate from the playable stations (Necropsy-style). */
