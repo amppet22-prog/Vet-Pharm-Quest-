@@ -1,0 +1,253 @@
+{
+  "id": "farm_bovine",
+  "title": "Main Bovine Barn & Herd Care",
+  "background": "01_main_bovine_barn/backgrounds/01_main_bovine_barn.png",
+  "hotspots_svg": "01_main_bovine_barn/overlays/hotspots_transparent.svg",
+  "hotspots_debug": "01_main_bovine_barn/guides/hotspots_debug.svg",
+  "collision_guide": "01_main_bovine_barn/guides/collision_FIRST_PASS.png",
+  "foreground_template": "01_main_bovine_barn/overlays/foreground_depth_TEMPLATE.png",
+  "customization_template": "01_main_bovine_barn/overlays/customization_EMPTY.png",
+  "source_image": "a_detailed_vibrant_cartoon_style_illustration_of.png",
+  "source_sha256": "341266f6d711f89d0e1d2fa817c2bb86e13b1199f4ea6504976baaec3e4041a7",
+  "spawn_px": [
+    831,
+    814
+  ],
+  "nav": [
+    {
+      "label": "Handling & Examination",
+      "target": "bovine_handling",
+      "via": "left illustrated archway",
+      "hotspot": "handling_door"
+    },
+    {
+      "label": "Dairy, Nutrition & Herd Management",
+      "target": "bovine_dairy",
+      "via": "right illustrated archway",
+      "hotspot": "dairy_door"
+    },
+    {
+      "label": "Calf Care & Neonatal Medicine",
+      "target": "bovine_calves",
+      "via": "separate room-navigation control; no dedicated calf doorway in artwork"
+    },
+    {
+      "label": "Farm Campus",
+      "target": "farm",
+      "via": "central exterior barn doors",
+      "hotspot": "campus_exit"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "handling_door",
+      "name": "Handling & Examination Wing",
+      "rect_px": [
+        50,
+        230,
+        308,
+        663
+      ],
+      "rect_pct": [
+        2.99,
+        24.44,
+        15.43,
+        46.01
+      ],
+      "action": "go:bovine_handling",
+      "category": "navigation",
+      "detail": "Left-side interior doorway showing cattle handling pens and lane",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "dairy_door",
+      "name": "Dairy & Herd Health Wing",
+      "rect_px": [
+        1342,
+        226,
+        1650,
+        655
+      ],
+      "rect_pct": [
+        80.26,
+        24.02,
+        18.42,
+        45.59
+      ],
+      "action": "go:bovine_dairy",
+      "category": "navigation",
+      "detail": "Right-side interior doorway showing dairy milking equipment",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "campus_exit",
+      "name": "Return to Farm Campus",
+      "rect_px": [
+        683,
+        254,
+        969,
+        569
+      ],
+      "rect_pct": [
+        40.85,
+        26.99,
+        17.11,
+        33.48
+      ],
+      "action": "go:farm",
+      "category": "navigation",
+      "detail": "Actual central open doors to outside farmyard",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "jersey",
+      "name": "Jersey & Dairy Cattle Observation",
+      "rect_px": [
+        291,
+        424,
+        451,
+        596
+      ],
+      "rect_pct": [
+        17.4,
+        45.06,
+        9.57,
+        18.28
+      ],
+      "action": "study:bovine_breeds",
+      "category": "herd",
+      "detail": "Small tan dairy cow in housing pen",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "holstein",
+      "name": "Holstein Cattle & Housing",
+      "rect_px": [
+        468,
+        412,
+        658,
+        592
+      ],
+      "rect_pct": [
+        27.99,
+        43.78,
+        11.36,
+        19.13
+      ],
+      "action": "study:herd_housing",
+      "category": "herd",
+      "detail": "Black and white cow in central pen",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "beef",
+      "name": "Beef Breed & Herd Management",
+      "rect_px": [
+        999,
+        414,
+        1206,
+        591
+      ],
+      "rect_pct": [
+        59.75,
+        44.0,
+        12.38,
+        18.81
+      ],
+      "action": "study:beef_herd",
+      "category": "herd",
+      "detail": "Reddish brown beef cow in right pen",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "feed",
+      "name": "Feed Bunks & Water",
+      "rect_px": [
+        450,
+        536,
+        680,
+        651
+      ],
+      "rect_pct": [
+        26.91,
+        56.96,
+        13.76,
+        12.22
+      ],
+      "action": "study:feed_water",
+      "category": "husbandry",
+      "detail": "Feed and water at front of cattle pens",
+      "needs_live_alignment_test": true
+    },
+    {
+      "id": "records",
+      "name": "Herd Health & Welfare",
+      "rect_px": [
+        338,
+        230,
+        472,
+        418
+      ],
+      "rect_pct": [
+        20.22,
+        24.44,
+        8.01,
+        19.98
+      ],
+      "action": "study:herd_records",
+      "category": "learning",
+      "detail": "Reference signs and husbandry station",
+      "needs_live_alignment_test": true
+    }
+  ],
+  "collision": {
+    "draft_blocked_rectangles_px": [
+      [
+        20,
+        200,
+        320,
+        651
+      ],
+      [
+        320,
+        408,
+        683,
+        646
+      ],
+      [
+        974,
+        400,
+        1356,
+        649
+      ],
+      [
+        1355,
+        206,
+        1660,
+        670
+      ]
+    ],
+    "draft_walkable_polygon_px": [
+      [
+        220,
+        676
+      ],
+      [
+        1460,
+        676
+      ],
+      [
+        1510,
+        925
+      ],
+      [
+        175,
+        925
+      ]
+    ],
+    "verified_in_game": false
+  },
+  "permanent_background_animals": true,
+  "patient_selector": false,
+  "notes": "Center doors open to the outdoor Farm Campus, not the Calf Care room. Calf Care uses a dedicated room navigation control; avoid false doorway hotspots."
+}

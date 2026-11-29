@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+<rect id="handling_door" x="50" y="230" width="258" height="433" fill="transparent" stroke="none" role="button" aria-label="Handling &amp; Examination Wing"><title>Handling &amp; Examination Wing</title></rect>
+<rect id="dairy_door" x="1342" y="226" width="308" height="429" fill="transparent" stroke="none" role="button" aria-label="Dairy &amp; Herd Health Wing"><title>Dairy &amp; Herd Health Wing</title></rect>
+<rect id="campus_exit" x="683" y="254" width="286" height="315" fill="transparent" stroke="none" role="button" aria-label="Return to Farm Campus"><title>Return to Farm Campus</title></rect>
+<rect id="jersey" x="291" y="424" width="160" height="172" fill="transparent" stroke="none" role="button" aria-label="Jersey &amp; Dairy Cattle Observation"><title>Jersey &amp; Dairy Cattle Observation</title></rect>
+<rect id="holstein" x="468" y="412" width="190" height="180" fill="transparent" stroke="none" role="button" aria-label="Holstein Cattle &amp; Housing"><title>Holstein Cattle &amp; Housing</title></rect>
+<rect id="beef" x="999" y="414" width="207" height="177" fill="transparent" stroke="none" role="button" aria-label="Beef Breed &amp; Herd Management"><title>Beef Breed &amp; Herd Management</title></rect>
+<rect id="feed" x="450" y="536" width="230" height="115" fill="transparent" stroke="none" role="button" aria-label="Feed Bunks &amp; Water"><title>Feed Bunks &amp; Water</title></rect>
+<rect id="records" x="338" y="230" width="134" height="188" fill="transparent" stroke="none" role="button" aria-label="Herd Health &amp; Welfare"><title>Herd Health &amp; Welfare</title></rect>
+</svg>

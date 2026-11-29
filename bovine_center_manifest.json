@@ -1,0 +1,1004 @@
+{
+  "pack_version": "2026-11-29-bovine-v1",
+  "status": "approved imagery packaged; NOT yet implemented in live game",
+  "room_ids": [
+    "farm_bovine",
+    "bovine_handling",
+    "bovine_calves",
+    "bovine_dairy"
+  ],
+  "coordinate_space": {
+    "width": 1672,
+    "height": 941,
+    "unit": "image_pixels",
+    "origin": "top_left"
+  },
+  "assets_are_backgrounds_not_patient_sprites": true,
+  "html_preview_included": false,
+  "game_entry_point_policy": "NEVER overwrite repository root index.html with this archive. This archive contains no index.html. Add new layer code to dedicated .js files and wire to existing room router.",
+  "existing_save_room_id_preserved": "farm_bovine",
+  "teaching_content_policy": "All educational topic hooks are placeholders, not new questions or medically verified instructions. Link to course-verified educational content in game.",
+  "nav_rules": [
+    "Main Bovine Barn left arch => Handling & Examination",
+    "Main Bovine Barn right arch => Dairy & Herd Management",
+    "Main Bovine Barn center outdoor doors => Farm Campus",
+    "Calf Care accessible via explicit room-navigation button from Main Barn; no imaginary door over background windows",
+    "Each specialized room has an entrance back to Main Barn plus fallback nav"
+  ],
+  "rooms": {
+    "farm_bovine": {
+      "id": "farm_bovine",
+      "title": "Main Bovine Barn & Herd Care",
+      "background": "01_main_bovine_barn/backgrounds/01_main_bovine_barn.png",
+      "hotspots_svg": "01_main_bovine_barn/overlays/hotspots_transparent.svg",
+      "hotspots_debug": "01_main_bovine_barn/guides/hotspots_debug.svg",
+      "collision_guide": "01_main_bovine_barn/guides/collision_FIRST_PASS.png",
+      "foreground_template": "01_main_bovine_barn/overlays/foreground_depth_TEMPLATE.png",
+      "customization_template": "01_main_bovine_barn/overlays/customization_EMPTY.png",
+      "source_image": "a_detailed_vibrant_cartoon_style_illustration_of.png",
+      "source_sha256": "341266f6d711f89d0e1d2fa817c2bb86e13b1199f4ea6504976baaec3e4041a7",
+      "spawn_px": [
+        831,
+        814
+      ],
+      "nav": [
+        {
+          "label": "Handling & Examination",
+          "target": "bovine_handling",
+          "via": "left illustrated archway",
+          "hotspot": "handling_door"
+        },
+        {
+          "label": "Dairy, Nutrition & Herd Management",
+          "target": "bovine_dairy",
+          "via": "right illustrated archway",
+          "hotspot": "dairy_door"
+        },
+        {
+          "label": "Calf Care & Neonatal Medicine",
+          "target": "bovine_calves",
+          "via": "separate room-navigation control; no dedicated calf doorway in artwork"
+        },
+        {
+          "label": "Farm Campus",
+          "target": "farm",
+          "via": "central exterior barn doors",
+          "hotspot": "campus_exit"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "handling_door",
+          "name": "Handling & Examination Wing",
+          "rect_px": [
+            50,
+            230,
+            308,
+            663
+          ],
+          "rect_pct": [
+            2.99,
+            24.44,
+            15.43,
+            46.01
+          ],
+          "action": "go:bovine_handling",
+          "category": "navigation",
+          "detail": "Left-side interior doorway showing cattle handling pens and lane",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "dairy_door",
+          "name": "Dairy & Herd Health Wing",
+          "rect_px": [
+            1342,
+            226,
+            1650,
+            655
+          ],
+          "rect_pct": [
+            80.26,
+            24.02,
+            18.42,
+            45.59
+          ],
+          "action": "go:bovine_dairy",
+          "category": "navigation",
+          "detail": "Right-side interior doorway showing dairy milking equipment",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "campus_exit",
+          "name": "Return to Farm Campus",
+          "rect_px": [
+            683,
+            254,
+            969,
+            569
+          ],
+          "rect_pct": [
+            40.85,
+            26.99,
+            17.11,
+            33.48
+          ],
+          "action": "go:farm",
+          "category": "navigation",
+          "detail": "Actual central open doors to outside farmyard",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "jersey",
+          "name": "Jersey & Dairy Cattle Observation",
+          "rect_px": [
+            291,
+            424,
+            451,
+            596
+          ],
+          "rect_pct": [
+            17.4,
+            45.06,
+            9.57,
+            18.28
+          ],
+          "action": "study:bovine_breeds",
+          "category": "herd",
+          "detail": "Small tan dairy cow in housing pen",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "holstein",
+          "name": "Holstein Cattle & Housing",
+          "rect_px": [
+            468,
+            412,
+            658,
+            592
+          ],
+          "rect_pct": [
+            27.99,
+            43.78,
+            11.36,
+            19.13
+          ],
+          "action": "study:herd_housing",
+          "category": "herd",
+          "detail": "Black and white cow in central pen",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "beef",
+          "name": "Beef Breed & Herd Management",
+          "rect_px": [
+            999,
+            414,
+            1206,
+            591
+          ],
+          "rect_pct": [
+            59.75,
+            44.0,
+            12.38,
+            18.81
+          ],
+          "action": "study:beef_herd",
+          "category": "herd",
+          "detail": "Reddish brown beef cow in right pen",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "feed",
+          "name": "Feed Bunks & Water",
+          "rect_px": [
+            450,
+            536,
+            680,
+            651
+          ],
+          "rect_pct": [
+            26.91,
+            56.96,
+            13.76,
+            12.22
+          ],
+          "action": "study:feed_water",
+          "category": "husbandry",
+          "detail": "Feed and water at front of cattle pens",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "records",
+          "name": "Herd Health & Welfare",
+          "rect_px": [
+            338,
+            230,
+            472,
+            418
+          ],
+          "rect_pct": [
+            20.22,
+            24.44,
+            8.01,
+            19.98
+          ],
+          "action": "study:herd_records",
+          "category": "learning",
+          "detail": "Reference signs and husbandry station",
+          "needs_live_alignment_test": true
+        }
+      ],
+      "collision": {
+        "draft_blocked_rectangles_px": [
+          [
+            20,
+            200,
+            320,
+            651
+          ],
+          [
+            320,
+            408,
+            683,
+            646
+          ],
+          [
+            974,
+            400,
+            1356,
+            649
+          ],
+          [
+            1355,
+            206,
+            1660,
+            670
+          ]
+        ],
+        "draft_walkable_polygon_px": [
+          [
+            220,
+            676
+          ],
+          [
+            1460,
+            676
+          ],
+          [
+            1510,
+            925
+          ],
+          [
+            175,
+            925
+          ]
+        ],
+        "verified_in_game": false
+      },
+      "permanent_background_animals": true,
+      "patient_selector": false,
+      "notes": "Center doors open to the outdoor Farm Campus, not the Calf Care room. Calf Care uses a dedicated room navigation control; avoid false doorway hotspots."
+    },
+    "bovine_handling": {
+      "id": "bovine_handling",
+      "title": "Bovine Handling & Examination",
+      "background": "02_bovine_handling_examination/backgrounds/02_bovine_handling_examination.png",
+      "hotspots_svg": "02_bovine_handling_examination/overlays/hotspots_transparent.svg",
+      "hotspots_debug": "02_bovine_handling_examination/guides/hotspots_debug.svg",
+      "collision_guide": "02_bovine_handling_examination/guides/collision_FIRST_PASS.png",
+      "foreground_template": "02_bovine_handling_examination/overlays/foreground_depth_TEMPLATE.png",
+      "customization_template": "02_bovine_handling_examination/overlays/customization_EMPTY.png",
+      "source_image": "a_wide_detailed_cartoon_illustration_style_inter.png",
+      "source_sha256": "e46425025390523fc33635018ac33838059336bef3e9975a9344d001c315aca4",
+      "spawn_px": [
+        1337,
+        817
+      ],
+      "nav": [
+        {
+          "label": "Main Bovine Barn",
+          "target": "farm_bovine",
+          "via": "left illustrated open archway",
+          "hotspot": "main_door"
+        },
+        {
+          "label": "Calf Care",
+          "target": "bovine_calves",
+          "via": "room-navigation control"
+        },
+        {
+          "label": "Dairy & Herd Management",
+          "target": "bovine_dairy",
+          "via": "room-navigation control"
+        },
+        {
+          "label": "Farm Campus",
+          "target": "farm",
+          "via": "room-navigation control"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "main_door",
+          "name": "Return to Main Bovine Barn",
+          "rect_px": [
+            36,
+            197,
+            405,
+            579
+          ],
+          "rect_pct": [
+            2.15,
+            20.94,
+            22.07,
+            40.6
+          ],
+          "action": "go:farm_bovine",
+          "category": "navigation",
+          "detail": "Left doorway opens onto housing area",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "chute",
+          "name": "Cattle Squeeze Chute & Headgate",
+          "rect_px": [
+            728,
+            282,
+            1227,
+            636
+          ],
+          "rect_pct": [
+            43.54,
+            29.97,
+            29.84,
+            37.62
+          ],
+          "action": "study:handling_chute",
+          "category": "handling",
+          "detail": "Teal restraint chute; discuss headgate, squeeze safety and indications",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "alley",
+          "name": "Sorting Alley & Handling Gates",
+          "rect_px": [
+            389,
+            373,
+            880,
+            666
+          ],
+          "rect_pct": [
+            23.27,
+            39.64,
+            29.37,
+            31.14
+          ],
+          "action": "study:sorting_alley",
+          "category": "handling",
+          "detail": "Metal gate system and low-stress cattle flow",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "ropes",
+          "name": "Handling Equipment",
+          "rect_px": [
+            1193,
+            267,
+            1430,
+            491
+          ],
+          "rect_pct": [
+            71.35,
+            28.37,
+            14.17,
+            23.8
+          ],
+          "action": "study:handling_tools",
+          "category": "handling",
+          "detail": "Ropes and appropriately used livestock handling equipment",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "examination",
+          "name": "Bovine Examination Workstation",
+          "rect_px": [
+            1215,
+            393,
+            1660,
+            706
+          ],
+          "rect_pct": [
+            72.67,
+            41.76,
+            26.61,
+            33.26
+          ],
+          "action": "study:bovine_exam",
+          "category": "clinical",
+          "detail": "Purple bench, tools, tabletop supplies, clinical observation",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "records",
+          "name": "Clinical Examination Records",
+          "rect_px": [
+            1294,
+            207,
+            1574,
+            396
+          ],
+          "rect_pct": [
+            77.39,
+            22.0,
+            16.75,
+            20.09
+          ],
+          "action": "study:bovine_records",
+          "category": "learning",
+          "detail": "Bovine reference poster and records",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "floor",
+          "name": "Safe Floor & Cleaning",
+          "rect_px": [
+            803,
+            665,
+            1202,
+            794
+          ],
+          "rect_pct": [
+            48.03,
+            70.67,
+            23.86,
+            13.71
+          ],
+          "action": "study:handling_floor",
+          "category": "welfare",
+          "detail": "Nonslip floor, drainage and cleaning workflow",
+          "needs_live_alignment_test": true
+        }
+      ],
+      "collision": {
+        "draft_blocked_rectangles_px": [
+          [
+            0,
+            190,
+            450,
+            684
+          ],
+          [
+            392,
+            270,
+            1270,
+            670
+          ],
+          [
+            1247,
+            228,
+            1670,
+            706
+          ]
+        ],
+        "draft_walkable_polygon_px": [
+          [
+            1010,
+            706
+          ],
+          [
+            1530,
+            710
+          ],
+          [
+            1615,
+            922
+          ],
+          [
+            756,
+            922
+          ]
+        ],
+        "verified_in_game": false
+      },
+      "permanent_background_animals": true,
+      "patient_selector": false,
+      "notes": "Do not place the avatar inside the squeeze chute or gates; movement restricted to right/front operator aisle. No selectable cow overlays."
+    },
+    "bovine_calves": {
+      "id": "bovine_calves",
+      "title": "Calf Care & Neonatal Medicine",
+      "background": "03_calf_care_neonatal/backgrounds/03_calf_care_neonatal.png",
+      "hotspots_svg": "03_calf_care_neonatal/overlays/hotspots_transparent.svg",
+      "hotspots_debug": "03_calf_care_neonatal/guides/hotspots_debug.svg",
+      "collision_guide": "03_calf_care_neonatal/guides/collision_FIRST_PASS.png",
+      "foreground_template": "03_calf_care_neonatal/overlays/foreground_depth_TEMPLATE.png",
+      "customization_template": "03_calf_care_neonatal/overlays/customization_EMPTY.png",
+      "source_image": "a_bright_detailed_cartoon_illustration_of_a_veter.png",
+      "source_sha256": "eed6cae628a0edb0f5d01523d7310fa28d15281c2a20496322d8afcd61c11fff",
+      "spawn_px": [
+        821,
+        829
+      ],
+      "nav": [
+        {
+          "label": "Main Bovine Barn",
+          "target": "farm_bovine",
+          "via": "left illustrated doorway",
+          "hotspot": "main_door"
+        },
+        {
+          "label": "Handling & Examination",
+          "target": "bovine_handling",
+          "via": "room-navigation control"
+        },
+        {
+          "label": "Dairy & Herd Management",
+          "target": "bovine_dairy",
+          "via": "room-navigation control"
+        },
+        {
+          "label": "Farm Campus",
+          "target": "farm",
+          "via": "room-navigation control"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "main_door",
+          "name": "Return to Main Bovine Barn",
+          "rect_px": [
+            15,
+            184,
+            282,
+            560
+          ],
+          "rect_pct": [
+            0.9,
+            19.55,
+            15.97,
+            39.96
+          ],
+          "action": "go:farm_bovine",
+          "category": "navigation",
+          "detail": "Left opening into adjacent cattle housing",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "left_calf",
+          "name": "Calf Housing & Neonatal Observation",
+          "rect_px": [
+            354,
+            402,
+            692,
+            604
+          ],
+          "rect_pct": [
+            21.17,
+            42.72,
+            20.22,
+            21.47
+          ],
+          "action": "study:calf_housing",
+          "category": "neonatal",
+          "detail": "Standing brown and white calf; clean straw bedding and pen",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "resting_calf",
+          "name": "Resting Calf & Comfort",
+          "rect_px": [
+            698,
+            410,
+            1000,
+            593
+          ],
+          "rect_pct": [
+            41.75,
+            43.57,
+            18.06,
+            19.45
+          ],
+          "action": "study:calf_welfare",
+          "category": "neonatal",
+          "detail": "Calf resting in center stall; bedding, thermal comfort and behavior",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "right_calf",
+          "name": "Calf Growth & Feeding",
+          "rect_px": [
+            1021,
+            399,
+            1282,
+            589
+          ],
+          "rect_pct": [
+            61.06,
+            42.4,
+            15.61,
+            20.19
+          ],
+          "action": "study:calf_feeding",
+          "category": "neonatal",
+          "detail": "Tan calf in separate pen",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "colostrum",
+          "name": "Colostrum & Feeding Supplies",
+          "rect_px": [
+            5,
+            495,
+            290,
+            779
+          ],
+          "rect_pct": [
+            0.3,
+            52.6,
+            17.05,
+            30.18
+          ],
+          "action": "study:colostrum",
+          "category": "nutrition",
+          "detail": "Bottles, storage, pail, neonatal feeding equipment",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "supplies",
+          "name": "Calf Treatment Supplies",
+          "rect_px": [
+            1288,
+            245,
+            1661,
+            517
+          ],
+          "rect_pct": [
+            77.03,
+            26.04,
+            22.31,
+            28.91
+          ],
+          "action": "study:calf_clinical",
+          "category": "clinical",
+          "detail": "Medicine storage and basic newborn assessment",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "exam",
+          "name": "Neonatal Examination Workbench",
+          "rect_px": [
+            1294,
+            504,
+            1660,
+            771
+          ],
+          "rect_pct": [
+            77.39,
+            53.56,
+            21.89,
+            28.37
+          ],
+          "action": "study:calf_exam",
+          "category": "clinical",
+          "detail": "Clinical examination workbench and stethoscope",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "warming",
+          "name": "Warming & Rest Area",
+          "rect_px": [
+            570,
+            344,
+            813,
+            569
+          ],
+          "rect_pct": [
+            34.09,
+            36.56,
+            14.53,
+            23.91
+          ],
+          "action": "study:calf_warming",
+          "category": "welfare",
+          "detail": "Illustrated warmer/stall environment; avoid presenting it as a validated device",
+          "needs_live_alignment_test": true
+        }
+      ],
+      "collision": {
+        "draft_blocked_rectangles_px": [
+          [
+            15,
+            196,
+            304,
+            683
+          ],
+          [
+            345,
+            345,
+            1275,
+            627
+          ],
+          [
+            1282,
+            214,
+            1664,
+            774
+          ]
+        ],
+        "draft_walkable_polygon_px": [
+          [
+            320,
+            688
+          ],
+          [
+            1335,
+            702
+          ],
+          [
+            1345,
+            913
+          ],
+          [
+            278,
+            913
+          ]
+        ],
+        "verified_in_game": false
+      },
+      "permanent_background_animals": true,
+      "patient_selector": false,
+      "notes": "Permanently drawn calves are part of the room art, not companion placements. Reference equipment should be clinically checked before teaching specific usage."
+    },
+    "bovine_dairy": {
+      "id": "bovine_dairy",
+      "title": "Dairy, Nutrition & Herd Management",
+      "background": "04_dairy_nutrition_herd/backgrounds/04_dairy_nutrition_herd.png",
+      "hotspots_svg": "04_dairy_nutrition_herd/overlays/hotspots_transparent.svg",
+      "hotspots_debug": "04_dairy_nutrition_herd/guides/hotspots_debug.svg",
+      "collision_guide": "04_dairy_nutrition_herd/guides/collision_FIRST_PASS.png",
+      "foreground_template": "04_dairy_nutrition_herd/overlays/foreground_depth_TEMPLATE.png",
+      "customization_template": "04_dairy_nutrition_herd/overlays/customization_EMPTY.png",
+      "source_image": "a_detailed_vibrant_cartoon_illustration_style_in.png",
+      "source_sha256": "d872232f0b5052a35fb316c66a78dc094276932fded69ac8992327c6c1343a09",
+      "spawn_px": [
+        853,
+        842
+      ],
+      "nav": [
+        {
+          "label": "Main Bovine Barn",
+          "target": "farm_bovine",
+          "via": "right illustrated doorway",
+          "hotspot": "main_door"
+        },
+        {
+          "label": "Handling & Examination",
+          "target": "bovine_handling",
+          "via": "room-navigation control"
+        },
+        {
+          "label": "Calf Care",
+          "target": "bovine_calves",
+          "via": "room-navigation control"
+        },
+        {
+          "label": "Farm Campus",
+          "target": "farm",
+          "via": "room-navigation control"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "main_door",
+          "name": "Return to Main Bovine Barn",
+          "rect_px": [
+            1433,
+            225,
+            1659,
+            603
+          ],
+          "rect_pct": [
+            85.71,
+            23.91,
+            13.52,
+            40.17
+          ],
+          "action": "go:farm_bovine",
+          "category": "navigation",
+          "detail": "Visible open doorway into adjoining cow barn",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "milking",
+          "name": "Milking Parlor & Udder Health",
+          "rect_px": [
+            228,
+            346,
+            706,
+            674
+          ],
+          "rect_pct": [
+            13.64,
+            36.77,
+            28.59,
+            34.86
+          ],
+          "action": "study:milking",
+          "category": "dairy",
+          "detail": "Holstein cow with properly positioned milking cluster on platform",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "milk_equipment",
+          "name": "Milk Collection & Quality",
+          "rect_px": [
+            671,
+            238,
+            893,
+            664
+          ],
+          "rect_pct": [
+            40.13,
+            25.29,
+            13.28,
+            45.27
+          ],
+          "action": "study:milk_quality",
+          "category": "dairy",
+          "detail": "Milk tank and stainless collection equipment",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "nutrition",
+          "name": "Feed & Forage Samples",
+          "rect_px": [
+            965,
+            518,
+            1464,
+            769
+          ],
+          "rect_pct": [
+            57.72,
+            55.05,
+            29.84,
+            26.67
+          ],
+          "action": "study:cattle_nutrition",
+          "category": "nutrition",
+          "detail": "Open containers with distinct forage and feed samples",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "rations",
+          "name": "Ration & Feed Storage",
+          "rect_px": [
+            886,
+            249,
+            1119,
+            542
+          ],
+          "rect_pct": [
+            52.99,
+            26.46,
+            13.94,
+            31.14
+          ],
+          "action": "study:feeding_management",
+          "category": "nutrition",
+          "detail": "Feed bags and shelf storage",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "records",
+          "name": "Herd Production Records",
+          "rect_px": [
+            1098,
+            340,
+            1413,
+            578
+          ],
+          "rect_pct": [
+            65.67,
+            36.13,
+            18.84,
+            25.29
+          ],
+          "action": "study:herd_records",
+          "category": "learning",
+          "detail": "Computer and files for herd-management tracking",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "udder",
+          "name": "Bovine Anatomy Wall",
+          "rect_px": [
+            1096,
+            255,
+            1381,
+            422
+          ],
+          "rect_pct": [
+            65.55,
+            27.1,
+            17.05,
+            17.75
+          ],
+          "action": "study:udder_anatomy",
+          "category": "learning",
+          "detail": "Bovine udder/anatomy reference poster",
+          "needs_live_alignment_test": true
+        },
+        {
+          "id": "sanitation",
+          "name": "Milk Hygiene Supplies",
+          "rect_px": [
+            18,
+            214,
+            235,
+            617
+          ],
+          "rect_pct": [
+            1.08,
+            22.74,
+            12.98,
+            42.83
+          ],
+          "action": "study:milk_hygiene",
+          "category": "dairy",
+          "detail": "Sink and milk-cleaning supplies",
+          "needs_live_alignment_test": true
+        }
+      ],
+      "collision": {
+        "draft_blocked_rectangles_px": [
+          [
+            0,
+            235,
+            264,
+            701
+          ],
+          [
+            202,
+            287,
+            905,
+            699
+          ],
+          [
+            882,
+            205,
+            1436,
+            608
+          ],
+          [
+            960,
+            515,
+            1517,
+            811
+          ]
+        ],
+        "draft_walkable_polygon_px": [
+          [
+            250,
+            733
+          ],
+          [
+            1580,
+            778
+          ],
+          [
+            1605,
+            927
+          ],
+          [
+            232,
+            927
+          ]
+        ],
+        "verified_in_game": false
+      },
+      "permanent_background_animals": true,
+      "patient_selector": false,
+      "notes": "The right rear opening leads to Main Bovine Barn. A milking cow is drawn permanently; avoid an extra overlay cow. Reproduction/herd content links only to existing verified resources."
+    }
+  }
+}
