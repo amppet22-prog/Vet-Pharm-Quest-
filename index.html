@@ -5324,6 +5324,7 @@ const vpq25PriorPosition=updatePosition;
 updatePosition=function(){
  vpq25PriorPosition();
  if(activeRoom==='farm'){
+  $('stage').dataset.farmDepth=String(avatarDepth);
   const near=vpqFarmNearestEntrance();
   $('interactToast').textContent=near?'Press E: '+near.label:'Walk toward a barn doorway · W/S moves deeper into campus';
   return;
