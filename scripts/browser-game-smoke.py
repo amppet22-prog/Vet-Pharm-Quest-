@@ -94,6 +94,8 @@ try:
     assert driver.execute_script("return !!document.querySelector('#modalBody [data-vpqsharedgame=battle]') && !!document.querySelector('#modalBody [data-vpqsharedgame=match]')"), "Arcade games missing from cabinet menu"
     driver.execute_script("document.querySelector('#modalBody [data-vpqsharedgame=match]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#modalBody iframe[src*=\"pharm-arcade.html\"]')"))
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#modalBody iframe')?.contentDocument?.querySelector('#tabs [data-tab=match]')"))
+    shot("lounge-arcade-drug-match")
     driver.execute_script("document.querySelector('#closeModal').click()")
     assert room() == 'study', "Closing the Arcade did not return to the Student Lounge"
 
