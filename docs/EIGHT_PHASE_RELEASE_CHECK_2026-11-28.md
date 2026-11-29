@@ -51,3 +51,12 @@ Source commits in this final continuation include:
 **Last source parsing check:** 11 modified standalone JS modules and all 10 inline scripts parsed successfully; required cache-bust references, Start activity, farm depth guidance and CI steps were present. A custom isolated execution of `scripts/test-collection-state.js` passed its inventory classification and state preservation assertions.
 
 **Not yet observed:** GitHub Pages deployment, GitHub Actions browser result/artifact, matched approved-mockup screenshots, real account cloud restore and complete reward path. These are release sign-off steps rather than another instruction to generate more visual decorations. Do not close these as passed based on commits alone.
+
+
+## Phase 9–10 continuation (2026-11-29)
+
+**Phase 9 — Arcade:** The Study Lounge Arcade cabinet now dispatches the games-only `pharmArcade` action, distinct from the separate Study Computer's lecture/learning route. Drug Match and Bug Battles remain available via their existing embedded Arcade. GitHub's verification workflow for commit `3417848` completed successfully. This does not independently establish signed-in cross-device Arcade progress.
+
+**Phase 10 — Final automated QA:** The browser smoke now verifies the embedded Arcade game document loads, screenshots the Arcade mode, and includes it in the visual-review gallery. The gallery generator accepts `--strict`, failing CI if any of the expected screenshots are absent; the workflow still attempts to upload partial diagnostics when a test fails. Room art, clinical content and ownership schemas were not changed by this QA work.
+
+**Still requiring human sign-off:** visual comparison with approved mockups (the user will provide new screenshots), real signed-in Supabase/cloud recovery across devices, detailed question→reward→collection path, and actual companion placement using an authorized account. These checks must not be assumed passed based on Selenium alone.
