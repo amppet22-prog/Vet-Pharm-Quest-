@@ -139,7 +139,7 @@ try:
     front_sizes = driver.execute_script("""
       const a=document.querySelector('#avatarSprite'),p=document.querySelector('#petSprite');
       return {avatar:a.getBoundingClientRect().height,
-              petScale:Math.hypot(...getComputedStyle(p).transform.match(/matrix\\(([^)]+)\\)/)?.[1].split(',').slice(0,2).map(Number) || [1,0])};
+              petScale:new DOMMatrixReadOnly(getComputedStyle(p).transform).a};
     """)
     # E should not teleport from the foreground; walk deeper to the central barn.
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
@@ -151,7 +151,7 @@ try:
     back_sizes = driver.execute_script("""
       const a=document.querySelector('#avatarSprite'),p=document.querySelector('#petSprite');
       return {avatar:a.getBoundingClientRect().height,
-              petScale:Math.hypot(...getComputedStyle(p).transform.match(/matrix\\(([^)]+)\\)/)?.[1].split(',').slice(0,2).map(Number) || [1,0])};
+              petScale:new DOMMatrixReadOnly(getComputedStyle(p).transform).a};
     """)
     assert back_sizes["avatar"] < front_sizes["avatar"] * .8, f"Avatar did not shrink enough at rear barns: {front_sizes} -> {back_sizes}"
     assert back_sizes["petScale"] < front_sizes["petScale"] * .8, f"Companion did not shrink as avatar walked backward: {front_sizes} -> {back_sizes}"
