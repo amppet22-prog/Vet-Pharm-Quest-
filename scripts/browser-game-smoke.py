@@ -41,7 +41,7 @@ def shot(label):
 
 try:
     driver.get(BASE + "?room=reception")
-    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#roomnav button[data-room="study"]')"))
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#roomnav button[data-room=study]')"))
     shot("reception")
     travel("study")
     shot("student-lounge")
