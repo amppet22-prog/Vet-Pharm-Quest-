@@ -117,6 +117,11 @@ try:
         shot(screenshot)
     travel("farm")
     shot("farm-hub")
+    # At default foreground depth, E in the center approaches poultry rather than
+    # an unrelated back-row building. Clicking the building must give the same route.
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
+    wait.until(lambda _: room() == "farm_poultry")
+    travel("farm")
     driver.execute_script("""
       const door=document.querySelector('#stage [data-vpq-farmgo="farm_poultry"]');
       if(!door)throw new Error('Missing poultry building hotspot');
