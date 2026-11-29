@@ -38,6 +38,11 @@ function boot(){
  '.stage[data-room="yardview"] #vpqYardCustomButton{right:106px!important;top:8px!important;max-width:95px!important;font-size:11px!important;padding:6px 7px!important}'+
  '.stageframe:has(.stage[data-room="yardview"]) #vpqStaffRoomShortcut{right:6px!important;top:8px!important;max-width:96px!important;font-size:11px!important;padding:6px 7px!important}'+
  '}';
+ css.textContent+=
+ '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot{position:absolute!important;left:10.5%!important;top:17%!important;width:8.5%!important;height:23%!important;min-width:0!important;flex:none!important;z-index:19!important;pointer-events:auto!important;background:transparent!important;border:2px solid transparent!important;border-radius:12px!important;cursor:pointer!important;box-shadow:none!important;padding:0!important}'+
+ '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:hover,.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:focus-visible{outline:2px solid #fbe7ac!important;border-color:#fff9d4!important;background:#fff9e61c!important}'+
+ '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot span{display:none;position:absolute;top:-28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:#fffdf5;color:#5a4d69;padding:5px 8px;border:1px solid #ad91c8;border-radius:9px;box-shadow:0 3px 8px #51406444}'+
+ '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:hover span,.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:focus-visible span{display:block}';
  document.head.appendChild(css);
  function render(){
   const yard=stage.dataset.room==='yardview';
