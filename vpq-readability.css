@@ -1,0 +1,26 @@
+/* Vet Pharm Quest — game-wide readability pass (owner request: "the font needs to be better").
+   Applies to every study window (#modalBody) and modal title, whatever module built it. Room art is untouched. */
+#modalTitle,#modalBody{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif!important}
+#modalBody{font-size:15px;line-height:1.6;letter-spacing:.003em;color:#26354f}
+#modalBody p,#modalBody li{line-height:1.6}
+#modalBody li{margin:4px 0}
+/* lift tiny inline sizes a step so nothing is squint-small */
+#modalBody [style*="font-size:10px"]{font-size:11.5px!important}
+#modalBody [style*="font-size:10.5px"]{font-size:12px!important}
+#modalBody [style*="font-size:11px"]{font-size:12.5px!important}
+#modalBody [style*="font-size:11.5px"]{font-size:13px!important}
+#modalBody [style*="font-size:12px"]{font-size:13.5px!important}
+#modalBody [style*="font-size:12.5px"]{font-size:14px!important}
+#modalBody [style*="font-size:13px"]{font-size:14.5px!important}
+#modalBody small{font-size:max(12.5px,.86em)}
+/* tables: more air, zebra rows, readable first column */
+#modalBody table{border-collapse:collapse}
+#modalBody td,#modalBody th{padding:7px 9px!important;line-height:1.5;vertical-align:top}
+#modalBody tr:nth-child(even)>td{background:rgba(125,101,149,.045)}
+#modalBody th{font-weight:800;letter-spacing:.02em}
+/* bold only where it means something: soften long bold runs inside paragraphs */
+#modalBody p b,#modalBody p strong,#modalBody li b,#modalBody li strong{font-weight:700}
+#modalBody button{font-family:inherit;line-height:1.35}
+#modalBody details>summary{line-height:1.5}
+@media (max-width:520px){#modalBody{font-size:15.5px}}
+#modalBody button small,#modalBody button span:not(:first-child){font-weight:500}
