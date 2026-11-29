@@ -66,6 +66,18 @@ function drawing(){
  '<g transform="translate(243 328)"><path d="M0 15l68 -30h422l79 31l-69 26H68Z" fill="#ecf6f4" stroke="#78aab1" stroke-width="7"/><path d="M68 42h432v65H68Z" fill="#78abb7" stroke="#5f929d" stroke-width="6"/><path d="M0 15l68 27v65L0 73Z" fill="#6196a5"/><path d="M500 42l69 -26v61l-69 30Z" fill="#6196a5"/><path d="M99 104v63M470 104v63" stroke="#62818a" stroke-width="15"/>'+
  '<path d="M134 -5l28 -28h139l28 28Z" fill="#5d8796"/><rect x="172" y="-85" width="139" height="64" rx="6" fill="#506e80"/><rect x="181" y="-77" width="121" height="49" fill="#b9e5eb"/><text x="242" y="-56" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="900" fill="#52788a">WHY LAB</text><text x="242" y="-40" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#52788a">PATHWAY VIEWER</text>'+
  '<path d="M368 -13h22l-7 -55h-8Z" fill="#c0e6ee" stroke="#699eae" stroke-width="5"/><path d="M361 -70h38" stroke="#76aeba" stroke-width="5"/><circle cx="380" cy="-31" r="8" fill="#82c5c6"/><path d="M416 5h26l-7 -36h-12Z" fill="#e6d2ef" stroke="#9a94b6" stroke-width="4"/><path d="M410 -32h37" stroke="#9a94b6" stroke-width="5"/></g>'+
+ // Compact reagents and physiology notes at the far-left boundary. Pure decoration,
+ // intentionally outside the central playable WHY LAB and the receptor/antibiotic boards.
+ '<g pointer-events="none" aria-label="Mechanism laboratory reference shelf">'+
+ '<path d="M28 315h129v11H28Z" fill="#b9d3cc" stroke="#88aea8" stroke-width="3"/>'+
+ '<path d="M36 326v79m112-79v79" stroke="#9bbab5" stroke-width="8"/>'+
+ '<rect x="42" y="274" width="35" height="39" rx="6" fill="#d6eee9" stroke="#8db7b0" stroke-width="3"/>'+
+ '<rect x="85" y="284" width="25" height="29" rx="4" fill="#eddcf1" stroke="#b4a1c9" stroke-width="3"/>'+
+ '<rect x="116" y="279" width="27" height="34" rx="4" fill="#e4eef7" stroke="#a7bacb" stroke-width="3"/>'+
+ '<path d="M46 284h27M89 291h17M120 285h19" stroke="#fffdf9" stroke-width="3"/>'+
+ '<rect x="43" y="346" width="95" height="24" rx="5" fill="#f8f8ed" stroke="#afc8c0" stroke-width="2"/>'+
+ '<text x="90" y="361" font-family="Arial" font-size="10" text-anchor="middle" font-weight="900" fill="#668b88">STUDY NOTES</text>'+
+ '</g>'+
  '<text x="492" y="32" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#4c7c85">MECHANISM &amp; PHYSIOLOGY LAB</text></svg>';
 }
 art.roomArt=function(k){return k==='mechanism'?drawing():previousArt(k)};
