@@ -28,11 +28,26 @@ function art(row){
 }
 function open(){
  const all=inventory();
+ // Read-only position audit: same coordinate is a review flag, not a claim of
+ // visually overlapping artwork; only a live screenshot can confirm a collision.
+ const positions=state.furniturePositions||{},locations=new Map();
+ for(const row of all){
+  const pos=positions[row.x.id];
+  if(!row.owned||!pos||!Number.isFinite(Number(pos.x))||!Number.isFinite(Number(pos.y)))continue;
+  const key=row.room+':'+Math.round(Number(pos.x))+':'+Math.round(Number(pos.y));
+  const group=locations.get(key)||[];group.push(row.x.id);locations.set(key,group);
+ }
+ const placement=row=>{
+  const pos=positions[row.x.id];if(!pos||!Number.isFinite(Number(pos.x))||!Number.isFinite(Number(pos.y)))return '';
+  const key=row.room+':'+Math.round(Number(pos.x))+':'+Math.round(Number(pos.y));
+  const group=locations.get(key)||[];
+  return 'Fixed position '+Math.round(Number(pos.x))+', '+Math.round(Number(pos.y))+(group.length>1?' · ⚠ Shared coordinate: '+group.length+' items':'');
+ };
  const shown=all.filter(row=>{
   const x=row.x;
   const found=(x.name||x.label||'').toLowerCase().includes(query)||x.id.toLowerCase().includes(query)||(x.themeGroup||'').toLowerCase().includes(query);
   const k=art(row).kind;
-  return found&&(filter==='all'||row.room===filter||filter==='plants'&&(x.type==='plantFloor'||x.furnitureKind==='plant'||/plant|fern|orchid|pothos|lavender|flower|botanic|cactus|succulent/i.test(x.name||x.label||''))||filter==='flags'&&x.furnitureKind==='flag'||filter==='review'&&/Review artwork/.test(k));
+  return found&&(filter==='all'||row.room===filter||filter==='plants'&&(x.type==='plantFloor'||x.furnitureKind==='plant'||/plant|fern|orchid|pothos|lavender|flower|botanic|cactus|succulent/i.test(x.name||x.label||''))||filter==='flags'&&x.furnitureKind==='flag'||filter==='review'&&(/Review artwork/.test(k)||!art(row).preview));
  });
  const per=24,max=Math.max(1,Math.ceil(shown.length/per));page=Math.min(max-1,Math.max(0,page));
  const tabs=Object.entries(rooms).map(([key,label])=>'<button data-vpqqa-filter="'+key+'" class="'+(filter===key?'selected':'')+'">'+label+'</button>').join('');
@@ -40,7 +55,7 @@ function open(){
   const x=row.x,a=art(row);
   return '<article class="vpqQACard"><div class="vpqQAArt">'+a.preview+'</div><b>'+h(x.name||x.label||x.id)+'</b><small>'+h(x.id)+'</small><small>'+h(row.origin)+' · '+h(row.room)+' · '+h(x.type||x.furnitureKind||'decor')+'</small>'+
   '<small>'+h(x.themeGroup||'Original catalog')+' · Level '+(x.levelRequired||1)+' · '+(x.price||0)+' coins</small>'+
-  '<strong class="'+(row.owned?'owned':'')+'">'+(row.owned?'✓ Owned':'Unowned')+'</strong><em>'+h(a.kind)+'</em></article>';
+  '<strong class="'+(row.owned?'owned':'')+'">'+(row.owned?'✓ Owned':'Unowned')+'</strong><em>'+h(a.kind)+'</em>'+(placement(row)?'<small>'+h(placement(row))+'</small>':'')+'</article>';
  }).join('');
  showModal('🔐 Owner · Master Collection QA','<p class="vpqQAInfo">Read-only source catalog. No purchases, moves or save changes here. Review all original and themed item illustrations, room assignments, prices, levels and artwork mappings.</p>'+
  '<div class="vpqQATools"><input id="vpqQASearch" value="'+h(query)+'" placeholder="Search item ID, title, or theme" aria-label="Search catalog"><button data-vpqqa-search="1">Search</button><button data-vpqqa-collection="1">← My Collection</button></div>'+
