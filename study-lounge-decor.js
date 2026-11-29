@@ -93,6 +93,7 @@ function loungeThumb(x){
  return '<svg viewBox="0 0 200 165" role="img" aria-label="'+h(x.name)+' illustrated item" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="148" rx="76" ry="9" fill="#958aab" opacity=".17"/>'+shape+'</svg>';
 }
 let activeStudioFilter='all';
+window.VPQ_STUDY_LOUNGE_THUMB=loungeThumb;
 function studio(filter='all'){
  activeStudioFilter=filter;
  const options=[['all','All'],['owned','Owned'],['plants','Greenery'],['seating','Seating swaps'],['coffee','Coffee bar'],['habitat','Reptiles'],['receptionDecor','Shared Reception'],['levelReward','Level rewards']];
