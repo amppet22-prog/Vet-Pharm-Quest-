@@ -220,6 +220,21 @@ s+=`</g>
 <circle cx="427" cy="238" r="10" fill="#e7afd4" stroke="#bc89af" stroke-width="3"/>
 <path d="M598 246q14-14 23 0l-7 16h-9Z" fill="#f6c1d8" stroke="#c58ba7" stroke-width="2"/>
 <circle cx="753" cy="305" r="8" fill="#b9d7e6" stroke="#8eb6c7" stroke-width="3"/>
+<!-- Additional fixed enrichment: no painted-in cats; owned cats remain dynamic overlays. -->
+<g aria-label="Cozy covered hide, padded climbing steps and floor toys" pointer-events="none">
+ <ellipse cx="555" cy="435" rx="68" ry="12" fill="#a78f9c" opacity=".16"/>
+ <path d="M516 425V389Q516 364 540 364H578Q602 364 602 389V425Z" fill="#caacc5" stroke="#a087af" stroke-width="5"/>
+ <path d="M537 423v-29q0-19 22-19t23 19v29Z" fill="#705a77"/>
+ <ellipse cx="560" cy="426" rx="22" ry="5" fill="#dfc7dd"/>
+ <rect x="308" y="272" width="66" height="12" rx="6" fill="#d0afbc" stroke="#ae92a4" stroke-width="3"/>
+ <rect x="329" y="247" width="65" height="12" rx="6" fill="#dfc5a8" stroke="#b69a89" stroke-width="3"/>
+ <rect x="350" y="223" width="58" height="12" rx="6" fill="#b6d1bd" stroke="#90af9a" stroke-width="3"/>
+ <path d="M328 282v33m48-58v53m21-76v70" stroke="#ad9498" stroke-width="6"/>
+ <circle cx="633" cy="425" r="14" fill="#e8b3d5" stroke="#bd86b0" stroke-width="3"/>
+ <path d="M633 414v22m-11-11h22" stroke="#fff5fa" stroke-width="3"/>
+ <path d="M655 426q30-13 49 2" fill="none" stroke="#a7c8bf" stroke-width="6" stroke-linecap="round"/>
+ <path d="M696 422q12-10 19 0l-10 12Z" fill="#f5d5ab" stroke="#bc9d80" stroke-width="3"/>
+</g>
 `;
 return s;
 };
