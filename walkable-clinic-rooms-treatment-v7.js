@@ -22,10 +22,10 @@ const spec={
   // Keep the empty patient bed and all care stations independently accessible.
   {x:9,y:33,w:18,h:41,label:'📋 Patient Records',action:'unifiedPatientRecords'},
   {x:36,y:33,w:20,h:33,label:'🐾 Patient Journey',action:'advancedPatientJourney'},
-  {x:63,y:57,w:9,h:22,label:'🚨 Crash Cart',action:'hospitalAdjust'},
-  {x:59,y:34,w:14,h:22,label:'💗 Monitor',action:'hospitalMonitor'},
-  {x:77,y:45,w:19,h:27,label:'🧪 In-house Lab',action:'treatmentDiagnostics'},
-  {x:88,y:74,w:10,h:16,label:'🔬 Microscope',action:'microscopeDetective'}]
+  {x:62,y:58,w:9,h:18,label:'🚨 Crash Cart',action:'hospitalAdjust'},
+  {x:56,y:31,w:13,h:19,label:'💗 Monitor',action:'hospitalMonitor'},
+  {x:74,y:43,w:16,h:24,label:'🧪 In-house Lab',action:'treatmentDiagnostics'},
+  {x:88,y:68,w:10,h:18,label:'🔬 Microscope',action:'microscopeDetective'}]
 };
 
 /* Small informational ? targets, separate from the playable stations (Necropsy-style). */
