@@ -47,7 +47,7 @@ function open(){
   const yes=active(x,original),name=x.name||x.label||x.id;
   const desc=original?(x.type==='wall'?'Wall color':x.type||'Decor'):x.themeGroup||x.furnitureKind||'Classic reward';
   const available=original||x.furnitureKind||x.theme||x.deco||['garden','pharmDeco','wardDeco','certificate'].includes(x.id);
-  return '<article class="vpqV2Card" data-vpqv2-name="'+esc(name.toLowerCase())+'"><div class="vpqV2Art">'+visual(x,original)+'</div><b>'+esc(name)+'</b><small>'+esc(desc)+' · '+esc(roomNames[r]||r)+'</small>'+(available?'<button data-vpqv2-toggle="'+esc(x.id)+'" data-vpqv2-original="'+(original?'1':'0')+'" class="'+(yes?'active':'')+'">'+(yes?'✓ Unequip':'Equip')+'</button>':'<span class="vpqV2Pending">Owned · display mapping pending</span>')+'</article>';
+  return '<article class="vpqV2Card" data-vpqv2-name="'+esc(name.toLowerCase())+'"><div class="vpqV2Art">'+visual(x,original)+'</div><b>'+esc(name)+'</b><small>'+esc(desc)+' · '+esc(roomNames[r]||r)+'</small>'+(available?'<button data-vpqv2-toggle="'+esc(x.id)+'" data-vpqv2-original="'+(original?'1':'0')+'" class="'+(yes?'active':'')+'">'+(yes&&x.id==='paint-peach'?'✓ Default':yes?'✓ Unequip':'Equip')+'</button>':'<span class="vpqV2Pending">Owned · display mapping pending</span>')+'</article>';
  }).join('');
  showModal('💝 My Collection · Clinic Inventory','<p class="vpqV2Hint"><b>'+all.length+' owned items.</b> Equip or unequip directly. Fixed room positions only—no dragging, fake preview, or bouncing into another menu.</p><div class="vpqV2Toolbar"><input type="search" data-vpqv2-search="1" placeholder="Search owned items" aria-label="Search owned items"><button data-vpqv2-rewards="1">⭐ Reward boutique</button><button data-vpqv2-lounge="1">🌿 Lounge Studio</button><button data-vpqv2-owner="1">🔒 Owner Catalog QA</button></div><div class="vpqV2Tabs">'+tabs+'</div><div class="vpqV2Grid">'+(cards||'<p>No owned items in this room yet.</p>')+'</div>');
 }
@@ -58,7 +58,7 @@ function toggle(id,original){
   const bag=state.receptionCollection;
   if(!bag||(bag.owned||[]).indexOf(id)<0)return;
   if(x.id.startsWith('lounge-')){const slot=loungeSlots[id];if(!slot)return;state.studyLoungeDecor=state.studyLoungeDecor||{};const defaults={coffee:'basic',habitat:'basic',vines:'basic',plants:'basic'};state.studyLoungeDecor[slot]=state.studyLoungeDecor[slot]===id?(defaults[slot]||'none'):id;}
-  else if(x.type==='wall')bag.equippedWall=id;
+  else if(x.type==='wall')bag.equippedWall=bag.equippedWall===id?'paint-peach':id;
   else{
    bag.placed=Array.isArray(bag.placed)?bag.placed:[];
    if(bag.placed.includes(id))bag.placed=bag.placed.filter(v=>v!==id);
@@ -101,7 +101,7 @@ function toggle(id,original){
   const item=(isOriginal?originals():rewards()).find(v=>v.id===key);
   if(!item)return;
   const on=active(item,isOriginal);
-  button.textContent=on?'✓ Unequip':'Equip';
+  button.textContent=on&&key==='paint-peach'?'✓ Default':on?'✓ Unequip':'Equip';
   button.classList.toggle('active',on);
   button.setAttribute('aria-pressed',on?'true':'false');
  });
