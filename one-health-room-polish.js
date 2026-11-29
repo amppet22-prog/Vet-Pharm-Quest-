@@ -111,7 +111,7 @@
     const stage = document.getElementById('stage');
     if (!stage || stage.dataset.room !== 'isolation') return;
     const svg = stage.querySelector('svg.vpqSpecArt');
-    if (!svg || svg.querySelector('#vpqOhPolishOverlay')) return;
+    if (!svg || svg.dataset.vpqOhImage === '1' || svg.querySelector('#vpqOhPolishOverlay')) return;
     svg.insertAdjacentHTML('beforeend', overlay);
   };
   const init = () => {
