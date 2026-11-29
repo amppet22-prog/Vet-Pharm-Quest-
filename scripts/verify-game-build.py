@@ -48,11 +48,14 @@ require("VPQ_OPEN_MY_COLLECTION" in HTML, "Missing unified inventory launcher")
 require("VPQ_OPEN_OWNER_COLLECTION_AUDIT" in HTML, "Missing owner QA launcher")
 require("game-experience-polish.css" in HTML, "Missing shared styling")
 
-for path in (ROOT / "assets" / "rooms").glob("*.svg"):
+# Retired SVGs are retained for archival reference but are not active room assets.
+# The active image-background module uses Clinical Skills and Clinical Hallway.
+for name in ("clinical-skills.svg", "clinical-hallway.svg"):
+    path = ROOT / "assets" / "rooms" / name
     try:
         ET.parse(path)
     except Exception as exc:
-        errors.append(f"Invalid SVG XML: {path.name}: {exc}")
+        errors.append(f"Invalid live SVG XML: {name}: {exc}")
 
 for filename in ("farm-campus-live.js", "game-experience-polish.css"):
     require((ROOT / filename).exists(), f"Missing {filename}")
