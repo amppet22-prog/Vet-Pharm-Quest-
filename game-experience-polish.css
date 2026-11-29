@@ -350,3 +350,53 @@
  #stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit{height:46px!important;padding:2px!important}
  #stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit span{font-size:9px!important}
 }
+
+
+/* Recorded walkthrough phases 3–7: station actions sit along the foot of the
+   surgery/necropsy rooms, not across the medical artwork. */
+#stage[data-room="surgery"] #vpqSpecHits,
+#stage[data-room="necropsy"] #vpqSpecHits{display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:5px!important;padding:0 8px 8px!important;flex-wrap:nowrap!important}
+#stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit,
+#stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit{
+ position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;
+ width:auto!important;height:44px!important;min-width:0!important;flex:1 1 0!important;
+ border:2px solid #b6cbd1!important;border-radius:11px!important;
+ background:#fffdf9ef!important;box-shadow:0 2px 7px #55678030!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;padding:3px!important;
+}
+#stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit span,
+#stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit span{
+ position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
+ border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;
+ min-width:0!important;max-width:100%!important;text-align:center!important;
+ font-size:clamp(9px,1.05vw,12px)!important;line-height:1.16!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit span small{display:none!important}
+#stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit:is(:hover,:focus-visible,.vpqSpecNear),
+#stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit:is(:hover,:focus-visible,.vpqSpecNear){
+ background:#fff1d2!important;border-color:#cb9f6b!important;outline:2px solid #6b9e9f!important;
+}
+#stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit.vpqSpecNear::after,
+#stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit.vpqSpecNear::after{display:none!important}
+#stage[data-room="surgery"] #vpqSpecHits>.vpqSurgToolWall,
+#stage[data-room="surgery"] #vpqSpecHits>.vpqSurgAirwayWall{position:absolute!important;flex:none!important}
+/* Keep isolation bay names attached to their areas and readable without overflowing. */
+#stage[data-room="isolation"] #vpqSpecHits>.vpqSpecHit span{
+ bottom:1%!important;max-width:96%!important;min-width:0!important;
+ text-align:center!important;overflow-wrap:anywhere!important;
+ font-size:clamp(10px,1.05vw,12px)!important;padding:5px!important;
+}
+#stage[data-room="isolation"] #vpqSpecHits>.vpqSpecHit{overflow:visible!important}
+#stage[data-room="isolation"] #vpqSpecHits>.vpqSpecHit.vpqSpecNear span{background:#fff1cf!important}
+/* Extra breathing space around connected-clinic station overlays. */
+#stage[data-room="treatment"] #vpq25Hotspots button:focus-visible,
+#stage[data-room="clinpath"] #vpqSpecHits button:focus-visible{outline:3px solid #458b86!important;outline-offset:2px!important}
+@media(max-width:700px){
+ #stage[data-room="surgery"] #vpqSpecHits,
+ #stage[data-room="necropsy"] #vpqSpecHits{gap:3px!important;padding:0 4px 5px!important}
+ #stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit,
+ #stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit{height:48px!important;padding:2px!important}
+ #stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit span,
+ #stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit span{font-size:9px!important}
+}
