@@ -290,6 +290,15 @@ window.VPQ_SURGERY_ROOM_ART=function(){
   // A few floor reflections indicate depth, leaving foreground walkable for avatars.
  s+='<path d="M71 377H376M429 382H952" stroke="#ffffff" stroke-width="3" opacity=".65"/>';
  s+='<path d="M375 353L339 500M863 353L904 500" stroke="#effcff" stroke-width="2" opacity=".65"/>';
+ // Small non-interactive details clarify sterile supplies and equipment condition,
+ // leaving the surgical field, player, action hitboxes and recovery cages unchanged.
+ s+='<g pointer-events="none" aria-label="Preparation checklist and sterilization indicator">'+
+ '<rect x="117" y="110" width="56" height="80" rx="5" fill="#fbfdfd" stroke="#a3baca" stroke-width="3"/>'+
+ '<rect x="126" y="116" width="39" height="10" rx="3" fill="#c4dfda"/>'+
+ '<path d="M124 140l5 5 8 -12m-13 26 5 5 8 -12m-13 26 5 5 8 -12" fill="none" stroke="#7eafa2" stroke-width="2.6"/>'+
+ '<path d="M143 139h19m-19 19h19m-19 19h19" stroke="#c1cad3" stroke-width="2"/>'+
+ '<circle cx="353" cy="221" r="5" fill="#a6ceb1" stroke="#6b9a82" stroke-width="1.5"/>'+
+ '</g>';
  s+='</svg>';return s;
 };
 })();
