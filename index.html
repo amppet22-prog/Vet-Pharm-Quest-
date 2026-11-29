@@ -1113,6 +1113,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="reception-shadowbox-phase-a.js?v=20261129-reception-catwindow-welcome-a4"></script>
 <script src="study-lounge-phase-a3.js?v=20261122-arcades-close-v15"></script>
 <script src="collection-v2.js?v=20261129-inventory-v2-catalog-a4"></script>
+<script src="owner-collection-qa.js?v=20261129-owner-audit-v1"></script>
 <script src="study-lounge-decor.js?v=20261129-illustrated-decor-a4"></script>
 <script src="toxicology-expanded-cards.js?v=20261108-toxexpand1"></script>
 <script src="toxicology-lecture-supplements.js?v=20261108-toxlecture1"></script>
@@ -4794,10 +4795,15 @@ window.VPQ_OPEN_EXAM2_PATIENT_CASES=function(lecture){return window.VPQ_PATIENT_
 
 
 let vpqHyAuditVerified=false,vpqHyAuditFilter='all',vpqHyAuditPage=0;
-function vpqHyAuditGate(){
- if(vpqHyAuditVerified)return vpqHyAuditView();
- showModal('🔒 Owner question-bank review',
- '<p><b>Owner-only review screen.</b> Browse the complete Exam 2 question bank, find duplicates and inspect explanations. Student study mode stays uncluttered.</p>'+
+let vpqHyAuditPending='questions';
+const vpqOwnerCollectionQA=window.VPQ_OWNER_COLLECTION_QA({state,showModal,escapeHtml,originals:()=>window.VPQ_RECEPTION_COLLECTION_ITEMS||[],rewards:()=>upgrades,loungeItems:()=>vpqStudyLoungeDecor?.items||[]});
+function vpqOwnerCollectionAudit(){if(!vpqHyAuditVerified)return vpqHyAuditGate('catalog');return vpqOwnerCollectionQA.open()}
+window.VPQ_OPEN_OWNER_COLLECTION_AUDIT=()=>vpqHyAuditGate('catalog');
+function vpqHyAuditGate(mode='questions'){
+ vpqHyAuditPending=mode==='catalog'?'catalog':'questions';
+ if(vpqHyAuditVerified)return vpqHyAuditPending==='catalog'?vpqOwnerCollectionAudit():vpqHyAuditView();
+ showModal(vpqHyAuditPending==='catalog'?'🔒 Owner · Collection QA':'🔒 Owner question-bank review',
+ '<p><b>Owner-only review screen.</b> '+(vpqHyAuditPending==='catalog'?'Browse the complete decoration catalog, verify artwork, and audit collection slots. This gallery is read-only.':'Browse the complete Exam 2 question bank, find duplicates and inspect explanations.')+'</p>'+
  '<p class="tiny">Unlock with your existing encrypted GitHub owner-key password, or supply a GitHub token during initial setup. GitHub ownership is verified before showing the review screen. This protects the in-game owner interface, not the underlying public source files.</p>'+
  '<label>Password for your encrypted owner key<input type="password" id="vpqHyAuditPassword" autocomplete="off" style="width:100%"></label>'+
  '<details><summary>First-time owner authorization</summary><label>GitHub token<input type="password" id="vpqHyAuditToken" autocomplete="off" style="width:100%"></label></details>'+
@@ -4815,7 +4821,7 @@ async function vpqHyAuditUnlock(){
   if(!response.ok)throw Error('Owner verification was not accepted. Check the password or token.');
   const user=await response.json();
   if(String(user.login).toLowerCase()!=='amppet22-prog')throw Error('Only the GitHub repository owner can open this review screen.');
-  vpqHyAuditVerified=true;vpqHyAuditPage=0;vpqHyAuditView();
+  vpqHyAuditVerified=true;vpqHyAuditPage=0;if(vpqHyAuditPending==='catalog')vpqOwnerCollectionAudit();else vpqHyAuditView();
  }catch(error){const status=field('vpqHyAuditStatus');if(status)status.textContent='Could not unlock: '+error.message}
  finally{token=''}
 }
