@@ -7,7 +7,7 @@ const catEnrichment=window.VPQ_CAT_ENRICHMENT?.({state,showModal:api.showModal,p
 const destinations={vpqGoHallway:'hallway',vpqGoCat:'catcorner',vpqGoYard:'yardview',vpqWingLobby:'reception',vpqWingExam:'exam',vpqWingTreatment:'treatment',vpqWingSurgery:'surgery',vpqWingIsolation:'isolation',vpqWingClinpath:'clinpath',vpqWingImaging:'imaging'};
 const slots={
 hallway:[['🩺 Exam','vpqWingExam',10],['❤️ Treatment','vpqWingTreatment',27],['🩺 Surgery','vpqWingSurgery',44],['🛡️ Isolation','vpqWingIsolation',61],['🔬 Advanced','vpqWingClinpath',78],['🩻 Imaging','vpqWingImaging',93]],
-catcorner:[['🛏️ Rest & Hide','vpqCatRest',13],['🌳 Climb & Perch','vpqCatClimb',36],['🧶 Play & Enrich','vpqCatPlay',59],['🐈 Meet Cats','vpqCatView',78],['🚪 Reception','vpqWingLobby',94]],
+catcorner:[['🩺 Cat Care','vpqCatCare',15],['🐈 Meet Cats','vpqCatView',39],['🎨 Customize','vpqCatCustomize',64],['🚪 Reception','vpqWingLobby',88]],
 yardview:[['🌸 Sniff Garden','vpqDogSniff',15],['🦴 Agility Zone','vpqDogMove',36],['🐕 Open Play','vpqDogOpen',56],['💧 Rest & Tunnel','vpqDogRest',78]]
 };
 for(const [room,arr] of Object.entries(slots))rooms[room]={name:room==='hallway'?'Reception · Clinical Hallway':room==='catcorner'?'Reception Cat Corner':'Kennel · Expanded Dog Play Yard',color:'#f4eefa',banner:'EXTENDED HOSPITAL',decor:[],props:arr.map(([label,action,x])=>({x,label,action,emoji:label.slice(0,2),bubble:'Interact'}))};
@@ -93,7 +93,7 @@ function yardAssign(slot,id){
 // Cat Studio displays only cats the player has purchased or unlocked.
 // Positions are aligned to the approved 1000×500 Catio background.
 const catSpots=[
- {id:'perch-left',label:'Left climbing perch',group:'Climbing & window',x:27,y:38,scale:.70},
+ {id:'perch-left',label:'Left climbing perch',group:'Climbing & window',x:30,y:34,scale:.64},
  {id:'perch-center',label:'Cat tower perch',group:'Climbing & window',x:79,y:61,scale:.69},
  {id:'window',label:'Window cushion',group:'Climbing & window',x:52,y:62,scale:.75},
  {id:'rest-left',label:'Left resting floor',group:'Quiet spots',x:33,y:83,scale:.84},
@@ -284,9 +284,6 @@ function refresh(){
  existing?.remove();extras?.remove();
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
  if(slots[room])div.innerHTML=slots[room].map(([label,action,x])=>'<button type="button" class="vpqWingHit" data-vpqwingaction="'+action+'" style="left:'+(x-7)+'%;top:'+(room==='catcorner'?42:38)+'%;width:14%;height:'+(room==='catcorner'?35:41)+'%" aria-label="'+(room==='yardview'?'Open '+label+' learning activity':label)+'"><span class="'+(room==='yardview'?'vpqYardButtonLabel':'')+'">'+label+'</span>'+((room==='yardview'||room==='catcorner')?'<span class="vpqYardButtonQuestion" aria-hidden="true">?</span>':'')+'</button>').join('');
- if(room==='catcorner')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqCatPlacePets" aria-label="Place purchased cats">🐈 Place Cats</button>';
-
- if(room==='catcorner'&&window.VPQ_CATIO_LIVE_LAYER?.enabled())div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqCatCustomize" aria-label="Customize cat furniture and tower designs">🎨 Customize</button>';
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqYardPlaceDogs" aria-label="Place owned dog companions in yard">🐕 Place Dogs</button>';
  if(room==='hallway')div.innerHTML+='<button type="button" class="vpqReceptionExtra" data-vpqwingaction="vpqWingLobby" style="left:2%;top:4%;z-index:8">← Reception Lobby</button>';
  div.addEventListener('click',e=>{const b=e.target.closest('[data-vpqwingaction]');if(b)route(b.dataset.vpqwingaction)});
@@ -373,6 +370,16 @@ function dogResult(id,index){
  api.showModal(correct?'🐾 Happy paws!':'🐕 Think about the dog\'s needs','<p><b>'+(correct?'Good choice!':'Better choice: '+p.choices[p.correct])+'</b></p><p>'+p.why+'</p><p>'+(earned?'Earned +15 EXP and +3 coins.':'No extra reward this time; replay anytime.')+'</p><button data-vpqdogretry="'+id+'">Try again</button><button data-vpqdogback="1">Back to Dog Yard</button>');
 }
 function route(cmd){
+ if(cmd==='vpqCatCare'){
+  api.showModal('🐈 Cat Care & Enrichment',
+   '<p>All original feline learning stations are still here. Choose an activity:</p>'+
+   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px">'+
+   '<button type="button" data-vpqcatcustom="vpqCatRest">🛏️ Rest & Hide</button>'+
+   '<button type="button" data-vpqcatcustom="vpqCatClimb">🌳 Climb & Perch</button>'+
+   '<button type="button" data-vpqcatcustom="vpqCatPlay">🧶 Play & Enrich</button></div>');
+  return true;
+ }
+
  if(cmd==='vpqCatCustomize'){
   api.showModal('🎨 Customize Your Cat Studio',
    '<p>Choose what you want to change in your Cat Studio. Your existing purchases and saved cats are preserved.</p>'+
