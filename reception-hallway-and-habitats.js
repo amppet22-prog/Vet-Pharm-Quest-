@@ -376,9 +376,9 @@ function route(cmd){
  if(destinations[cmd]){api.changeRoom(destinations[cmd]);return true}
  if(cmd==='vpqBlueprint'){map();return true}
  if(cmd==='vpqCatRest'){api.showModal('🛏️ Hide & Rest','<p>Cozy hiding space, soft bedding and low-stress feline care. Customize resting places with your owned cat beds and seasonal nook items.</p><button data-vpqcatstudio="1">🎨 Decorate this area</button>');return true}
- if(cmd==='vpqCatClimb'){api.showModal('🌳 Climb & Perch','<p>Cats benefit from elevated perches, scratching opportunities and multiple escape routes. Swap your owned climbing tower or use previous cat upgrades.</p><button data-vpqcatstudio="1">🎨 Cat Lounge Studio</button><button data-vpqcatlegacy="1">🌳 Earlier upgrades</button>');return true}
+ if(cmd==='vpqCatClimb'){api.showModal('🌳 Climb & Perch','<p>Cats benefit from elevated perches, scratching opportunities and multiple escape routes. Swap your owned climbing tower or use previous cat upgrades.</p><button data-vpqcatstudio="1">🎨 Decorate Cat Studio</button><button data-vpqcatlegacy="1">🌳 Earlier upgrades</button>');return true}
  if(cmd==='vpqCatPlay'){if(catEnrichment)return catEnrichment.menu();return true}
- if(cmd==='vpqCatLounge'){api.doAction?.('catLounge');return true}
+ if(cmd==='vpqCatLounge'){return route('vpqCatDecor')}
  if(cmd==='vpqCatShop'){shop('catcorner');return true}
  if(cmd==='vpqCatTowerSkins'){
   const layer=window.VPQ_CATIO_LIVE_LAYER;
@@ -388,7 +388,7 @@ function route(cmd){
   api.showModal('🎨 Cat Tower Design Test','<p>Try any of the eight new tower looks <b>without purchasing or spending coins</b>. This affects only the catio visual preview on this device; owned shop items and coins stay unchanged.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px">'+grid+'</div><p><button type="button" data-vpqcat-towerskin="">Reset to owned tower</button></p><p class="tiny">Once we approve the placement and scale, these designs can be mapped into the real collection as appropriate.</p>');
   return true;
  }
- if(cmd==='vpqCatDecor'){api.doAction?.('catLounge');return true}
+ if(cmd==='vpqCatDecor'){if(typeof window.vpqReceptionV1?.catLounge==='function')window.vpqReceptionV1.catLounge();else api.showModal('Cat Studio decorations','Open Reception Studio → Cat Lounge while the decoration module loads.');return true}
  if(cmd==='vpqCatPlacePets'){catPlaceModal();return true}
  if(cmd==='vpqYardPlaceDogs'){yardPlaceModal();return true}
  if(cmd==='vpqYardShop'){shop('yardview');return true}
