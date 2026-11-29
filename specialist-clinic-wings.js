@@ -37,18 +37,15 @@ function isoSaveChoice(id){
 }
 function isoPatientArt(){
  const pet=isoCurrent();
- if(!pet)return '<g pointer-events="none" aria-label="Empty kennel awaiting an owned companion">'+
- '<rect x="130" y="259" width="158" height="41" rx="12" fill="#f7fffa" stroke="#9fc7c4" stroke-width="2" stroke-dasharray="6 4"/>'+
- '<text x="209" y="276" font-size="12" text-anchor="middle" font-weight="900" fill="#618d91">SUITE EMPTY</text>'+
- '<text x="209" y="292" font-size="10" text-anchor="middle" fill="#6c979b">Choose an owned pet</text></g>';
+ // Positions align the animal with the patient bed INSIDE the glass-fronted
+ // isolation suite. It is environmental placement, not the user's follower.
+ if(!pet)return '<g pointer-events="none" aria-label="Isolation suite empty"></g>';
  const name=isoEscape(String(pet.name).slice(0,21));
- return '<g pointer-events="none" aria-label="Purchased companion '+name+'">'+
- '<ellipse cx="207" cy="324" rx="72" ry="9" fill="#629a9c" opacity=".16"/>'+
- '<image href="'+isoEscape(pet.src)+'" x="123" y="206" width="169" height="132" preserveAspectRatio="xMidYMax meet"/>'+
- '<rect x="125" y="340" width="164" height="18" rx="8" fill="#fffaf4" stroke="#98b9b8" stroke-width="2"/>'+
- '<text x="207" y="353" text-anchor="middle" font-size="11" font-weight="900" fill="#537f84">'+name+'</text>'+
- '<rect x="134" y="195" width="147" height="19" rx="8" fill="#f6eafa" stroke="#9fb9c7" stroke-width="1.4"/>'+
- '<text x="207" y="208" text-anchor="middle" font-size="9" font-weight="900" fill="#577687">PURCHASED COMPANION</text></g>';
+ return '<g pointer-events="none" aria-label="Selected display companion '+name+'">'+
+ '<ellipse cx="216" cy="337" rx="49" ry="5" fill="#4b8791" opacity=".16"/>'+
+ '<image href="'+isoEscape(pet.src)+'" x="161" y="234" width="113" height="105" preserveAspectRatio="xMidYMax meet"/>'+
+ '<rect x="162" y="347" width="112" height="18" rx="8" fill="#fffaf4" stroke="#98b9b8" stroke-width="1.6"/>'+
+ '<text x="218" y="360" text-anchor="middle" font-size="10" font-weight="900" fill="#537f84">'+name+'</text></g>';
 }
 function isoPatientSelector(){
  const owned=isoOwnedCompanions(),current=isoCurrent();
@@ -111,9 +108,9 @@ const data={
   {x:83.2,y:31,w:15.6,h:40,walk:91,label:'🔬 Microscopy Lab',subtitle:'Image ID + smear quizzes',hint:'Open blood smear image-identification questions',kind:'practice',action:'vpqClassicSmear'}
  ],
  isolation:[
-  {x:8,y:37,w:29,h:36,walk:23,label:'🐾 Place Companion',action:'vpqIsoChooseCompanion'},
-  {x:40,y:37,w:28,h:36,walk:52,label:'📚 Disease Library',action:'ohLibrary'},
-  {x:71,y:37,w:21,h:36,walk:81,label:'🛡️ Public Health',action:'ohHub'}
+  {x:10,y:35,w:27,h:34,walk:23,label:'🐾 Place Companion',action:'vpqIsoChooseCompanion'},
+  {x:41,y:36,w:25,h:31,walk:52,label:'📚 Disease Library',action:'ohLibrary'},
+  {x:68,y:35,w:23,h:33,walk:81,label:'🛡️ Public Health',action:'ohHub'}
  ],
  necropsy:[
   {x:3,y:25,w:20,h:45,walk:14,label:'🦴 Specimen Cabinet',subtitle:'Identify gross lesions',hint:'Gross pathology: recognize the organ, describe the lesion and practice gross diagnoses',action:'necroGross'},
