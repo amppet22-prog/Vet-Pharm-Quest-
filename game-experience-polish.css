@@ -319,3 +319,34 @@
 .vpqRCatalog button:focus-visible,.vpqV2PlaceLabel select:focus-visible{
  outline:3px solid #39877f;outline-offset:2px;
 }
+
+/* Cat Studio screenshot review: station actions belong in a single bottom tray,
+   not as floating labels across the cat furniture and avatar. */
+#stage[data-room="catcorner"] #vpqWingHits{
+ display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+ gap:6px!important;padding:0 8px 8px!important;
+}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit{
+ position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;
+ width:auto!important;height:40px!important;flex:1 1 0!important;min-width:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:3px!important;background:#fffaf9f2!important;
+ border:2px solid #b9a4c8!important;border-radius:12px!important;box-shadow:0 2px 4px #5d536227!important;
+}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit span{
+ position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
+ display:block!important;max-width:100%!important;padding:0!important;
+ white-space:normal!important;text-wrap:balance!important;
+ font-size:clamp(9px,1vw,11px)!important;line-height:1.17!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit.vpqWingNear,
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit:focus-visible{
+ background:#fff1c9!important;border-color:#dea969!important;outline:2px solid #fff!important;
+}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit.vpqWingNear:after{display:none!important}
+@media(max-width:600px){
+ #stage[data-room="catcorner"] #vpqWingHits{gap:3px!important;padding:0 4px 5px!important}
+ #stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit{height:46px!important;padding:2px!important}
+ #stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit span{font-size:9px!important}
+}
