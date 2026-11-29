@@ -10,7 +10,8 @@
  * Added sources (paraphrased, credited, no figures copied): Harshbarger & Meinkoth, Cytologic Grading of Mast Cell Tumors (Today's
  * Veterinary Practice 2023); Meichner, Cytology of Lymph Nodes (TVP 2023); Selting, Lymph Node Cytology: What Should & Should Not Be
  * There; Barger, Cytology of Neoplasia. eClinPath (Cornell University, CC BY-NC-SA) linked where the lecture used it.
- * Badges: SLIDE · SAID IN LECTURE (L43–45 recordings) · YOUR NOTES (handwriting) · ADDED SOURCE · STUDY AID · ⚠ CHECK.
+ * Badges: SLIDE · SAID IN LECTURE (L43–45 recordings) · SAID IN LECTURE · YOUR NOTES (what Dr. Andersson said, as the student wrote it;
+ *  the only record for L41–42, which have no recording) · ADDED SOURCE · STUDY AID · ⚠ CHECK.
  */
 (function(){'use strict';
 let api=null,back=null;
@@ -27,7 +28,7 @@ const fig=(u,c)=>'<figure style="margin:0"><a href="'+E(U(u))+'" target="_blank"
 const grid=(...f)=>'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:8px 0 12px">'+f.join('')+'</div>';
 const box=(t,h,bg='#fff',bd='#e2dcef')=>'<div style="background:'+bg+';border:1px solid '+bd+';border-radius:14px;padding:11px 13px;margin:0 0 11px">'+(t?'<b style="display:block;margin-bottom:4px;color:#3b4b71">'+t+'</b>':'')+h+'</div>';
 const tag=(t,bg,fg)=>'<span style="font-size:10px;font-weight:800;background:'+bg+';color:'+fg+';border-radius:5px;padding:1px 5px;margin-left:4px">'+t+'</span>';
-const SL=tag('SLIDE','#e8f4ff','#2f5f9a'),SAID=tag('SAID IN LECTURE','#e9f7ff','#1d6a8a'),NT=tag('YOUR NOTES','#e6f6ee','#23744a'),
+const SL=tag('SLIDE','#e8f4ff','#2f5f9a'),SAID=tag('SAID IN LECTURE','#e9f7ff','#1d6a8a'),NT=tag('SAID IN LECTURE · YOUR NOTES','#e6f6ee','#23744a'),
  SRC=tag('ADDED SOURCE','#fff1dc','#9a5a12'),AID=tag('STUDY AID','#f4ecff','#7d4fb0'),CAU=tag('⚠ CHECK','#ffe9e6','#a33a2a');
 const ul=a=>'<ul style="margin:4px 0;padding-left:18px">'+a.map(x=>'<li style="margin:3px 0">'+x+'</li>').join('')+'</ul>';
 const table=(head,rows)=>'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr>'+head.map(h=>'<th style="text-align:left;font-size:11px;color:#7d6595;padding:4px 6px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td style="border-top:1px solid #ece7f4;padding:5px 6px;vertical-align:top'+(i===0?';font-weight:700;min-width:6.5em;word-break:normal;overflow-wrap:normal;hyphens:auto':'')+'">'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
@@ -123,7 +124,7 @@ const LESSONS=[
     ['Eosinophil','Moderate–large <b>pink</b> granules; bi- to multilobed nucleus. Greyhound granules don\'t stain well.','Parasites, allergy, mast cell tumors; usually with other inflammation'],
     ['Lymphocyte','Little cytoplasm, large dark nucleus; size changes with the cause','Chronic inflammation'],
     ['Plasma cell','More cytoplasm than a lymphocyte, dark eccentric nucleus, <b>perinuclear clear zone</b> (Golgi). "Besties with lymphocytes." Can be binucleated — not multinucleated.','Chronic inflammation; makes immunoglobulin'],
-    ['Basophil','Moderate–large <b>purple</b> granules; bi- to multilobed nucleus','Uncommon. Your note: she doubts they show up in histology, but we do see them (rarely) in cytology']]))+
+    ['Basophil','Moderate–large <b>purple</b> granules; bi- to multilobed nucleus','Uncommon. Dr. Andersson (your notes): she\'s convinced basophils don\'t show up in histology, but we do see them in cytology — just uncommon']]))+
    box('Necrosis words'+SL,table(['Term','Means'],[['Karyolysis','Decreased nuclear stain intensity, swollen lobes'],['Karyorrhexis','Dark purple breakdown (fragments) of nuclear material'],['Pyknosis','Dark, condensed nuclear segments']]))+
    box('Naming inflammation = the PREDOMINANT cell'+SL+NT,table(['Name','Predominant cells','Think'],[
     ['Neutrophilic (suppurative)','Neutrophils','Degenerate → bacterial infection, necrosis, in-vitro swelling in fluids. Non-degenerate → sterile irritant, immune-mediated, neoplasia, occasionally bacteria'],
@@ -546,7 +547,7 @@ function home(){
   box('🎯 2 · Practice by skill','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Practice photos are the clean images from the slides (no handwriting). After you answer, open the slide with your notes.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+Object.keys(sk).map(card).join('')+
    '<div style="background:#fff;border:1px solid #d8dfea;border-radius:12px;padding:9px 11px"><b style="color:#344f78">🔀 Mixed practice</b><small style="display:block;color:#68788a">Every skill, shuffled</small><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><button type="button" data-vpqcy="run-mixed-10" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">10 shuffled</button><button type="button" data-vpqcy="run-mixed-20" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">20 shuffled</button></div></div></div>','#fff')+
   box('🩺 3 · Dr. Andersson\'s 21 cases, step by step','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Her Lecture 45 cases in her order: describe → inflammation or neoplasia → category → diagnosis. <b>Beginner</b> = the multiple-choice steps. <b>Advanced</b> = the ✍️ box on describe-it cases: write your own description and compare it with her answer slide.</p>'+caseList,'#fff')+
-  '<p style="font-size:11px;color:#6b7a90">Lectures 41–45 (Cell Basics, Inflammation, Neoplasia, Miscellaneous, Case Interpretations) — Amelia Andersson, DVM; adapted from Matthew Williams, DVM, DACVP. LMU CVM course material used with permission for non-commercial study. Added sources (paraphrased, no figures copied): Harshbarger & Meinkoth 2023; Meichner 2023; Selting; Barger (see each box). '+link('https://eclinpath.com/atlas/','eClinPath atlas')+' — Cornell University, CC BY-NC-SA. Badges: Slide · Said in lecture · Your notes · Added source · Study aid · ⚠ Check.</p>');
+  '<p style="font-size:11px;color:#6b7a90">Lectures 41–45 (Cell Basics, Inflammation, Neoplasia, Miscellaneous, Case Interpretations) — Amelia Andersson, DVM; adapted from Matthew Williams, DVM, DACVP. LMU CVM course material used with permission for non-commercial study. Added sources (paraphrased, no figures copied): Harshbarger & Meinkoth 2023; Meichner 2023; Selting; Barger (see each box). '+link('https://eclinpath.com/atlas/','eClinPath atlas')+' — Cornell University, CC BY-NC-SA. Badges: Slide · Said in lecture (recordings, L43–45) · Said in lecture · your notes (what she said, as you wrote it — the only record for L41–42) · Added source · Study aid · ⚠ Check.</p>');
 }
 let L={i:0,qi:-1,ans:{},ok:{}};
 function lesson(i){L={i,qi:-1,ans:{},ok:{}};const l=LESSONS[i];
