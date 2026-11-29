@@ -1668,10 +1668,12 @@ let dec=r.decor.map(d=>`<span class="roomdecor" style="left:${d[1]};top:${d[2]}"
 $('scene').innerHTML=window.VPQ_SCENERY.roomArt(activeRoom)+dec+`<div class="roomBanner">${r.name}</div>`+
 (activeRoom==='reception'?'<div class="vpqPatientQueueArt" aria-hidden="true"><span>🐕</span><span>🐈</span><span>🐇</span><small>Next patients</small></div>':'')+
 r.props.map((p,i)=>`<div class="prop" tabindex="0" role="button" aria-label="${p.label}" title="Open ${p.label}" data-prop="${i}" style="left:${p.x}%"><span class="bubble">${p.bubble}</span><div class="emoji">${p.emoji}</div><div class="sign">${p.label}</div></div>`).join('');
-// Every hospital room is always visible in the bottom navigation. The
-// previous collapsed "Other rooms" menu hid the active room on reload.
+// Hospital-level navigation shows hospital destinations only. Equine Center
+// interior rooms are registered for saves and barn-local navigation, but must
+// not appear as separate bottom room buttons (or show undefined icons).
 const preferredRoomOrder=['reception','exam','treatment','study','pharmacy','clinpath','imaging','necropsy','surgery','skills','isolation','hallway','catcorner','yardview','farm'];
-const orderedRooms=[...preferredRoomOrder.filter(k=>ROOMS[k]),...Object.keys(ROOMS).filter(k=>!preferredRoomOrder.includes(k)&&!k.startsWith('farm_'))];
+const equineInteriorRooms=new Set(Object.keys(window.VPQ_EQUINE?.defs||{}));
+const orderedRooms=[...preferredRoomOrder.filter(k=>ROOMS[k]),...Object.keys(ROOMS).filter(k=>!preferredRoomOrder.includes(k)&&!k.startsWith('farm_')&&!equineInteriorRooms.has(k))];
 const roomIcons={reception:'🏠',exam:'🩺',treatment:'❤️',study:'📚',pharmacy:'💊',clinpath:'🔬',imaging:'🩻',necropsy:'🔬',surgery:'🩺',skills:'💉',isolation:'🛡️',hallway:'🚪',catcorner:'🐈',yardview:'🐕',farm:'🌾'};
 $('roomnav').innerHTML=
  (roomBackStack.length?'<button type="button" data-room-back="1">↩ Previous room</button>':'<button type="button" disabled>↩ Previous room</button>')+
