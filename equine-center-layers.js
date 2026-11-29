@@ -4,7 +4,7 @@
 'use strict';
 const defs={
  farm_equine:{name:'Main Stable Aisle',img:'01_main_stable_aisle.png',nav:[['◀ Farrier & Hoof Care','equine_farrier'],['▲ Exam & Diagnostics','equine_exam'],['Rehabilitation ▶','equine_rehab']],stations:[
- ['stalls','Horse Stalls',27,27,449,625,'Inspect housing, stall hygiene, and choose a patient.','patient'],
+ ['stalls','Horse Stalls',27,27,449,625,'Inspect stall design, bedding, sanitation, ventilation, and equine housing welfare.','housing'],
  ['tack','Tack & Grooming',1224,280,1663,672,'Inspect tack, grooming equipment, and handling safety.','groom'],
  ['hallway','Examination Wing',520,314,1161,665,'Walk through the red doors to Examination & Diagnostics.','go:equine_exam']
  ]},
@@ -31,13 +31,12 @@ const defs={
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function selectedHorseArt(key){
- // Reuse the canonical purchased/unlocked horse patient. An empty stall has
- // no decorative default horse. The selected sprite is not the avatar follower.
+ // Only clinical stations show a selected horse. The Main Stable Aisle already
+ // has permanent illustrated stall horses, so it never adds a patient sprite.
  const horse=window.VPQ_FARM_SELECTED_PATIENT?.('farm_equine');
  if(!horse||!horse.src)return '';
  const slots={
-  // Patient is placed inside the main-stable stall or the standing exam stocks.
-  farm_equine:{x:165,y:402,w:260,h:345},
+  // Selected horse is displayed in the Examination & Diagnostics stocks only.
   equine_exam:{x:672,y:432,w:260,h:322}
  };
  const slot=slots[key];if(!slot)return '';
@@ -55,7 +54,7 @@ function art(key){
  '<div class="vpqEquineNav" aria-label="Equine room navigation">'+
  '<button type="button" data-vpq-equine-go="farm">🌾 Farm Campus</button>'+
  d.nav.map(([label,target])=>'<button type="button" data-vpq-equine-go="'+target+'">'+esc(label)+'</button>').join('')+
- '<button type="button" data-vpq-equine-patient="1">🐴 Select horse</button></div>';
+ (key==='farm_equine'?'':'<button type="button" data-vpq-equine-patient="1">🐴 Select horse</button>')+'</div>';
 }
 const css=document.createElement('style');
 css.id='vpqEquineLayersCSS';
