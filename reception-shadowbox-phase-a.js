@@ -62,6 +62,16 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
     '</g>':'';
   const placed=Array.isArray(bag.placed)?bag.placed:[];
   const has=id=>placed.includes(id);
+  // Window preview reflects actual player-selected Studio cats; default display is empty.
+  const studioCats=typeof window.VPQ_STUDIO_OWNED_CATS==='function'?window.VPQ_STUDIO_OWNED_CATS():[];
+  const byCatId=new Map(studioCats.map(cat=>[cat.id,cat]));
+  const selectedStudioCats=state.vpqStudioCats||{};
+  const catWindowPreview=[
+   ['perch-left',851,134,31,34],['window',908,133,32,35],['rest-left',855,195,28,31]
+  ].map(([slot,x,y,w,h])=>{
+   const cat=byCatId.get(selectedStudioCats[slot]);
+   return cat?.src?'<image href="'+esc(cat.src)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet" pointer-events="none"/>':'';
+  }).join('');
   const flora=has('decor-cat')?'<g transform="translate(24 282)"><rect x="10" y="42" width="98" height="65" rx="13" fill="#e2bfd1" stroke="#947e9e" stroke-width="5"/><text x="59" y="88" font-size="37" text-anchor="middle">🐈</text><path d="M-3 110h127" stroke="#a98ea8" stroke-width="12"/></g>':'';
   const kids=has('decor-kids')?'<g transform="translate(921 275) scale(.68)"><rect width="116" height="63" rx="15" fill="#f5debb" stroke="#d6b7a7" stroke-width="5"/><text x="57" y="44" font-size="36" text-anchor="middle">🧸</text></g>':'<g transform="translate(937 308) scale(.5)"><rect x="0" y="18" width="64" height="38" rx="11" fill="#f4dfdf" stroke="#c5a5c0" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-size="24">🐾</text></g>';
   const decorations='';
@@ -216,8 +226,8 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<path d="M155 112V249M88 178H223" stroke="#fffaf9" stroke-width="5" opacity=".94"/>'+
    '<path d="M94 119L131 119L94 156Z M172 121L211 121L172 161Z" fill="#fff" opacity=".22"/>'+
    '<rect x="76" y="249" width="160" height="12" rx="5" fill="#e2d2e9" stroke="#a28db7" stroke-width="2"/>'+
-   '<rect x="95" y="259" width="120" height="22" rx="10" fill="#fffdf7" stroke="#a28db7" stroke-width="2"/>'+
-   '<text x="155" y="275" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Trebuchet MS,Arial" fill="#645379">DOG KENNEL YARD</text></g>'+
+   '<rect x="94" y="237" width="123" height="21" rx="10" fill="#fffdf7" stroke="#a28db7" stroke-width="2"/>'+
+   '<text x="155" y="251" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Trebuchet MS,Arial" fill="#645379">DOG KENNEL YARD</text></g>'+
    // Cat corner is a glazed interior room with an entry door, visible from the lobby.
    '<g aria-label="Glass-front cat corner and entrance">'+
    '<rect x="827" y="102" width="127" height="211" rx="11" fill="#f6eef8" stroke="#9587af" stroke-width="8"/>'+
@@ -234,12 +244,8 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<path d="M902 231v37M908 230v40M914 230v40M920 230v40M926 230v39" stroke="#f4dfbb" stroke-width="1.4" stroke-dasharray="4 4"/>'+
    '<path d="M886 162v24M894 162v30" stroke="#9d80a9" stroke-width="2"/><path d="M849 153Q892 143 934 153" fill="none" stroke="#b18dbd" stroke-width="4"/><path d="M861 153v10M922 153v10" stroke="#aa8aa9" stroke-width="3"/><rect x="864" y="169" width="57" height="7" rx="3" fill="#e6c6a7" stroke="#ba9b89" stroke-width="2"/><path d="M923 203v20" stroke="#bfa1c3" stroke-width="2"/><circle cx="923" cy="226" r="5" fill="#eaa8c5"/>'+
    '<circle cx="886" cy="191" r="6" fill="#a1cdd0"/><circle cx="895" cy="198" r="5" fill="#f0b3cb"/>'+
-   // Fluffy cream cat lounging on the elevated left platform.
-   '<g transform="translate(866 151)"><ellipse cx="0" cy="3" rx="15" ry="7" fill="#ebc7ab"/><path d="M-8 -4l-4-11 9 5 9-5 6 11" fill="#f7dbba"/><circle cy="-4" r="11" fill="#f7dbba"/><circle cx="-4" cy="-5" r="1.8" fill="#57475b"/><circle cx="4" cy="-5" r="1.8" fill="#57475b"/><path d="M-3 0q3 3 6 0" stroke="#aa8890" fill="none" stroke-width="1.3"/><path d="M11 5q9-4 9-13" fill="none" stroke="#e2b899" stroke-width="5" stroke-linecap="round"/></g>'+
-   // Tuxedo kitty perched on the upper right platform.
-   '<g transform="translate(920 151)"><ellipse cx="0" cy="4" rx="12" ry="7" fill="#54526b"/><path d="M-9-5l-3-11 8 5 7-5 8 11" fill="#4b4b63"/><circle cy="-5" r="11" fill="#4b4b63"/><path d="M-4-1l4 5 4-5" fill="#fff9f0"/><circle cx="-4" cy="-6" r="1.7" fill="#eef6a6"/><circle cx="4" cy="-6" r="1.7" fill="#eef6a6"/><path d="M10 5q10 0 8-12" fill="none" stroke="#4b4b63" stroke-width="4" stroke-linecap="round"/></g>'+
-   // Orange tabby peeking from the middle shelf.
-   '<g transform="translate(874 206)"><ellipse cx="0" cy="2" rx="12" ry="7" fill="#e9a36f"/><path d="M-9-5l-3-10 8 5 8-5 7 10" fill="#e9a36f"/><circle cy="-5" r="11" fill="#edb27b"/><path d="M-6-10l2 5M0-12v5M5-10l-2 5" stroke="#bc805f" stroke-width="1.8"/><circle cx="-4" cy="-6" r="1.7" fill="#594557"/><circle cx="4" cy="-6" r="1.7" fill="#594557"/><path d="M-3 0q3 3 6 0" stroke="#aa766f" fill="none" stroke-width="1.2"/></g>'+
+   // The studio window is empty until player-owned cats are deliberately placed.
+   catWindowPreview+
    '<ellipse cx="928" cy="284" rx="10" ry="5" fill="#f2b5c9"/><path d="M921 280l12 9m0-9-12 9" stroke="#fff2f4" stroke-width="2"/>'+
    '<rect x="842" y="280" width="26" height="9" rx="4" fill="#bfdeca"/>'+
    '<path d="M853 280v-11m0 3q-9-9-10-4m10 2q7-10 11-4" fill="none" stroke="#73a18b" stroke-width="2"/>'+
@@ -250,6 +256,8 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
    '<rect x="828" y="94" width="127" height="27" rx="10" fill="#fffdf8" stroke="#a993bc" stroke-width="3"/>'+
    '<text x="891" y="112" text-anchor="middle" font-family="Trebuchet MS,Arial" font-size="13" font-weight="900" fill="#665579">CAT STUDIO</text></g>'+
    // Unneeded Welcome/Check in here sign removed; live check-in remains on front desk.
+   // Soft ground shadows under waiting furniture, without intercepting clicks.
+   '<ellipse cx="838" cy="444" rx="117" ry="15" fill="#75647b" opacity=".17"/><ellipse cx="868" cy="475" rx="52" ry="8" fill="#75647b" opacity=".14"/>'+
    sofaVisual+plant+plantPair+catTree+catCarrier+dogCarrier+gallery+pawArt+
    flora+kids+decorations+holiday+rainbow+
    window.VPQ_RECEPTION_MODULAR_ASSETS.render(state,'isometric','nonrug')+
