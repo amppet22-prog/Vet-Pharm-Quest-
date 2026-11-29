@@ -113,3 +113,23 @@
   #stage .prop,.controls button,.vpqV2Card,.vpqQACard{transition:none!important}
   #roomnav{scroll-behavior:auto!important}
 }
+
+/* Directional touch controls are part of the actual walking engine. */
+.controls #depthBackBtn,.controls #depthFrontBtn{background:#edf8f6;border-color:#a7d3ce;color:#356e73}
+.controls #controlHelpBtn{flex:0 0 48px;max-width:48px;border-radius:50%;background:#f1e9ff;border-color:#c1a9de;color:#684f92;font-size:20px;font-weight:1000}
+.controls #controlHelpBtn:focus-visible{outline:3px solid #377f87;outline-offset:2px}
+@media(max-width:700px){
+ .controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 46px;gap:5px;max-width:100%}
+ .controls button{width:100%;max-width:none;min-height:46px;font-size:11px!important;padding:7px 3px}
+ .controls #interactBtn{font-size:11px!important}
+ .controls #controlHelpBtn{max-width:none;font-size:19px!important}
+}
+@media(max-width:440px){
+ .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .controls #leftBtn{grid-column:1;grid-row:1}
+ .controls #depthBackBtn{grid-column:2;grid-row:1}
+ .controls #rightBtn{grid-column:3;grid-row:1}
+ .controls #depthFrontBtn{grid-column:2;grid-row:2}
+ .controls #interactBtn{grid-column:1;grid-row:2}
+ .controls #controlHelpBtn{grid-column:3;grid-row:2}
+}
