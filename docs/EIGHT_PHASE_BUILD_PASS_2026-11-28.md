@@ -32,3 +32,22 @@ Source: existing `docs/INTEGRATED_GAMEPLAY_VISUAL_ROADMAP_2026-11-29.md`, `docs/
 - Compare room screenshots with user-approved lounge/surgery/dog yard/cat studio/mockup reference at identical viewport.
 
 This is an implementation record, not a claim that all eight phases are visually finished.
+
+
+## Continuation pass — remaining eight-phase work (November 28, 2026)
+
+**Build changes committed directly to main**
+- `4af31bd` — Imaging safety/reading cues and Treatment handoff board art; existing modality lessons, reports and ward cases preserved.
+- `601d350` — Small specimen-slide and histology storage in the Necropsy lab, without changing pathology interactions.
+- `1db63fe` — Border-only decorative zinnia flowers in the Dog Yard's expanded forward lawn; middle play space remains open.
+- `017d391` — New asset cache versions for the three room renderers and auto-show active room chip in horizontal room navigation.
+- `c81e037`, `9d5efb7`, `c05ea1b` — Corrected misleading combined CT/MRI action: separate visible CT and MRI interactive hotspots and keyboard stations; MRI uses the existing MRI curriculum; fixed a void-return fallback that would otherwise replace MRI with the imaging home screen.
+- `0483277`, `699947d` — Added physical rack of tubes and microscope-slide storage to Advanced Clinical Pathology and activated asset cache.
+- `1831792` — Extended static check across room art scripts, directional controls, active-room status, lounge library, MRI routing, yard markers.
+- `052577c`, `e8fa54b` — Extended local Selenium smoke to 16 room screens, navigation, keyboard depth, bottom control help, visible CT/MRI hotspots, dog-yard help, farm doors and patient selector.
+
+**Verification boundaries:** Source JavaScript syntax passed with Node-compatible parser for modules edited in the prior pass and all ten inline `index.html` scripts after the current changes. The new `scripts/verify-game-build.py` and `scripts/browser-game-smoke.py` are committed in the existing GitHub Actions workflow, but their completed run status / screenshot output was not accessible at authoring time. Do not claim live browser acceptance or published Pages deployment verification.
+
+**Phase status:** Phase 1 movement controls and station E targeting improved; Phase 2 visual coherence improved; Phase 3 room navigation improved; Phase 4 lounge library expanded; Phase 5 collection dialog styling improved (ownership regression not complete); Phase 6 expanded Imaging, Treatment, Surgery, Necropsy, Clinical Pathology details; Phase 7 Cat Studio, Dog Yard, Farm fixtures extended; Phase 8 automated test coverage expanded. These are partial phase implementations, not the approved final visual comparison or complete quality sign-off.
+
+**Outstanding gates:** actual screenshot comparison against approved room mockups at matched viewport, all equipment/tool hotspot positions, E-key and touch/hold across room boundaries, MRI lesson launches, 16-room Selenium result, dog/cat/farm purchased companion selection, collection ownership and scroll retention, cloud save/login, iPad responsiveness and a live first-time-player journey.
