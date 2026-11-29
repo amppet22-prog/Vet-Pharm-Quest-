@@ -48,7 +48,7 @@ require('id="vpqShiftGuide"' in HTML, "Journey launcher DOM mount missing")
 require('data-vpq-journey-start="1"' in HTML, "Start activity action button missing")
 require('data-vpq-journey="' in HTML, "Next room action button missing")
 require("vpqStartBtn" in HTML, "Reception-to-learning start button missing")
-require("vpqFarmApproachZone" in HTML, "Farm depth-aware E navigation missing")
+require("vpqFarmNearestEntrance" in HTML and "Math.min(53" in HTML, "Farm depth-aware doorway navigation missing")
 require((ROOT / "scripts/test-collection-state.js").exists(), "Missing ownership-preserving collection unit test")
 require((ROOT / "scripts/generate-visual-qa.py").exists(), "Missing visual review gallery generator")
 require("Shared coordinate" in (ROOT / "owner-collection-qa.js").read_text(encoding="utf-8"),
