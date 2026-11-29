@@ -134,6 +134,13 @@ try:
     # The approved farm PNG and transparent fence are distinct scene layers.
     assert driver.execute_script("return !!document.querySelector('.vpqFarmImageScene image')?.getAttribute('href')?.includes('Pastel Farm Campus Teaching Center.png')"), "Farm background layer missing"
     assert driver.execute_script("return document.querySelectorAll('.vpqFarmImageScene [data-vpq-farmgo]').length >= 9"), "Farm entrance targets missing"
+    # Both visual actors must use the same depth model, including uploaded companion art.
+    # Read actual computed dimensions/transform, not merely assigned CSS variables.
+    front_sizes = driver.execute_script("""
+      const a=document.querySelector('#avatarSprite'),p=document.querySelector('#petSprite');
+      return {avatar:a.getBoundingClientRect().height,
+              petScale:Math.hypot(...getComputedStyle(p).transform.match(/matrix\\(([^)]+)\\)/)?.[1].split(',').slice(0,2).map(Number) || [1,0])};
+    """)
     # E should not teleport from the foreground; walk deeper to the central barn.
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
     assert room() == "farm", "Farm interaction entered a building from too far away"
@@ -141,6 +148,13 @@ try:
     wait.until(lambda _: driver.execute_script("return Number(document.querySelector('#stage').dataset.farmDepth) >= 44"))
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',bubbles:true}));")
     assert driver.execute_script("return parseFloat(document.querySelector('#avatarSprite').style.getPropertyValue('--vpq-depth-bottom')) >= 50"), "Farm avatar did not move deeper into the scene"
+    back_sizes = driver.execute_script("""
+      const a=document.querySelector('#avatarSprite'),p=document.querySelector('#petSprite');
+      return {avatar:a.getBoundingClientRect().height,
+              petScale:Math.hypot(...getComputedStyle(p).transform.match(/matrix\\(([^)]+)\\)/)?.[1].split(',').slice(0,2).map(Number) || [1,0])};
+    """)
+    assert back_sizes["avatar"] < front_sizes["avatar"] * .8, f"Avatar did not shrink enough at rear barns: {front_sizes} -> {back_sizes}"
+    assert back_sizes["petScale"] < front_sizes["petScale"] * .8, f"Companion did not shrink as avatar walked backward: {front_sizes} -> {back_sizes}"
     shot("farm-hub-back-barn")
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
     wait.until(lambda _: room() == "farm_clinical")
