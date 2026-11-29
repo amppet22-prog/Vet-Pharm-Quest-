@@ -15,7 +15,7 @@ function active(x,original){
  if(x.furnitureKind==='sofa'&&x.levelRoom==='reception')return state.activeReceptionLevelSofa===x.id;
  if(x.theme)return state.activeTheme===x.theme;
  if(!x.furnitureKind)return !(state.classicRewardHidden||[]).includes(x.id);
- return !state.furnitureHidden.includes(x.id);
+ return !state.furnitureHidden.includes(x.id)&&!!slotMatch(x);
 }
 function visual(x,original){
  if(x.id.startsWith('lounge-'))return window.VPQ_STUDY_LOUNGE_THUMB?.(x)||'<span class="vpqV2Pending">Lounge illustration loading</span>';
@@ -77,10 +77,12 @@ function toggle(id,original){
   else if(x.furnitureKind==='sofa'&&x.levelRoom==='reception')state.activeReceptionLevelSofa=state.activeReceptionLevelSofa===id?'':id;
   else if(x.theme)state.activeTheme=state.activeTheme===x.theme?'default':x.theme;
   else if(!x.furnitureKind){state.classicRewardHidden=Array.isArray(state.classicRewardHidden)?state.classicRewardHidden:[];state.classicRewardHidden=state.classicRewardHidden.includes(id)?state.classicRewardHidden.filter(v=>v!==id):[...state.classicRewardHidden,id];}
-  else if(!state.furnitureHidden.includes(id))state.furnitureHidden.push(id);
+  else if(active(x,false))state.furnitureHidden.push(id);
   else {
    state.furnitureHidden=state.furnitureHidden.filter(v=>v!==id);
    if(x.furnitureKind){
+    // Each specific item category replaces other styles in its room; no stacking.
+    for(const other of rewards())if(other.id!==id&&other.levelRoom===x.levelRoom&&other.furnitureKind===x.furnitureKind&&(state.upgrades||[]).includes(other.id)&&!state.furnitureHidden.includes(other.id))state.furnitureHidden.push(other.id);
     const used=resolvedSlots(x.levelRoom),has=used.has(id);
     if(!has){
      const occupied=new Set([...used.values()].map(v=>v.id)),slot=slotsFor(x.levelRoom).find(v=>!occupied.has(v.id));
@@ -110,7 +112,7 @@ body.addEventListener('click',e=>{
  if(roomButton){e.preventDefault();e.stopImmediatePropagation();room=roomButton.dataset.vpqv2Room;open()}
  if(equip){e.preventDefault();e.stopImmediatePropagation();toggle(equip.dataset.vpqv2Toggle,equip.dataset.vpqv2Original==='1')}
  const shop=e.target.closest('[data-vpqv2-rewards]');if(shop){e.preventDefault();e.stopImmediatePropagation();window.VPQ_OPEN_LEVEL_REWARDS?.()}
- const lounge=e.target.closest('[data-vpqv2-lounge]');if(lounge){e.preventDefault();e.stopImmediatePropagation();body.querySelector('[data-vpqloungedecor-open]')?.click();window.VPQ_OPEN_LOUNGE_DECOR?.()}
+ const lounge=e.target.closest('[data-vpqv2-lounge]');if(lounge){e.preventDefault();e.stopImmediatePropagation();window.VPQ_OPEN_LOUNGE_DECOR?.()}
 },true);
 const css=document.createElement('style');
 css.textContent='.vpqV2Hint{background:#f2f1fc;border-radius:12px;padding:11px 13px;font-size:12px}.vpqV2Toolbar,.vpqV2Tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.vpqV2Toolbar input{flex:1 1 200px;min-height:39px;padding:8px;border:1px solid #bdcce1;border-radius:9px}.vpqV2Toolbar button,.vpqV2Tabs button{font-size:12px;padding:8px;border-radius:9px}.vpqV2Tabs .selected{background:#dbf0e8;border:2px solid #7eb69c}.vpqV2Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.vpqV2Card{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px;border:1px solid #d5cae8;border-radius:13px;background:#fff}.vpqV2Card[hidden]{display:none}.vpqV2Card b{font-size:12px;line-height:1.35}.vpqV2Card small{font-size:11px;color:#687a8b}.vpqV2Art{height:106px;display:grid;place-items:center;overflow:hidden;background:#f7f5fc;border-radius:10px}.vpqV2Art img,.vpqV2Art svg{max-width:100%;max-height:100%;object-fit:contain}.vpqV2Card button{margin-top:auto;padding:9px;border-radius:9px}.vpqV2Card button.active{background:#e3f4ea;border-color:#91bc9e;color:#315e45}.vpqV2Swatch{height:62px;width:75%;border-radius:9px;border:3px solid #d8cde4}.vpqV2Pending{font-size:11px;color:#8c7892}';
