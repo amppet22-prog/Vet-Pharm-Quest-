@@ -266,3 +266,13 @@
   #roomnav button{transition:none}
   #roomnav button:not([disabled]):active{transform:none}
 }
+
+/* QA follow-through: holding a direction should not turn into a swipe or text selection. */
+.controls :is(#leftBtn,#rightBtn,#depthBackBtn,#depthFrontBtn){
+ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+#stage .prop[role="button"]:focus-visible{
+ outline:3px solid #397f7a!important;
+ outline-offset:4px!important;
+ border-radius:12px;
+}
