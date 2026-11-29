@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "roomId": "catcorner",
+  "status": "pilot",
+  "approvedStyleGuide": "docs/GAME_DESIGN_FORMAT_GUIDE_V2_APPROVED.md",
+  "background": {
+    "src": "catio_approved_base_reference.png",
+    "width": 1774,
+    "height": 887,
+    "fit": "contain"
+  },
+  "renderer": {
+    "mode": "opt-in",
+    "activeInLiveGame": false,
+    "prototype": "catio-layer-pilot.html",
+    "fallback": "cat-corner-art.js"
+  },
+  "zones": [
+    {
+      "id": "wall_left",
+      "kind": "wall",
+      "rect": [
+        0.22,
+        0.12,
+        0.24,
+        0.31
+      ],
+      "for": [
+        "catAccess",
+        "catBridge",
+        "catHammock"
+      ],
+      "allowAvatar": false
+    },
+    {
+      "id": "wall_right",
+      "kind": "wall",
+      "rect": [
+        0.62,
+        0.12,
+        0.28,
+        0.31
+      ],
+      "for": [
+        "catBridge",
+        "catRoomWindow",
+        "catAccess"
+      ],
+      "allowAvatar": false
+    },
+    {
+      "id": "hide_left",
+      "kind": "floor",
+      "rect": [
+        0.22,
+        0.58,
+        0.19,
+        0.32
+      ],
+      "for": [
+        "catHide",
+        "catBed",
+        "catTunnel"
+      ],
+      "depthByFootpoint": true
+    },
+    {
+      "id": "tower_right",
+      "kind": "floor",
+      "rect": [
+        0.55,
+        0.49,
+        0.32,
+        0.44
+      ],
+      "for": [
+        "catTower"
+      ],
+      "depthByFootpoint": true
+    },
+    {
+      "id": "enrichment_front",
+      "kind": "floor",
+      "rect": [
+        0.34,
+        0.82,
+        0.46,
+        0.13
+      ],
+      "for": [
+        "catPuzzle",
+        "catWand",
+        "catRoomToy",
+        "catScratch"
+      ],
+      "depthByFootpoint": true
+    },
+    {
+      "id": "food",
+      "kind": "fixedResource",
+      "rect": [
+        0.82,
+        0.64,
+        0.09,
+        0.13
+      ],
+      "for": [
+        "foodBowl",
+        "feedingStation"
+      ],
+      "avoid": [
+        "litter"
+      ]
+    },
+    {
+      "id": "water",
+      "kind": "fixedResource",
+      "rect": [
+        0.65,
+        0.58,
+        0.09,
+        0.13
+      ],
+      "for": [
+        "waterBowl",
+        "fountain"
+      ],
+      "avoid": [
+        "litter",
+        "food"
+      ]
+    },
+    {
+      "id": "safe_walkway",
+      "kind": "walkway",
+      "rect": [
+        0.3,
+        0.68,
+        0.28,
+        0.28
+      ],
+      "reserved": true
+    },
+    {
+      "id": "reception_door",
+      "kind": "hotspot",
+      "rect": [
+        0.015,
+        0.12,
+        0.19,
+        0.53
+      ],
+      "action": "existing-reception-navigation"
+    }
+  ],
+  "catalogMapping": {
+    "notes": "Existing item IDs and owned status remain authoritative; visual skins do not constitute new purchases.",
+    "existingTreeIds": [
+      "decor-cat-tree",
+      "decor-cat-tree-cloud",
+      "decor-cat-tree-castle",
+      "decor-cat-tree-forest",
+      "decor-cat-tree-moon"
+    ]
+  },
+  "optionalTowerSkins": [
+    {
+      "id": "classic_lavender",
+      "src": "cat_tower_classic_lavender.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "sage_cream",
+      "src": "cat_tower_sage_cream.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "pink_blossom",
+      "src": "cat_tower_pink_blossom.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "teal_oasis",
+      "src": "cat_tower_teal_oasis.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "rustic_woodland",
+      "src": "cat_tower_rustic_woodland.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "night_sky",
+      "src": "cat_tower_night_sky.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "autumn_harvest",
+      "src": "cat_tower_autumn_harvest.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    },
+    {
+      "id": "rainbow_pride",
+      "src": "cat_tower_rainbow_pride.png",
+      "layer": "floorFurniture",
+      "slot": "tower_right",
+      "anchor": "bottom-center",
+      "depthByFootpoint": true
+    }
+  ],
+  "constraints": [
+    "No changing ownership or transactions",
+    "No cloud save migration until entry point identified",
+    "No permanent patient defaults",
+    "No collisions with existing hotspots or bottom controls",
+    "Keep legacy renderer for rollback"
+  ]
+}
