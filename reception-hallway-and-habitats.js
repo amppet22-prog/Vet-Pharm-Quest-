@@ -7,7 +7,7 @@ const catEnrichment=window.VPQ_CAT_ENRICHMENT?.({state,showModal:api.showModal,p
 const destinations={vpqGoHallway:'hallway',vpqGoCat:'catcorner',vpqGoYard:'yardview',vpqWingLobby:'reception',vpqWingExam:'exam',vpqWingTreatment:'treatment',vpqWingSurgery:'surgery',vpqWingIsolation:'isolation',vpqWingClinpath:'clinpath',vpqWingImaging:'imaging'};
 const slots={
 hallway:[['🩺 Exam','vpqWingExam',10],['❤️ Treatment','vpqWingTreatment',27],['🩺 Surgery','vpqWingSurgery',44],['🛡️ Isolation','vpqWingIsolation',61],['🔬 Advanced','vpqWingClinpath',78],['🩻 Imaging','vpqWingImaging',93]],
-catcorner:[['🩺 Cat Care','vpqCatCare',15],['🐈 Meet Cats','vpqCatView',39],['🎨 Customize','vpqCatCustomize',64],['🚪 Reception','vpqWingLobby',88]],
+catcorner:[['🩺 Cat Care','vpqCatCare',15],['🐈 Meet Cats','vpqCatView',39],['🎨 Customize','vpqCatCustomize',64],['🐈 Place Cats','vpqCatPlacePets',88]],
 yardview:[['🌸 Sniff Garden','vpqDogSniff',15],['🦴 Agility Zone','vpqDogMove',36],['🐕 Open Play','vpqDogOpen',56],['💧 Rest & Tunnel','vpqDogRest',78]]
 };
 for(const [room,arr] of Object.entries(slots))rooms[room]={name:room==='hallway'?'Reception · Clinical Hallway':room==='catcorner'?'Reception Cat Corner':'Kennel · Expanded Dog Play Yard',color:'#f4eefa',banner:'EXTENDED HOSPITAL',decor:[],props:arr.map(([label,action,x])=>({x,label,action,emoji:label.slice(0,2),bubble:'Interact'}))};
