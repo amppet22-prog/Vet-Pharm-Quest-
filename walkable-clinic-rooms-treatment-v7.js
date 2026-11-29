@@ -302,6 +302,16 @@ function imaging(){
  // Small floor pawprints at far corners, avoiding the avatar walk center.
  '<g fill="#f8effc" opacity=".8"><ellipse cx="75" cy="450" rx="10" ry="7" transform="rotate(-25 75 450)"/><circle cx="62" cy="437" r="4"/><circle cx="72" cy="432" r="4"/><circle cx="83" cy="435" r="4"/><ellipse cx="949" cy="453" rx="10" ry="7" transform="rotate(22 949 453)"/><circle cx="939" cy="440" r="4"/><circle cx="950" cy="435" r="4"/><circle cx="961" cy="438" r="4"/></g>'+
  '</g>';
+ // Additional teaching-suite details stay decorative; images remain explicitly schematic.
+ s+='<g pointer-events="none" aria-label="Imaging safety and modality legend">'+
+ '<rect x="290" y="95" width="132" height="39" rx="8" fill="#fffaf1" stroke="#c6b4ae" stroke-width="2"/>'+
+ '<text x="356" y="110" text-anchor="middle" font-size="10" font-weight="900" fill="#7b6a7d">POSITIONING AIDS</text>'+
+ '<path d="M310 123h92" stroke="#bed8d9" stroke-width="5" stroke-linecap="round"/>'+
+ '<circle cx="309" cy="123" r="4" fill="#78b3ad"/>'+
+ '<rect x="720" y="99" width="177" height="39" rx="8" fill="#f9f6ff" stroke="#b0abc8" stroke-width="2"/>'+
+ '<text x="808" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#6c6b98">READING WORKFLOW</text>'+
+ '<text x="808" y="128" text-anchor="middle" font-size="9" fill="#6e8095">View • Describe • Interpret</text>'+
+ '</g>';
  return s+'</svg>';
 }
 function treatment(){
@@ -626,6 +636,13 @@ function treatment(){
  ''+
  ''+
  '<circle cx="305" cy="129" r="4" fill="#ffffff"/><circle cx="312" cy="118" r="4" fill="#ffffff"/><circle cx="320" cy="128" r="4" fill="#ffffff"/>'+
+ '</g>';
+ // Ward handoff cues: empty worklists and clearly grouped care essentials.
+ s+='<g pointer-events="none" aria-label="Patient handoff and treatment worklists">'+
+ '<rect x="491" y="107" width="102" height="47" rx="7" fill="#fffdf8" stroke="#abbfc4" stroke-width="3"/>'+
+ '<rect x="499" y="113" width="86" height="12" rx="4" fill="#d6e9e6"/>'+
+ '<path d="M502 134h76M502 143h64" stroke="#b8c9d0" stroke-width="3"/>'+
+ '<circle cx="505" cy="136" r="3" fill="#7eb9ad"/>'+
  '</g>';
  return s+'</svg>';
 }
