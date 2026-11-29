@@ -44,12 +44,59 @@ function cards(filter){
  .filter(x=>filter==='all'||filter==='owned'&&owned(x.id)||filter===x.slot)
  .filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
 }
+
+/* Real illustrated thumbnails for lounge inventory; no emoji storefront placeholders. */
+function loungeThumb(x){
+ const src=window.VPQ_RECEPTION_MODULAR_ASSETS?.manifest?.[x.id]?.src;
+ if(src)return '<img loading="lazy" src="'+h(src)+'" alt="" style="width:100%;height:104px;object-fit:contain">';
+ const reward=(window.VPQ_LOUNGE_LEVEL_FURNITURE||[]).find(v=>v.id===x.id);
+ if(reward)return window.VPQ_REWARD_ART?.art?.(reward)||'<span class="vpqLoungeArtPending">Art pending</span>';
+ const id=x.id;let shape='';
+ const stroke=' stroke="#7b7694" stroke-width="3" stroke-linejoin="round" ';
+ if(id==='lounge-coffee-deluxe')shape='<rect x="49" y="40" width="103" height="86" rx="13" fill="#a6c6bf"'+stroke+'/>'+
+ '<rect x="63" y="51" width="74" height="22" rx="5" fill="#f9f3e9"/><circle cx="122" cy="61" r="6" fill="#e6b6c9"/>'+
+ '<path d="M100 77v21M85 98h30" stroke="#526b76" stroke-width="8"/><path d="M75 117h51" stroke="#f7e6d5" stroke-width="9"/>'+
+ '<path d="M76 131h55" stroke="#7d8490" stroke-width="5"/>';
+ else if(id==='lounge-microwave')shape='<rect x="32" y="48" width="138" height="83" rx="10" fill="#e5c5d9"'+stroke+'/>'+
+ '<rect x="44" y="60" width="94" height="58" rx="5" fill="#c6e5e9" stroke="#9c9cbb" stroke-width="3"/>'+
+ '<path d="M54 70h74" stroke="#fff" opacity=".65" stroke-width="5"/><circle cx="155" cy="75" r="5" fill="#fff"/><circle cx="155" cy="94" r="5" fill="#fff"/><rect x="149" y="109" width="12" height="7" rx="3" fill="#a781a5"/>';
+ else if(id==='lounge-snack-bin')shape='<path d="M43 73h114l-11 60H54Z" fill="#d9a988"'+stroke+'/>'+
+ '<rect x="37" y="65" width="126" height="13" rx="6" fill="#a9859e"'+stroke+'/>'+
+ '<circle cx="77" cy="57" r="20" fill="#bf926c"'+stroke+'/><circle cx="72" cy="53" r="3" fill="#725769"/><circle cx="84" cy="63" r="3" fill="#725769"/>'+
+ '<path d="M108 58q-4-29 14-27q21 1 19 28z" fill="#eaba9b"'+stroke+'/>'+
+ '<path d="M61 98h80" stroke="#fff6e6" stroke-width="7"/>';
+ else if(id==='lounge-egg-chair')shape='<path d="M101 17v30" stroke="#8d748d" stroke-width="6"/>'+
+ '<ellipse cx="102" cy="93" rx="65" ry="68" fill="#c8a5bb"'+stroke+'/><ellipse cx="102" cy="99" rx="49" ry="50" fill="#faf0e2"/>'+
+ '<path d="M59 114q43-37 86 0v30H59Z" fill="#d0b6dd"'+stroke+'/><path d="M102 160v12M73 173h58" stroke="#8d748d" stroke-width="5"/>';
+ else if(id==='lounge-hanging-chair')shape='<path d="M100 10v55M46 72Q100 156 155 72" stroke="#9679a9" stroke-width="9" fill="none"/>'+
+ '<path d="M50 88Q99 138 152 88" stroke="#e4c9e0" stroke-width="24" fill="none"/>'+
+ '<path d="M55 84Q99 112 146 84" stroke="#faf4e7" stroke-width="10" fill="none"/><path d="M99 155v14" stroke="#b9a0b7" stroke-width="6"/>';
+ else if(id==='lounge-stools')shape=[48,118].map(q=>'<g transform="translate('+q+' 0)"><ellipse cx="14" cy="71" rx="32" ry="17" fill="#ba9fc6"'+stroke+'/><path d="M-6 84l-9 50M34 84l9 50M-9 112h46" stroke="#a18a79" stroke-width="6"/></g>').join('');
+ else if(id==='lounge-vines')shape='<path d="M32 24h136M48 24q-18 44 0 100M152 24q18 44 0 100" fill="none" stroke="#6a9781" stroke-width="7"/>'+
+ [44,65,87,108].map((y,i)=>'<ellipse cx="'+(i%2?58:38)+'" cy="'+y+'" rx="19" ry="10" fill="#8bbb9c" transform="rotate('+(i%2?-24:24)+' '+(i%2?58:38)+' '+y+')"/><ellipse cx="'+(i%2?143:161)+'" cy="'+y+'" rx="19" ry="10" fill="#89b99b"/>').join('');
+ else if(id==='lounge-planter-pack')shape=[45,100,154].map((q,i)=>'<g transform="translate('+q+' 0)"><path d="M-18 99h36l-6 36h-24Z" fill="'+(i%2?'#cda2bc':'#d8b69c')+'"'+stroke+'/>'+
+ '<path d="M0 101V42M0 82q-20-23-30-13M0 70q18-22 29-12" stroke="#689b7e" stroke-width="5" fill="none"/>'+
+ '<ellipse cx="-25" cy="69" rx="15" ry="7" fill="#91bf97"/><ellipse cx="26" cy="58" rx="15" ry="7" fill="#87bba0"/><ellipse cx="0" cy="40" rx="9" ry="18" fill="#a4cba3"/></g>').join('');
+ else if(id==='lounge-reptile-deluxe')shape='<rect x="28" y="41" width="144" height="92" rx="9" fill="#93b9b2"'+stroke+'/>'+
+ '<rect x="39" y="51" width="122" height="70" rx="3" fill="#d4eaca"/><path d="M49 106q48-19 101 0v13H49z" fill="#bea98b"/>'+
+ '<path d="M54 105l26-36 29 36" fill="#b5a28c"/><path d="M145 110V71m0 20-17-16m17 7 15-13" stroke="#6d9874" stroke-width="5"/>'+
+ '<path d="M68 100q22-28 47-5q15-18 27-7q7 12-8 17l-23-4q-24 17-43-1z" fill="#8eae76" stroke="#5e8061" stroke-width="3"/>'+
+ '<circle cx="130" cy="90" r="3" fill="#3d593e"/><rect x="45" y="128" width="110" height="18" rx="4" fill="#a98d7a"'+stroke+'/>';
+ else if(id==='lounge-magazines')shape='<g transform="rotate(-7 100 86)"><rect x="45" y="38" width="82" height="108" rx="5" fill="#bca8d2"'+stroke+'/>'+
+ '<rect x="62" y="48" width="90" height="103" rx="5" fill="#92c7cf"'+stroke+'/>'+
+ '<rect x="75" y="58" width="65" height="24" fill="#f7f0e9"/><path d="M84 69h48M79 101h58M79 113h58M79 125h42" stroke="#718ca4" stroke-width="6"/></g>';
+ else if(id==='lounge-coffee-table')shape='<ellipse cx="100" cy="77" rx="76" ry="26" fill="#d6ae93"'+stroke+'/>'+
+ '<path d="M47 88l-8 57M153 88l8 57" stroke="#9e7d6d" stroke-width="9"/>'+
+ '<path d="M67 48h49v14H67Z" fill="#a7c2c1"/><path d="M122 44h18v19h-18z" fill="#f7e7e2"/><path d="M140 49q17-7 9 10h-9" stroke="#b293a9" stroke-width="4" fill="none"/>';
+ else return '<span class="vpqLoungeArtPending">Illustration pending</span>';
+ return '<svg viewBox="0 0 200 165" role="img" aria-label="'+h(x.name)+' illustrated item" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="148" rx="76" ry="9" fill="#958aab" opacity=".17"/>'+shape+'</svg>';
+}
 function studio(filter='all'){
  const options=[['all','All'],['owned','Owned'],['plants','Greenery'],['seating','Seating swaps'],['coffee','Coffee bar'],['habitat','Reptiles'],['receptionDecor','Shared Reception'],['levelReward','Level rewards']];
  const links=options.map(([v,label])=>'<button data-vpqloungedecor-filter="'+v+'" style="padding:7px 10px;border-radius:10px;'+(filter===v?'background:#e2f4e8;border:2px solid #649e80;':'')+'">'+label+'</button>').join('');
  const list=cards(filter).map(x=>{
  const have=owned(x.id),required=level()<x.min,active=chosen(x.slot)===x.id;
- return '<article style="border:1px solid #c6d3df;border-radius:13px;background:#fff;padding:11px;min-width:0"><div style="font-size:28px">'+h(x.icon)+'</div><b>'+h(x.name)+'</b><p class="tiny">'+(have?'✓ In your collection':required?'🔒 Unlock at Level '+x.min:'🪙 '+x.price+' coins')+'</p><button '+(required||(!have&&state.coins<x.price)?'disabled':'')+' data-vpqloungedecor-'+(have?'equip':'buy')+'="'+h(x.id)+'" style="width:100%;padding:8px;border-radius:9px">'+(have?(active?'✓ Placed — remove':'Place in Lounge'):'Buy & place · '+x.price+' 🪙')+'</button></article>'
+ return '<article style="border:1px solid #c6d3df;border-radius:13px;background:#fff;padding:11px;min-width:0"><div class="vpqLoungeItemArt">'+loungeThumb(x)+'</div><b>'+h(x.name)+'</b><p class="tiny">'+(have?'✓ In your collection':required?'🔒 Unlock at Level '+x.min:'🪙 '+x.price+' coins')+'</p><button '+(required||(!have&&state.coins<x.price)?'disabled':'')+' data-vpqloungedecor-'+(have?'equip':'buy')+'="'+h(x.id)+'" style="width:100%;padding:8px;border-radius:9px">'+(have?(active?'✓ Placed — remove':'Place in Lounge'):'Buy & place · '+x.price+' 🪙')+'</button></article>'
  }).join('');
  showModal('🌿 Student Lounge · Decorate & Collect','<p><b>Make this space your own!</b> Your Reception purchases and level rewards are shared. Lounge placements are independent; nothing is removed from the Reception, cat study or dog kennel.</p><p class="small">Level '+level()+' · '+state.coins+' coins · Base coffee maker, plants, and reptile habitat included. Upgrades use the same coins and unlock progress as the rest of the clinic.</p><div class="buttonrow"><button data-vpqloungedecor-collection="1">💝 My collection</button><button data-vpqloungedecor-shop="1">🎨 Reception Shop</button><button data-vpqloungedecor-reset="1">↺ Reset Lounge placement</button></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin:11px 0">'+links+'</div><div style="border:1px solid #b5d9bc;background:#f1fbf2;padding:10px;border-radius:10px;margin:9px 0"><b>🌿 Botanical corners</b><p class="tiny">Choose how many decorative planters appear here. Your plants and purchases remain available in Reception, too.</p><div class="buttonrow">'+[2,3,4,5,6].map(n=>'<button data-vpqloungedecor-plants="'+n+'" '+((Number(bag().plantCount)||3)===n?'style="background:#d6efdd;border:2px solid #5e9a76"':'')+'>'+n+' plants</button>').join('')+'</div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">'+(list||'<p>No items in this category yet. Explore the Reception shop or level rewards to unlock more.</p>')+'</div>');
 }
@@ -175,6 +222,7 @@ function buttons(){
  node.addEventListener('click',e=>{if(e.target.closest('[data-vpqloungedecor-open]'))studio()});
  stage.append(node);
 }
+const thumbStyle=document.createElement('style');thumbStyle.textContent='.vpqLoungeItemArt{display:grid;place-items:center;min-height:110px;border-radius:12px;background:linear-gradient(#f8f6ff,#f7f4ef);overflow:hidden}.vpqLoungeItemArt svg,.vpqLoungeItemArt img{width:100%;max-height:110px;object-fit:contain}.vpqLoungeArtPending{font-size:11px;color:#876c8d}';document.head.appendChild(thumbStyle);
 const style=document.createElement('style');style.textContent='#vpqLoungeDecorButtons{position:absolute;inset:0;pointer-events:none;z-index:9}.vpqLoungeDecorBtn{pointer-events:auto;position:absolute;top:2.5%;left:19%;padding:7px 10px;border-radius:12px;border:2px solid #79a894;background:#fbfff2;color:#3e6f5b;font-size:12px;font-weight:900;box-shadow:0 3px 7px #53666544;cursor:pointer}.vpqLoungeDecorBtn:hover,.vpqLoungeDecorBtn:focus-visible{background:#e9f9df;border-color:#448d70}';document.head.appendChild(style);
 const observer=new MutationObserver(()=>{if((stage.dataset.room==='study')!==!!stage.querySelector('#vpqLoungeDecorButtons'))buttons()});observer.observe(stage,{childList:true,attributes:true,attributeFilter:['data-room']});
 body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
