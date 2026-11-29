@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "roomId": "catcorner",
   "status": "pilot",
   "approvedStyleGuide": "docs/GAME_DESIGN_FORMAT_GUIDE_V2_APPROVED.md",
@@ -235,5 +235,30 @@
     "No permanent patient defaults",
     "No collisions with existing hotspots or bottom controls",
     "Keep legacy renderer for rollback"
-  ]
+  ],
+  "companionCatLayer": {
+    "status": "preview-only",
+    "defaultSelected": [],
+    "maxPreviewCats": 4,
+    "inventoryIntegration": "pending live game binding; do not grant ownership",
+    "independentOfFollowingCompanion": true,
+    "depthByFootpoint": true,
+    "allowSelectedPatient": false,
+    "sourceAssets": [
+      "assets/reception/cat-companion-tabby.svg",
+      "assets/reception/cat-companion-tuxedo.svg",
+      "assets/reception/cat-companion-calico.svg",
+      "assets/reception/cat-companion-gray.svg",
+      "Cute Siamese Cat Sticker-4.png",
+      "Fluffy Maine Coon Tabby Cat-1.png",
+      "Friendly Spotted Bengal Cat-6.png",
+      "Smiling Wrinkled Sphynx Cat-7.png"
+    ],
+    "placementZones": [
+      "hide_left",
+      "tower_right",
+      "enrichment_front"
+    ],
+    "notes": "Prototype supports multiple depth-sorted cat sprites with local-only placements. The real owned-cat catalog remains authoritative; binding to it must be verified before launch."
+  }
 }
