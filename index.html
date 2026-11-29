@@ -1112,6 +1112,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="reception-hall-25d.js?v=20261108-firsthall"></script>
 <script src="reception-shadowbox-phase-a.js?v=20261129-upper-arch-ivy-v7"></script>
 <script src="study-lounge-phase-a3.js?v=20261122-arcades-close-v15"></script>
+<script src="collection-v2.js?v=20261129-inventory-v2-a1"></script>
 <script src="study-lounge-decor.js?v=20261122-side-wall-angle-v12"></script>
 <script src="toxicology-expanded-cards.js?v=20261108-toxexpand1"></script>
 <script src="toxicology-lecture-supplements.js?v=20261108-toxlecture1"></script>
@@ -2308,23 +2309,8 @@ function vpqRewardShowroom(theme){
  const remove=flagSection&&state.activeFlag?'<button data-vpqlvl-unflag="1">Put away displayed flag</button>':'';
  showModal('⭐ Level Rewards · Clinic Boutique',nav+header+tabs+heading+'<p class="vpq-lvl-status-guide"><b>Choose your favorites!</b> Illustrated previews show even when locked. Earn levels, unlock with coins and arrange in your clinic. Owned items also show in 💝 My Collection.</p><div class="vpq-lvl-reward-grid">'+cards+'</div>'+remove+'<p class="tiny">Cosmetic items only. Clinical rooms, questions, and learning materials remain unlocked.</p>');
 }
-function vpqUnifiedCollection(){
- const base=window.VPQ_RECEPTION_COLLECTION_ITEMS||[];
- const original=base.filter(u=>(state.receptionCollection?.owned||[]).includes(u.id));
- const special=vpqFurnitureItems.filter(u=>state.upgrades.includes(u.id));
- const extras=upgrades.filter(u=>state.upgrades.includes(u.id)&&!vpqFurnitureItems.some(v=>v.id===u.id));
- const art=window.VPQ_REWARD_ART;
- const render=(u,isOriginal)=>{
-  const path=window.VPQ_RECEPTION_MODULAR_ASSETS?.manifest?.[u.id]?.src;
-  const visual=isOriginal?(path?'<img loading="lazy" src="'+escapeHtml(path)+'" alt="'+escapeHtml(u.name)+'">':'<span class="vpq-lvl-item-emoji">'+escapeHtml(u.icon||'🎀')+'</span>'):vpqCollectiblePreview(u);
-  const action=isOriginal?'<button data-vpqlvl-reception="1">🎨 Equip in Reception Studio</button>':u.furnitureKind==='flag'?'<button data-vpqlvl-flag="'+escapeHtml(u.id)+'">🏳️ Display flag</button>':u.furnitureKind==='sofa'&&u.levelRoom==='reception'?'<button data-vpqlvl-sofa="'+escapeHtml(u.id)+'">'+(state.activeReceptionLevelSofa===u.id?'✓ On Couch':'🛋️ Equip on Couch')+'</button>':u.furnitureKind?'<button data-vpqlvl-place="'+escapeHtml(u.levelRoom||'reception')+'">🛋️ Arrange room</button>':'<button data-vpqlvl-shop="1">View rewards</button>';
-  return '<article class="vpq-lvl-reward-card"><div class="vpq-lvl-thumb">'+visual+'</div><div class="vpq-lvl-item-info"><b>'+escapeHtml(u.name||u.label)+'</b><small>'+(isOriginal?'🎀 Reception Studio':u.furnitureKind?'⭐ '+escapeHtml(vpqRewardRoomLabel(u.levelRoom)):'🌿 Classic reward')+' · Owned ✓</small></div>'+action+'</article>';
- };
- const section=(title,array,originalType)=>'<h3 class="vpq-lvl-collection-heading">'+title+' ('+array.length+')</h3><div class="vpq-lvl-reward-grid">'+(array.map(u=>render(u,originalType)).join('')||'<p class="small">No items in this collection yet.</p>')+'</div>';
- showModal('💝 My Collection · Clinic Inventory','<div class="vpq-lvl-showroom-controls"><button data-vpqlvl-close="1">← Clinic</button><button data-vpqlvl-boutique="1">⭐ Browse Level Themes</button><button data-vpqlvl-reception="1">🎨 Reception Studio</button><button data-vpqlvl-furniture="1">🛋️ Furniture Studio</button><button data-vpqloungedecor-open="1">🌿 Decorate Student Lounge</button></div>'+
- '<div class="vpq-lvl-collection-intro"><b>💝 Everything you own, together</b><p>'+(original.length+special.length+extras.length)+' owned items from Reception Studio and level rewards. Both shops stay available; your existing purchases and progress are preserved.</p></div>'+
- section('🎀 Original Reception Collection',original,true)+section('⭐ Themed Furniture & Flags',special,false)+section('🌿 Other Clinic Rewards',extras,false));
-}
+const vpqInventoryV2=window.VPQ_COLLECTION_V2({state,persist,updateHUD,renderRoom,showModal,originals:()=>window.VPQ_RECEPTION_COLLECTION_ITEMS||[],rewards:()=>upgrades,escapeHtml,slotMatch:vpqSlotMatch,slotsFor:vpqFurnitureSlotsFor,resolvedSlots:vpqResolvedFurnitureSlots});
+function vpqUnifiedCollection(){return vpqInventoryV2.open()}
 window.VPQ_OPEN_MY_COLLECTION=vpqUnifiedCollection;
 window.VPQ_OPEN_LEVEL_REWARDS=()=>vpqRewardShowroom();
 $('vpqLevelRewardsBtn').addEventListener('click',()=>vpqRewardShowroom());
@@ -4458,6 +4444,7 @@ const vpqPhaseAShadowbox=window.VPQ_SHADOWBOX_RECEPTION({
 // Phase A.3 replaces Study Lounge scenery while keeping its original learning actions.
 const vpqPhaseAStudyLounge=window.VPQ_STUDY_LOUNGE_A3({rooms:ROOMS,doAction:a=>doAction(a),changeRoom});
 const vpqStudyLoungeDecor=window.VPQ_STUDY_LOUNGE_DECOR({state,persist,updateHUD,renderRoom,showModal,changeRoom,doAction:a=>doAction(a)});
+window.VPQ_OPEN_LOUNGE_DECOR=()=>vpqStudyLoungeDecor?.studio();
 const vpqPhaseAMechanism=window.VPQ_MECHANISM_LAB_A4({rooms:ROOMS,showModal,changeRoom,doAction:a=>doAction(a)});
 // Traditional exam-room scenery retains the existing patient charts, cases, and protocol actions.
 const vpqTraditionalExam=window.VPQ_EXAM_ROOM_A5({rooms:ROOMS,doAction:a=>doAction(a),changeRoom});
