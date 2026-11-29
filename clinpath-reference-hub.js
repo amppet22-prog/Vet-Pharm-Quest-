@@ -24,7 +24,7 @@ function open(){
  tile('learn','📚','Learn This First','Lecture-based instruction, objectives, physiology and explanations for Exams 1–4')+
  tile('atlas','🔬','Microscope Atlas','58 visual findings: RBCs, WBCs, platelets, urine, casts and crystals; identification and lookalikes')+
  tile('cells','🩸','Cell Recognition Reference','Full written descriptions, blood-cell significance and photographed examples where available')+
- tile('cytology','🔬','Cytology (Lectures 41–45)','Dr. Andersson: cell basics, inflammation, neoplasia, fluids & artifacts, and her 21 case presentations')+
+ tile('cytology','🔬','Exam 5 · Cytology (Lectures 41–45)','Dr. Andersson: cell basics, inflammation, neoplasia, fluids & artifacts, and her 21 case presentations')+
  tile('smear','📸','Blood Smear Lab','Image-identification quizzes, artifacts and smear-based patient decisions')+
  tile('advanced','🧪','Advanced Diagnostics','Coagulation, blood gas, urine sediment and complex diagnostic questions')+
  tile('rounds','🏥','Full Diagnostic Rounds','Five stages per patient: specimen, instrument, artifact, interpretation and next action')+
