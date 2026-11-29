@@ -1,0 +1,383 @@
+{
+  "pack": "VPQ Cat Studio upload pack",
+  "version": "2026-11-29",
+  "approved_background": "Existing repository catio_approved_base_reference.png \u2014 do not replace",
+  "slot_system": "Preserve existing vpqStudioCats and owned-companion bridge",
+  "warnings": [
+    "Source sheets are multi-object; crops are candidates for review, not ready-to-merge final decals.",
+    "Do not upload entire sheets as actual room decorations.",
+    "Eight tower designs already exist in the current GitHub root; do not duplicate or overwrite those existing approved files.",
+    "Review cropping on transparent background at normal in-game sizes before purchase enablement.",
+    "Education should not be gated; cosmetic coins and levels only."
+  ],
+  "items": [
+    {
+      "id": "cat_tower_lavender_vine",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_lavender_vine.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        2,
+        2,
+        382,
+        510
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 1,
+      "coin_price": 0,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_sage_cream",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_sage_cream.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        386,
+        2,
+        766,
+        510
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 4,
+      "coin_price": 130,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_pink_blossom",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_pink_blossom.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        770,
+        2,
+        1150,
+        510
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 5,
+      "coin_price": 170,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_teal_oasis",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_teal_oasis.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        1154,
+        2,
+        1534,
+        510
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 6,
+      "coin_price": 210,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_rustic_woodland",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_rustic_woodland.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        2,
+        514,
+        382,
+        1022
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 7,
+      "coin_price": 250,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_night_sky",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_night_sky.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        386,
+        514,
+        766,
+        1022
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 8,
+      "coin_price": 290,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_autumn_harvest",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_autumn_harvest.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        770,
+        514,
+        1150,
+        1022
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 9,
+      "coin_price": 330,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_tower_rainbow_pride",
+      "category": "tower",
+      "file": "cropped_towers/cat_tower_rainbow_pride.png",
+      "source": "Eight Whimsical Cat Tree Variations(1).png",
+      "source_box": [
+        1154,
+        514,
+        1534,
+        1022
+      ],
+      "recommended_slot": "right_floor_tower",
+      "level_unlock": 10,
+      "coin_price": 370,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_wall_shelves_left",
+      "category": "wall",
+      "file": "cropped_decor/cat_wall_shelves_left.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        10,
+        320,
+        175,
+        403
+      ],
+      "recommended_slot": "left_wall_anchors",
+      "level_unlock": 2,
+      "coin_price": 25,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_rope_bridge",
+      "category": "bridge",
+      "file": "cropped_decor/cat_rope_bridge.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        399,
+        315,
+        680,
+        425
+      ],
+      "recommended_slot": "rear_wall_bridge",
+      "level_unlock": 2,
+      "coin_price": 35,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_round_cream_bed",
+      "category": "bed",
+      "file": "cropped_decor/cat_round_cream_bed.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        10,
+        585,
+        185,
+        708
+      ],
+      "recommended_slot": "quiet_left_floor",
+      "level_unlock": 2,
+      "coin_price": 45,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_round_lavender_bed",
+      "category": "bed",
+      "file": "cropped_decor/cat_round_lavender_bed.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        185,
+        588,
+        369,
+        708
+      ],
+      "recommended_slot": "quiet_right_floor",
+      "level_unlock": 2,
+      "coin_price": 55,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_lavender_sofa",
+      "category": "bed",
+      "file": "cropped_decor/cat_lavender_sofa.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        575,
+        580,
+        764,
+        706
+      ],
+      "recommended_slot": "quiet_right_floor",
+      "level_unlock": 3,
+      "coin_price": 65,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_paw_rug",
+      "category": "rug",
+      "file": "cropped_decor/cat_paw_rug.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        15,
+        865,
+        220,
+        1009
+      ],
+      "recommended_slot": "front_floor",
+      "level_unlock": 3,
+      "coin_price": 75,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_wand_yarn_toy",
+      "category": "toy",
+      "file": "cropped_decor/cat_wand_yarn_toy.png",
+      "source": "Cute Cat Studio Decor Asset Sheet-2 (1).png",
+      "source_box": [
+        675,
+        860,
+        855,
+        976
+      ],
+      "recommended_slot": "front_play_floor",
+      "level_unlock": 3,
+      "coin_price": 85,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_wall_shelves",
+      "category": "wall",
+      "file": "cropped_decor/cat_wall_shelves.png",
+      "source": "Kawaii Pastel Cat Furniture Collection-1 (1).png",
+      "source_box": [
+        15,
+        320,
+        370,
+        465
+      ],
+      "recommended_slot": "left_wall_anchors",
+      "level_unlock": 3,
+      "coin_price": 95,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_round_window_perch",
+      "category": "perch",
+      "file": "cropped_decor/cat_round_window_perch.png",
+      "source": "Kawaii Pastel Cat Furniture Collection-1 (1).png",
+      "source_box": [
+        870,
+        320,
+        1078,
+        465
+      ],
+      "recommended_slot": "window_area",
+      "level_unlock": 4,
+      "coin_price": 105,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_window_seat",
+      "category": "bed",
+      "file": "cropped_decor/cat_window_seat.png",
+      "source": "Kawaii Pastel Cat Furniture Collection-1 (1).png",
+      "source_box": [
+        0,
+        465,
+        257,
+        588
+      ],
+      "recommended_slot": "window_area",
+      "level_unlock": 4,
+      "coin_price": 115,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_pink_tunnel",
+      "category": "tunnel",
+      "file": "cropped_decor/cat_pink_tunnel.png",
+      "source": "Kawaii Pastel Cat Furniture Collection-1 (1).png",
+      "source_box": [
+        680,
+        465,
+        895,
+        587
+      ],
+      "recommended_slot": "front_play_floor",
+      "level_unlock": 4,
+      "coin_price": 125,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_pink_cube",
+      "category": "hide",
+      "file": "cropped_decor/cat_pink_cube.png",
+      "source": "Kawaii Pastel Cat Furniture Collection-1 (1).png",
+      "source_box": [
+        995,
+        465,
+        1160,
+        589
+      ],
+      "recommended_slot": "quiet_right_floor",
+      "level_unlock": 4,
+      "coin_price": 135,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_water_feeder",
+      "category": "feeding",
+      "file": "cropped_decor/cat_water_feeder.png",
+      "source": "Kawaii Pastel Cat Furniture Collection-1 (1).png",
+      "source_box": [
+        1073,
+        720,
+        1260,
+        825
+      ],
+      "recommended_slot": "feeding_station",
+      "level_unlock": 5,
+      "coin_price": 145,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_rope_scratcher",
+      "category": "scratcher",
+      "file": "cropped_decor/cat_rope_scratcher.png",
+      "source": "Colorful Cat Furniture Sticker Collection-2.png",
+      "source_box": [
+        890,
+        464,
+        1075,
+        594
+      ],
+      "recommended_slot": "front_play_floor",
+      "level_unlock": 5,
+      "coin_price": 155,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    },
+    {
+      "id": "cat_yarn_play_toys",
+      "category": "toy",
+      "file": "cropped_decor/cat_yarn_play_toys.png",
+      "source": "Colorful Cat Furniture Sticker Collection-2.png",
+      "source_box": [
+        1270,
+        895,
+        1530,
+        1015
+      ],
+      "recommended_slot": "front_play_floor",
+      "level_unlock": 5,
+      "coin_price": 165,
+      "status": "art prepared \u2014 alignment/ownership integration pending"
+    }
+  ]
+}
