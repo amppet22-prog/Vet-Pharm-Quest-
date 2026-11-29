@@ -48,6 +48,16 @@ require("vpqKeysHeld" in HTML, "Missing keyboard input-state fix")
 require("farm_" in HTML, "Missing farm subroom registration")
 require("VPQ_OPEN_MY_COLLECTION" in HTML, "Missing unified inventory launcher")
 require("VPQ_OPEN_OWNER_COLLECTION_AUDIT" in HTML, "Missing owner QA launcher")
+require("window.VPQ_STOP_WALK=stopHold" in HTML, "Modal/room transition movement reset missing")
+require("window.VPQ_STOP_WALK?.();modalVisible=true" in HTML, "Modals do not cancel movement")
+for path, snippet in (
+    ("collection-v2.js", "x.type==='dogBed'"),
+    ("collection-v2.js", "x.type==='catBed'"),
+    ("owner-collection-qa.js", "x.type==='dogBed'"),
+    ("owner-collection-qa.js", "x.type==='catBed'"),
+):
+    require(snippet in (ROOT / path).read_text(encoding="utf-8"),
+            f"Animal room inventory classification absent: {path} {snippet}")
 require("game-experience-polish.css" in HTML, "Missing shared styling")
 for control in ("leftBtn", "rightBtn", "depthBackBtn", "depthFrontBtn", "interactBtn", "controlHelpBtn"):
     require(f'id="{control}"' in HTML, f"Missing usable control: {control}")
