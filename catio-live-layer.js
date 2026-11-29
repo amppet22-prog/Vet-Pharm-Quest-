@@ -12,7 +12,15 @@ const skins=[
  ['decor-cat-tree-cloud','cat_tower_sage_cream.png'],
  ['decor-cat-tree-castle','cat_tower_pink_blossom.png'],
  ['decor-cat-tree-forest','cat_tower_rustic_woodland.png'],
- ['decor-cat-tree-moon','cat_tower_night_sky.png']
+ ['decor-cat-tree-moon','cat_tower_night_sky.png'],
+ ['catio-tower-lavender','cat_tower_classic_lavender.png'],
+ ['catio-tower-sage','cat_tower_sage_cream.png'],
+ ['catio-tower-pink','cat_tower_pink_blossom.png'],
+ ['catio-tower-teal','cat_tower_teal_oasis.png'],
+ ['catio-tower-woodland','cat_tower_rustic_woodland.png'],
+ ['catio-tower-night','cat_tower_night_sky.png'],
+ ['catio-tower-autumn','cat_tower_autumn_harvest.png'],
+ ['catio-tower-rainbow','cat_tower_rainbow_pride.png']
 ];
 const q=new URLSearchParams(location.search);
 const visualKey='vpqCatioTowerPreviewSkin_v1';
@@ -38,10 +46,10 @@ window.VPQ_CATIO_LIVE_LAYER={
  treeArt(placed){
   if(!enabled())return null;
   const pair=skins.find(([id])=>placed.includes(id));
-  const src=previewSkin()||pair?.[1];
+  const src=pair?.[1]||previewSkin();
   if(!src)return '';
   // Right of the window, not over the central walking rug or doorway.
-  return '<image href="'+src+'" x="691" y="238" width="129" height="166" preserveAspectRatio="xMidYMax meet" pointer-events="none" aria-label="Cat tree overlay"/>';
+  return '<image href="'+src+'" x="704" y="237" width="128" height="175" preserveAspectRatio="xMidYMax meet" pointer-events="none" aria-label="Equipped cat tree overlay"/>';
  },
  skins:allSkins,previewSkin,setPreview,
  activeTreeId(placed){return skins.find(([id])=>placed.includes(id))?.[0]||null},
