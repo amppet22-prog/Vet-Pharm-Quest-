@@ -46,6 +46,11 @@ with tempfile.TemporaryDirectory() as temp:
 require("vpqFarmTravel" in HTML, "Missing farm navigation")
 require("vpqShiftGuide" in HTML, "Missing journey guidance")
 require("vpqStartBtn" in HTML, "Reception-to-learning start button missing")
+require("vpqFarmApproachZone" in HTML, "Farm depth-aware E navigation missing")
+require((ROOT / "scripts/test-collection-state.js").exists(), "Missing ownership-preserving collection unit test")
+require((ROOT / "scripts/generate-visual-qa.py").exists(), "Missing visual review gallery generator")
+require("Shared coordinate" in (ROOT / "owner-collection-qa.js").read_text(encoding="utf-8"),
+        "Owner collection review must flag suspicious coordinate reuse")
 require("data-vpq-journey-start" in HTML, "Guided start activity click handler missing")
 require("vpqFarmPatients" in HTML, "Missing farm patient selection state")
 require("window.VPQ_FARM_OWNED_ANIMALS" in HTML, "Missing purchased-companion farm source")
