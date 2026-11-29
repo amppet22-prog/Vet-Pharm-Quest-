@@ -17,6 +17,18 @@ function active(x,original){
 }
 function visual(x,original){
  if(x.type==='wall'&&x.color)return '<span class="vpqV2Swatch" style="background:'+esc(x.color)+'"></span>';
+ const previewFiles={
+  'wall-floral':'wallpaper-spring-approved.webp','wall-halloween':'wallpaper-halloween-approved.webp',
+  'wall-pride':'wallpaper-pride-approved.webp','wall-winter':'wallpaper-winter-approved.webp',
+  'wall-christmas':'wallpaper-christmas-theme.svg','wall-hanukkah':'wallpaper-hanukkah-theme.svg',
+  'wall-kwanzaa':'wallpaper-kwanzaa-theme.svg','wall-snowglow':'wallpaper-snowglow-theme.svg',
+  'wall-valentines':'wallpaper-valentines-theme.svg','wall-stpatricks':'wallpaper-stpatricks-theme.svg',
+  'wall-midnight':'wallpaper-midnight-theme.svg','wall-unicorn':'wallpaper-unicorn-theme.svg',
+  'wall-boho':'wallpaper-boho-theme.svg','wall-coffee':'wallpaper-coffee-theme.svg',
+  'wall-scifi':'wallpaper-scifi-theme.svg'
+ };
+ const file=previewFiles[x.id]||(x.type==='plantFloor'?'plant-'+x.id.replace(/^plant-/,'')+'.svg':null);
+ if(file)return '<img loading="lazy" src="assets/reception/'+esc(file)+'" alt="">';
  const src=window.VPQ_RECEPTION_MODULAR_ASSETS?.manifest?.[x.id]?.src;
  if(src)return '<img loading="lazy" src="'+esc(src)+'" alt="">';
  if(!original){
