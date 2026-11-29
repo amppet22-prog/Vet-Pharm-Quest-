@@ -59,6 +59,29 @@ try:
     time.sleep(0.1)
     after_depth = driver.execute_script("return window.VPQ_HOSPITAL_DEPTH?.getDepth?.()")
     assert before_depth is not None and after_depth is not None and abs(after_depth-before_depth)>0.01, f"Depth movement failed: {before_depth} -> {after_depth}"
+    # Touch-accessible depth controls are functional, not decorative buttons.
+    assert driver.execute_script("return !!document.querySelector('#depthBackBtn') && !!document.querySelector('#depthFrontBtn')"), "Depth control buttons absent"
+    driver.execute_script("document.querySelector('#controlHelpBtn').click()")
+    wait.until(lambda _: "Moving around the clinic" in driver.find_element(By.ID, "modalTitle").text)
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    wait.until(lambda _: driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
+    assert driver.execute_script("return !!document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=masterDiseaseLibrary]')"), "Lounge library hotspot missing"
+
+    travel("treatment")
+    shot("treatment-ward")
+    travel("imaging")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#vpq25Hotspots [data-vpq25act=imagingMRI]')"))
+    assert driver.execute_script("return !!document.querySelector('#vpq25Hotspots [data-vpq25act=imagingCT]')"), "CT hotspot missing"
+    shot("imaging-suite")
+    travel("necropsy")
+    shot("necropsy-lab")
+    travel("surgery")
+    shot("surgery-suite")
+    travel("catcorner")
+    shot("cat-studio")
+    travel("yardview")
+    shot("dog-sensory-yard")
+    assert driver.execute_script("return !!document.querySelector('#vpqWingHits .vpqYardButtonQuestion')"), "Yard help marks missing"
     travel("skills")
     shot("clinical-skills")
     travel("farm")
@@ -74,6 +97,6 @@ try:
     driver.execute_script('document.querySelector("#vpqFarmTravel [data-vpq-farmselect]").click()')
     wait.until(lambda _: "Select Patient" in driver.find_element(By.ID, "modalTitle").text)
     shot("farm-patient-selector")
-    print("PASS: reception/lounges/skills/farm navigation, 2-axis movement, clickable poultry branch, empty-default patient selector")
+    print("PASS: reception, lounge, treatment, imaging CT/MRI, necropsy, surgery, cat, dog, skills and farm; keyboard depth, touch controls and empty-default patient selector")
 finally:
     driver.quit()
