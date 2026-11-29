@@ -6,16 +6,18 @@ const body=document.getElementById('modalBody');
 let room='all';
 const esc=x=>escapeHtml(String(x??''));
 const roomNames={all:'All owned',reception:'Reception',catcorner:'Cat Studio',yardview:'Dog Yard',treatment:'Treatment',study:'Student Lounge'};
-const stock=()=>[...originals().filter(x=>(state.receptionCollection?.owned||[]).includes(x.id)).map(x=>({x,original:true,room:x.type?.startsWith('cat')?'catcorner':'reception'})),...rewards().filter(x=>(state.upgrades||[]).includes(x.id)).map(x=>({x,original:false,room:x.levelRoom||'reception'}))];
+const loungeSlots={'lounge-coffee-deluxe':'coffee','lounge-microwave':'microwave','lounge-snack-bin':'snack','lounge-egg-chair':'seating','lounge-hanging-chair':'seating','lounge-stools':'stools','lounge-vines':'vines','lounge-planter-pack':'plants','lounge-reptile-deluxe':'habitat','lounge-magazines':'magazines','lounge-coffee-table':'table'};
+const stock=()=>[...originals().filter(x=>(state.receptionCollection?.owned||[]).includes(x.id)).map(x=>({x,original:true,room:x.id.startsWith('lounge-')?'study':x.type?.startsWith('cat')?'catcorner':'reception'})),...rewards().filter(x=>(state.upgrades||[]).includes(x.id)).map(x=>({x,original:false,room:x.levelRoom||'reception'}))];
 function active(x,original){
  const bag=state.receptionCollection||{};
- if(original)return x.type==='wall'?bag.equippedWall===x.id:(bag.placed||[]).includes(x.id);
+ if(original){if(x.id.startsWith('lounge-'))return state.studyLoungeDecor?.[loungeSlots[x.id]]===x.id;return x.type==='wall'?bag.equippedWall===x.id:(bag.placed||[]).includes(x.id)}
  if(x.furnitureKind==='flag')return state.activeFlag===x.id;
  if(x.furnitureKind==='sofa'&&x.levelRoom==='reception')return state.activeReceptionLevelSofa===x.id;
  if(x.theme)return state.activeTheme===x.theme;
  return !state.furnitureHidden.includes(x.id);
 }
 function visual(x,original){
+ if(x.id.startsWith('lounge-'))return window.VPQ_STUDY_LOUNGE_THUMB?.(x)||'<span class="vpqV2Pending">Lounge illustration loading</span>';
  if(x.type==='wall'&&x.id.startsWith('paint-')&&x.color)return '<span class="vpqV2Swatch" style="background:'+esc(x.color)+'"></span>';
  const previewFiles={
   'wall-floral':'wallpaper-spring-approved.webp','wall-halloween':'wallpaper-halloween-approved.webp',
@@ -54,7 +56,8 @@ function toggle(id,original){
  if(original){
   const bag=state.receptionCollection;
   if(!bag||(bag.owned||[]).indexOf(id)<0)return;
-  if(x.type==='wall')bag.equippedWall=id;
+  if(x.id.startsWith('lounge-')){const slot=loungeSlots[id];if(!slot)return;state.studyLoungeDecor=state.studyLoungeDecor||{};const defaults={coffee:'basic',habitat:'basic',vines:'basic',plants:'basic'};state.studyLoungeDecor[slot]=state.studyLoungeDecor[slot]===id?(defaults[slot]||'none'):id;}
+  else if(x.type==='wall')bag.equippedWall=id;
   else{
    bag.placed=Array.isArray(bag.placed)?bag.placed:[];
    if(bag.placed.includes(id))bag.placed=bag.placed.filter(v=>v!==id);
