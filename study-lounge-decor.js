@@ -92,7 +92,9 @@ function loungeThumb(x){
  else return '<span class="vpqLoungeArtPending">Illustration pending</span>';
  return '<svg viewBox="0 0 200 165" role="img" aria-label="'+h(x.name)+' illustrated item" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="148" rx="76" ry="9" fill="#958aab" opacity=".17"/>'+shape+'</svg>';
 }
+let activeStudioFilter='all';
 function studio(filter='all'){
+ activeStudioFilter=filter;
  const options=[['all','All'],['owned','Owned'],['plants','Greenery'],['seating','Seating swaps'],['coffee','Coffee bar'],['habitat','Reptiles'],['receptionDecor','Shared Reception'],['levelReward','Level rewards']];
  const links=options.map(([v,label])=>'<button data-vpqloungedecor-filter="'+v+'" style="padding:7px 10px;border-radius:10px;'+(filter===v?'background:#e2f4e8;border:2px solid #649e80;':'')+'">'+label+'</button>').join('');
  const list=cards(filter).map(x=>{
@@ -103,7 +105,15 @@ function studio(filter='all'){
 }
 function equip(id){
  const x=info(id);if(!x||!owned(id))return;
- const slot=x.slot;bag()[slot]=bag()[slot]===id?(defaults[slot]||'none'):id;save();studio('owned');
+ const slot=x.slot;bag()[slot]=bag()[slot]===id?(defaults[slot]||'none'):id;save();
+ // Update only affected card buttons in place. No modal rebuild or scroll jump.
+ body.querySelectorAll('[data-vpqloungedecor-equip]').forEach(b=>{
+  const item=info(b.dataset.vpqloungedecorEquip);if(!item)return;
+  const on=chosen(item.slot)===item.id;
+  b.textContent=on?'✓ Equipped · Unequip':'Equip in lounge';
+  b.setAttribute('aria-pressed',on?'true':'false');
+  b.style.background=on?'#e0f2e9':'';
+ });
 }
 function buy(id){
  const x=info(id);if(!x||owned(id)||level()<x.min||state.coins<x.price||!itemInfo(id))return;
@@ -111,7 +121,7 @@ function buy(id){
  const b=inventory();b.owned=Array.isArray(b.owned)?b.owned:[];
  b.transactions=Array.isArray(b.transactions)?b.transactions:[];
  b.owned.push(id);b.transactions.unshift({id,price:x.price,kind:'purchase',date:new Date().toISOString()});
- bag()[x.slot]=id;save();studio('owned');
+ bag()[x.slot]=id;save();studio(activeStudioFilter);
 }
 function pic(path,x,y,w,z){return '<image href="'+h(path)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+z+'" preserveAspectRatio="xMidYMid meet"/>'}
 function botanicals(){
