@@ -1,0 +1,44 @@
+/* Farm Campus image pilot — approved pastel background, 2026-11-29.
+ * Non-destructive: replaces campus hub art only; existing farm interiors,
+ * teaching cases, save state, patients and companion systems are unchanged.
+ * The resident horse/cows/sheep/goat/pig/chickens are already in the PNG.
+ */
+(function(){
+'use strict';
+const farm=window.VPQ_FARM_CAMPUS;
+if(!farm||farm.imageLayerPilot)return;
+const previous=farm.roomArt.bind(farm);
+const hotspots=[
+ ['equine','Equine Center','farm_equine',233,282,222,115],
+ ['barn','Main Teaching Barn','farm_clinical',696,288,256,136],
+ ['bovine','Bovine Center','farm_bovine',1225,291,221,105],
+ ['farrier','Farrier & Hoof Care','farm_equine',84,490,271,117],
+ ['clinical','Clinical Skills & Procedures','farm_clinical',426,481,269,130],
+ ['grooming','Grooming & Care','farm_pasture',968,486,266,124],
+ ['ruminants','Small Ruminants','farm_ruminants',1338,491,250,124],
+ ['swine','Swine Center','farm_swine',111,716,328,109],
+ ['poultry','Poultry Center','farm_poultry',1205,710,401,119]
+];
+const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+farm.roomArt=function(room){
+ if(room!=='farm')return previous(room);
+ return '<svg class="vpqFarmImageScene" viewBox="0 0 1673 940" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Illustrated Farm Campus; select a building to enter">'+
+ '<image href="01_farm_background_with_resident_animals.png" width="1673" height="940" preserveAspectRatio="none" aria-hidden="true" />'+
+ hotspots.map(([key,label,target,x,y,w,h])=>
+ '<rect data-vpq-farmgo="'+target+'" data-farm-entrance="'+key+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="transparent" stroke="transparent" stroke-width="4" role="button" tabindex="0" aria-label="Enter '+escape(label)+'"><title>'+escape(label)+'</title></rect>').join('')+
+ '</svg>';
+};
+farm.imageLayerPilot=true;
+const style=document.createElement('style');
+style.id='vpqFarmImagePilotStyles';
+style.textContent=[
+ '#stage[data-room="farm"] .vpqFarmImageScene{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:auto}',
+ '#stage[data-room="farm"] .vpqFarmImageScene image{pointer-events:none}',
+ '#stage[data-room="farm"] .vpqFarmImageScene [data-vpq-farmgo]{cursor:pointer;pointer-events:all;outline:none}',
+ '#stage[data-room="farm"] .vpqFarmImageScene [data-vpq-farmgo]:is(:focus-visible,:hover){stroke:#8067b7;stroke-width:5;fill:#d9c3f5;fill-opacity:.14}',
+ '#stage[data-room="farm"] .prop,#stage[data-room="farm"] .roomBanner{display:none!important}',
+ '#stage[data-room="farm"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:15;background:url("02_farm_foreground_fences.png") center center / contain no-repeat}',
+ '#stage[data-room="farm"] .scene{overflow:visible}',
+].join('\n');
+document.head.appendChild(style);
+})();
