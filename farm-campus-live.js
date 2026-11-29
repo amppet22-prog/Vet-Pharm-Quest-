@@ -38,6 +38,17 @@ for(let i=0;i<3;i++){const x=195+i*211;const color=[z.accent,'#b5cfcb','#d9c29b'
 s+='<path d="M153 370H842L950 492H48Z" fill="#d6c4ad" opacity=".75"/><path d="M153 370L48 492M842 370L950 492M500 370V492" stroke="#f8eee4" stroke-width="4" fill="none"/>';
 s+='<rect x="80" y="385" width="185" height="55" rx="15" fill="#fff9ef" stroke="#95b8ab" stroke-width="4"/>'+text(173,406,'PATIENT STALL',14)+text(173,426,'EMPTY • SELECT YOURS',11,'#9c7798');
 s+='<rect x="732" y="386" width="182" height="54" rx="14" fill="#f7f4ff" stroke="#a998c5" stroke-width="4"/>'+text(820,410,'RETURN TO FARMYARD',13)+'<path d="M173 443q25-20 50-1" stroke="#b18e7f" stroke-width="4" fill="none"/>';
+// Species-appropriate fixed architecture, not permanent patients or companion sprites.
+const fixture={
+ equine:'<g pointer-events="none"><rect x="280" y="381" width="125" height="25" rx="7" fill="#9bb9ab" stroke="#6d9789" stroke-width="3"/><path d="M292 392h100" stroke="#fff8df" stroke-width="5"/><path d="M286 414h120" stroke="#9b887f" stroke-width="5" stroke-dasharray="8 6"/></g>',
+ bovine:'<g pointer-events="none"><path d="M287 380v65m19-65v65m21-65v65" stroke="#a5aaa4" stroke-width="7"/><path d="M275 389h63m-63 23h63" stroke="#c8d5d0" stroke-width="5"/><rect x="347" y="396" width="90" height="24" rx="8" fill="#b6c9cd" stroke="#809a9e" stroke-width="3"/></g>',
+ ruminants:'<g pointer-events="none"><path d="M276 395h170m-170 22h170" stroke="#c6ac92" stroke-width="7"/><path d="M290 386v48m48-48v48m48-48v48m48-48v48" stroke="#a38c78" stroke-width="7"/></g>',
+ swine:'<g pointer-events="none"><rect x="285" y="388" width="152" height="38" rx="12" fill="#e7d0c4" stroke="#bfa59f" stroke-width="5"/><path d="M304 406h115" stroke="#fff8f0" stroke-width="8"/><circle cx="300" cy="390" r="6" fill="#b0c1c2"/></g>',
+ poultry:'<g pointer-events="none"><path d="M272 402h180" stroke="#a4876f" stroke-width="9" stroke-linecap="round"/><path d="M303 398v36m118-36v36" stroke="#947c69" stroke-width="7"/><rect x="330" y="375" width="74" height="24" rx="7" fill="#d1b78d" stroke="#a18a71" stroke-width="4"/></g>',
+ pasture:'<g pointer-events="none"><path d="M275 397h180m-180 27h180" stroke="#e5e9cf" stroke-width="8"/><path d="M288 388v50m61-50v50m61-50v50" stroke="#bdc9a8" stroke-width="9"/><path d="M462 404q22-22 44 0" stroke="#8eae88" stroke-width="5" fill="none"/></g>',
+ clinical:'<g pointer-events="none"><rect x="287" y="383" width="154" height="44" rx="8" fill="#d9e4e9" stroke="#94aeba" stroke-width="5"/><path d="M308 403h114M322 383v44M408 383v44" stroke="#f6fafa" stroke-width="4"/><rect x="450" y="388" width="45" height="39" rx="4" fill="#b7d0d0" stroke="#819da5" stroke-width="3"/></g>'
+}[kind]||'';
+s+=fixture;
 return s+'</svg>'}
 function roomArt(room){if(room==='farm')return hub();if(room.startsWith('farm_'))return local(room.slice(5));return null}
 return void(window.VPQ_FARM_CAMPUS={zones,roomArt});
