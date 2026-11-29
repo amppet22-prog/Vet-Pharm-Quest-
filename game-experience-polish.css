@@ -195,12 +195,12 @@
  outline:3px solid #e8bb5c!important;outline-offset:2px
 }
 .vpqShiftGuide,.vpqFarmTravel{box-shadow:0 3px 12px #71869f15}
-.vpqV2Card,.vpqQACard{
+#modalBody .vpqV2Card,#modalBody .vpqQACard{
  border:1.5px solid #c8c5da;
  background:linear-gradient(160deg,#fffefc,#fcfaff);
  box-shadow:0 4px 9px #647a9540
 }
-.vpqV2Art,.vpqQAArt{
+#modalBody .vpqV2Art,#modalBody .vpqQAArt{
  background:radial-gradient(ellipse at 50% 86%,#d7e3dd 0,#f6f2fa 64%,#fffaf6);
 }
 @media(prefers-reduced-motion:reduce){
