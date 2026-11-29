@@ -1664,6 +1664,7 @@ const vpqStep=activeRoom.startsWith('farm_')?['farm','Return to the Farm Campus'
 const vpqJourney=$('vpqShiftGuide');
 if(vpqJourney)vpqJourney.innerHTML='<span><b>🗺️ Your learning journey</b> · '+escapeHtml(ROOMS[activeRoom].name)+'</span>'+
  '<button type="button" class="vpqNextBtn" data-vpq-journey="'+vpqStep[0]+'">Continue: '+escapeHtml(vpqStep[1])+'</button>';
+$('stage').querySelectorAll('.vpqFarmPatientOverlay').forEach(node=>node.remove());
 if(activeRoom.startsWith('farm_')){
  const picked=window.VPQ_FARM_SELECTED_PATIENT?.(activeRoom);
  if(picked){
@@ -1672,7 +1673,7 @@ if(activeRoom.startsWith('farm_')){
   patient.appendChild(img);$('stage').appendChild(patient);
  }
 }
-$('stage').querySelectorAll('.vpqFarmPatientOverlay').forEach(node=>{if(!activeRoom.startsWith('farm_')||!window.VPQ_FARM_SELECTED_PATIENT?.(activeRoom))node.remove()});
+
 const farmTravel=$('vpqFarmTravel');
 if(farmTravel){
  const farmArea=activeRoom==='farm'||activeRoom.startsWith('farm_');
