@@ -1128,11 +1128,11 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="exam-case-library.js?v=20261121-pharm-next-case6"></script>
 <script src="pharmacology-visual-rounds.js?v=20261114-fixbuttons1"></script>
 <script src="pharmacy-nutrition-room.js?v=20261122-pharmacy-v7-38525c"></script>
-<script src="walkable-clinic-rooms-treatment-v7.js?v=20261128-ctmri"></script>
+<script src="walkable-clinic-rooms-treatment-v7.js?v=20261128-imaging-treatment-depth-v2"></script>
 <script src="clinic-approach-interactions.js?v=20261122-pharmacy-quiet-183da8"></script>
 <script src="clinpath-hybrid-room-art.js?v=20261122-cbc-chem-station1"></script>
 <script src="clinpath-bench-guides.js?v=20261122-audit-bench-lesson3"></script>
-<script src="necropsy-room-art.js?v=20261120-skull-comparison-v13"></script>
+<script src="necropsy-room-art.js?v=20261128-histology-shelf-v14"></script>
 <script src="surgery-room-art.js?v=20261129-prep-details-v9"></script>
 <script src="surgical-instrument-lab.js?v=20261126-instrument-id-v1"></script>
 <script src="specialist-clinic-wings.js?v=20261128-onehealth-grate-bin-label-fix-v5"></script>
@@ -1140,7 +1140,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="feline-behavior-game.js?v=20261111-cuter-cats3"></script>
 <script src="feline-enrichment-game.js?v=20261111-play-enrich1"></script>
 <script src="cat-corner-art.js?v=20261129-hide-and-climb-v7"></script>
-<script src="reception-hallway-and-habitats.js?v=20261128-front-lawn-medium-v24"></script>
+<script src="reception-hallway-and-habitats.js?v=20261128-zinnia-edge-v25"></script>
 <script src="clinic-image-backgrounds.js?v=20261129-live-skills-polish-v4"></script>
 <script src="companion-dogs-batch1.js?v=20261121-transparent-filter-2"></script>
 <script src="avatar-standing-companions.js?v=20261108-alex-original1"></script>
@@ -1654,6 +1654,16 @@ $('roomnav').innerHTML=
  '<span class="vpq-room-nav-label">Hospital rooms</span>'+
  orderedRooms.map(k=>'<button type="button" data-room="'+k+'" class="'+(k===activeRoom?'active':'')+'"'+(k===activeRoom?' aria-current="page"':'')+'>'+roomIcons[k]+' '+ROOMS[k].name.split(' & ')[0]+'</button>').join('')+
  (activeRoom==='necropsy'?'<button type="button" data-path-foundations="1" style="background:#eaf3ff;border-color:#a5c8e8">📘 General Pathology · Exams 1–2</button>':'');
+// Keep the current destination visible inside the horizontally scrollable hospital map.
+// This only scrolls the room chips, never the entire page or the room itself.
+const vpqRoomNav=$('roomnav'),vpqSelectedRoom=vpqRoomNav.querySelector('button[aria-current="page"]');
+if(vpqSelectedRoom){
+ const left=vpqSelectedRoom.offsetLeft-vpqRoomNav.offsetLeft;
+ const right=left+vpqSelectedRoom.offsetWidth;
+ if(left<vpqRoomNav.scrollLeft||right>vpqRoomNav.scrollLeft+vpqRoomNav.clientWidth){
+  vpqRoomNav.scrollLeft=Math.max(0,left-Math.round(vpqRoomNav.clientWidth*.17));
+ }
+}
 const vpqShiftNext={
  reception:['study','Visit the NAVLE Study Lounge'],study:['exam','Try an examination case'],exam:['treatment','Continue to patient care'],
  treatment:['clinpath','Analyze laboratory findings'],clinpath:['imaging','Practice diagnostic imaging'],imaging:['necropsy','Compare pathology findings'],
