@@ -188,7 +188,7 @@ const catDecorRects={
  feeding:[883,353,65,57],scratcher:[821,332,63,83],hammock:[505,194,126,64],hanging:[385,104,78,92],plant:[220,353,61,70]
 };
 function catNewDecorArt(){
- const bag=inventory(),placed=bag.placed.filter(id=>catStudioById.has(id));
+ const bag=inventory(),placed=bag.placed.filter(id=>id.startsWith('cat-approved-')&&catStudioById.has(id));
  const selected=new Map();
  // Latest equipped item in a category wins: no overlapping towers, beds or shelves.
  for(const id of placed){const item=catStudioById.get(id);selected.set(item[5],item);}
@@ -216,30 +216,10 @@ if(room==='catcorner'){
  
  // Slots are evaluated against the new, wider room illustration, not the
  // original centered climbing-frame art. All purchased inventory IDs remain intact.
- const layeredCatio=!!window.VPQ_CATIO_LIVE_LAYER?.enabled();
- const catSlot=(ids,oldRect,newRect)=>choose(ids,...(layeredCatio?newRect:oldRect));
- s+=catSlot(['cat-room-window'],[763,162,137,94],[573,174,93,72]);
- s+=catSlot(['cat-hide-mushroom','cat-hide-cottage','cat-hide-pumpkin'],[107,247,177,117],[318,359,127,84]);
- s+=catSlot(['cat-enrich-stairs','cat-enrich-ramp','cat-climb-cloudsteps','cat-climb-rainbowladder'],[352,290,98,77],[335,159,107,65]);
- s+=catSlot(['cat-enrich-bridge','cat-climb-flowerbridge','cat-climb-starbridge'],[566,181,158,91],[293,195,119,59]);
- s+=catSlot(['cat-enrich-tunnel'],[825,360,106,75],[855,406,96,55]);
- s+=catSlot(['cat-enrich-puzzle'],[704,371,81,61],[615,430,73,43]);
- s+=catSlot(['cat-enrich-wand'],[639,254,75,102],[650,304,56,75]);
- s+=catSlot(['cat-enrich-hammock','cat-hide-leafpod'],[307,174,121,96],[344,209,114,69]);
- s+=catSlot(['cat-enrich-scratchboard'],[328,360,95,62],[334,422,80,44]);
- s+=catSlot(['cat-room-scratcher'],[608,254,88,115],[692,308,61,88]);
- s+=catSlot(['cat-room-toy'],[711,308,123,66],[565,433,76,38]);
- s+=catSlot(['decor-moon-cat-bed'],[141,273,143,84],[213,406,97,56]);
- s+=catSlot(['cataccent-halloween','cataccent-winter','cataccent-pride','cataccent-spring'],[156,285,132,71],[850,336,89,57]);
- const hasNewTower=inventory().placed.some(id=>catStudioById.get(id)?.[5]==='tower');
- const liveTower=hasNewTower?'':window.VPQ_CATIO_LIVE_LAYER?.treeArt(placed);
- s+=liveTower===null?choose(['decor-cat-tree','decor-cat-tree-cloud','decor-cat-tree-castle','decor-cat-tree-forest','decor-cat-tree-moon'],426,173,147,192):liveTower;
- // Legacy decorative cat stickers stay in inventory; purchased residents are now the visible cats.
- // Purchased cat residents replace preselected decorative cats.
+ // Legacy Cat Studio decorations are hidden visually without deleting saved ownership.
+ // Only newly uploaded A/B/C transparent assets appear in this room.
  s+=catNewDecorArt();
  s+=catArt();
- // Removed legacy floating purple placement bars; original wall artwork is preserved.
- if(old.includes('cat-toys'))s+='<text x="725" y="353" font-size="27">🪶</text>';
 }
 if(room==='yardview'){
  // Approved owner-selected illustrated kennel yard is the authoritative room scene.
@@ -359,10 +339,10 @@ function preview(id){
 }
 function shop(room){
  const bag=inventory();
- api.showModal(room==='catcorner'?'🐈 Decorate the Cat Corner':'🐕 Decorate the Dog Yard','<p>Each illustrated item has a matching placement spot in this room. Buy once, then switch between displaying or storing it whenever you like. Your main Reception Studio inventory stays separate and unchanged.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">'+Object.entries(choices).filter(([id,v])=>v[2]===room).map(([id,v])=>'<section style="border:2px solid #d6bedd;border-radius:14px;padding:12px;background:#fff9fe">'+preview(id)+'<b>'+v[3]+' '+v[0]+'</b><p>'+ (bag.owned.includes(id)?bag.placed.includes(id)?'Owned · displayed':'Owned · stored':v[1]+' coins'+(v[4]?' · Level '+v[4]:''))+'</p><button data-vpqwingbuy="'+id+'">'+(bag.owned.includes(id)?bag.placed.includes(id)?'Store item':'Place item':'Purchase')+'</button></section>').join('')+'</div><p class="tiny">Cosmetic upgrades only. Study activities never require purchases.</p>');
+ api.showModal(room==='catcorner'?'🐈 Decorate the Cat Corner':'🐕 Decorate the Dog Yard','<p>Each illustrated item has a matching placement spot in this room. Buy once, then switch between displaying or storing it whenever you like. Your main Reception Studio inventory stays separate and unchanged.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">'+Object.entries(choices).filter(([id,v])=>v[2]===room&&(room!=='catcorner'||id.startsWith('cat-approved-'))).map(([id,v])=>'<section style="border:2px solid #d6bedd;border-radius:14px;padding:12px;background:#fff9fe">'+preview(id)+'<b>'+v[3]+' '+v[0]+'</b><p>'+ (bag.owned.includes(id)?bag.placed.includes(id)?'Owned · displayed':'Owned · stored':v[1]+' coins'+(v[4]?' · Level '+v[4]:''))+'</p><button data-vpqwingbuy="'+id+'">'+(bag.owned.includes(id)?bag.placed.includes(id)?'Store item':'Place item':'Purchase')+'</button></section>').join('')+'</div><p class="tiny">Cosmetic upgrades only. Study activities never require purchases.</p>');
 }
 function buy(id){
- const c=choices[id];if(!c)return;const bag=inventory();
+ const c=choices[id];if(!c||(c[2]==='catcorner'&&!id.startsWith('cat-approved-')))return;const bag=inventory();
  if(!bag.owned.includes(id)){
   const level=Math.floor((Number(state.xp)||0)/130)+1;
   if(c[4]&&level<c[4])return api.showModal('Cosmetic unlock','<p>Unlock this decoration at level '+c[4]+'. All learning activities remain available now.</p>');
