@@ -162,11 +162,12 @@ function scene(key){
  if(cp){
    s+='<text x="500" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#68839a">REFERRAL DIAGNOSTICS · QUESTIONS &amp; INTERPRETATION</text>';
    const stations=[
-    {x:79,label:'COAG QUESTIONS',c:'#f8e4f2',edge:'#c99ac4',screen:'PT / aPTT',symbol:'🩸'},
-    {x:264,label:'ACID–BASE QUIZ',c:'#e6f5fa',edge:'#9ac9db',screen:'pH / CO₂',symbol:'🫧'},
-    {x:448,label:'UA QUESTIONS',c:'#f6eafa',edge:'#c9a9da',screen:'SEDIMENT',symbol:'🧫'},
-    {x:632,label:'PATIENT CASES',c:'#eaf0fa',edge:'#a1b6da',screen:'CASE FILE',symbol:'🐾'},
-    {x:816,label:'IMAGE ID QUIZ',c:'#e8f8f5',edge:'#9dc9ba',screen:'SMEAR ID',symbol:'🔬'}
+    {x:5,label:'COAGULATION',c:'#f8e4f2',edge:'#c99ac4',screen:'PT / aPTT',symbol:'🩸'},
+    {x:170,label:'BLOOD GAS',c:'#e6f5fa',edge:'#9ac9db',screen:'pH / CO₂',symbol:'🫧'},
+    {x:335,label:'URINALYSIS',c:'#f6eafa',edge:'#c9a9da',screen:'SEDIMENT',symbol:'🧫'},
+    {x:500,label:'CBC + CHEM',c:'#e8f3f3',edge:'#9ebfc1',screen:'CBC / CHEM',symbol:'🩺'},
+    {x:665,label:'REFERRAL CASES',c:'#eaf0fa',edge:'#a1b6da',screen:'CASE FILE',symbol:'🐾'},
+    {x:830,label:'MICROSCOPY',c:'#e8f8f5',edge:'#9dc9ba',screen:'SMEAR ID',symbol:'🔬'}
    ];
    s+='<g filter="url(#vpqSpecShadow)">'+stations.map(v=>
      rect(v.x,196,145,134,v.c,v.edge)+
