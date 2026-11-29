@@ -174,6 +174,25 @@ const bag=state.receptionCollection;
 bag.owned=Array.isArray(bag.owned)?bag.owned:[];
 bag.placed=Array.isArray(bag.placed)?bag.placed:[];
 bag.transactions=Array.isArray(bag.transactions)?bag.transactions:[];
+// One-time developer testing grant, activated ONLY by an explicit testing URL.
+// Never auto-grant to all players, and do not repeat when the game rerenders.
+try{
+ const params=new URLSearchParams(location.search);
+ if(params.get('catioTestGrant')==='500000'){
+  if(!state.catioTestGrant500kClaimed){
+   state.catioTestGrant500kClaimed=true;
+   state.coins=Math.max(0,Number(state.coins)||0)+500000;
+   bag.transactions.unshift({id:'catio-test-grant-500000',price:-500000,kind:'test-grant',date:new Date().toISOString()});
+   bag.transactions=bag.transactions.slice(0,100);
+   persist();updateHUD();
+  }
+  // Do not keep the grant token in bookmarks or history.
+  params.delete('catioTestGrant');
+  const suffix=params.toString();
+  history.replaceState(history.state,'',location.pathname+(suffix?'?'+suffix:'')+location.hash);
+ }
+}catch(err){console.warn('Catio testing grant could not be applied',err)}
+
 bag.owned=[...new Set([...free,...bag.owned.filter(x=>catalog.some(c=>c.id===x))])];
 // Existing saves inherit the free sofa; sofa style is a single-selection furniture slot.
 if(!bag.placed.some(id=>sofaIds.includes(id)))bag.placed.push('seat-sofa-lavender');
