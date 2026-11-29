@@ -20,7 +20,10 @@ changed_files = [
     "reception-shadowbox-phase-a.js", "hospital-depth-movement.js",
     "level-reward-art.js", "reception-hallway-and-habitats.js",
     "walkable-clinic-rooms-treatment-v7.js", "necropsy-room-art.js",
-    "cat-corner-art.js", "surgery-room-art.js"
+    "cat-corner-art.js", "surgery-room-art.js",
+    "mechanism-lab-phase-a4.js", "clinpath-hybrid-room-art.js",
+    "pharmacy-nutrition-room.js", "exam-room-traditional.js",
+    "one-health-room-polish.js"
 ]
 for name in changed_files:
     p = ROOT / name
@@ -42,6 +45,8 @@ with tempfile.TemporaryDirectory() as temp:
 
 require("vpqFarmTravel" in HTML, "Missing farm navigation")
 require("vpqShiftGuide" in HTML, "Missing journey guidance")
+require("vpqStartBtn" in HTML, "Reception-to-learning start button missing")
+require("data-vpq-journey-start" in HTML, "Guided start activity click handler missing")
 require("vpqFarmPatients" in HTML, "Missing farm patient selection state")
 require("window.VPQ_FARM_OWNED_ANIMALS" in HTML, "Missing purchased-companion farm source")
 require("vpqKeysHeld" in HTML, "Missing keyboard input-state fix")
