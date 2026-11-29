@@ -10,7 +10,7 @@ if(!farm||farm.imageLayerPilot)return;
 const previous=farm.roomArt.bind(farm);
 const hotspots=[
  ['equine','Equine Center','farm_equine',233,282,222,115],
- ['barn','Main Teaching Barn','farm_clinical',696,288,256,136],
+ ['barn','Main Teaching Barn','farm_clinical',553,145,550,296],
  ['bovine','Bovine Center','farm_bovine',1225,291,221,105],
  ['farrier','Farrier & Hoof Care','equine_farrier',84,490,271,117],
  ['clinical','Clinical Skills & Procedures','farm_clinical',426,481,269,130],
@@ -24,8 +24,16 @@ farm.roomArt=function(room){
  if(room!=='farm')return previous(room);
  return '<svg class="vpqFarmImageScene" viewBox="0 0 1673 940" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Illustrated Farm Campus; select a building to enter">'+
  '<image href="Pastel Farm Campus Teaching Center.png" width="1673" height="940" preserveAspectRatio="none" aria-hidden="true" />'+
- hotspots.map(([key,label,target,x,y,w,h])=>
- '<rect data-vpq-farmgo="'+target+'" data-farm-entrance="'+key+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="transparent" stroke="transparent" stroke-width="4" role="button" tabindex="0" aria-label="Enter '+escape(label)+'"><title>'+escape(label)+'</title></rect>').join('')+
+ hotspots.map(([key,label,target,x,y,w,h])=>{
+ // The Main Teaching Barn has a much wider footprint than its doorway.
+ // Match its roof + facade instead of showing a misaligned tiny rectangle.
+ // The path remains inside its illustrated footprint and separate from other buildings.
+ const position=key==='barn'
+   ? 'd="M 553 260 L 650 236 L 828 145 L 1007 236 L 1103 260 L 1103 441 L 553 441 Z"'
+   : 'x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16"';
+ const shape=key==='barn'?'path':'rect';
+ return '<'+shape+' data-vpq-farmgo="'+target+'" data-farm-entrance="'+key+'" '+position+' fill="transparent" stroke="transparent" stroke-width="4" role="button" tabindex="0" aria-label="Enter '+escape(label)+'"><title>'+escape(label)+'</title></'+shape+'>';
+ }).join('')+
  '</svg>';
 };
 farm.imageLayerPilot=true;
