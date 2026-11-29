@@ -42,3 +42,11 @@
 #stage .vpqFarmPatientOverlay img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:center bottom}
 #stage[data-room="farm"] .vpqFarmPatientOverlay{display:none}
 @media(max-width:650px){#stage .vpqFarmPatientOverlay{left:6%;bottom:24%;height:27%;width:21%}}
+
+/* Campus is deliberately the largest playable space, while remaining usable on tablets. */
+#stage[data-room="farm"]{height:clamp(485px,56vw,660px)}
+#stage[data-room^="farm_"]{height:clamp(440px,49vw,565px)}
+@media(max-width:700px){
+ #stage[data-room="farm"]{height:clamp(365px,78vw,480px)}
+ #stage[data-room^="farm_"]{height:clamp(340px,72vw,440px)}
+}
