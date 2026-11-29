@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="group" aria-label="Rehabilitation &amp; Lameness hotspots">
+<rect class="equine-hotspot" data-station="treadmill" data-destination="" x="970" y="382" width="653" height="445" rx="18" tabindex="0" role="button" aria-label="Equine Treadmill" fill="transparent" stroke="transparent"><title>Equine Treadmill</title></rect>
+<rect class="equine-hotspot" data-station="ground_poles" data-destination="" x="295" y="568" width="350" height="286" rx="18" tabindex="0" role="button" aria-label="Ground Poles" fill="transparent" stroke="transparent"><title>Ground Poles</title></rect>
+<rect class="equine-hotspot" data-station="rehab_equipment" data-destination="" x="62" y="327" width="368" height="264" rx="18" tabindex="0" role="button" aria-label="Therapy Equipment" fill="transparent" stroke="transparent"><title>Therapy Equipment</title></rect>
+<rect class="equine-hotspot" data-station="gait_board" data-destination="" x="1425" y="177" width="202" height="180" rx="18" tabindex="0" role="button" aria-label="Gait Reference" fill="transparent" stroke="transparent"><title>Gait Reference</title></rect>
+</svg>

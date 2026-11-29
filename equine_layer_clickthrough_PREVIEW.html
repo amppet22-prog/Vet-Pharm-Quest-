@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vet Pharm Quest — Equine Layer Review</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,'Segoe UI',sans-serif;background:#f7f1fa;color:#533c68}
+body{margin:0 auto;max-width:1250px;padding:20px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px} h1{font-size:clamp(20px,3vw,29px);margin:0}p{margin:4px 0 12px}
+button{border:2px solid #bba6db;border-radius:12px;background:#fff8fd;color:#644682;cursor:pointer;padding:9px 13px;font-weight:700}
+button.active,button:hover{background:#ead7ff}
+#nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#scene{position:relative;line-height:0;border:3px solid #baa9db;border-radius:16px;overflow:hidden;background:#eadfeb}
+#bg{width:100%;display:block}
+#hit{position:absolute;inset:0;width:100%;height:100%}
+.equine-hotspot{cursor:pointer;pointer-events:all;outline:none;transition:fill-opacity .16s,stroke .16s;fill:#a180cf;fill-opacity:0;stroke:#9b71d3;stroke-opacity:0;stroke-width:7}
+.equine-hotspot:hover,.equine-hotspot:focus-visible,.equine-hotspot.active{fill-opacity:.19;stroke-opacity:.9;filter:drop-shadow(0 0 10px #9b6de5)}
+#status{margin:14px 0;padding:12px 16px;background:#fff;border:2px solid #e0d1ef;border-radius:13px;line-height:1.5;min-height:48px}
+#status b{color:#65427e}
+footer{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+small{display:block;margin:8px 0;color:#746781}
+</style></head><body><header><h1>🐴 Equine Center · station overlay review</h1><p>Click or tab to a station to see its glow and intended activity. No image artwork is changed.</p></header><nav id="nav"></nav><div id="scene"><img id="bg" alt="Equine teaching room background"><svg id="hit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" role="group" aria-label="Room stations"></svg></div><section id="status" aria-live="polite">Select a station to preview its interaction.</section><footer><button id="left" type="button">◀ Left</button><button id="back" type="button">↩ Main Aisle</button><button id="forward" type="button">▲ Forward</button><button id="right" type="button">Right ▶</button></footer><small>This is a click-through alignment mockup. Station interaction panels and owned-patient selection will use existing in-game systems when integrated.</small>
+<script>
+const rooms={"01_main_stable_aisle": {"name": "Main Stable Aisle", "nav": {"left": "02_farrier_hoof_care", "forward": "03_exam_diagnostics", "right": "04_rehab_lameness"}, "stations": [{"id": "stalls", "name": "Horse Stalls", "activity": "Stall inspection & horse selection", "box": [22, 270, 461, 625]}, {"id": "tack", "name": "Tack & Grooming", "activity": "Grooming & tack safety", "box": [1230, 276, 1660, 671]}, {"id": "hallway", "name": "Continue to Exam & Diagnostics", "activity": "Enter examination area", "box": [520, 316, 1163, 665], "destination": "03_exam_diagnostics"}]}, "02_farrier_hoof_care": {"name": "Farrier & Hoof Care", "nav": {"left": "01_main_stable_aisle", "forward": null, "right": "03_exam_diagnostics"}, "stations": [{"id": "hoofboard", "name": "Hoof Anatomy Board", "activity": "Identify hoof structures", "box": [921, 281, 1271, 517]}, {"id": "tools", "name": "Farrier Tool Wall", "activity": "Identify hoof-care tools", "box": [1251, 262, 1637, 525]}, {"id": "hoofstand", "name": "Hoof Stand", "activity": "Proper hoof positioning", "box": [1082, 574, 1366, 814]}, {"id": "anvil", "name": "Anvil & Shoeing", "activity": "Shoeing equipment and safety", "box": [1384, 527, 1650, 775]}, {"id": "return_aisle", "name": "Return to Stable Aisle", "activity": "Navigate to hub", "box": [387, 258, 848, 560], "destination": "01_main_stable_aisle"}]}, "03_exam_diagnostics": {"name": "Examination & Diagnostics", "nav": {"left": "01_main_stable_aisle", "forward": null, "right": "04_rehab_lameness"}, "stations": [{"id": "exam_stocks", "name": "Standing Exam Station", "activity": "Handling, physical examination, patient placement", "box": [555, 450, 1050, 739]}, {"id": "scale", "name": "Equine Scale", "activity": "Weight & body condition", "box": [325, 423, 543, 626]}, {"id": "rads", "name": "Radiograph Viewer", "activity": "Review case radiographs", "box": [1000, 242, 1231, 368]}, {"id": "ultrasound", "name": "Ultrasound Cart", "activity": "Ultrasonography cases", "box": [1170, 339, 1362, 637]}, {"id": "supplies", "name": "Clinical Supplies", "activity": "Clinical equipment ID", "box": [0, 272, 372, 611]}]}, "04_rehab_lameness": {"name": "Rehabilitation & Lameness", "nav": {"left": "03_exam_diagnostics", "forward": null, "right": "01_main_stable_aisle"}, "stations": [{"id": "treadmill", "name": "Equine Treadmill", "activity": "Rehab & treadmill safety", "box": [970, 382, 1623, 827]}, {"id": "ground_poles", "name": "Ground Poles", "activity": "Gait & proprioception exercises", "box": [295, 568, 645, 854]}, {"id": "rehab_equipment", "name": "Therapy Equipment", "activity": "Rehabilitation exercises", "box": [62, 327, 430, 591]}, {"id": "gait_board", "name": "Gait Reference", "activity": "Lameness evaluation", "box": [1425, 177, 1627, 357]}]}};
+let current='01_main_stable_aisle';
+const bg=document.querySelector('#bg'), hit=document.querySelector('#hit'), status=document.querySelector('#status');
+const NS='http://www.w3.org/2000/svg';
+function showRoom(id){
+ if(!rooms[id])return;
+ current=id;const r=rooms[id];
+ bg.src=id+'.png';bg.alt=r.name;
+ hit.replaceChildren();
+ r.stations.forEach((z,i)=>{
+   const [x1,y1,x2,y2]=z.box, rect=document.createElementNS(NS,'rect');
+   Object.entries({x:x1,y:y1,width:x2-x1,height:y2-y1,rx:18,tabindex:0,role:'button','aria-label':z.name}).forEach(([k,v])=>rect.setAttribute(k,v));
+   rect.classList.add('equine-hotspot');
+   const title=document.createElementNS(NS,'title');title.textContent=z.name;rect.appendChild(title);
+   rect.addEventListener('mouseenter',()=>setStatus(z));
+   rect.addEventListener('focus',()=>setStatus(z));
+   rect.addEventListener('click',()=>{ if(z.destination){showRoom(z.destination)}else {document.querySelectorAll('.equine-hotspot').forEach(e=>e.classList.remove('active'));rect.classList.add('active');setStatus(z,true)}});
+   rect.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rect.dispatchEvent(new MouseEvent('click'))}});
+   hit.appendChild(rect);
+ });
+ document.querySelector('#nav').replaceChildren(...Object.entries(rooms).map(([id,room])=>{
+ const b=document.createElement('button');b.textContent=room.name;b.className=id===current?'active':'';b.onclick=()=>showRoom(id);return b;
+ }));
+ for(const dir of ['left','right','forward']){let b=document.getElementById(dir);b.disabled=!r.nav[dir];b.onclick=()=>r.nav[dir]&&showRoom(r.nav[dir])}
+ document.getElementById('back').onclick=()=>showRoom('01_main_stable_aisle');
+ status.innerHTML='<b>'+r.name+'</b> · Select a highlighted station. Patients start empty.';
+}
+function setStatus(z,activated=false){status.innerHTML='<b>'+z.name+'</b> · '+z.activity+(activated?' · Focus station selected':' · Click/E to interact');}
+showRoom(current);
+document.addEventListener('keydown',e=>{
+ if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ if(e.key.toLowerCase()==='a'&&rooms[current].nav.left)showRoom(rooms[current].nav.left);
+ if(e.key.toLowerCase()==='d'&&rooms[current].nav.right)showRoom(rooms[current].nav.right);
+ if(e.key.toLowerCase()==='w'&&rooms[current].nav.forward)showRoom(rooms[current].nav.forward);
+ if(e.key.toLowerCase()==='s')showRoom('01_main_stable_aisle');
+});
+</script></body></html>

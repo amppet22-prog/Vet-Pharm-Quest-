@@ -1,0 +1,243 @@
+{
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "rooms": {
+    "01_main_stable_aisle": {
+      "name": "Main Stable Aisle",
+      "nav": {
+        "left": "02_farrier_hoof_care",
+        "forward": "03_exam_diagnostics",
+        "right": "04_rehab_lameness"
+      },
+      "stations": [
+        {
+          "id": "stalls",
+          "name": "Horse Stalls",
+          "activity": "Stall inspection & horse selection",
+          "box": [
+            22,
+            270,
+            461,
+            625
+          ]
+        },
+        {
+          "id": "tack",
+          "name": "Tack & Grooming",
+          "activity": "Grooming & tack safety",
+          "box": [
+            1230,
+            276,
+            1660,
+            671
+          ]
+        },
+        {
+          "id": "hallway",
+          "name": "Continue to Exam & Diagnostics",
+          "activity": "Enter examination area",
+          "box": [
+            520,
+            316,
+            1163,
+            665
+          ],
+          "destination": "03_exam_diagnostics"
+        }
+      ]
+    },
+    "02_farrier_hoof_care": {
+      "name": "Farrier & Hoof Care",
+      "nav": {
+        "left": "01_main_stable_aisle",
+        "forward": null,
+        "right": "03_exam_diagnostics"
+      },
+      "stations": [
+        {
+          "id": "hoofboard",
+          "name": "Hoof Anatomy Board",
+          "activity": "Identify hoof structures",
+          "box": [
+            921,
+            281,
+            1271,
+            517
+          ]
+        },
+        {
+          "id": "tools",
+          "name": "Farrier Tool Wall",
+          "activity": "Identify hoof-care tools",
+          "box": [
+            1251,
+            262,
+            1637,
+            525
+          ]
+        },
+        {
+          "id": "hoofstand",
+          "name": "Hoof Stand",
+          "activity": "Proper hoof positioning",
+          "box": [
+            1082,
+            574,
+            1366,
+            814
+          ]
+        },
+        {
+          "id": "anvil",
+          "name": "Anvil & Shoeing",
+          "activity": "Shoeing equipment and safety",
+          "box": [
+            1384,
+            527,
+            1650,
+            775
+          ]
+        },
+        {
+          "id": "return_aisle",
+          "name": "Return to Stable Aisle",
+          "activity": "Navigate to hub",
+          "box": [
+            387,
+            258,
+            848,
+            560
+          ],
+          "destination": "01_main_stable_aisle"
+        }
+      ]
+    },
+    "03_exam_diagnostics": {
+      "name": "Examination & Diagnostics",
+      "nav": {
+        "left": "01_main_stable_aisle",
+        "forward": null,
+        "right": "04_rehab_lameness"
+      },
+      "stations": [
+        {
+          "id": "exam_stocks",
+          "name": "Standing Exam Station",
+          "activity": "Handling, physical examination, patient placement",
+          "box": [
+            555,
+            450,
+            1050,
+            739
+          ]
+        },
+        {
+          "id": "scale",
+          "name": "Equine Scale",
+          "activity": "Weight & body condition",
+          "box": [
+            325,
+            423,
+            543,
+            626
+          ]
+        },
+        {
+          "id": "rads",
+          "name": "Radiograph Viewer",
+          "activity": "Review case radiographs",
+          "box": [
+            1000,
+            242,
+            1231,
+            368
+          ]
+        },
+        {
+          "id": "ultrasound",
+          "name": "Ultrasound Cart",
+          "activity": "Ultrasonography cases",
+          "box": [
+            1170,
+            339,
+            1362,
+            637
+          ]
+        },
+        {
+          "id": "supplies",
+          "name": "Clinical Supplies",
+          "activity": "Clinical equipment ID",
+          "box": [
+            0,
+            272,
+            372,
+            611
+          ]
+        }
+      ]
+    },
+    "04_rehab_lameness": {
+      "name": "Rehabilitation & Lameness",
+      "nav": {
+        "left": "03_exam_diagnostics",
+        "forward": null,
+        "right": "01_main_stable_aisle"
+      },
+      "stations": [
+        {
+          "id": "treadmill",
+          "name": "Equine Treadmill",
+          "activity": "Rehab & treadmill safety",
+          "box": [
+            970,
+            382,
+            1623,
+            827
+          ]
+        },
+        {
+          "id": "ground_poles",
+          "name": "Ground Poles",
+          "activity": "Gait & proprioception exercises",
+          "box": [
+            295,
+            568,
+            645,
+            854
+          ]
+        },
+        {
+          "id": "rehab_equipment",
+          "name": "Therapy Equipment",
+          "activity": "Rehabilitation exercises",
+          "box": [
+            62,
+            327,
+            430,
+            591
+          ]
+        },
+        {
+          "id": "gait_board",
+          "name": "Gait Reference",
+          "activity": "Lameness evaluation",
+          "box": [
+            1425,
+            177,
+            1627,
+            357
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Hotspot outlines are visual guides only; production hotspots are transparent and gain glow on hover or approach.",
+    "No duplicated anatomy/diagnostics activities across areas.",
+    "Patients are separate from decorative stall residents; default none.",
+    "Back/right/forward navigation belongs in game UI, not baked into scenery images."
+  ]
+}

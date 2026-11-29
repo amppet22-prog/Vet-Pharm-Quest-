@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="group" aria-label="Examination &amp; Diagnostics hotspots">
+<rect class="equine-hotspot" data-station="exam_stocks" data-destination="" x="555" y="450" width="495" height="289" rx="18" tabindex="0" role="button" aria-label="Standing Exam Station" fill="transparent" stroke="transparent"><title>Standing Exam Station</title></rect>
+<rect class="equine-hotspot" data-station="scale" data-destination="" x="325" y="423" width="218" height="203" rx="18" tabindex="0" role="button" aria-label="Equine Scale" fill="transparent" stroke="transparent"><title>Equine Scale</title></rect>
+<rect class="equine-hotspot" data-station="rads" data-destination="" x="1000" y="242" width="231" height="126" rx="18" tabindex="0" role="button" aria-label="Radiograph Viewer" fill="transparent" stroke="transparent"><title>Radiograph Viewer</title></rect>
+<rect class="equine-hotspot" data-station="ultrasound" data-destination="" x="1170" y="339" width="192" height="298" rx="18" tabindex="0" role="button" aria-label="Ultrasound Cart" fill="transparent" stroke="transparent"><title>Ultrasound Cart</title></rect>
+<rect class="equine-hotspot" data-station="supplies" data-destination="" x="0" y="272" width="372" height="339" rx="18" tabindex="0" role="button" aria-label="Clinical Supplies" fill="transparent" stroke="transparent"><title>Clinical Supplies</title></rect>
+</svg>

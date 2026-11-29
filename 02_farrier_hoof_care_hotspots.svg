@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="group" aria-label="Farrier &amp; Hoof Care hotspots">
+<rect class="equine-hotspot" data-station="hoofboard" data-destination="" x="921" y="281" width="350" height="236" rx="18" tabindex="0" role="button" aria-label="Hoof Anatomy Board" fill="transparent" stroke="transparent"><title>Hoof Anatomy Board</title></rect>
+<rect class="equine-hotspot" data-station="tools" data-destination="" x="1251" y="262" width="386" height="263" rx="18" tabindex="0" role="button" aria-label="Farrier Tool Wall" fill="transparent" stroke="transparent"><title>Farrier Tool Wall</title></rect>
+<rect class="equine-hotspot" data-station="hoofstand" data-destination="" x="1082" y="574" width="284" height="240" rx="18" tabindex="0" role="button" aria-label="Hoof Stand" fill="transparent" stroke="transparent"><title>Hoof Stand</title></rect>
+<rect class="equine-hotspot" data-station="anvil" data-destination="" x="1384" y="527" width="266" height="248" rx="18" tabindex="0" role="button" aria-label="Anvil &amp; Shoeing" fill="transparent" stroke="transparent"><title>Anvil &amp; Shoeing</title></rect>
+<rect class="equine-hotspot" data-station="return_aisle" data-destination="01_main_stable_aisle" x="387" y="258" width="461" height="302" rx="18" tabindex="0" role="button" aria-label="Return to Stable Aisle" fill="transparent" stroke="transparent"><title>Return to Stable Aisle</title></rect>
+</svg>
