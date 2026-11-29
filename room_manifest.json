@@ -1,0 +1,375 @@
+{
+  "version": "2026-11-29",
+  "purpose": "Layer assets for Small Ruminants & Camelids Center, visual preview + coordinates, NOT yet deployed",
+  "coordinate_space": {
+    "width": 1672,
+    "height": 941
+  },
+  "preserve_gameplay": true,
+  "patient_sprite_on_main_barn": false,
+  "room_ids": [
+    "farm_ruminants",
+    "farm_ruminant_husbandry",
+    "farm_ruminant_handling"
+  ],
+  "notes": [
+    "Always preserve the current source artwork as full backgrounds.",
+    "Use the foreground cutouts only when player depth is behind their corresponding stall rails; do not place them permanently over the whole scene.",
+    "The foreground cutouts are rectangular first-pass guides, not precise masks; refine opacity silhouettes before shipping.",
+    "Collision guides are visual planning aids. Test avatar paths before using as blocking geometry.",
+    "Do not add lesson banks or invent medical content; link verified existing lessons.",
+    "Customization template PNGs are genuinely transparent; optional decor must use controlled positions.",
+    "Farm Campus remains the hub; new side rooms return to farm_ruminants."
+  ],
+  "rooms": {
+    "farm_ruminants": {
+      "title": "Main Barn & Animal Care",
+      "background": "backgrounds/01_small_ruminants_main_barn.png",
+      "size": [
+        1672,
+        941
+      ],
+      "hotspots": [
+        {
+          "id": "goat_pen",
+          "label": "Goat & Kid Pen",
+          "action": "study:goats",
+          "rect": [
+            245,
+            350,
+            465,
+            604
+          ]
+        },
+        {
+          "id": "sheep_pen",
+          "label": "Sheep & Lamb Pen",
+          "action": "study:sheep",
+          "rect": [
+            470,
+            345,
+            672,
+            610
+          ]
+        },
+        {
+          "id": "camelid_pen",
+          "label": "Llamas & Alpacas",
+          "action": "study:camelids",
+          "rect": [
+            990,
+            325,
+            1398,
+            601
+          ]
+        },
+        {
+          "id": "husbandry_door",
+          "label": "Husbandry / Nutrition / Dairy",
+          "action": "go:farm_ruminant_husbandry",
+          "rect": [
+            0,
+            250,
+            207,
+            596
+          ]
+        },
+        {
+          "id": "handling_door",
+          "label": "Handling / Hoof / Fiber",
+          "action": "go:farm_ruminant_handling",
+          "rect": [
+            1462,
+            255,
+            1672,
+            606
+          ]
+        },
+        {
+          "id": "campus_door",
+          "label": "Farm Campus",
+          "action": "go:farm",
+          "rect": [
+            677,
+            286,
+            978,
+            578
+          ]
+        },
+        {
+          "id": "care_cart",
+          "label": "Animal Care Supplies",
+          "action": "study:animal_care",
+          "rect": [
+            1157,
+            589,
+            1446,
+            785
+          ]
+        }
+      ],
+      "blocked_rects_first_pass": [
+        [
+          240,
+          359,
+          676,
+          619
+        ],
+        [
+          984,
+          335,
+          1425,
+          616
+        ],
+        [
+          0,
+          280,
+          206,
+          612
+        ],
+        [
+          1465,
+          285,
+          1672,
+          615
+        ]
+      ],
+      "navigation": {
+        "left": "farm_ruminant_husbandry",
+        "right": "farm_ruminant_handling",
+        "rear": "farm"
+      },
+      "foreground_cutouts_first_pass": [
+        "overlays/farm_ruminants_left_stall_rail_foreground.png",
+        "overlays/farm_ruminants_right_stall_rail_foreground.png"
+      ]
+    },
+    "farm_ruminant_husbandry": {
+      "title": "Husbandry, Nutrition & Dairy",
+      "background": "backgrounds/02_husbandry_nutrition_dairy.png",
+      "size": [
+        1672,
+        941
+      ],
+      "hotspots": [
+        {
+          "id": "forage_bins",
+          "label": "Forage & Feed Samples",
+          "action": "study:forage",
+          "rect": [
+            65,
+            405,
+            518,
+            652
+          ]
+        },
+        {
+          "id": "nutrition_board",
+          "label": "Nutrition & Body Condition",
+          "action": "study:nutrition",
+          "rect": [
+            396,
+            273,
+            665,
+            470
+          ]
+        },
+        {
+          "id": "sample_table",
+          "label": "Forage Comparison Table",
+          "action": "study:feed_samples",
+          "rect": [
+            212,
+            600,
+            663,
+            834
+          ]
+        },
+        {
+          "id": "milking_setup",
+          "label": "Goat / Sheep Dairy Basics",
+          "action": "study:dairy",
+          "rect": [
+            1078,
+            425,
+            1464,
+            652
+          ]
+        },
+        {
+          "id": "neonatal_cart",
+          "label": "Neonatal Feeding & Colostrum",
+          "action": "study:neonatal",
+          "rect": [
+            1266,
+            607,
+            1606,
+            858
+          ]
+        },
+        {
+          "id": "main_door",
+          "label": "Return to Main Barn",
+          "action": "go:farm_ruminants",
+          "rect": [
+            688,
+            265,
+            983,
+            578
+          ]
+        }
+      ],
+      "blocked_rects_first_pass": [
+        [
+          0,
+          355,
+          525,
+          659
+        ],
+        [
+          1100,
+          401,
+          1666,
+          682
+        ],
+        [
+          214,
+          598,
+          648,
+          849
+        ],
+        [
+          1240,
+          624,
+          1620,
+          870
+        ]
+      ],
+      "navigation": {
+        "rear": "farm_ruminants"
+      },
+      "foreground_cutouts_first_pass": []
+    },
+    "farm_ruminant_handling": {
+      "title": "Handling, Hoof & Fiber Care",
+      "background": "backgrounds/03_handling_hoof_fiber.png",
+      "size": [
+        1672,
+        941
+      ],
+      "hotspots": [
+        {
+          "id": "goat_handling",
+          "label": "Goat Handling Pen",
+          "action": "study:goat_handling",
+          "rect": [
+            24,
+            380,
+            326,
+            701
+          ]
+        },
+        {
+          "id": "sheep_handling",
+          "label": "Sheep Handling Pen",
+          "action": "study:sheep_handling",
+          "rect": [
+            317,
+            403,
+            610,
+            708
+          ]
+        },
+        {
+          "id": "halter_board",
+          "label": "Halters & Safe Restraint",
+          "action": "study:halter",
+          "rect": [
+            30,
+            250,
+            325,
+            426
+          ]
+        },
+        {
+          "id": "hoof_tools",
+          "label": "Hoof-care Equipment",
+          "action": "study:hoof",
+          "rect": [
+            961,
+            351,
+            1227,
+            652
+          ]
+        },
+        {
+          "id": "camelid_handling",
+          "label": "Camelid Handling Pen",
+          "action": "study:camelid_handling",
+          "rect": [
+            1190,
+            352,
+            1513,
+            639
+          ]
+        },
+        {
+          "id": "fiber_table",
+          "label": "Wool / Fiber Station",
+          "action": "study:fiber",
+          "rect": [
+            1197,
+            588,
+            1646,
+            827
+          ]
+        },
+        {
+          "id": "main_door",
+          "label": "Return to Main Barn",
+          "action": "go:farm_ruminants",
+          "rect": [
+            633,
+            270,
+            977,
+            596
+          ]
+        }
+      ],
+      "blocked_rects_first_pass": [
+        [
+          0,
+          395,
+          610,
+          705
+        ],
+        [
+          1170,
+          375,
+          1530,
+          654
+        ],
+        [
+          967,
+          390,
+          1240,
+          660
+        ],
+        [
+          1216,
+          606,
+          1660,
+          838
+        ]
+      ],
+      "navigation": {
+        "rear": "farm_ruminants"
+      },
+      "foreground_cutouts_first_pass": [
+        "overlays/farm_ruminant_handling_goat_rail_foreground.png",
+        "overlays/farm_ruminant_handling_sheep_rail_foreground.png",
+        "overlays/farm_ruminant_handling_camelid_rail_foreground.png"
+      ]
+    }
+  }
+}
