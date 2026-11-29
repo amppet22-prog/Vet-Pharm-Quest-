@@ -50,3 +50,66 @@
  #stage[data-room="farm"]{height:clamp(365px,78vw,480px)}
  #stage[data-room^="farm_"]{height:clamp(340px,72vw,440px)}
 }
+
+
+/* 2026-11-29: Eight-phase walkthrough pass — readable UI, nonblocking scene, accessible controls.
+   Strictly presentation-only: leave learning stations, XP, save, inventory and route logic alone. */
+:root{
+  --vpq-radius-panel:16px;
+  --vpq-focus-ring:#377f87;
+  --vpq-panel-edge:#d6ddea;
+  --vpq-panel-bg:#fffdfd;
+}
+.gamecol{min-width:0}
+.gamecol .stageframe{position:relative;isolation:isolate}
+#stage{touch-action:manipulation;isolation:isolate}
+#stage .scene,#stage .walls,#stage .floor,#stage .floorline{pointer-events:none}
+#stage .prop,#stage [role="button"],#stage button,#stage [data-vpq-farmgo]{pointer-events:auto}
+#stage .prop:focus-visible,#stage button:focus-visible,#roomnav button:focus-visible,
+.vpqShiftGuide button:focus-visible,.controls button:focus-visible{
+  outline:3px solid var(--vpq-focus-ring)!important;
+  outline-offset:3px!important;
+}
+#roomnav{border-radius:12px;overscroll-behavior-inline:contain;scroll-padding-inline:8px}
+#roomnav button{min-height:40px;line-height:1.3}
+#roomnav .vpqMoreRooms{flex:0 0 auto!important;min-width:fit-content}
+#roomnav .vpqMoreRooms summary{padding:6px 8px;min-height:35px}
+.vpqShiftGuide{gap:8px;box-shadow:0 2px 6px #776b9512}
+.vpqShiftGuide button{min-height:38px;line-height:1.35}
+.vpqShiftGuide .vpqNextBtn{
+  background:linear-gradient(130deg,#e1f4e7,#f1eafc);
+  border:2px solid #94c2a6;
+  color:#2c6555;
+  font-weight:900;
+}
+.controls{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch}
+.controls button{min-width:0;flex:1 1 0;line-height:1.25;touch-action:manipulation}
+.controls #interactBtn{flex:1.25 1 0}
+#interactToast{pointer-events:none}
+#stage .prop .sign{overflow-wrap:anywhere;text-align:center}
+#stage .prop .bubble{pointer-events:none}
+@media(max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .gamecol{width:100%}
+  #roomnav{max-width:100%}
+}
+@media(max-width:560px){
+  .app{padding-inline:8px;gap:10px}
+  .stageframe{padding:6px}
+  #roomnav{margin:5px 0 8px}
+  #roomnav button{min-height:44px;padding:8px 10px!important}
+  .controls{gap:5px;margin:8px auto}
+  .controls button{min-height:50px;font-size:12px!important;padding:8px 5px}
+  .vpqShiftGuide{align-items:stretch;gap:6px}
+  .vpqShiftGuide button{flex:1 1 130px}
+  #stage .prop .sign{font-size:9px;max-width:92px}
+  #interactToast{max-width:75%}
+}
+@media(hover:none) and (pointer:coarse){
+  #roomnav button,.vpqShiftGuide button,.vpqFarmTravel button{min-height:44px}
+  #stage .prop:active{filter:drop-shadow(0 0 7px #ffe6a4)}
+}
+@media(prefers-reduced-motion:reduce){
+  #stage .prop,.controls button,.vpqV2Card,.vpqQACard{transition:none!important}
+  #roomnav{scroll-behavior:auto!important}
+}
