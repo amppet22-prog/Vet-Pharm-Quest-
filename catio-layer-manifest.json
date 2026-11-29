@@ -161,7 +161,18 @@
       "decor-cat-tree-castle",
       "decor-cat-tree-forest",
       "decor-cat-tree-moon"
-    ]
+    ],
+    "newTransparentTreeIds": [
+      "catio-tower-lavender",
+      "catio-tower-sage",
+      "catio-tower-pink",
+      "catio-tower-teal",
+      "catio-tower-woodland",
+      "catio-tower-night",
+      "catio-tower-autumn",
+      "catio-tower-rainbow"
+    ],
+    "towerSingleSlot": true
   },
   "optionalTowerSkins": [
     {
@@ -261,7 +272,7 @@
     ],
     "notes": "Prototype supports multiple depth-sorted cat sprites with local-only placements. The real owned-cat catalog remains authoritative; binding to it must be verified before launch."
   },
-  "layoutRevision": "2026-11-29-catio-positions-v3",
+  "layoutRevision": "2026-11-29-catio-shop-controls-v7",
   "ownedCatSpots": [
     {
       "id": "perch-left",
@@ -520,6 +531,27 @@
     "The old renderer remains available by ?catio=classic.",
     "The new Decorate view uses the actual owned inventory and existing placement system.",
     "Artwork for remaining non-tower items is currently the prior catalog art; replace by individual transparent sprites after approval.",
-    "Location coordinates are first-pass staging positions and require in-browser overlap tests for heavily decorated rooms."
-  ]
+    "Location coordinates are first-pass staging positions and require in-browser overlap tests for heavily decorated rooms.",
+    "New eight tower sprites are registered as purchasable, swappable single-slot items; five legacy tower items remain owned and usable.",
+    "Owned-cat picker displays the background with ten selectable placement markers.",
+    "The new grouped furniture sheets are not yet separate cleaned transparent production sprites; legacy per-item illustrations remain used for these non-tower objects."
+  ],
+  "navigation": {
+    "bottom": [
+      "Cat Care",
+      "Meet Cats",
+      "Customize",
+      "Reception"
+    ],
+    "catCareSubmenu": [
+      "Rest & Hide",
+      "Climb & Perch",
+      "Play & Enrich"
+    ],
+    "customizeSubmenu": [
+      "Decorations & furniture",
+      "Place owned cats",
+      "Test tower designs"
+    ]
+  }
 }
