@@ -47,6 +47,7 @@ function cards(filter){
 
 /* Real illustrated thumbnails for lounge inventory; no emoji storefront placeholders. */
 function loungeThumb(x){
+ if(x.id.startsWith('plant-')||x.id==='decor-planter'){return '<img loading="lazy" src="assets/reception/'+h(x.id)+'.svg" alt="" style="width:100%;height:104px;object-fit:contain">';}
  const src=window.VPQ_RECEPTION_MODULAR_ASSETS?.manifest?.[x.id]?.src;
  if(src)return '<img loading="lazy" src="'+h(src)+'" alt="" style="width:100%;height:104px;object-fit:contain">';
  const reward=(window.VPQ_LOUNGE_LEVEL_FURNITURE||[]).find(v=>v.id===x.id);
