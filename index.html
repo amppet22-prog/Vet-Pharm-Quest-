@@ -1664,6 +1664,15 @@ const vpqStep=activeRoom.startsWith('farm_')?['farm','Return to the Farm Campus'
 const vpqJourney=$('vpqShiftGuide');
 if(vpqJourney)vpqJourney.innerHTML='<span><b>🗺️ Your learning journey</b> · '+escapeHtml(ROOMS[activeRoom].name)+'</span>'+
  '<button type="button" class="vpqNextBtn" data-vpq-journey="'+vpqStep[0]+'">Continue: '+escapeHtml(vpqStep[1])+'</button>';
+if(activeRoom.startsWith('farm_')){
+ const picked=window.VPQ_FARM_SELECTED_PATIENT?.(activeRoom);
+ if(picked){
+  const patient=document.createElement('div');patient.className='vpqFarmPatientOverlay';patient.setAttribute('aria-label','Selected farm patient: '+picked.name);
+  const img=document.createElement('img');img.src=picked.src;img.alt=picked.name;img.draggable=false;
+  patient.appendChild(img);$('stage').appendChild(patient);
+ }
+}
+$('stage').querySelectorAll('.vpqFarmPatientOverlay').forEach(node=>{if(!activeRoom.startsWith('farm_')||!window.VPQ_FARM_SELECTED_PATIENT?.(activeRoom))node.remove()});
 const farmTravel=$('vpqFarmTravel');
 if(farmTravel){
  const farmArea=activeRoom==='farm'||activeRoom.startsWith('farm_');
@@ -1671,7 +1680,7 @@ if(farmTravel){
  if(farmArea){
   farmTravel.innerHTML='<strong>🌾 Farm Campus</strong> '+
   '<button type="button" data-vpq-farmgo="farm" '+(activeRoom==='farm'?'aria-current="page"':'')+'>Central yard</button>'+
-  vpqFarmZones.map(z=>'<button type="button" data-vpq-farmgo="farm_'+z.key+'" '+(activeRoom==='farm_'+z.key?'aria-current="page"':'')+'>'+z.icon+' '+escapeHtml(z.name)+'</button>').join('');
+  vpqFarmZones.map(z=>'<button type="button" data-vpq-farmgo="farm_'+z.key+'" '+(activeRoom==='farm_'+z.key?'aria-current="page"':'')+'>'+z.icon+' '+escapeHtml(z.name)+'</button>').join('')+(activeRoom.startsWith('farm_')?'<button type="button" data-vpq-farmselect="'+activeRoom.slice(5)+'">🐾 Select patient</button>':'');
  }
 }
 updatePosition()}
@@ -1831,7 +1840,7 @@ function openHelp(){showModal('🎮 How to play Vet Pharm Quest 2D',`<div class=
 function buyUpgrade(id){const u=upgrades.find(x=>x.id===id);if(!u||state.upgrades.includes(id)||state.coins<u.price||(u.levelRequired&&Math.floor((Number(state.xp)||0)/LEVEL_THRESH)+1<u.levelRequired))return;state.coins-=u.price;state.upgrades.push(id);if(u.furnitureKind&&u.furnitureKind!=='flag'){state.furnitureHidden=Array.isArray(state.furnitureHidden)?state.furnitureHidden:[];if(!state.furnitureHidden.includes(id))state.furnitureHidden.push(id)}persist();updateHUD();renderRoom()}
 $('scene').addEventListener('click',e=>{const p=e.target.closest('[data-prop]');if(p)doAction(ROOMS[activeRoom].props[Number(p.dataset.prop)].action)});
 $('vpqShiftGuide')?.addEventListener('click',e=>{const b=e.target.closest('[data-vpq-journey]');if(b)changeRoom(b.dataset.vpqJourney)});
-$('vpqFarmTravel')?.addEventListener('click',e=>{const btn=e.target.closest('[data-vpq-farmgo]');if(btn)changeRoom(btn.dataset.vpqFarmgo)});
+$('vpqFarmTravel')?.addEventListener('click',e=>{const btn=e.target.closest('[data-vpq-farmgo]');if(btn)changeRoom(btn.dataset.vpqFarmgo);const select=e.target.closest('[data-vpq-farmselect]');if(select)window.VPQ_FARM_OPEN_PATIENT_PICKER?.(select.dataset.vpqFarmselect)});
 $('stage').addEventListener('click',e=>{const target=e.target.closest?.('[data-vpq-farmgo]');if(target&&activeRoom==='farm')changeRoom(target.dataset.vpqFarmgo)});
 $('stage').addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;const target=e.target.closest?.('[data-vpq-farmgo]');if(target&&activeRoom==='farm'){e.preventDefault();changeRoom(target.dataset.vpqFarmgo)}});
 $('roomnav').addEventListener('click',e=>{
@@ -6107,6 +6116,43 @@ window.VPQ_STUDIO_OWNED_CATS=function(){
   .filter(c=>c&&c.category==='cat'&&c.image&&vpqCompanionOwned(c)&&vpqCompanionValid(c))
   .map(c=>({id:c.id,name:vpqCustomCompanionName(c),src:vpqDogAssetURL(c.image)}));
 };
+/* Large-animal stalls use only owned, validated companion artwork, never built-in patients. */
+window.VPQ_FARM_OWNED_ANIMALS=function(zone='clinical'){
+ const allowed=c=>{
+  if(zone==='equine')return c.category==='horse'||(c.category==='legendary'&&/horse|pegasus|unicorn/i.test(c.name));
+  if(zone==='bovine')return c.category==='ruminants'&&/cow|bull|calf|bovine|holstein|jersey|highland/i.test(c.name);
+  if(zone==='ruminants')return c.category==='ruminants'&&/sheep|goat|lamb|kid/i.test(c.name);
+  if(zone==='swine')return c.category==='swine'||/pig|swine/i.test(c.name)&&c.category!=='dog';
+  if(zone==='poultry')return c.category==='avians'&&/chicken|rooster|hen|duck|poultry/i.test(c.name);
+  return c.category==='horse'||c.category==='ruminants'||c.category==='swine'||(c.category==='avians'&&/chicken|rooster|hen|duck/i.test(c.name));
+ };
+ return vpqCompanionCatalog.filter(c=>c&&c.image&&allowed(c)&&vpqCompanionOwned(c)&&vpqCompanionValid(c))
+  .map(c=>({id:c.id,name:vpqCustomCompanionName(c),src:vpqDogAssetURL(c.image)}));
+};
+window.VPQ_FARM_SELECTED_PATIENT=function(room){
+ const zone=String(room||'').replace(/^farm_/,'');
+ const selected=state.vpqFarmPatients?.[zone];
+ return window.VPQ_FARM_OWNED_ANIMALS(zone).find(c=>c.id===selected)||null;
+};
+window.VPQ_FARM_OPEN_PATIENT_PICKER=function(zone){
+ const animals=window.VPQ_FARM_OWNED_ANIMALS(zone),chosen=state.vpqFarmPatients?.[zone];
+ showModal('🐾 '+(vpqFarmZones.find(v=>v.key===zone)?.name||'Farm')+' · Select Patient',
+ '<p>Only your purchased or unlocked companions with validated images are available. The patient stall starts empty; choosing one does not change the companion following your avatar.</p>'+
+ '<div class="vpqV2Grid">'+animals.map(c=>'<button type="button" data-vpq-farm-patient="'+escapeHtml(c.id)+'" data-vpq-farm-zone="'+escapeHtml(zone)+'" class="vpqV2Card">'+
+ '<img src="'+escapeHtml(c.src)+'" alt="" style="width:100%;height:112px;object-fit:contain"><b>'+escapeHtml(c.name)+'</b><small>'+(chosen===c.id?'✓ Selected':'Select patient')+'</small></button>').join('')+
+ (animals.length?'':'<p>No eligible animal artwork is unlocked or validated yet. Explore your Companion collection first.</p>')+'</div>'+
+ '<div class="buttonrow"><button type="button" data-vpq-farm-patient="" data-vpq-farm-zone="'+escapeHtml(zone)+'">Leave patient stall empty</button></div>');
+};
+$('modalBody').addEventListener('click',e=>{
+ const button=e.target.closest('[data-vpq-farm-patient]');if(!button)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const zone=button.dataset.vpqFarmZone,id=button.dataset.vpqFarmPatient;
+ if(!vpqFarmZones.some(z=>z.key===zone))return;
+ if(id&&!window.VPQ_FARM_OWNED_ANIMALS(zone).some(c=>c.id===id))return;
+ state.vpqFarmPatients=state.vpqFarmPatients&&typeof state.vpqFarmPatients==='object'?state.vpqFarmPatients:{};
+ if(id)state.vpqFarmPatients[zone]=id;else delete state.vpqFarmPatients[zone];
+ persist();renderRoom();closeModal();
+},true);
 window.VPQ_STUDIO_ACTIVE_CAT_ID=function(){
  const c=vpqCompanionById(state.vpqCompanionId);
  return c?.category==='cat'?c.id:null;
