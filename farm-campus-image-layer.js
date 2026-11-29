@@ -23,7 +23,7 @@ const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 farm.roomArt=function(room){
  if(room!=='farm')return previous(room);
  return '<svg class="vpqFarmImageScene" viewBox="0 0 1673 940" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Illustrated Farm Campus; select a building to enter">'+
- '<image href="01_farm_background_with_resident_animals.png" width="1673" height="940" preserveAspectRatio="none" aria-hidden="true" />'+
+ '<image href="Pastel Farm Campus Teaching Center.png" width="1673" height="940" preserveAspectRatio="none" aria-hidden="true" />'+
  hotspots.map(([key,label,target,x,y,w,h])=>
  '<rect data-vpq-farmgo="'+target+'" data-farm-entrance="'+key+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" fill="transparent" stroke="transparent" stroke-width="4" role="button" tabindex="0" aria-label="Enter '+escape(label)+'"><title>'+escape(label)+'</title></rect>').join('')+
  '</svg>';
