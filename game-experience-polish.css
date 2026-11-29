@@ -228,3 +228,41 @@
 @media(prefers-reduced-motion:reduce){
   .controls button:not(:disabled):active{transform:none}
 }
+
+
+/* Final room and activity UI pass. Keep every existing station label and hotspot
+   accessible while preventing long content from spilling into neighboring cards. */
+#stage .prop{isolation:isolate}
+#stage .prop .sign{max-width:100%;text-wrap:balance}
+#stage .prop .bubble{max-width:100%;overflow-wrap:anywhere}
+#roomnav{scrollbar-gutter:stable}
+#roomnav button{transition:background-color .14s ease,border-color .14s ease,box-shadow .14s ease}
+#roomnav button[disabled]{opacity:.45;cursor:not-allowed}
+#roomnav button.active{color:#fff}
+#roomnav button:not([disabled]):active{transform:translateY(1px)}
+.vpqFarmTravel{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.vpqFarmTravel button{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.vpqFarmTravel button[aria-current="page"]{font-weight:900}
+.vpqShiftGuide{max-width:100%}
+.vpqShiftGuide button{white-space:normal;overflow-wrap:anywhere}
+.modalwrap #modalBody :is(img,video,canvas,svg){max-width:100%}
+.modalwrap #modalBody :is(table,pre){max-width:100%;overflow-x:auto}
+.modalwrap #modalBody .vpqV2Grid :is(button,a),
+.modalwrap #modalBody .vpqQAGrid :is(button,a){overflow-wrap:anywhere}
+#stage .vpqFarmPatientOverlay{user-select:none}
+@media(max-width:700px){
+  #roomnav{scroll-snap-type:x proximity;scroll-padding-inline:12px}
+  #roomnav button{max-width:min(72vw,230px);white-space:normal;text-align:center}
+  .vpqFarmTravel{flex-wrap:nowrap;align-items:stretch}
+  .vpqFarmTravel strong{align-self:center;flex:0 0 auto}
+  .vpqFarmTravel button{flex:0 0 auto;max-width:160px;min-height:44px}
+}
+@media(max-width:440px){
+  #stage .prop .sign{font-size:9px;line-height:1.2}
+  .vpqShiftGuide .vpqStartBtn,.vpqShiftGuide .vpqNextBtn{min-width:0}
+  #modalBody{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  #roomnav button{transition:none}
+  #roomnav button:not([disabled]):active{transform:none}
+}
