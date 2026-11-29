@@ -18,7 +18,9 @@ changed_files = [
     "collection-v2.js", "owner-collection-qa.js", "farm-campus-live.js",
     "study-lounge-phase-a3.js", "study-lounge-decor.js",
     "reception-shadowbox-phase-a.js", "hospital-depth-movement.js",
-    "level-reward-art.js"
+    "level-reward-art.js", "reception-hallway-and-habitats.js",
+    "walkable-clinic-rooms-treatment-v7.js", "necropsy-room-art.js",
+    "cat-corner-art.js", "surgery-room-art.js"
 ]
 for name in changed_files:
     p = ROOT / name
@@ -47,6 +49,20 @@ require("farm_" in HTML, "Missing farm subroom registration")
 require("VPQ_OPEN_MY_COLLECTION" in HTML, "Missing unified inventory launcher")
 require("VPQ_OPEN_OWNER_COLLECTION_AUDIT" in HTML, "Missing owner QA launcher")
 require("game-experience-polish.css" in HTML, "Missing shared styling")
+for control in ("leftBtn", "rightBtn", "depthBackBtn", "depthFrontBtn", "interactBtn", "controlHelpBtn"):
+    require(f'id="{control}"' in HTML, f"Missing usable control: {control}")
+require("if(a==='imagingMRI')" in HTML, "MRI must route to its own activity")
+require("action:'imagingMRI'" in HTML, "MRI keyboard station missing")
+require("aria-current=\"page\"" in HTML, "Active room is not represented in navigation")
+for path, feature in (
+    ("study-lounge-phase-a3.js", "vpqLoungeLibrary"),
+    ("walkable-clinic-rooms-treatment-v7.js", "data-vpq25act"),
+    ("reception-hallway-and-habitats.js", "vpqYardButtonQuestion"),
+    ("farm-campus-live.js", "farm_poultry"),
+):
+    data = (ROOT / path).read_text(encoding="utf-8")
+    require(feature in data, f"Expected in-room feature missing from {path}: {feature}")
+
 
 # Retired SVGs are retained for archival reference but are not active room assets.
 # The active image-background module uses Clinical Skills and Clinical Hallway.
