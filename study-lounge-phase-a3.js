@@ -118,7 +118,22 @@ return '<svg class="vpqStudyLoungeArt" viewBox="0 0 1000 500" preserveAspectRati
 '<g font-family="Arial" font-weight="900" text-anchor="middle"><rect x="444" y="62" width="257" height="23" rx="11" fill="#fff5ea" stroke="#bda6ca" stroke-width="2"/><text x="572" y="78" font-size="12" fill="#735893">NAVLE • PHARM • PATH • IMAGING</text></g>'+
 '<g aria-label="High study desk with two stools" pointer-events="none"><ellipse cx="380" cy="423" rx="63" ry="12" fill="#6c6171" opacity=".16"/><path d="M317 365L342 348H420L438 365L419 376H333Z" fill="#eed4b7" stroke="#ae897d" stroke-width="4"/><path d="M336 377v61M419 377v61" stroke="#9e7c72" stroke-width="7"/><rect x="349" y="331" width="40" height="27" rx="5" fill="#7697aa" stroke="#537b89" stroke-width="3"/><rect x="354" y="337" width="30" height="17" rx="2" fill="#e6f4ef"/><path d="M369 358v8m-15 0h30" stroke="#617a86" stroke-width="4"/><rect x="397" y="332" width="29" height="20" rx="4" fill="#cdb9d7" stroke="#9685aa" stroke-width="3"/><path d="M313 405h29m-15 4v33m-13 0h26M422 405h27m-14 4v33m-12 0h25" stroke="#a08b99" stroke-width="7" stroke-linecap="round"/><text x="381" y="324" font-size="10" font-weight="800" text-anchor="middle" fill="#776788">GROUP STUDY</text></g><g pointer-events="none"><rect x="112" y="290" width="60" height="12" rx="3" fill="#8da7bd"/><text x="142" y="299" font-size="8" text-anchor="middle" font-weight="800" fill="#fff">NAVLE BOOKS</text><rect x="181" y="291" width="67" height="12" rx="3" fill="#c2a4cd"/><text x="214" y="300" font-size="8" text-anchor="middle" font-weight="800" fill="#fff">STUDY GUIDES</text></g><text x="122" y="95" font-family="sans-serif" font-size="13" font-weight="800" fill="#736589">STUDENT LIBRARY</text></svg>';
 }
-art.roomArt=function(k){return k==='study'?lounge():previous(k)};
+// Compact second bookcase extends the actual library, without covering the existing
+// computer, reptile habitat, kitchenette, learning controls or walkable floor.
+const libraryWing='<g aria-label="Clinical resources and NAVLE bookcase" pointer-events="none">'+
+'<rect x="284" y="109" width="129" height="121" rx="9" fill="#9d7d73" stroke="#82665f" stroke-width="5"/>'+
+'<rect x="291" y="117" width="115" height="103" rx="4" fill="#f6e7d8"/>'+
+'<path d="M292 166H405M292 205H405" stroke="#aa877b" stroke-width="7"/>'+
+'<rect x="301" y="127" width="18" height="33" rx="2" fill="#bda1ce"/><rect x="321" y="123" width="17" height="37" rx="2" fill="#8cbab0"/>'+
+'<rect x="340" y="132" width="20" height="28" rx="2" fill="#e5b49a"/><rect x="364" y="125" width="16" height="35" rx="2" fill="#97abc8"/>'+
+'<rect x="382" y="128" width="15" height="32" rx="2" fill="#d3a5b5"/>'+
+'<rect x="303" y="175" width="44" height="20" rx="3" fill="#8da6bb"/><rect x="352" y="176" width="46" height="19" rx="3" fill="#c3a1ba"/>'+
+'<text x="325" y="189" text-anchor="middle" font-family="Arial" font-size="7" font-weight="900" fill="#fff">REFERENCE</text>'+
+'<text x="374" y="189" text-anchor="middle" font-family="Arial" font-size="7" font-weight="900" fill="#fff">CLINICAL</text>'+
+'<rect x="298" y="211" width="103" height="13" rx="4" fill="#fdf6f0" stroke="#ad938a" stroke-width="2"/>'+
+'<text x="350" y="221" text-anchor="middle" font-family="Arial" font-size="9" font-weight="900" fill="#745c74">STUDY GUIDES</text>'+
+'</g>';
+art.roomArt=function(k){return k==='study'?lounge().replace('</svg>',libraryWing+'</svg>'):previous(k)};
 // Hidden legacy .prop markers were not aligned to the visible workstations:
  // E/Interact now targets the same real activities as clicking the SVG equipment.
 rooms.study.props=[
