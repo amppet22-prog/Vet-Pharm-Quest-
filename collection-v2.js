@@ -16,7 +16,7 @@ function active(x,original){
  return !state.furnitureHidden.includes(x.id);
 }
 function visual(x,original){
- if(x.type==='wall'&&x.color)return '<span class="vpqV2Swatch" style="background:'+esc(x.color)+'"></span>';
+ if(x.type==='wall'&&x.id.startsWith('paint-')&&x.color)return '<span class="vpqV2Swatch" style="background:'+esc(x.color)+'"></span>';
  const previewFiles={
   'wall-floral':'wallpaper-spring-approved.webp','wall-halloween':'wallpaper-halloween-approved.webp',
   'wall-pride':'wallpaper-pride-approved.webp','wall-winter':'wallpaper-winter-approved.webp',
@@ -86,7 +86,18 @@ function toggle(id,original){
    }
   }
  }
- persist();updateHUD();renderRoom();open();
+ persist();updateHUD();renderRoom();
+ // Never rebuild or scroll the collection modal after an Equip/Unequip click.
+ // Update every visible button in place, preserving search, room filter and scroll position.
+ body.querySelectorAll('[data-vpqv2-toggle]').forEach(button=>{
+  const isOriginal=button.dataset.vpqv2Original==='1',key=button.dataset.vpqv2Toggle;
+  const item=(isOriginal?originals():rewards()).find(v=>v.id===key);
+  if(!item)return;
+  const on=active(item,isOriginal);
+  button.textContent=on?'✓ Unequip':'Equip';
+  button.classList.toggle('active',on);
+  button.setAttribute('aria-pressed',on?'true':'false');
+ });
 }
 body.addEventListener('input',e=>{if(!e.target.matches('[data-vpqv2-search]'))return;const q=e.target.value.toLowerCase().trim();body.querySelectorAll('.vpqV2Card').forEach(c=>{c.hidden=!c.dataset.vpqv2Name.includes(q)})});
 body.addEventListener('click',e=>{
