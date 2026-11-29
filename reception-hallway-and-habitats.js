@@ -168,6 +168,30 @@ const choices={
 'yard-toys':['Play-yard toys',25,'yardview','🎾'],
 'yard-agility':['Agility ramp and tunnel',45,'yardview','🦴']
 };
+
+// Added Cat Studio cosmetic catalog; art is already present in the repository root.
+// Existing legacy item IDs and purchased items remain unchanged.
+const catStudioCatalog=[["cat_tower_lavender_vine","Tower Lavender Vine",0,1,"cat_tower_lavender_vine.png","tower"],["cat_tower_sage_cream","Tower Sage Cream",130,4,"cat_tower_sage_cream.png","tower"],["cat_tower_pink_blossom","Tower Pink Blossom",170,5,"cat_tower_pink_blossom.png","tower"],["cat_tower_teal_oasis","Tower Teal Oasis",210,6,"cat_tower_teal_oasis.png","tower"],["cat_tower_rustic_woodland","Tower Rustic Woodland",250,7,"cat_tower_rustic_woodland.png","tower"],["cat_tower_night_sky","Tower Night Sky",290,8,"cat_tower_night_sky.png","tower"],["cat_tower_autumn_harvest","Tower Autumn Harvest",330,9,"cat_tower_autumn_harvest.png","tower"],["cat_tower_rainbow_pride","Tower Rainbow Pride",370,10,"cat_tower_rainbow_pride.png","tower"],["cat_wall_shelves_left","Wall Shelves Left",25,2,"cat_wall_shelves_left.png","wall"],["cat_rope_bridge","Rope Bridge",35,2,"cat_rope_bridge.png","bridge"],["cat_round_cream_bed","Round Cream Bed",45,2,"cat_round_cream_bed.png","bed"],["cat_round_lavender_bed","Round Lavender Bed",55,2,"cat_round_lavender_bed.png","bed"],["cat_lavender_sofa","Lavender Sofa",65,3,"cat_lavender_sofa.png","bed"],["cat_paw_rug","Paw Rug",75,3,"cat_paw_rug.png","rug"],["cat_wand_yarn_toy","Wand Yarn Toy",85,3,"cat_wand_yarn_toy.png","toy"],["cat_wall_shelves","Wall Shelves",95,3,"cat_wall_shelves.png","wall"],["cat_round_window_perch","Round Window Perch",105,4,"cat_round_window_perch.png","perch"],["cat_window_seat","Window Seat",115,4,"cat_window_seat.png","bed"],["cat_pink_tunnel","Pink Tunnel",125,4,"cat_pink_tunnel.png","tunnel"],["cat_pink_cube","Pink Cube",135,4,"cat_pink_cube.png","hide"],["cat_water_feeder","Water Feeder",145,5,"cat_water_feeder.png","feeding"],["cat_rope_scratcher","Rope Scratcher",155,5,"cat_rope_scratcher.png","scratcher"],["cat_yarn_play_toys","Yarn Play Toys",165,5,"cat_yarn_play_toys.png","toy"]];
+const catStudioById=new Map(catStudioCatalog.map(v=>[v[0],v]));
+for(const [id,name,price,level,file,kind] of catStudioCatalog){
+ choices[id]=[name,price,'catcorner','🐈',level,file,kind];
+}
+const catDecorRects={
+ tower:[708,241,145,181],wall:[500,112,128,53],bridge:[665,103,124,55],
+ bed:[500,342,90,51],rug:[408,390,185,80],toy:[597,408,72,38],
+ perch:[773,133,93,66],tunnel:[630,367,106,56],hide:[317,358,97,79],
+ feeding:[883,353,65,57],scratcher:[821,332,63,83]
+};
+function catNewDecorArt(){
+ const bag=inventory(),placed=bag.placed.filter(id=>catStudioById.has(id));
+ const selected=new Map();
+ // Latest equipped item in a category wins: no overlapping towers, beds or shelves.
+ for(const id of placed){const item=catStudioById.get(id);selected.set(item[5],item);}
+ return [...selected.values()].map(item=>{
+  const r=catDecorRects[item[5]]||[620,400,70,48];
+  return '<image href="'+yardEsc(item[4])+'" x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" preserveAspectRatio="xMidYMax meet" pointer-events="none" aria-label="Owned '+yardEsc(item[1])+' decoration"/>';
+ }).join('');
+}
 const frame=(name)=>'<svg class="vpqWingArt" viewBox="0 0 1000 500" preserveAspectRatio="none" role="img" aria-label="'+name+'"><rect width="1000" height="500" fill="#e9dcf3"/><path d="M0 0H1000L935 75H65Z" fill="#fffafc"/><path d="M0 0L65 75V348L0 405ZM1000 0L935 75V348L1000 405Z" fill="#c6bcd8"/><rect x="65" y="75" width="870" height="273" fill="#fff7fd"/><path d="M65 348h870l65 152H0Z" fill="#ddcde4"/><path d="M65 348L0 500M935 348L1000 500M300 348L250 500M500 348v152M700 348L750 500M30 433H970M48 390H952" stroke="#fff" fill="none" stroke-width="3"/><rect x="315" y="91" width="370" height="59" rx="23" fill="#fff" stroke="#b9a2d3" stroke-width="5"/><text x="500" y="129" text-anchor="middle" font-family="Arial" font-size="26" font-weight="900" fill="#8266a2">'+name+'</text>';
 const dog=(x,y)=>'<g transform="translate('+x+' '+y+')"><ellipse cx="38" cy="39" rx="42" ry="23" fill="#d6a47b"/><circle cx="10" cy="29" r="24" fill="#e4b489"/><path d="M-6 10l-12 -22 21 14M29 9l18 -16 -5 27" fill="#a6755a"/><ellipse cx="-1" cy="40" rx="17" ry="11" fill="#f9e4d3"/><circle cx="-13" cy="37" r="5" fill="#5d4445"/><circle cx="15" cy="26" r="4" fill="#423943"/><path d="M22 62v16M60 61v17" stroke="#ae7a5e" stroke-width="9"/><path d="M75 39q25 -21 26 -2" stroke="#ad7a5d" stroke-width="9" fill="none"/></g>';
 const cat=(x,y,color)=>'<g transform="translate('+x+' '+y+')"><ellipse cx="30" cy="52" rx="29" ry="26" fill="'+color+'"/><path d="M7 33L0 9l23 14 25 -14 11 28" fill="'+color+'" stroke="#9986ac" stroke-width="3"/><circle cx="29" cy="28" r="24" fill="'+color+'"/><circle cx="21" cy="27" r="4" fill="#484351"/><circle cx="39" cy="27" r="4" fill="#484351"/><path d="M24 38h10l-5 6z" fill="#d998b2"/><path d="M59 50q27 -17 20 -39" stroke="'+color+'" stroke-width="8" fill="none"/></g>';
@@ -202,12 +226,14 @@ if(room==='catcorner'){
  s+=catSlot(['cat-room-toy'],[711,308,123,66],[565,433,76,38]);
  s+=catSlot(['decor-moon-cat-bed'],[141,273,143,84],[213,406,97,56]);
  s+=catSlot(['cataccent-halloween','cataccent-winter','cataccent-pride','cataccent-spring'],[156,285,132,71],[850,336,89,57]);
- const liveTower=window.VPQ_CATIO_LIVE_LAYER?.treeArt(placed);
+ const hasNewTower=inventory().placed.some(id=>catStudioById.get(id)?.[5]==='tower');
+ const liveTower=hasNewTower?'':window.VPQ_CATIO_LIVE_LAYER?.treeArt(placed);
  s+=liveTower===null?choose(['decor-cat-tree','decor-cat-tree-cloud','decor-cat-tree-castle','decor-cat-tree-forest','decor-cat-tree-moon'],426,173,147,192):liveTower;
  // Legacy decorative cat stickers stay in inventory; purchased residents are now the visible cats.
  // Purchased cat residents replace preselected decorative cats.
+ s+=catNewDecorArt();
  s+=catArt();
- if(old.includes('cat-wall'))s+='<path d="M103 194h97M229 174h85" stroke="#bf98c6" stroke-width="13" stroke-linecap="round"/>';
+ // Removed legacy floating purple placement bars; original wall artwork is preserved.
  if(old.includes('cat-toys'))s+='<text x="725" y="353" font-size="27">🪶</text>';
 }
 if(room==='yardview'){
@@ -252,6 +278,12 @@ style.textContent='.stage[data-room="yardview"]{height:clamp(510px,62vw,640px)!i
 '.vpqYardWindowEntry:hover,.vpqYardWindowEntry:focus-visible,.vpqCatGlassEntry:hover,.vpqCatGlassEntry:focus-visible{background:#ffffff0d!important;border-color:#aa9cc1!important;box-shadow:0 0 4px #b9a4d560!important;outline:none!important}'+
 '#vpqReceptionExtras{position:absolute;inset:0;z-index:6;pointer-events:none}.vpqReceptionExtra{position:absolute;pointer-events:auto;background:#fffaf4f0;border:2px solid #b59bcc;color:#67517e;border-radius:13px;padding:7px 10px;font-size:12px;font-weight:900;box-shadow:0 5px 8px #68547f55}.vpqReceptionExtra:hover,.vpqReceptionExtra:focus-visible{background:#fff3c8;border-color:#e0b056}@media(max-width:650px){.vpqWingHit span{font-size:9px;white-space:normal;padding:4px}.vpqReceptionExtra{font-size:10px;padding:4px}}';
 document.head.appendChild(style);
+const catDoorStyle=document.createElement('style');
+catDoorStyle.textContent='.stage[data-room="catcorner"] #vpqWingHits>.vpqCatReturnDoor{position:absolute!important;left:1.2%!important;top:16%!important;width:19%!important;height:61%!important;z-index:30!important;pointer-events:auto!important;border:2px solid transparent!important;background:transparent!important;box-shadow:none!important;padding:0!important;cursor:pointer!important;transform:none!important}'+
+'.stage[data-room="catcorner"] #vpqWingHits>.vpqCatReturnDoor span{display:none;position:absolute;bottom:1%;left:12%;color:#563a75;font-size:12px;font-weight:900;background:#fff8f5ed;border:1px solid #bd9acb;border-radius:10px;padding:5px 8px;white-space:nowrap}'+
+'.stage[data-room="catcorner"] #vpqWingHits>.vpqCatReturnDoor:hover span,.stage[data-room="catcorner"] #vpqWingHits>.vpqCatReturnDoor:focus-visible span{display:block}'+
+'.stage[data-room="catcorner"] #vpqWingHits>.vpqCatReturnDoor:hover,.stage[data-room="catcorner"] #vpqWingHits>.vpqCatReturnDoor:focus-visible{outline:3px solid #ffe6a6!important;background:#fff7d911!important;border-radius:12px!important}';
+document.head.appendChild(catDoorStyle);
 function refresh(){
  const room=stage.dataset.room,existing=stage.querySelector('#vpqWingHits'),extras=stage.querySelector('#vpqReceptionExtras');
  if(!slots[room]&&room!=='reception'){existing?.remove();extras?.remove();return}
@@ -259,6 +291,7 @@ function refresh(){
  existing?.remove();extras?.remove();
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
  if(slots[room])div.innerHTML=slots[room].map(([label,action,x])=>'<button type="button" class="vpqWingHit" data-vpqwingaction="'+action+'" style="left:'+(x-7)+'%;top:'+(room==='catcorner'?42:38)+'%;width:14%;height:'+(room==='catcorner'?35:41)+'%" aria-label="'+(room==='yardview'?'Open '+label+' learning activity':label)+'"><span class="'+(room==='yardview'?'vpqYardButtonLabel':'')+'">'+label+'</span>'+((room==='yardview'||room==='catcorner')?'<span class="vpqYardButtonQuestion" aria-hidden="true">?</span>':'')+'</button>').join('');
+ if(room==='catcorner')div.innerHTML+='<button type="button" class="vpqCatReturnDoor" data-vpqwingaction="vpqWingLobby" aria-label="Return to Reception through the Cat Studio doors" title="Return to Reception"><span>← Reception</span></button>';
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqYardPlaceDogs" aria-label="Place owned dog companions in yard">🐕 Place Dogs</button>';
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardDoorHotspot" data-vpqwingaction="vpqWingLobby" aria-label="Enter hospital reception through glass doors" title="Enter hospital"><span aria-hidden="true">Enter Hospital ↗</span></button>';
  if(room==='hallway')div.innerHTML+='<button type="button" class="vpqReceptionExtra" data-vpqwingaction="vpqWingLobby" style="left:2%;top:4%;z-index:8">← Reception Lobby</button>';
@@ -309,6 +342,7 @@ function map(){
 }
 function inventory(){if(!state.receptionHabitats)state.receptionHabitats={owned:[],placed:[]};const v=state.receptionHabitats;if(!Array.isArray(v.owned))v.owned=[];if(!Array.isArray(v.placed))v.placed=[];return v}
 function preview(id){
+ if(catStudioById.has(id))return '<img src="'+yardEsc(catStudioById.get(id)[4])+'" alt="'+yardEsc(choices[id][0])+' preview" loading="lazy" style="display:block;width:100%;height:105px;object-fit:contain;background:#f9ecfb;border-radius:11px">';
  const bg='<svg viewBox="0 0 170 105" role="img" aria-label="Cute illustrated preview of '+choices[id][0]+'" style="display:block;width:100%;height:105px;border-radius:11px;background:#f5e9fa">';
  const close='</svg>';
  if(id==='cat-tree')return bg+'<rect x="82" y="21" width="13" height="72" fill="#b79882"/><rect x="39" y="42" width="105" height="12" rx="6" fill="#cba0ca"/><rect x="65" y="21" width="65" height="10" rx="5" fill="#b6a5df"/><ellipse cx="101" cy="15" rx="21" ry="10" fill="#e3b6ce"/><text x="31" y="80" font-size="32">🐈</text>'+close;
@@ -320,12 +354,23 @@ function preview(id){
 }
 function shop(room){
  const bag=inventory();
- api.showModal(room==='catcorner'?'🐈 Decorate the Cat Corner':'🐕 Decorate the Dog Yard','<p>Each illustrated item has a matching placement spot in this room. Buy once, then switch between displaying or storing it whenever you like. Your main Reception Studio inventory stays separate and unchanged.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">'+Object.entries(choices).filter(([id,v])=>v[2]===room).map(([id,v])=>'<section style="border:2px solid #d6bedd;border-radius:14px;padding:12px;background:#fff9fe">'+preview(id)+'<b>'+v[3]+' '+v[0]+'</b><p>'+ (bag.owned.includes(id)?bag.placed.includes(id)?'Owned · displayed in its designated spot':'Owned · stored':v[1]+' coins')+'</p><button data-vpqwingbuy="'+id+'">'+(bag.owned.includes(id)?bag.placed.includes(id)?'Store item':'Place item':'Purchase')+'</button></section>').join('')+'</div><p class="tiny">Cosmetic upgrades only. Study activities never require purchases.</p>');
+ api.showModal(room==='catcorner'?'🐈 Decorate the Cat Corner':'🐕 Decorate the Dog Yard','<p>Each illustrated item has a matching placement spot in this room. Buy once, then switch between displaying or storing it whenever you like. Your main Reception Studio inventory stays separate and unchanged.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">'+Object.entries(choices).filter(([id,v])=>v[2]===room).map(([id,v])=>'<section style="border:2px solid #d6bedd;border-radius:14px;padding:12px;background:#fff9fe">'+preview(id)+'<b>'+v[3]+' '+v[0]+'</b><p>'+ (bag.owned.includes(id)?bag.placed.includes(id)?'Owned · displayed':'Owned · stored':v[1]+' coins'+(v[4]?' · Level '+v[4]:''))+'</p><button data-vpqwingbuy="'+id+'">'+(bag.owned.includes(id)?bag.placed.includes(id)?'Store item':'Place item':'Purchase')+'</button></section>').join('')+'</div><p class="tiny">Cosmetic upgrades only. Study activities never require purchases.</p>');
 }
 function buy(id){
  const c=choices[id];if(!c)return;const bag=inventory();
- if(!bag.owned.includes(id)){if(state.coins<c[1])return api.showModal('Not enough coins','<p>Earn coins by studying. The learning activities stay available.</p>');state.coins-=c[1];bag.owned.push(id);bag.placed.push(id)}
- else if(bag.placed.includes(id))bag.placed=bag.placed.filter(x=>x!==id);else bag.placed.push(id);
+ if(!bag.owned.includes(id)){
+  const level=Math.floor((Number(state.xp)||0)/130)+1;
+  if(c[4]&&level<c[4])return api.showModal('Cosmetic unlock','<p>Unlock this decoration at level '+c[4]+'. All learning activities remain available now.</p>');
+  if((Number(state.coins)||0)<c[1])return api.showModal('Not enough coins','<p>Earn coins by studying. Learning activities remain available.</p>');
+  state.coins-=c[1];bag.owned.push(id);
+ }
+ if(bag.placed.includes(id))bag.placed=bag.placed.filter(x=>x!==id);
+ else {
+  // Exactly one selected design per category; ownership of all variants is retained.
+  const kind=catStudioById.get(id)?.[5];
+  if(kind)bag.placed=bag.placed.filter(other=>catStudioById.get(other)?.[5]!==kind);
+  bag.placed.push(id);
+ }
  api.persist();api.updateHUD();if(stage.dataset.room===c[2])api.renderRoom();shop(c[2]);
 }
 const dogPrompts={
@@ -360,10 +405,10 @@ function route(cmd){
   api.showModal('🎨 Customize Your Cat Studio',
    '<p>Choose what you want to change in your Cat Studio. Your existing purchases and saved cats are preserved.</p>'+
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0">'+
-   '<button type="button" data-vpqcatcustom="vpqCatDecor" style="padding:16px;min-height:80px">🧸 Decorations & furniture</button>'+
+   '<button type="button" data-vpqcatcustom="vpqCatShop" style="padding:16px;min-height:80px">🧸 Decorations & furniture shop</button>'+
    '<button type="button" data-vpqcatcustom="vpqCatPlacePets" style="padding:16px;min-height:80px">🐈 Place owned cats</button>'+
-   '<button type="button" data-vpqcatcustom="vpqCatTowerSkins" style="padding:16px;min-height:80px">🌳 Test 8 tower designs</button></div>'+
-   '<p class="tiny">Tower designs are visual previews only. Decorations use your existing owned collection.</p>');
+   '<button type="button" data-vpqcatcustom="vpqCatDecor" style="padding:16px;min-height:80px">🪴 Previous collection</button></div>'+
+   '<p class="tiny">Cosmetic towers and furniture can now be purchased with coins and level unlocks. Existing cat collection remains available.</p>');
   return true;
  }
 
