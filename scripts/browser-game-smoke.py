@@ -137,6 +137,16 @@ try:
     driver.execute_script("document.querySelector('#closeModal').click()")
     travel("yardview")
     shot("mobile-dog-yard")
-    print("PASS: 16 clinical, learning and animal rooms; CT/MRI split, modal movement reset, desktop and mobile controls, farm doors and empty-default patient selector")
+    # A refresh must restore the last room without sending a learner back to Reception.
+    driver.refresh()
+    wait.until(lambda _: room() == "yardview")
+    assert driver.execute_script("return document.querySelector('#stage')?.dataset.room==='yardview'"), "Room reset after reload"
+    # Collection opens through the same public launcher as the real in-game button.
+    driver.execute_script("window.VPQ_OPEN_MY_COLLECTION()")
+    wait.until(lambda _: "My Collection" in driver.find_element(By.ID, "modalTitle").text)
+    assert driver.execute_script("return !!document.querySelector('#modalBody [data-vpqv2-room=yardview]')"), "Dog Yard collection tab missing"
+    shot("mobile-my-collection")
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    print("PASS: 16 clinical, learning and animal rooms; CT/MRI split, player activity flow, room reload, inventory, movement reset, mobile controls and patient selector")
 finally:
     driver.quit()
