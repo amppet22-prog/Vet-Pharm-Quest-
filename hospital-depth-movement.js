@@ -40,11 +40,11 @@ function start(){
   // Farther back: smaller character, higher visible foot position; near: retain normal size.
   const yard=currentRoom==='yardview';
   const farm=currentRoom==='farm';
-  const h=yard?Math.round(130+depth*153):farm?Math.round(92+depth*115):currentRoom==='catcorner'?Math.round(228+depth*128):Math.round(181+depth*102);
+  const h=yard?Math.round(114+depth*169):farm?Math.round(92+depth*115):currentRoom==='catcorner'?Math.round(228+depth*128):Math.round(181+depth*102);
   avatar.style.setProperty('--vpq-depth-height',h+'px');
   avatar.style.setProperty('--vpq-depth-width',Math.round(h*.55)+'px');
-  avatar.style.setProperty('--vpq-depth-bottom',(yard?(44-depth*42):farm?(70-depth*61):(27-depth*24))+'%');
-  pet?.style.setProperty('--vpq-depth-pet-bottom',(yard?(41-depth*38):farm?(67-depth*58):(24-depth*21))+'%');
+  avatar.style.setProperty('--vpq-depth-bottom',(yard?(58-depth*56):farm?(70-depth*61):(27-depth*24))+'%');
+  pet?.style.setProperty('--vpq-depth-pet-bottom',(yard?(55-depth*52):farm?(67-depth*58):(24-depth*21))+'%');
   // Companion perspective follows the same measured avatar height rather than a separate scaling curve.
   // Keep the back row smaller and the front row full-size in every walkable room.
   pet?.style.setProperty('--vpq-depth-pet-scale',(farm?Math.max(.36,Math.min(.83,.36+depth*.47)):Math.max(.52,Math.min(1.04,h/283))).toFixed(3));
@@ -69,7 +69,7 @@ function start(){
   requestAnimationFrame(tick);
  }
  render();requestAnimationFrame(tick);
- window.VPQ_HOSPITAL_DEPTH={version:'2026-11-29-unified-pet-depth-v7',getDepth:()=>depth,setDepth(value){syncRoom();const n=Number(value);depth=Math.max(depthMin(),Math.min(max,Number.isFinite(n)?n:.72));roomDepths[currentRoom]=depth;render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
+ window.VPQ_HOSPITAL_DEPTH={version:'2026-11-29-deeper-yard-v8',getDepth:()=>depth,setDepth(value){syncRoom();const n=Number(value);depth=Math.max(depthMin(),Math.min(max,Number.isFinite(n)?n:.72));roomDepths[currentRoom]=depth;render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
 else start();
