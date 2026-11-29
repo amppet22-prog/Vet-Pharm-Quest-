@@ -36,8 +36,19 @@ function home(room='reception'){
  const items=catalog(),active=store().active,chosen=active&&get(active.kind,active.id),sections=[['pharm','📋 Original pharmacology patient files'],['journey','🐾 Advanced Patient Journeys'],['hospital','⭐ Level 5 Hospitalization']];
  modal('🐾 Hospital Patient Records','<div class="vpq-unified-hero"><b>One patient record · three connected rooms</b><p>Open the same chart from Reception, Examination or Treatment. Case-specific progress is tracked here; clinical teaching data stays with its original case.</p></div>'+
  (chosen?'<div class="vpq-unified-active"><b>📌 Active patient: '+esc(chosen.name)+'</b><p>'+esc(kinds[chosen.kind])+' · '+esc(status(chosen).stage)+'</p>'+button(chosen.kind,chosen.id,'Open active chart','chart')+'</div>':'')+
- sections.map(([kind,label])=>{const group=items.filter(x=>x.kind===kind);return '<details class="vpq-unified-group" '+(kind!=='pharm'?'open':'')+'><summary>'+label+' <small>('+group.length+')</small></summary><div class="vpq-unified-grid">'+group.map(x=>{const st=status(x);return '<button class="vpq-unified-case" data-vpq-unified="chart" data-vpq-kind="'+esc(kind)+'" data-vpq-id="'+esc(x.id)+'"><b>'+esc(x.emoji)+' '+esc(x.name)+'</b><small>'+esc(x.species)+' · '+(st.done?'✓ Completed':esc(st.stage))+'</small></button>'}).join('')+'</div></details>'}).join('')+
+ sections.map(([kind,label])=>{const group=items.filter(x=>x.kind===kind);return '<details class="vpq-unified-group" '+(kind!=='pharm'?'open':'')+'><summary>'+label+' <small>('+group.length+')</small></summary><div class="vpq-unified-grid">'+group.map(x=>{const st=status(x);return '<button class="vpq-unified-case" data-vpq-unified="preview" data-vpq-kind="'+esc(kind)+'" data-vpq-id="'+esc(x.id)+'"><b>'+esc(x.emoji)+' '+esc(x.name)+'</b><small>'+esc(x.species)+' · '+(st.done?'✓ Completed':esc(st.stage))+'</small></button>'}).join('')+'</div></details>'}).join('')+
  '<div class="vpq-unified-actions"><button data-vpq-unified="ward">🧪 Original Treatment Ward diagnostics</button></div><p class="vpq-unified-note">Advanced and original pharmacology cases remain separate teaching patients. No clinical values are copied between them.</p>')
+}
+function preview(kind,id){
+ const c=get(kind,id);if(!c)return home();
+ const st=status(c);
+ modal('🐾 Patient preview · '+c.name,
+ '<div class="vpq-unified-hero"><b>'+esc(c.emoji)+' '+esc(c.name)+'</b><p>'+esc(c.species)+' · '+esc(kinds[kind])+'</p><div class="vpq-unified-status">'+(st.done?'✓ Completed':esc(st.stage))+'</div></div>'+
+ '<div class="vpq-unified-two">'+panel('Presenting concern',c.history)+panel('Signalment',c.signalment)+'</div>'+
+ '<p class="vpq-unified-note">Preview only. This does not start, complete, or change the selected clinical case.</p>'+
+ '<div class="vpq-unified-actions">'+button(kind,id,'📋 Open full chart','chart')+
+ button(kind,id,'🩺 Start / resume case','start')+
+ '<button data-vpq-unified="back">← Choose a different patient</button></div>');
 }
 function chart(kind,id){
  const c=get(kind,id);if(!c)return home();
@@ -67,7 +78,7 @@ function init(context){
  if(!api.body||api.body.dataset?.vpqUnifiedBound)return;
  if(api.body.dataset)api.body.dataset.vpqUnifiedBound='1';
  api.body.addEventListener('click',e=>{const t=e.target?.closest?.('[data-vpq-unified]');if(!t||!api.body.contains(t))return;e.preventDefault();const op=t.dataset.vpqUnified,kind=t.dataset.vpqKind,id=t.dataset.vpqId;
- if(op==='ward')return api.openWardDiagnostics?.();if(op==='back')return home();if(op==='chart')return chart(kind,id);if(op==='start')return begin(kind,id);if(op==='treatment'||op==='exam')return go(kind,id,op);
+ if(op==='ward')return api.openWardDiagnostics?.();if(op==='back')return home();if(op==='preview')return preview(kind,id);if(op==='chart')return chart(kind,id);if(op==='start')return begin(kind,id);if(op==='treatment'||op==='exam')return go(kind,id,op);
  },true);
 }
 return {init,home,chart,sync,begin,get,catalog,status,active:()=>store().active};
