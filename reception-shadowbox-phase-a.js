@@ -85,7 +85,7 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
   const upgradedSofa=['seat-sofa-rose','seat-sofa-midnight','seat-sofa-linen'].find(id=>placed.includes(id));
   // Level-up sofas occupy the existing illustrated couch slot, never a second floating object.
   const levelSofas=(window.VPQ_EXPANDED_ROOM_FURNITURE||[]).filter(u=>u.levelRoom==='reception'&&u.furnitureKind==='sofa'&&(state.upgrades||[]).includes(u.id));
-  const selectedLevelSofa=levelSofas.find(u=>u.id===state.activeReceptionLevelSofa)||levelSofas[0];
+  const selectedLevelSofa=levelSofas.find(u=>u.id===state.activeReceptionLevelSofa&&!state.furnitureHidden?.includes(u.id));
   const levelSofaArt=selectedLevelSofa&&window.VPQ_REWARD_ART?.art(selectedLevelSofa);
   const sofaVisual=levelSofaArt?'<svg x="738" y="335" width="181" height="123" viewBox="0 0 240 165" overflow="visible" aria-label="'+esc(selectedLevelSofa.label)+'">'+levelSofaArt+'</svg>':
     upgradedSofa?'<image href="'+sofaArt[upgradedSofa].src+'" x="744" y="341" width="169" height="110" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>':couch;
