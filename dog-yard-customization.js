@@ -7,7 +7,7 @@ window.VPQ_DOG_YARD_CUSTOM_CREATE = function(api){
  const {state,persist,updateHUD,renderRoom,showModal}=api;
  const stage=document.getElementById('stage');
  if(!stage)return null;
- const root='assets/dog-yard-custom/';
+ const root=''; // Uploaded ZIP images currently live at repository root.
  const LEVEL_THRESHOLD=typeof api.levelThreshold==='number'?api.levelThreshold:100;
  const colors=[
   {id:'lavender',name:'Original Lavender',level:1,price:0,file:'agility_overlay_lavender.png'},
@@ -57,9 +57,9 @@ window.VPQ_DOG_YARD_CUSTOM_CREATE = function(api){
   save();menu();
  }
  function place(id,slot){
-  const s=data();if(!has('toy',id)||!slots.some(t=>t.id===slot))return;
+  const s=data();if(!has('toy',id)||(slot&&!slots.some(t=>t.id===slot)))return;
   for(const k of Object.keys(s.placed))if(s.placed[k]===id)delete s.placed[k];
-  if(slot)s.placed[slot]=id;
+  if(slot){delete s.placed[slot];s.placed[slot]=id;}
   save();menu();
  }
  function clearSlot(slot){const s=data();delete s.placed[slot];save();menu();}
@@ -68,12 +68,12 @@ window.VPQ_DOG_YARD_CUSTOM_CREATE = function(api){
   const header='<p>Customize the existing dog yard with coins and levels. Agility colors change the existing equipment look; toy locations are fixed to safe, non-overlapping spots. Your owned dogs remain in their existing Place Dogs menu.</p>';
   const themes=colors.map(t=>{
    const owned=has('agility',t.id),locked=lv<t.level,chosen=s.color===t.id;
-   return '<div class="vpq-yard-card"><img alt="" src="'+root+'overlays/'+t.file+'"><b>'+esc(t.name)+'</b><small>'+(locked?'🔒 Level '+t.level:owned?'Owned':t.price+' coins · Level '+t.level)+'</small><button type="button" data-vpq-yard-theme="'+t.id+'" '+(locked?'disabled':'')+'>'+(chosen?'✓ Equipped':owned?'Equip':'Buy & equip')+'</button></div>';
+   return '<div class="vpq-yard-card"><img alt="" src="'+root+t.file+'"><b>'+esc(t.name)+'</b><small>'+(locked?'🔒 Level '+t.level:owned?'Owned':t.price+' coins · Level '+t.level)+'</small><button type="button" data-vpq-yard-theme="'+t.id+'" '+(locked?'disabled':'')+'>'+(chosen?'✓ Equipped':owned?'Equip':'Buy & equip')+'</button></div>';
   }).join('');
   const toyCards=toys.map(t=>{
    const owned=has('toy',t.id),locked=lv<t.level;
    const opts='<option value="">Store toy</option>'+slots.map(p=>'<option value="'+p.id+'" '+(s.placed[p.id]===t.id?'selected':'')+'>'+p.id.replaceAll('-',' ')+'</option>').join('');
-   return '<div class="vpq-yard-card"><img alt="" src="'+root+'toys/'+t.file+'"><b>'+esc(t.name)+'</b><small>'+(locked?'🔒 Level '+t.level:owned?'Owned':t.price+' coins · Level '+t.level)+'</small>'+
+   return '<div class="vpq-yard-card"><img alt="" src="'+root+t.file+'"><b>'+esc(t.name)+'</b><small>'+(locked?'🔒 Level '+t.level:owned?'Owned':t.price+' coins · Level '+t.level)+'</small>'+
     (owned?'<select data-vpq-yard-slot="'+t.id+'" aria-label="Place '+esc(t.name)+'">'+opts+'</select>':'<button type="button" data-vpq-yard-toy="'+t.id+'" '+(locked?'disabled':'')+'>Buy toy</button>')+'</div>';
   }).join('');
   showModal('🎨 Customize Dog Yard',header+'<h3>Agility color themes</h3><div class="vpq-yard-cards">'+themes+'</div><h3>Placeable toys</h3><div class="vpq-yard-cards">'+toyCards+'</div><p class="tiny">Cosmetics never block studying. Each toy is displayed at most once; purchases are remembered in the existing game state.</p>');
@@ -84,11 +84,11 @@ window.VPQ_DOG_YARD_CUSTOM_CREATE = function(api){
   const s=data();
   const holder=document.createElement('div');holder.id='vpqYardCustomLayer';holder.setAttribute('aria-hidden','true');
   holder.innerHTML='<svg viewBox="0 0 1000 660" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+
-   (s.color!=='lavender'?'<image href="'+root+'overlays/'+colorMap.get(s.color).file+'" x="0" y="0" width="1000" height="500" preserveAspectRatio="none"/>':'')+
+   (s.color!=='lavender'?'<image href="'+root+colorMap.get(s.color).file+'" x="0" y="0" width="1000" height="660" preserveAspectRatio="none"/>':'')+
    slots.map(p=>{
     const t=toyMap.get(s.placed[p.id]);if(!t||!has('toy',t.id))return '';
     const w=t.width,h=t.id==='tennis-ball'?t.width:t.width*.6;
-    return '<image href="'+root+'toys/'+t.file+'" x="'+(p.x*10-w/2)+'" y="'+(p.y*6.6-h)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet"/>';
+    return '<image href="'+root+t.file+'" x="'+(p.x*10-w/2)+'" y="'+(p.y*6.6-h)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet"/>';
    }).join('')+'</svg>';
   stage.appendChild(holder);
  }
