@@ -20,3 +20,17 @@ jobs:
           python-version: '3.12'
       - name: Verify JavaScript, room routes, and artwork
         run: python scripts/verify-game-build.py
+      - name: Install browser test helper
+        run: python -m pip install --quiet "selenium>=4.25,<5"
+      - name: Run local walkable-room browser smoke
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/vpq-server.log 2>&1 &
+          sleep 2
+          python scripts/browser-game-smoke.py
+      - name: Upload visual smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vet-pharm-quest-visual-smoke
+          path: artifacts/game-visual-smoke/
+          if-no-files-found: ignore
