@@ -66,6 +66,19 @@ try:
     driver.execute_script("document.querySelector('#closeModal').click()")
     wait.until(lambda _: driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
     assert driver.execute_script("return !!document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=masterDiseaseLibrary]')"), "Lounge library hotspot missing"
+    # Opening a modal cancels an active direction; closing it must not move the avatar.
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'d',bubbles:true}));")
+    time.sleep(0.15)
+    driver.execute_script("document.querySelector('#controlHelpBtn').click()")
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    position_after = driver.execute_script("return document.querySelector('#avatarSprite').getBoundingClientRect().left")
+    time.sleep(0.25)
+    position_later = driver.execute_script("return document.querySelector('#avatarSprite').getBoundingClientRect().left")
+    assert abs(position_later - position_after) < 1.0, "Avatar kept walking after closing a modal"
+    driver.execute_script("document.dispatchEvent(new KeyboardEvent('keyup',{key:'d',bubbles:true}));")
+    driver.execute_script("document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=masterDiseaseLibrary]').click()")
+    wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
+    driver.execute_script("document.querySelector('#closeModal').click()")
 
     travel("treatment")
     shot("treatment-ward")
@@ -107,6 +120,17 @@ try:
     driver.execute_script('document.querySelector("#vpqFarmTravel [data-vpq-farmselect]").click()')
     wait.until(lambda _: "Select Patient" in driver.find_element(By.ID, "modalTitle").text)
     shot("farm-patient-selector")
-    print("PASS: 16 clinical, learning and animal rooms; CT/MRI split, keyboard depth, accessible touch controls, farm doors and empty-default patient selector")
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    driver.set_window_size(430, 850)
+    travel("study")
+    shot("mobile-study-lounge")
+    assert driver.execute_script("return ['leftBtn','rightBtn','depthBackBtn','depthFrontBtn','interactBtn','controlHelpBtn'].every(id => {const e=document.getElementById(id);return !!e && e.getBoundingClientRect().width>=35 && getComputedStyle(e).visibility!=='hidden'})"), "Mobile controls missing or too small"
+    driver.execute_script("document.querySelector('#controlHelpBtn').click()")
+    wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
+    shot("mobile-control-help")
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    travel("yardview")
+    shot("mobile-dog-yard")
+    print("PASS: 16 clinical, learning and animal rooms; CT/MRI split, modal movement reset, desktop and mobile controls, farm doors and empty-default patient selector")
 finally:
     driver.quit()
