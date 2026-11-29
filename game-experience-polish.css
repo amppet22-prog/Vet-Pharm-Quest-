@@ -176,3 +176,33 @@
  .vpqShiftGuide button{min-height:42px;font-size:11px!important;padding:8px 7px}
  .vpqShiftGuide .vpqNextBtn:only-of-type{grid-column:1/-1}
 }
+
+/* Phase 2: recurring storybook-language tokens across modern and legacy rooms. */
+:root{
+ --vpq-story-lavender:#f6effb;--vpq-story-teal:#dbf3ec;
+ --vpq-story-cream:#fffaf0;--vpq-story-ink:#375367;
+ --vpq-story-edge:#bed1d5;--vpq-story-shadow:0 5px 0 #88aab528,0 12px 24px #607c9b25
+}
+#stage{
+ overflow:hidden;
+ background-image:linear-gradient(155deg,#ffffff15 0%,transparent 35%,#6f8da40a 80%);
+}
+#stage .scene svg{filter:drop-shadow(0 1px 1px #4b607b12)}
+#stage .prop:focus-visible{
+ outline:3px solid #4d998c;outline-offset:3px;border-radius:12px
+}
+#stage :is(.vpqLoungeHot,.vpq25Hit,.vpqWingHit,.vpqSpecHot,.vpqPNHot):focus-visible{
+ outline:3px solid #e8bb5c!important;outline-offset:2px
+}
+.vpqShiftGuide,.vpqFarmTravel{box-shadow:0 3px 12px #71869f15}
+.vpqV2Card,.vpqQACard{
+ border:1.5px solid #c8c5da;
+ background:linear-gradient(160deg,#fffefc,#fcfaff);
+ box-shadow:0 4px 9px #647a9540
+}
+.vpqV2Art,.vpqQAArt{
+ background:radial-gradient(ellipse at 50% 86%,#d7e3dd 0,#f6f2fa 64%,#fffaf6);
+}
+@media(prefers-reduced-motion:reduce){
+ .vpqV2Card,.vpqQACard,#stage .prop{transition:none!important}
+}
