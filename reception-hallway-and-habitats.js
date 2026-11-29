@@ -206,6 +206,21 @@ if(room==='yardview'){
  '<path d="M108 630Q269 605 435 618T748 623T928 598" stroke="#f1f5d8" stroke-width="2.5" stroke-dasharray="16 20" opacity=".65" fill="none"/>'+
  '<path d="M0 650H1000" stroke="#709e89" stroke-width="6" opacity=".75"/>'+
  '<path d="M28 642v18M130 642v18M238 642v18M764 642v18M870 642v18M972 642v18" stroke="#648f83" stroke-width="7" opacity=".75"/>';
+ // Small edge-only pet-friendly zinnia beds. The middle remains an open play and walking zone.
+ // They are scenery, not a plant toxicity identification exercise.
+ for(const side of [0,1]){
+  for(let i=0;i<5;i++){
+   const x=(side?826:40)+i*27,y=553+(i%3)*18;
+   const petals=['#f3b6cb','#f3db9e','#d3b9ea','#f4b7a3','#e6d6a2'];
+   s+='<g pointer-events="none" aria-label="Decorative dog-safe zinnia flowers">'+
+    '<path d="M'+x+' '+(y+24)+'v-18m0 10q-9-8-13-5m13 0q9-8 13-5" fill="none" stroke="#629978" stroke-width="3" stroke-linecap="round"/>';
+   for(let n=0;n<6;n++){
+    const angle=n*Math.PI/3,px=(x+Math.cos(angle)*7).toFixed(1),py=(y+Math.sin(angle)*7).toFixed(1);
+    s+='<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+petals[(i+n)%petals.length]+'" stroke="#e6e8cc" stroke-width=".6"/>';
+   }
+   s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#f5d47e"/></g>';
+  }
+ }
  const placed=state.receptionHabitats?.placed||[];
  if(placed.includes('yard-toys')){
   s+='<g aria-label="Extra enrichment toys"><circle cx="573" cy="412" r="13" fill="#efbc87" stroke="#b98e7d" stroke-width="4"/><path d="M564 403l18 18M582 403l-18 18" stroke="#fff9ef" stroke-width="3"/><circle cx="193" cy="407" r="9" fill="#b5ade4"/></g>';
