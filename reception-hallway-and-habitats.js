@@ -257,6 +257,7 @@ function refresh(){
  const div=document.createElement('div');div.id='vpqWingHits';div.dataset.room=room;
  if(slots[room])div.innerHTML=slots[room].map(([label,action,x])=>'<button type="button" class="vpqWingHit" data-vpqwingaction="'+action+'" style="left:'+(x-7)+'%;top:'+(room==='catcorner'?42:38)+'%;width:14%;height:'+(room==='catcorner'?35:41)+'%" aria-label="'+(room==='yardview'?'Open '+label+' learning activity':label)+'"><span class="'+(room==='yardview'?'vpqYardButtonLabel':'')+'">'+label+'</span>'+((room==='yardview'||room==='catcorner')?'<span class="vpqYardButtonQuestion" aria-hidden="true">?</span>':'')+'</button>').join('');
  if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardPlaceBtn" data-vpqwingaction="vpqYardPlaceDogs" aria-label="Place owned dog companions in yard">🐕 Place Dogs</button>';
+ if(room==='yardview')div.innerHTML+='<button type="button" class="vpqYardDoorHotspot" data-vpqwingaction="vpqWingLobby" aria-label="Enter hospital reception through glass doors" title="Enter hospital"><span aria-hidden="true">Enter Hospital ↗</span></button>';
  if(room==='hallway')div.innerHTML+='<button type="button" class="vpqReceptionExtra" data-vpqwingaction="vpqWingLobby" style="left:2%;top:4%;z-index:8">← Reception Lobby</button>';
  div.addEventListener('click',e=>{const b=e.target.closest('[data-vpqwingaction]');if(b)route(b.dataset.vpqwingaction)});
  stage.appendChild(div);
