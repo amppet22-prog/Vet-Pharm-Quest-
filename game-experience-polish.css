@@ -400,3 +400,37 @@
  #stage[data-room="surgery"] #vpqSpecHits>.vpqSpecHit span,
  #stage[data-room="necropsy"] #vpqSpecHits>.vpqSpecHit span{font-size:9px!important}
 }
+
+/* Phase 7 — larger feline room, fixed bottom actions, and help badges attached
+   to those actions rather than floating across the cat artwork. */
+#stage[data-room="catcorner"]{height:clamp(480px,51vw,610px)!important}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit{gap:4px!important}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit>.vpqYardButtonQuestion{
+ display:inline-grid!important;position:static!important;transform:none!important;
+ place-items:center!important;flex:0 0 19px!important;
+ width:19px!important;height:19px!important;min-width:19px!important;
+ padding:0!important;background:#f7ecff!important;border:1.5px solid #a98fbd!important;
+ border-radius:50%!important;color:#765997!important;
+ font-size:12px!important;line-height:1!important;box-shadow:none!important;
+}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqYardPlaceBtn{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ width:auto!important;height:40px!important;min-width:0!important;
+ flex:0.9 1 0!important;align-self:flex-end!important;
+ font-size:clamp(9px,1vw,11px)!important;white-space:normal!important;
+ padding:4px!important;margin:0!important;z-index:6!important;
+}
+#stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit span:first-child{
+ display:block!important;white-space:normal!important;flex:1 1 auto!important;
+}
+@media(max-width:700px){
+ #stage[data-room="catcorner"]{height:clamp(430px,73vw,560px)!important}
+ #stage[data-room="catcorner"] #vpqWingHits>.vpqWingHit>.vpqYardButtonQuestion{
+  flex-basis:15px!important;width:15px!important;height:15px!important;min-width:15px!important;font-size:10px!important;
+ }
+ #stage[data-room="catcorner"] #vpqWingHits>.vpqYardPlaceBtn{height:46px!important;padding:3px!important}
+}
+/* Phase 7 dog yard stays intentionally wider than a normal room. Keep action
+   labels comfortably separated with their own attached help markers. */
+#stage[data-room="yardview"] #vpqWingHits>.vpqWingHit{min-width:0!important}
+#stage[data-room="yardview"] #vpqWingHits>.vpqWingHit .vpqYardButtonQuestion{pointer-events:none!important}
