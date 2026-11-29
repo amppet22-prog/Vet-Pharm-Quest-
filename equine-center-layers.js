@@ -15,7 +15,7 @@ const defs={
  ['anvil','Anvil & Shoeing',1384,527,1650,775,'Review horseshoes, fitting, and safe shoeing fundamentals.','anvil'],
  ['aisle','Back to Main Aisle',387,258,848,560,'Return to the main stable.','go:farm_equine']
  ]},
- equine_exam:{name:'Equine Examination & Diagnostics',img:'03_exam_diagnostics.png',nav:[['◀ Main Stable Aisle','farm_equine'],['Rehabilitation ▶','equine_rehab']],stations:[
+ equine_exam:{name:'Equine Examination & Diagnostics',img:'03_exam_diagnostics.png',nav:[['◀ Main Stable Aisle','farm_equine'],['Rehabilitation ▶','equine_rehab'],['Clinical Barn','farm_clinical']],stations:[
  ['stocks','Standing Horse Examination',555,450,1050,739,'Equine standing examination and handling. The selected horse starts empty.','patient'],
  ['scale','Equine Scale',325,423,543,626,'Assess body weight and condition.','scale'],
  ['rads','Radiograph Viewer',1000,242,1231,368,'Open the diagnostic imaging learning room to interpret radiographs.','rads'],
@@ -30,15 +30,32 @@ const defs={
  ]} 
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function selectedHorseArt(key){
+ // Reuse the canonical purchased/unlocked horse patient. An empty stall has
+ // no decorative default horse. The selected sprite is not the avatar follower.
+ const horse=window.VPQ_FARM_SELECTED_PATIENT?.('farm_equine');
+ if(!horse||!horse.src)return '';
+ const slots={
+  // Patient is placed inside the main-stable stall or the standing exam stocks.
+  farm_equine:{x:165,y:402,w:260,h:345},
+  equine_exam:{x:672,y:432,w:260,h:322}
+ };
+ const slot=slots[key];if(!slot)return '';
+ const label=esc(horse.name||'Selected horse');
+ return '<g class="vpqEquinePatient" aria-label="Selected horse: '+label+'" pointer-events="none">'+
+ '<image href="'+esc(horse.src)+'" x="'+slot.x+'" y="'+slot.y+'" width="'+slot.w+'" height="'+slot.h+'" preserveAspectRatio="xMidYMax meet"/>'+
+ '</g>';
+}
 function art(key){
  const d=defs[key];if(!d)return null;
  return '<svg class="vpqEquineScene" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+esc(d.name)+'">'+
  '<image href="'+d.img+'" width="1672" height="941" preserveAspectRatio="none" aria-hidden="true"/>'+
+ selectedHorseArt(key)+
  d.stations.map(([id,name,x1,y1,x2,y2])=>'<rect class="vpqEquineHotspot" data-vpq-equine-station="'+id+'" data-vpq-equine-room="'+key+'" x="'+x1+'" y="'+y1+'" width="'+(x2-x1)+'" height="'+(y2-y1)+'" rx="18" role="button" tabindex="0" aria-label="'+esc(name)+'"><title>'+esc(name)+'</title></rect>').join('')+'</svg>'+
  '<div class="vpqEquineNav" aria-label="Equine room navigation">'+
  '<button type="button" data-vpq-equine-go="farm">🌾 Farm Campus</button>'+
  d.nav.map(([label,target])=>'<button type="button" data-vpq-equine-go="'+target+'">'+esc(label)+'</button>').join('')+
- '<button type="button" data-vpq-equine-patient="1">🐴 Select patient</button></div>';
+ '<button type="button" data-vpq-equine-patient="1">🐴 Select horse</button></div>';
 }
 const css=document.createElement('style');
 css.id='vpqEquineLayersCSS';
