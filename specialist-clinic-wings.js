@@ -138,7 +138,7 @@ const data={
 const rect=(x,y,w,h,fill,stroke='#a4b7c9')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="13" fill="'+fill+'" stroke="'+stroke+'" stroke-width="5"/>';
 /* Use the approved illustrated One Health background when its PNG is present.
    The old vector room remains a safe fallback while the art is being deployed. */
-const vpqOhImagePath='one-health-room-20261129.png';
+const vpqOhImagePath='one-health-room-20261129.png?v=20261129-uploaded-pastel-v2';
 let vpqOhImageReady=false;
 const vpqOhImage=new Image();
 vpqOhImage.onload=()=>{
