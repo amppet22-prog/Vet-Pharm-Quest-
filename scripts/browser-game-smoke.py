@@ -132,7 +132,7 @@ try:
     travel("farm")
     shot("farm-hub")
     # The approved farm PNG and transparent fence are distinct scene layers.
-    assert driver.execute_script("return !!document.querySelector('.vpqFarmImageScene image[href*=01_farm_background]')"), "Farm background layer missing"
+    assert driver.execute_script("return !!document.querySelector('.vpqFarmImageScene image')?.getAttribute('href')?.includes('01_farm_background')"), "Farm background layer missing"
     assert driver.execute_script("return document.querySelectorAll('.vpqFarmImageScene [data-vpq-farmgo]').length >= 9"), "Farm entrance targets missing"
     # E should not teleport from the foreground; walk deeper to the central barn.
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
