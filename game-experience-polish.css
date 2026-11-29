@@ -206,3 +206,25 @@
 @media(prefers-reduced-motion:reduce){
  .vpqV2Card,.vpqQACard,#stage .prop{transition:none!important}
 }
+
+
+/* Walkthrough follow-through: keep movement controls visually legible at every size.
+   Only CSS: no changes to movement, save data, lesson routing or scene hitboxes. */
+.controls button{display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.controls button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.controls button:not(:disabled):active{transform:translateY(1px);box-shadow:0 1px 0 #c8d5e7}
+#roomnav button[aria-current="page"],#roomnav button.active{
+  font-weight:900;
+  outline:2px solid #f8f2c8;
+  outline-offset:-4px;
+}
+#roomnav button:not(.active):hover{background:#f0f7ff;border-color:#91b8c5}
+.vpqShiftGuide span{line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:440px){
+  .controls{max-width:400px}
+  .controls button{min-height:50px}
+  .controls #controlHelpBtn{border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .controls button:not(:disabled):active{transform:none}
+}
