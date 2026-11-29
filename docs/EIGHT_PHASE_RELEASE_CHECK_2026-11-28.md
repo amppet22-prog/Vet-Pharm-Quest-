@@ -33,3 +33,21 @@ Implementation history: `docs/EIGHT_PHASE_BUILD_PASS_2026-11-28.md`
 5. Confirm GitHub Pages deployed the final commit and none of the newly cache-busted resources are 404.
 
 This document distinguishes **implemented code** from **visually and behaviorally accepted game**. The eight phase source passes can be committed without asserting that the last five release gates have passed.
+
+
+## Final source pass and exact verification boundary
+Source commits in this final continuation include:
+- `c7847b3`, `c7e3c34`: direct Start activity/Next room guidance and CTA presentation.
+- `ea804dd`, `5bcfc9c`, `c2eb95c`: storybook styling with selector specificity corrected so dynamic collection CSS cannot silently override it.
+- `cf9d630`, `d46c70e`: learner-journey, room persistence and narrow-screen collection smoke.
+- `39ee370`, `98e1d2d`: collection unit regression + CI integration; executed against current module using an isolated JS harness, passed.
+- `36b841e`, `0c58e23`: owner QA positions, coordinate collision review, improved missing art detection.
+- `7041734`, `2036894`, `360f537`: six Treatment Ward clickable/E-action areas mapped consistently and checked.
+- `b25c8af`, `686e046`: clearer Farm Campus map with large labels and no repeated prompt per building.
+- `1d4601f`, `ae966e9`: farm proximity uses front/back depth and test covers E vs click.
+- `d9fa8c3`, `3105826`: screenshot QA gallery generation and artifact upload.
+- `4459a81`, `edc3e65`: static regression checks expanded to new UI logic and rooms.
+
+**Last source parsing check:** 11 modified standalone JS modules and all 10 inline scripts parsed successfully; required cache-bust references, Start activity, farm depth guidance and CI steps were present. A custom isolated execution of `scripts/test-collection-state.js` passed its inventory classification and state preservation assertions.
+
+**Not yet observed:** GitHub Pages deployment, GitHub Actions browser result/artifact, matched approved-mockup screenshots, real account cloud restore and complete reward path. These are release sign-off steps rather than another instruction to generate more visual decorations. Do not close these as passed based on commits alone.
