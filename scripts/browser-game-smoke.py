@@ -84,6 +84,16 @@ try:
     assert driver.execute_script("return !!document.querySelector('#vpqWingHits .vpqYardButtonQuestion')"), "Yard help marks missing"
     travel("skills")
     shot("clinical-skills")
+    for target, screenshot in (
+        ("exam", "examination-room"),
+        ("pharmacy", "pharmacy-room"),
+        ("clinpath", "clinical-pathology-lab"),
+        ("isolation", "one-health-isolation"),
+        ("mechanism", "mechanism-lab"),
+        ("hallway", "clinical-hallway"),
+    ):
+        travel(target)
+        shot(screenshot)
     travel("farm")
     shot("farm-hub")
     driver.execute_script("""
@@ -97,6 +107,6 @@ try:
     driver.execute_script('document.querySelector("#vpqFarmTravel [data-vpq-farmselect]").click()')
     wait.until(lambda _: "Select Patient" in driver.find_element(By.ID, "modalTitle").text)
     shot("farm-patient-selector")
-    print("PASS: reception, lounge, treatment, imaging CT/MRI, necropsy, surgery, cat, dog, skills and farm; keyboard depth, touch controls and empty-default patient selector")
+    print("PASS: 16 clinical, learning and animal rooms; CT/MRI split, keyboard depth, accessible touch controls, farm doors and empty-default patient selector")
 finally:
     driver.quit()
