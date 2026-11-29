@@ -8,6 +8,7 @@ h1{font-size:1.3rem;margin:0}header small{color:#795d84}main{max-width:1400px;ma
 #scene{position:relative;width:100%;aspect-ratio:1774/887;overflow:hidden;border:5px solid #bd99cd;border-radius:15px;background:#eed9e9;box-shadow:0 12px 30px #81608b30;touch-action:none}
 #bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
 .sprite{position:absolute;pointer-events:none;transform:translate(-50%,-100%);transform-origin:bottom center;object-fit:contain;filter:drop-shadow(1px 3px 2px #634f5f52);user-select:none}
+.catActor{pointer-events:auto;cursor:grab;touch-action:none;outline-offset:2px}.catActor.selected{outline:3px dashed #875eb7;border-radius:12px}.catActor:focus-visible{outline:3px solid #7442a7;border-radius:12px}.catBadge{position:absolute;transform:translate(-50%,0);font-size:10px;font-weight:800;background:#fffaf2e8;color:#62476e;padding:1px 6px;border-radius:12px;white-space:nowrap;pointer-events:none}
 #tower{pointer-events:auto;cursor:grab;touch-action:none}#tower:focus-visible{outline:4px solid #692a99;border-radius:12px}
 #avatar{position:absolute;width:3.1%;height:14%;border-radius:37% 37% 16% 16%;transform:translate(-50%,-100%);background:linear-gradient(#f6d9c9 0 22%,#805baf 22% 77%,#4b467f 77%);border:2px solid #5b4a7c;pointer-events:none;box-shadow:0 4px 8px #0003}
 #avatar:before{content:"";position:absolute;left:24%;top:-15%;width:52%;height:30%;border-radius:50%;background:#d89b7f;border:2px solid #624958}
@@ -27,44 +28,79 @@ fieldset{border:1px solid #e1cce9;border-radius:10px;padding:10px;margin:10px 0}
 <div id="scene" aria-label="Interactive cat lounge layer preview"><img id="bg" src="catio_approved_base_reference.png" alt="Approved Cat Studio room artwork">
 <div id="zone" aria-hidden="true"></div>
 <img id="tower" class="sprite" alt="Selected customizable cat tower" tabindex="0" title="Drag to move tower. Arrow keys move it while focused.">
-<div id="floorToy" title="Temporary toy placement marker"></div><div id="avatar" title="Movement-depth test avatar"></div>
+<div id="catLayer" aria-label="Placeable cat preview layer"></div><div id="floorToy" title="Temporary toy placement marker"></div><div id="avatar" title="Movement-depth test avatar"></div>
 <button class="hotspot" type="button" id="reception" title="Reception exit alignment test">Reception<br>door hotspot</button></div>
-<p class="hint">Drag the cat tower inside the allowed floor zone. Click the floor to move the test avatar. When the avatar's feet pass the tower's base, it will render in front; when behind, it will render behind. This tests artwork layering and scaling only.</p>
+<p class="hint">Drag the cat tower within its floor zone; add, select, and drag preview cats. Click the floor to move the test avatar. When the avatar's feet pass the tower's base, it will render in front; when behind, it will render behind. This tests artwork layering and scaling only.</p>
 </div><aside>
 <h2 style="margin:0;font-size:1.13rem">Customization test</h2>
 <label for="towerTheme">Cat tower artwork</label><select id="towerTheme">
 <option value="cat_tower_classic_lavender.png">Classic Lavender</option><option value="cat_tower_sage_cream.png">Sage & Cream</option><option value="cat_tower_pink_blossom.png">Pink Blossom</option><option value="cat_tower_teal_oasis.png">Teal Oasis</option><option value="cat_tower_rustic_woodland.png">Woodland</option><option value="cat_tower_night_sky.png">Night Sky</option><option value="cat_tower_autumn_harvest.png">Autumn Harvest</option><option value="cat_tower_rainbow_pride.png">Rainbow Pride</option>
 </select>
 <fieldset><legend>Visual overlays</legend><label><input id="showTower" type="checkbox" checked> Display tower</label><label><input id="showToy" type="checkbox"> Show toy position marker</label><label><input id="showDebug" type="checkbox"> Show usable zones / door hotspot</label></fieldset>
+<fieldset><legend>🐈 Place companion cats</legend>
+<label for="catType">Preview cat artwork</label><select id="catType">
+<option value="assets/reception/cat-companion-tabby.svg">Orange tabby</option>
+<option value="assets/reception/cat-companion-tuxedo.svg">Tuxedo</option>
+<option value="assets/reception/cat-companion-calico.svg">Calico</option>
+<option value="assets/reception/cat-companion-gray.svg">Silver gray</option>
+<option value="Cute Siamese Cat Sticker-4.png">Siamese</option>
+<option value="Fluffy Maine Coon Tabby Cat-1.png">Maine Coon</option>
+<option value="Friendly Spotted Bengal Cat-6.png">Bengal</option>
+<option value="Smiling Wrinkled Sphynx Cat-7.png">Sphynx</option>
+</select>
+<div><button id="addCat">Place cat</button><button id="removeCat" class="secondary">Remove selected</button></div>
+<label for="catScale">Selected cat size: <output id="catSizeValue">100%</output></label><input id="catScale" type="range" min="65" max="150" step="5" value="100" style="width:100%">
+<p class="hint">Select a cat, drag it to a resting place or floor position, and choose its size. Up to four preview cats. No cats by default. These are artwork examples, NOT a read of your owned companions.</p>
+</fieldset>
 <fieldset><legend>Depth / scale</legend><label for="towerScale">Tower size: <output id="sizeValue">100%</output></label><input id="towerScale" type="range" min="55" max="145" value="100" step="5" style="width:100%"><button id="front" class="secondary">Avatar in front</button><button id="back" class="secondary">Avatar behind</button></fieldset>
 <div><button id="save">Save pilot layout</button><button id="reset" class="secondary">Reset preview</button></div>
-<p class="hint">This is an isolated test: it never spends coins, unlocks anything, changes companions, or edits cloud/player saves. The existing shop items remain unchanged.</p><div id="status" role="status">Ready for a layering test.</div>
+<p class="hint">This is an isolated test: it never spends coins, unlocks anything, changes the real companion inventory, or edits cloud/player saves. Preview cat placements are stored only in this test page. The existing shop items remain unchanged.</p><div id="status" role="status">Ready for a layering test.</div>
 </aside></div></main>
 <script>
 'use strict';
-(()=>{const $=id=>document.getElementById(id);const scene=$('scene'),tower=$('tower'),avatar=$('avatar'),selector=$('towerTheme'),scale=$('towerScale');const key='vpq_catio_layer_pilot_v1';const defaults={tower:'cat_tower_classic_lavender.png',x:77,y:85,ax:48,ay:88,scale:100,showTower:true,showToy:false,showDebug:false};let s={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')s={...s,...saved}}catch{}
+(()=>{const $=id=>document.getElementById(id);const scene=$('scene'),tower=$('tower'),avatar=$('avatar'),selector=$('towerTheme'),scale=$('towerScale');const key='vpq_catio_layer_pilot_v1';const defaults={tower:'cat_tower_classic_lavender.png',x:77,y:85,ax:48,ay:88,scale:100,showTower:true,showToy:false,showDebug:false,cats:[],selectedCat:null};let s={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')s={...s,...saved}}catch{}
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));const setStatus=x=>$('status').textContent=x;
+if(!Array.isArray(s.cats))s.cats=[];s.cats=s.cats.filter(c=>c&&typeof c.id==='string'&&typeof c.src==='string'&&Number.isFinite(c.x)&&Number.isFinite(c.y)).slice(0,4);if(!s.cats.some(c=>c.id===s.selectedCat))s.selectedCat=null;
+const allowedCats=new Map(Array.from($('catType').options,o=>[o.value,o.textContent]));s.cats=s.cats.filter(c=>allowedCats.has(c.src));
 const towerSet=new Set(Array.from(selector.options,o=>o.value));if(!towerSet.has(s.tower))s.tower=defaults.tower;
+function renderCats(){
+ const layer=$('catLayer');layer.replaceChildren();
+ for(const c of s.cats){
+  const img=document.createElement('img');img.src=c.src;img.alt=allowedCats.get(c.src)||'Cat';img.className='sprite catActor'+(c.id===s.selectedCat?' selected':'');
+  img.dataset.catId=c.id;img.tabIndex=0;img.style.left=c.x+'%';img.style.top=c.y+'%';img.style.width=(8*(c.scale||100)/100)+'%';img.style.height=(21*(c.scale||100)/100)+'%';img.style.zIndex=String(100+Math.round(c.y)); 
+  img.addEventListener('pointerdown',e=>{e.stopPropagation();s.selectedCat=c.id;img.setPointerCapture(e.pointerId);img.dataset.drag='1';renderCats();});
+  img.addEventListener('pointermove',e=>{if(img.dataset.drag!=='1')return;e.stopPropagation();const p=point(e);c.x=clamp(p.x,21,94);c.y=clamp(p.y,49,96);img.style.left=c.x+'%';img.style.top=c.y+'%';img.style.zIndex=String(100+Math.round(c.y));});
+  img.addEventListener('pointerup',()=>{img.dataset.drag='0';render();});
+  img.addEventListener('pointercancel',()=>{img.dataset.drag='0'});
+  img.addEventListener('click',e=>{e.stopPropagation();s.selectedCat=c.id;render()});
+  img.addEventListener('keydown',e=>{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();c.x=clamp(c.x+dir[0],21,94);c.y=clamp(c.y+dir[1],49,96);render();const next=layer.querySelector('[data-cat-id="'+c.id+'"]');next?.focus();});
+  layer.append(img);
+ }
+ const chosen=s.cats.find(c=>c.id===s.selectedCat);$('catScale').disabled=!chosen;$('catScale').value=chosen?.scale||100;$('catSizeValue').textContent=(chosen?.scale||100)+'%';$('removeCat').disabled=!chosen;
+}
 function render(){selector.value=s.tower;scale.value=s.scale;$('sizeValue').textContent=s.scale+'%';$('showTower').checked=s.showTower;$('showToy').checked=s.showToy;$('showDebug').checked=s.showDebug;
 tower.src=s.tower;tower.style.display=s.showTower?'block':'none';tower.style.left=s.x+'%';tower.style.top=s.y+'%';tower.style.width=(16*s.scale/100)+'%';tower.style.height=(39*s.scale/100)+'%';
 avatar.style.left=s.ax+'%';avatar.style.top=s.ay+'%';
 tower.style.zIndex=String(100+Math.round(s.y));avatar.style.zIndex=String(100+Math.round(s.ay));
-$('floorToy').style.display=s.showToy?'block':'none';scene.classList.toggle('debug',s.showDebug);}
+$('floorToy').style.display=s.showToy?'block':'none';scene.classList.toggle('debug',s.showDebug);renderCats();}
 function point(e){const b=scene.getBoundingClientRect();return {x:100*(e.clientX-b.left)/b.width,y:100*(e.clientY-b.top)/b.height}}
 let dragging=false;
 tower.addEventListener('pointerdown',e=>{dragging=true;tower.setPointerCapture(e.pointerId);e.preventDefault()});
-tower.addEventListener('pointermove',e=>{if(!dragging)return;let p=point(e);s.x=clamp(p.x,42,91);s.y=clamp(p.y,67,94);render()});
-tower.addEventListener('pointerup',()=>{dragging=false;setStatus('Tower moved. Save the pilot layout to keep the position.')});
+tower.addEventListener('pointermove',e=>{if(!dragging)return;let p=point(e);s.x=clamp(p.x,42,91);s.y=clamp(p.y,67,94);tower.style.left=s.x+'%';tower.style.top=s.y+'%';tower.style.zIndex=String(100+Math.round(s.y))});
+tower.addEventListener('pointerup',()=>{dragging=false;render();setStatus('Tower moved. Save the pilot layout to keep the position.')});
 tower.addEventListener('pointercancel',()=>dragging=false);
 tower.addEventListener('keydown',e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!a)return;e.preventDefault();s.x=clamp(s.x+a[0],42,91);s.y=clamp(s.y+a[1],67,94);render()});
-scene.addEventListener('pointerdown',e=>{if(e.target===tower||e.target.closest('button'))return;const p=point(e);s.ax=clamp(p.x,12,94);s.ay=clamp(p.y,63,96);render()});
+scene.addEventListener('pointerdown',e=>{if(e.target===tower||e.target.closest('button')||e.target.closest('.catActor'))return;const p=point(e);s.ax=clamp(p.x,12,94);s.ay=clamp(p.y,63,96);render()});
+$('addCat').onclick=()=>{if(s.cats.length>=4){setStatus('Four preview cats is the current test limit. Remove one before adding another.');return}const src=$('catType').value;if(!allowedCats.has(src))return;const id='cat-'+Date.now()+'-'+s.cats.length;const c={id,src,x:42+(s.cats.length%3)*13,y:84-(s.cats.length%2)*9,scale:100};s.cats.push(c);s.selectedCat=id;render();setStatus('Cat added. Drag it or use arrow keys when focused.');};
+$('removeCat').onclick=()=>{s.cats=s.cats.filter(c=>c.id!==s.selectedCat);s.selectedCat=s.cats.at(-1)?.id||null;render();setStatus('Selected cat removed from this preview only.');};
+$('catScale').addEventListener('input',e=>{const c=s.cats.find(c=>c.id===s.selectedCat);if(c){c.scale=Number(e.target.value);render();}});
 selector.addEventListener('change',()=>{s.tower=selector.value;render()});
 scale.addEventListener('input',()=>{s.scale=Number(scale.value);render()});
 for(const [id,prop] of [['showTower','showTower'],['showToy','showToy'],['showDebug','showDebug']])$(id).addEventListener('change',e=>{s[prop]=e.target.checked;render()});
 $('front').onclick=()=>{s.ax=clamp(s.x,15,95);s.ay=clamp(s.y+6,65,97);render()};
 $('back').onclick=()=>{s.ax=clamp(s.x,15,95);s.ay=clamp(s.y-13,62,97);render()};
 $('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(s));setStatus('Pilot-only layout saved in this browser. No game save changed.')}catch{setStatus('Browser storage unavailable; preview still works.')}};
-$('reset').onclick=()=>{s={...defaults};render();setStatus('Preview reset; saved pilot layout unchanged until you select Save.')};
+$('reset').onclick=()=>{s={...defaults,cats:[]};render();setStatus('Preview reset; saved pilot layout unchanged until you select Save.')};
 $('reception').onclick=()=>setStatus('Reception doorway hotspot detected. In the live game this must call the existing reception navigation action.');
 render()})();
 </script></body></html>
