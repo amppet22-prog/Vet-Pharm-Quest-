@@ -89,7 +89,7 @@ try:
     travel("treatment")
     shot("treatment-ward")
     for action in ("unifiedPatientRecords", "advancedPatientJourney", "hospitalAdjust", "hospitalMonitor", "treatmentDiagnostics", "microscopeDetective"):
-        assert driver.execute_script("return !!document.querySelector('#vpq25Hotspots [data-vpq25act="'+arguments[0]+'"]')", action), "Missing treatment hitbox for " + action
+        assert driver.execute_script("return !!document.querySelector('#vpq25Hotspots [data-vpq25act=' + arguments[0] + ']')", action), "Missing treatment hitbox for " + action
     travel("imaging")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#vpq25Hotspots [data-vpq25act=imagingMRI]')"))
     assert driver.execute_script("return !!document.querySelector('#vpq25Hotspots [data-vpq25act=imagingCT]')"), "CT hotspot missing"
