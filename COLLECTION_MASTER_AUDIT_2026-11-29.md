@@ -28,9 +28,9 @@
 | 2 | Unified inventory | Code committed: search, room filter, direct Equip/Unequip, persistent scroll, no fake preview; regression test ownership and save. |
 | 3 | Furniture placement | Code committed: fixed display slots, no player-facing coordinate editor, reception sofa equip/unequip. Check slot collisions in every room. |
 | 4 | Student Lounge | Code committed: dedicated illustrated furniture thumbnails and direct equip with no page jump; compare each item to its actual in-room artwork. |
-| 5 | Level Rewards & Classic | Begun: classic items get recognizable item-kind art and explanation; unique artwork audit required for all themed items. |
-| 6 | Plants & themes | Inventory reviewed; confirm the six existing plant SVGs and seasonal art aliases are shown in every appropriate gallery. Resolve duplicate-looking variants. |
-| 7 | Owner QA gallery | **Not yet implemented.** Require genuine account-role authorization, not a local flag or email-only client check. Desired read-only matrix: ID, room, slot, type, theme, source SVG, unlock level, price, equipped, missing art, overlaps, duplicate similarity. |
+| 5 | Level Rewards & Classic | Code committed: classic items use recognizable item-kind art, semantic variants added for repeated planters, terrariums, sofas and posters; systematic visual QA still required for all themes. |
+| 6 | Plants & themes | Inventory reviewed and six existing plant SVGs plus seasonal wallpaper art connected to collection thumbnails; additional duplicate-looking variants require in-game visual QA. |
+| 7 | Owner QA gallery | Code committed: 24-at-a-time read-only catalog cards with artwork, ID, source group, room, level and coin value, accessible only after existing GitHub owner verification. Runtime visual test pending. |
 | 8 | Regression & publish QA | Not yet visually verified: test Reception, Lounge, Treatment, Cat Studio, Dog Yard; small screens; owned/unowned; cloud restore; sofa switching; no hotspot interference. |
 
 ## Plant audit
@@ -385,3 +385,11 @@ Other plant-related collection types include `decor-planter`, `decor-plant-pair`
 - [ ] No missing source art silently replaced with a misleading emoji: surface “Artwork needed” in audit until fixed.
 - [ ] No collection choice interferes with purchased companion selection or clinical station click targets.
 - [ ] No student data, coins, custom names, unlock progress or cloud backups are reset.
+
+## Additional implementation notes
+
+- New furniture purchases remain owned but unequipped until explicitly displayed; existing ownership is preserved.
+- Choosing an equipped furniture variant in the collection or Furniture Studio hides the other owned variants of that type in that room, rather than stacking them.
+- Classic reward visibility now has its own saved hidden-state array; source content and unlocks remain intact.
+- Reception's mini Cat Studio window no longer bakes in stock cats; it previews up to three cats explicitly placed from the player's owned collection.
+- No browser-side visual or multi-device cloud-restore regression has been completed by this audit; do not mark those tests as passed.
