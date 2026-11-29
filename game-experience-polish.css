@@ -276,3 +276,32 @@
  outline-offset:4px!important;
  border-radius:12px;
 }
+
+/* Owner walkthrough 2026-11-28: restore visible, wrapped bottom room navigation.
+   Do not bury rooms in a horizontally scrolling strip. */
+#roomnav{
+ display:flex!important;
+ flex-flow:row wrap!important;
+ align-items:stretch!important;
+ justify-content:flex-start;
+ overflow:visible!important;
+ scroll-snap-type:none!important;
+ scrollbar-gutter:auto!important;
+ gap:7px!important;
+ padding:8px 0 10px!important;
+}
+#roomnav .vpq-room-nav-label{
+ flex:1 1 100%!important;
+ margin:2px 0 0!important;
+ align-self:center;
+}
+#roomnav button{
+ flex:0 1 auto!important;
+ max-width:100%!important;
+ white-space:normal!important;
+ scroll-snap-align:none!important;
+}
+@media(max-width:600px){
+ #roomnav button{flex:1 1 135px!important;min-width:0!important}
+ #roomnav .vpq-room-nav-label{flex:1 1 100%!important}
+}
