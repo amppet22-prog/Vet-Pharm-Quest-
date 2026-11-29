@@ -509,6 +509,7 @@ function home(){
   box('🎯 2 · Practice by skill','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Pick a skill and how many. Images have no labels until you answer.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+Object.keys(sk).map(card).join('')+
    '<div style="background:#fff;border:1px solid #d8dfea;border-radius:12px;padding:9px 11px"><b style="color:#344f78">🔀 Mixed practice</b><small style="display:block;color:#68788a">Every skill, shuffled</small><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><button type="button" data-vpqus="run-mixed-10" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">10 shuffled</button><button type="button" data-vpqus="run-mixed-20" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">20 shuffled</button></div></div></div>','#fff')+
   box('🩺 3 · Cases, step by step','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Dr. Morris\'s two class cases (answer keys = the case slides with your handwritten notes), then three equine cases built from Dr. Pierce\'s slides.</p>'+caseList,'#fff')+
+  box('🛠️ 4 · Ultrasound tools','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Describe it (beginner multiple choice → advanced written), report writer, spot it, fan through an organ, probe-marker trainer, knobs simulator.</p><button type="button" data-vpqus="tools" style="background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800">🛠️ Open the tools</button>','linear-gradient(120deg,#fff6ea,#f4eaff)','#ecdcc6')+
   (window.VPQ_IMAGING_EXAM1?'<div class="buttonrow" style="margin:4px 0 10px"><button type="button" data-vpqus="exam1">📚 Older Exam 1 ultrasound station (physics & Doppler basics)</button></div>':'')+
   '<p style="font-size:11px;color:#6b7a90">Lectures: Ultrasound Principles I & II (Victoria Morris, DVM); Applications of Ultrasonography in Horses (Rebecca L. Pierce, BVetMed, DACVS-LA); Ultrasound Basics, Guide to Abdominal Ultrasound, Ultrasound Clinical Skills lab handout; Ultrasound Cases — LMU CVM course material used with permission for non-commercial study. 📘 Textbook: '+E(BK)+' — credited by figure number. Badges: Slide · Said in lecture (Principles II recording) · Class notes (your handwriting) · Lab/prior-year notes · Textbook · Study aid · ⚠ Check.</p>');
 }
@@ -559,6 +560,7 @@ function init(ctx){api=ctx;if(!api?.body)return;
   const a=b.getAttribute('data-vpqus');
   if(a==='home')return home();
   if(a==='back'){if(back?.onBack)return back.onBack();return home()}
+  if(a==='tools')return window.VPQ_ULTRASOUND_TOOLS?.open?.({backLabel:'Ultrasound unit',onBack:()=>open()});
   if(a==='exam1')return window.VPQ_IMAGING_EXAM1?.open?.('ultrasound');
   if(a.startsWith('lesson-'))return lesson(+a.slice(7));
   if(a==='check'){L.qi=0;return check()}
