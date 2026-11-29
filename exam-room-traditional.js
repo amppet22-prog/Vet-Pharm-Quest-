@@ -139,12 +139,38 @@ function refresh(){
  '<button type="button" class="vpqExamHelp vpqExamHelpSkills" data-examhelp="skills" aria-label="What is the clinical skills area?">?</button>'+
  '<button type="button" class="vpqExamHelp vpqExamHelpPicker" data-examhelp="picker" aria-label="How do I select an exam-room patient?">?</button>'+
  '<div class="vpqExamHelpPopover" id="vpqExamHelpPopover" hidden role="status" aria-live="polite"></div>'+
- '<label class="vpqExamPatientPicker">🐾 Exam animal <select data-vpqexamanimal="1" aria-label="Choose an uploaded animal for the exam table"><option value=""'+(!examAnimal?' selected':'')+'>Select an animal…</option>'+examPatients().map(p=>'<option value="'+escExam(p.id)+'"'+(p.id===examAnimal?' selected':'')+'>'+escExam(p.label)+'</option>').join('')+'</select></label>'+
+ '<label class="vpqExamPatientPicker">🐾 Exam animal <select data-vpqexamanimal="1" aria-label="Choose an uploaded animal for the exam table"><option value=""'+(!examAnimal?' selected':'')+'>Select an animal…</option>'+examPatients().map(p=>'<option value="'+escExam(p.id)+'"'+(p.id===examAnimal?' selected':'')+'>'+escExam(p.label)+'</option>').join('')+'</select></label><div id="vpqExamAnimalPreview" class="vpqExamAnimalPreview" hidden aria-live="polite"></div>'+
  '<button type="button" class="vpqExamSkills" data-vpqexamaction="skillsWing" aria-label="Walk into Clinical Skills for injection and blood draw">💉 🩸 Clinical Skills · Injection / Blood Draw</button>'+ 
  '<button type="button" class="vpqExamExit" data-vpqexamreturn="1">← Reception</button>';
- el.addEventListener('change',e=>{if(e.target.matches('[data-vpqexamanimal]')){examAnimal=e.target.value;const svg=document.getElementById('scene')?.querySelector('.vpqExamRoomArt');if(svg)svg.outerHTML=drawing();}});
+ el.addEventListener('change',e=>{
+  if(!e.target.matches('[data-vpqexamanimal]'))return;
+  const id=e.target.value,chosen=examPatients().find(p=>p.id===id),panel=el.querySelector('#vpqExamAnimalPreview');
+  if(!panel)return;
+  panel.replaceChildren();
+  if(!chosen){examAnimal='';const svg=document.getElementById('scene')?.querySelector('.vpqExamRoomArt');if(svg)svg.outerHTML=drawing();panel.hidden=true;return;}
+  const title=document.createElement('strong');title.textContent='Preview: '+String(chosen.label||chosen.id);panel.appendChild(title);
+  const path=String(chosen.image||'');
+  if(path&&!path.includes('..')&&(path.startsWith('assets/')?path.slice(7).indexOf('/')===-1:path.indexOf('/')===-1)&&/\\.(png|jpe?g|webp)$/i.test(path)){
+   const img=document.createElement('img');img.src=path.split('/').map(encodeURIComponent).join('/');img.alt=String(chosen.label||chosen.id);img.loading='lazy';panel.appendChild(img);
+  }
+  const desc=document.createElement('small');desc.textContent='Illustration only — placing this does not change clinical cases or your equipped companion.';panel.appendChild(desc);
+  const actions=document.createElement('div');actions.className='vpqExamAnimalPreviewActions';
+  const apply=document.createElement('button');apply.type='button';apply.dataset.vpqexampreviewApply='1';apply.textContent='Place on exam table';
+  const cancel=document.createElement('button');cancel.type='button';cancel.dataset.vpqexampreviewCancel='1';cancel.textContent='Cancel';
+  actions.append(apply,cancel);panel.appendChild(actions);panel.hidden=false;
+ });
  el.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vpqexampreviewApply!==undefined){
+  const candidate=el.querySelector('[data-vpqexamanimal]')?.value||'';
+  if(!examPatients().some(p=>p.id===candidate))return;
+  examAnimal=candidate;const svg=document.getElementById('scene')?.querySelector('.vpqExamRoomArt');if(svg)svg.outerHTML=drawing();
+  el.querySelector('#vpqExamAnimalPreview').hidden=true;return;
+ }
+ if(b.dataset.vpqexampreviewCancel!==undefined){
+  const select=el.querySelector('[data-vpqexamanimal]');if(select)select.value=examAnimal;
+  el.querySelector('#vpqExamAnimalPreview').hidden=true;return;
+ }
  if(b.dataset.examhelp){
   const notes={
    charts:'Patient Charts: open the SOAP notes and medical chart for your practice cases.',
@@ -181,6 +207,10 @@ const style=document.createElement('style');style.textContent=
 '.vpqExamSkills{pointer-events:auto;position:absolute;left:3%;top:8%;background:#fff4fadd;border:3px solid #b79bda;border-radius:14px;color:#745588;padding:9px 12px;font-size:13px;font-weight:900;box-shadow:0 5px 0 #bfa8d455;cursor:pointer;z-index:3}.vpqExamSkills:hover,.vpqExamSkills:focus-visible{background:#fff1bd;border-color:#eab65c;outline:2px solid #fff9dd}'+
 '.vpqExamPatientPicker{pointer-events:auto;position:absolute;bottom:3%;right:2%;z-index:8;background:#fffaf8f2;color:#684b6d;border:2px solid #cda7c8;border-radius:13px;padding:7px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #b49ab044}.vpqExamPatientPicker select{font:inherit;max-width:160px;color:#435f68;background:transparent;border:0;cursor:pointer}.vpqExamExit{top:8%;right:2%;background:#fffdf5ed;color:#365e66;font-size:11px;padding:6px 9px}'+
 '@media(max-width:600px){.vpqExamHot span{font-size:10px;padding:3px 5px}.vpqExamPatientPicker{font-size:9px}.vpqExamPatientPicker select{max-width:105px}.vpqExamExit{font-size:10px}}';
+style.textContent+=
+ '.vpqExamAnimalPreview{position:absolute;bottom:14%;right:2%;width:min(245px,52%);max-height:67%;overflow-y:auto;background:#fffdf9f5;border:2px solid #b89cc4;border-radius:14px;z-index:15;padding:10px;box-shadow:0 5px 16px #69516c30;display:grid;gap:6px;color:#496173;font-size:12px}'+
+ '.vpqExamAnimalPreview[hidden]{display:none!important}.vpqExamAnimalPreview img{width:100%;height:115px;object-fit:contain;background:#f4eef9;border-radius:9px}'+
+ '.vpqExamAnimalPreview small{font-size:10px;line-height:1.35}.vpqExamAnimalPreviewActions{display:flex;gap:5px;flex-wrap:wrap}.vpqExamAnimalPreviewActions button{flex:1 1 95px;min-height:34px;font-size:10px;padding:5px;border-radius:9px}';
 document.head.appendChild(style);
 const observer=new MutationObserver(()=>{if((stage.dataset.room==='exam')!==!!stage.querySelector('#vpqExamHotspots'))refresh()});
 observer.observe(stage,{childList:true,attributes:true,attributeFilter:['data-room']});
