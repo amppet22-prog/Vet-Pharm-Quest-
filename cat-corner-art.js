@@ -64,8 +64,8 @@ s+=`</g>
  <ellipse cx="192" cy="331" rx="83" ry="19" fill="#f5bdd7"/>
  <ellipse cx="195" cy="324" rx="62" ry="12" fill="#fce2ec"/>
 </g>
-<!-- sturdy multi-level cat tree with sisal posts and cushioned steps -->
-<g filter="url(#catDrop3)">
+<!-- Compact back-wall climbing tree, leaving an open floor lane. -->
+<g filter="url(#catDrop3)" transform="translate(91 -2) scale(.83 .86)">
  <path d="M373 363v-181M489 360V162M592 354V186" stroke="#b78e61" stroke-width="27"/>
  <path d="M373 363v-181M489 360V162M592 354V186" stroke="#efd6a2" stroke-width="18" stroke-dasharray="4 4"/>
  <rect x="338" y="170" width="111" height="16" rx="8" fill="#c49bca" stroke="#a180b5" stroke-width="4"/>
@@ -79,8 +79,8 @@ s+=`</g>
  <path d="M401 352l69-66" stroke="#dba976" stroke-width="12"/>
  <path d="M406 353l70-68" stroke="#f8dfb4" stroke-width="6"/>
 </g>
-<!-- quiet cubbies, mushroom hide, tunnel, and basket -->
-<g filter="url(#catDrop3)">
+<!-- Quiet hideouts moved farther against the right-side wall. -->
+<g filter="url(#catDrop3)" transform="translate(115 -31) scale(.86 .91)">
  <path d="M648 334q5-58 74-58q66 0 70 58Z" fill="#eb99aa" stroke="#b7819f" stroke-width="5"/>
  <ellipse cx="720" cy="309" rx="65" ry="19" fill="#f7bed0"/>
  <path d="M681 355v-43q0-22 35-22t35 22v43" fill="#f7e4cb" stroke="#ca9cab" stroke-width="5"/>
@@ -106,7 +106,7 @@ s+=`</g>
 <!-- Cozy washable soft bedding and a clear deep tunnel portal -->
 <path d="M650 353q27-10 54 1" fill="none" stroke="#f8e0d9" stroke-width="5" opacity=".85"/>
 <ellipse cx="569" cy="352" rx="12" ry="20" fill="none" stroke="#e8c9ef" stroke-width="2.5" opacity=".85"/>
-<!-- easy-to-understand cat enrichment objects, low on the floor -->
+<!-- Clear walking floor with a single centered washable play rug -->
 <g filter="url(#catDrop3)">
  <ellipse cx="500" cy="449" rx="214" ry="35" fill="#e9bfd7" stroke="#bd96ca" stroke-width="7"/>
  <ellipse cx="500" cy="445" rx="190" ry="28" fill="none" stroke="#fff6f6" stroke-width="4" stroke-dasharray="7 11"/>
@@ -170,32 +170,8 @@ s+=`</g>
  <path d="M681 259v-17" stroke="#9cbebf" stroke-width="3"/>
  <circle cx="681" cy="241" r="4" fill="#c7edef"/>
 </g>
-<!-- Additional interactive-looking feline enrichment: climbing tunnel, quiet retreat and varied toys -->
-<g aria-label="Enclosed upper climbing tunnel, anchored to wall">
- <rect x="284" y="112" width="118" height="43" rx="20" fill="#e4bfd5" stroke="#ab82a5" stroke-width="5"/>
- <ellipse cx="303" cy="133" rx="18" ry="18" fill="#694f72" stroke="#c88bb3" stroke-width="5"/>
- <ellipse cx="387" cy="133" rx="14" ry="16" fill="#71567b" stroke="#c88bb3" stroke-width="4"/>
- <path d="M319 114q35-12 60 0" fill="none" stroke="#fff2e8" stroke-width="5" opacity=".8"/>
- <path d="M302 155v14M383 155v14" stroke="#b28ca5" stroke-width="7"/>
-</g>
-<g aria-label="Low privacy hide with washable cushion">
- <path d="M563 321Q565 285 601 285H648Q678 288 677 325V359H563Z" fill="#d5b6dd" stroke="#9c80b5" stroke-width="5"/>
- <path d="M584 354V328Q584 306 610 306Q640 306 642 329V354Z" fill="#776083" stroke="#ae90b9" stroke-width="3"/>
- <ellipse cx="612" cy="350" rx="30" ry="8" fill="#f3c8d8"/>
- <path d="M572 299l13-18 15 14M648 294l16-16 9 24" fill="#d5b6dd" stroke="#9c80b5" stroke-width="4"/>
-</g>
-<g aria-label="Feline toys and enrichment">
- <path d="M461 385q22-12 48 0" fill="none" stroke="#c68ea9" stroke-width="5"/>
- <circle cx="484" cy="377" r="11" fill="#b5dce6" stroke="#88b2c3" stroke-width="3"/>
- <path d="M484 367v20M474 377h20" stroke="#f9f7fa" stroke-width="2"/>
- <rect x="710" y="381" width="55" height="17" rx="9" fill="#e4b9a7" stroke="#b98d85" stroke-width="3"/>
- <circle cx="722" cy="383" r="5" fill="#9cbdb5"/><circle cx="751" cy="383" r="5" fill="#9cbdb5"/>
- <path d="M728 349q12-18 25 0" fill="none" stroke="#ab83af" stroke-width="4"/>
- <path d="M741 347v23" stroke="#ab83af" stroke-width="3" stroke-dasharray="4 3"/>
- <path d="M732 371q10-10 18 0l-9 12Z" fill="#f2b4c8" stroke="#c18ca1" stroke-width="2"/>
-</g>
 <!-- Veterinary-grade feline comfort details: separate privacy, water and litter resources -->
-<g aria-label="Separated cat litter alcove" filter="url(#catDrop3)">
+<g aria-label="Separated cat litter alcove against left wall" filter="url(#catDrop3)" transform="translate(-42 27) scale(.82)">
  <path d="M77 352V319Q77 302 93 302H160Q179 302 179 320V357Z" fill="#e6d3dd" stroke="#b7a0b1" stroke-width="4"/>
  <rect x="93" y="333" width="69" height="26" rx="8" fill="#d5e6e3" stroke="#92b4b0" stroke-width="3"/>
  <path d="M101 340Q127 334 152 340" fill="none" stroke="#f0e0cb" stroke-width="5"/>
@@ -220,21 +196,6 @@ s+=`</g>
 <circle cx="427" cy="238" r="10" fill="#e7afd4" stroke="#bc89af" stroke-width="3"/>
 <path d="M598 246q14-14 23 0l-7 16h-9Z" fill="#f6c1d8" stroke="#c58ba7" stroke-width="2"/>
 <circle cx="753" cy="305" r="8" fill="#b9d7e6" stroke="#8eb6c7" stroke-width="3"/>
-<!-- Additional fixed enrichment: no painted-in cats; owned cats remain dynamic overlays. -->
-<g aria-label="Cozy covered hide, padded climbing steps and floor toys" pointer-events="none">
- <ellipse cx="555" cy="435" rx="68" ry="12" fill="#a78f9c" opacity=".16"/>
- <path d="M516 425V389Q516 364 540 364H578Q602 364 602 389V425Z" fill="#caacc5" stroke="#a087af" stroke-width="5"/>
- <path d="M537 423v-29q0-19 22-19t23 19v29Z" fill="#705a77"/>
- <ellipse cx="560" cy="426" rx="22" ry="5" fill="#dfc7dd"/>
- <rect x="308" y="272" width="66" height="12" rx="6" fill="#d0afbc" stroke="#ae92a4" stroke-width="3"/>
- <rect x="329" y="247" width="65" height="12" rx="6" fill="#dfc5a8" stroke="#b69a89" stroke-width="3"/>
- <rect x="350" y="223" width="58" height="12" rx="6" fill="#b6d1bd" stroke="#90af9a" stroke-width="3"/>
- <path d="M328 282v33m48-58v53m21-76v70" stroke="#ad9498" stroke-width="6"/>
- <circle cx="633" cy="425" r="14" fill="#e8b3d5" stroke="#bd86b0" stroke-width="3"/>
- <path d="M633 414v22m-11-11h22" stroke="#fff5fa" stroke-width="3"/>
- <path d="M655 426q30-13 49 2" fill="none" stroke="#a7c8bf" stroke-width="6" stroke-linecap="round"/>
- <path d="M696 422q12-10 19 0l-10 12Z" fill="#f5d5ab" stroke="#bc9d80" stroke-width="3"/>
-</g>
 `;
 return s;
 };
