@@ -44,12 +44,12 @@ function visual(x,original){
  return '<span class="vpqV2Pending">Artwork needed</span>';
 }
 function placeControl(x,original){
- if(original||!x.furnitureKind||x.furnitureKind==='flag'||!active(x,false))return '';
+ if(original||!x.furnitureKind||x.furnitureKind==='flag')return '';
  const roomId=x.levelRoom||'reception',available=slotsFor(roomId)||[];
  if(!available.length)return '';
  const occupied=resolvedSlots(roomId),current=occupied.get(x.id);
  const used=new Set([...occupied.entries()].filter(([id])=>id!==x.id).map(([,slot])=>slot.id));
- return '<label class="vpqV2PlaceLabel">Place at <select data-vpqv2-place="'+esc(x.id)+'" aria-label="Placement for '+esc(x.name||x.label||x.id)+'">'+
+ return '<label class="vpqV2PlaceLabel">Place at <select data-vpqv2-place="'+esc(x.id)+'" aria-label="Placement for '+esc(x.name||x.label||x.id)+'" '+(!active(x,false)?'disabled title="Equip this item before moving it"':'')+'>'+
  '<option value="">Choose position</option>'+
  available.map(slot=>'<option value="'+esc(slot.id)+'" '+(current?.id===slot.id?'selected ':'')+(used.has(slot.id)?'disabled ':'')+'>'+esc(slot.label)+(used.has(slot.id)?' · occupied':'')+'</option>').join('')+
  '</select></label>';
@@ -137,6 +137,8 @@ function toggle(id,original){
   button.textContent=on&&key==='paint-peach'?'✓ Default':on?'✓ Unequip':'Equip';
   button.classList.toggle('active',on);
   button.setAttribute('aria-pressed',on?'true':'false');
+  const placement=button.closest('.vpqV2Card')?.querySelector('[data-vpqv2-place]');
+  if(placement)placement.disabled=!on;
  });
 }
 body.addEventListener('change',e=>{if(!e.target.matches('[data-vpqv2-place]'))return;moveItem(e.target.dataset.vpqv2Place,e.target.value)});
