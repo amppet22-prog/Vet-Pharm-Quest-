@@ -1,25 +1,29 @@
-# Vet Pharm Quest — One Health Room / ready-to-upload pack
+# Vet Pharm Quest — APPROVED LAYERED EXAM ROOM upload ZIP
 
-**This ZIP is intended for uploading to your coding assistant or importing into a repository checkout**, not for uploading as an unopened ZIP to GitHub Pages. GitHub Pages will not automatically unpack a ZIP.
+This is an **installable asset pack**, not merely a picture. Give the ZIP as-is to the coding assistant managing the repository and have it extract it and run:
 
-The room implementation is already supported by current `specialist-clinic-wings.js`: it requests `one-health-room-20261129.png` in the repository root. The artwork depicts an empty veterinary isolation suite, diagnostics and testing, and One Health surveillance.
+```bash
+python install_exam_room.py /path/to/Vet-Pharm-Quest-
+```
 
-## If sending this ZIP to a coding assistant
-Ask it: "Extract the ZIP into my Vet-Pharm-Quest repository and run `python install_one_health.py .`. Preserve existing staff, education, navigation and saved state. Commit the files."
+Then commit and push all changes (`index.html`, `exam-room-traditional.js`, three new assets). An unopened ZIP cannot be deployed directly by GitHub Pages.
 
-## If working from a local repository checkout
-1. Extract the ZIP anywhere.
-2. In the extracted folder run `python install_one_health.py /path/to/Vet-Pharm-Quest-`.
-3. Commit and push the image file in GitHub (Git and GitHub Pages cannot use the unopened ZIP).
+## Included layers
+- `exam-room-approved-background.png`: complete original 1670×941 approved pastel Exam Room (empty of characters)
+- `exam-room-table-foreground.png`: **real transparent table-only mask** cut from precisely the same pixels as the background. Designed to avoid covering the avatar outside the furniture.
+- `exam-room-live-depth.js`: uses your existing 2.5D depth value; at back depth (<0.44) the table covers the avatar; at front depth the avatar covers the table. Same depth switch affects equipped follower. No second walking system.
+- `exam-room-layout.json`: editable layer and patient placement coordinates.
+- `install_exam_room.py`: backups + idempotent integration with your existing Exam Room.
 
-## Included
-- `one-health-room-20261129.png`: approved pastel **background**, no characters baked in
-- `one-health-room-layers.json`: background, existing staff/avatar/interactions ownership, station locations
-- `install_one_health.py`: installs the background without replacing any existing game code; checks the expected integration
-- `README_START_HERE.md`
+## Existing game features retained
+Staff +, clinical patient picker (uploaded artwork collection), patient charts, medical cases, Clinical Skills, Protocols, return to Reception, movement and cloud saves. Patient images appear at the adjusted table placement. Nothing is re-created as a nonfunctional fake button.
 
-## Expected existing in-game controls
-Staff + (up to three staff); avatar and follower sprites; Disease Library, Lab Testing, Cases, PPE/One Health help, and Room View. No displayed isolation patient is added to the background. Existing companion placement controls are not overwritten by this asset-only installer.
+## Testing checklist
+1. Load Examination Room. Background is new pastel scene.
+2. Walk toward the back behind table: tabletop/front edge covers the walking avatar when overlapping the table.
+3. Walk toward the front: your avatar appears in front of table, **fully visible**.
+4. Choose an exam animal and use *Place on exam table*; check patient scale and alignment.
+5. Test Staff +, Patient Charts, Examine Patient, Protocols, Clinical Skills and Reception exit.
+6. Change rooms then return; unrelated rooms and saved state remain unchanged.
 
-## Important
-This is one flattened background image, not separated glass/kennel/equipment layers; background art is separate from the live game sprites, hotspots and controls. No guessed foreground mask is included.
+**Caveat:** The tabletop foreground is an artistically traced polygon over the approved image, not a manually painted all-object alpha extraction. It is intentionally limited to the exam table so the bench, posters, people and equipment outside it are never masked. Fine edge alignment and patient seating may benefit from a screenshot after deploying. The dog yard foreground is unchanged.

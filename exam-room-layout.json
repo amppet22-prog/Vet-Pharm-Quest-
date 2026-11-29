@@ -1,0 +1,29 @@
+{
+  "room": "exam",
+  "background": "exam-room-approved-background.png",
+  "foreground": "exam-room-table-foreground.png",
+  "canvas": {
+    "width": 1670,
+    "height": 941
+  },
+  "depth_threshold_back": 0.44,
+  "patient": {
+    "x_svg": 625,
+    "y_svg": 195,
+    "width_svg": 145,
+    "height_svg": 116
+  },
+  "preserve": [
+    "Staff +",
+    "Patient Charts",
+    "Examine Patient",
+    "Protocols",
+    "Clinical Skills",
+    "Return to Reception",
+    "existing selected patient collection",
+    "coin saves",
+    "avatar and pet movement"
+  ],
+  "install": "python install_exam_room.py /path/to/repo",
+  "foreground_note": "Only the exam table itself is transparent foreground; no fabricated room-wide rectangle or duplicated pets."
+}
