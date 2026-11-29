@@ -6,6 +6,7 @@ No cloud/user data: all filenames come from the isolated browser smoke test.
 from pathlib import Path
 from datetime import datetime, timezone
 import html
+import sys
 
 ROOT = Path("artifacts/game-visual-smoke")
 ROOT.mkdir(parents=True, exist_ok=True)
@@ -13,6 +14,7 @@ EXPECTED = (
     ("reception", "Reception"),
     ("reception-start-activity", "Reception activity launcher"),
     ("student-lounge", "NAVLE Student Study Lounge"),
+    ("lounge-arcade-drug-match", "Student Lounge: Arcade Drug Match"),
     ("treatment-ward", "Treatment Ward"),
     ("imaging-suite", "Imaging: radiography, ultrasound, CT and MRI"),
     ("necropsy-lab", "Necropsy"),
@@ -62,3 +64,5 @@ head+='<p>Generated '+html.escape(stamp)+'. This gallery records browser screens
 head+='<p>Expected '+str(len(EXPECTED))+' scenes · Captured '+str(len(EXPECTED)-len(missing))+' · Missing '+str(len(missing))+'.</p></header>'
 (ROOT / "index.html").write_text(head+'<main>'+''.join(rows)+'</main></html>',encoding="utf-8")
 print(f"Generated QA gallery: {len(EXPECTED)-len(missing)} / {len(EXPECTED)} scenes; missing: {', '.join(missing) or 'none'}")
+if "--strict" in sys.argv and missing:
+    raise SystemExit("FAIL: missing visual QA screenshots: " + ", ".join(missing))
