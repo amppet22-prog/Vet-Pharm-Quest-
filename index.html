@@ -1891,6 +1891,11 @@ function beginHold(dir){if(modalVisible)return;hold=dir;$('stage').focus({preven
 function stopHold(){vpqKeysHeld.clear();hold=0;depthHold=0;$('avatarSprite').classList.remove('walking')}
 // Pause both keyboard and touch movement whenever a modal opens or the room changes.
 window.VPQ_STOP_WALK=stopHold;
+// Prevent a stuck walking avatar if a pointer is interrupted, the tab is hidden,
+// or the player switches to another application while holding a movement key.
+window.addEventListener('blur',stopHold);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHold()});
+window.addEventListener('pointercancel',stopHold);
 for(const [id,dir] of [['leftBtn',-1],['rightBtn',1]]){
  const el=$(id);
  el.addEventListener('pointerdown',e=>{if(modalVisible)return;e.preventDefault();beginHold(dir);try{el.setPointerCapture(e.pointerId)}catch{}});
