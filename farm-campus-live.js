@@ -25,6 +25,9 @@ let s=shell('Happy Hooves · Farm Campus','EXPLORE • EXAMINE • HANDLE • EN
 const labels=[['equine','EQUINE',110,180,230,150,'#d3b4a2'],['bovine','CATTLE',384,166,232,156,'#a4c8b8'],['ruminants','SHEEP & GOATS',665,179,235,145,'#d9c7ad'],['swine','PIGS',130,348,182,85,'#e3b6c2'],['poultry','CHICKENS',380,352,230,83,'#ebd096'],['pasture','PASTURES',664,348,185,85,'#bad7a1']];
 for(const [id,title,x,y,w,h,c] of labels){if(h>100)s+=structure(x,y,w,h,c,title,'SELECT TO ENTER');else s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="19" fill="'+c+'" stroke="#779d88" stroke-width="5" filter="url(#vpqFarmSoft)"/>'+text(x+w/2,y+35,title,19)+text(x+w/2,y+61,'SELECT TO ENTER',11);}
 s+='<path d="M495 330V500M365 350L260 500M630 350L738 500" stroke="#efdbc1" stroke-width="47" opacity=".7"/><rect x="367" y="442" width="268" height="41" rx="18" fill="#fef9ee" stroke="#8aac93" stroke-width="4"/>'+text(500,470,'CLINICAL BARN & FARRIER',17);
+// Transparent overlays are actual selectable farm buildings, not fake visual-only doors.
+const farmBoxes=[['farm_equine',110,145,230,190],['farm_bovine',384,135,232,190],['farm_ruminants',665,145,235,190],['farm_swine',130,345,182,95],['farm_poultry',380,345,230,95],['farm_pasture',664,345,185,95],['farm_clinical',367,438,268,55]];
+for(const [id,x,y,w,h] of farmBoxes)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff" fill-opacity="0" stroke="none" tabindex="0" role="button" aria-label="Enter '+id.replace('farm_','')+'" data-vpq-farmgo="'+id+'" style="cursor:pointer;pointer-events:all"/>';
 return s+'</svg>'}
 function local(k){
 const z=zones.find(z=>z.key===k);if(!z)return '';
