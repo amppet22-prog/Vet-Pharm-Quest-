@@ -1,0 +1,68 @@
+{
+  "room_id": "isolation",
+  "asset": "one-health-room-20261129.png",
+  "target_path": "one-health-room-20261129.png",
+  "image_layer": {
+    "role": "background",
+    "has_baked_in_patients": false,
+    "has_baked_in_staff": false
+  },
+  "game_layers": [
+    {
+      "role": "background",
+      "owner": "specialist-clinic-wings.js",
+      "z_index": 1
+    },
+    {
+      "role": "room staff",
+      "owner": "room-staff-avatars.js",
+      "z_index": 5,
+      "max_staff": 3
+    },
+    {
+      "role": "following companion",
+      "owner": "existing game engine",
+      "z_index": 8
+    },
+    {
+      "role": "player avatar",
+      "owner": "hospital-depth-movement.js",
+      "z_index": 11
+    },
+    {
+      "role": "interactive stations and help",
+      "owner": "specialist-clinic-wings.js",
+      "z_index": 16
+    }
+  ],
+  "existing_interactions_to_preserve": [
+    "Disease Library",
+    "Lab Testing",
+    "Cases",
+    "Room View",
+    "PPE help",
+    "Staff +"
+  ],
+  "image_only_no_foreground_occlusion": true,
+  "station_regions_percent": {
+    "isolation": [
+      10,
+      35,
+      27,
+      34
+    ],
+    "diagnostics": [
+      41,
+      36,
+      25,
+      31
+    ],
+    "surveillance": [
+      68,
+      35,
+      23,
+      33
+    ]
+  },
+  "repo_root_required": true
+}
