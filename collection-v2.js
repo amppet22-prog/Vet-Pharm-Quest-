@@ -14,6 +14,7 @@ function active(x,original){
  if(x.furnitureKind==='flag')return state.activeFlag===x.id;
  if(x.furnitureKind==='sofa'&&x.levelRoom==='reception')return state.activeReceptionLevelSofa===x.id;
  if(x.theme)return state.activeTheme===x.theme;
+ if(!x.furnitureKind)return !(state.classicRewardHidden||[]).includes(x.id);
  return !state.furnitureHidden.includes(x.id);
 }
 function visual(x,original){
@@ -45,7 +46,7 @@ function open(){
  const cards=shown.map(({x,original,room:r})=>{
   const yes=active(x,original),name=x.name||x.label||x.id;
   const desc=original?(x.type==='wall'?'Wall color':x.type||'Decor'):x.themeGroup||x.furnitureKind||'Classic reward';
-  const available=original||x.furnitureKind||x.theme||x.deco;
+  const available=original||x.furnitureKind||x.theme||x.deco||['garden','pharmDeco','wardDeco','certificate'].includes(x.id);
   return '<article class="vpqV2Card" data-vpqv2-name="'+esc(name.toLowerCase())+'"><div class="vpqV2Art">'+visual(x,original)+'</div><b>'+esc(name)+'</b><small>'+esc(desc)+' · '+esc(roomNames[r]||r)+'</small>'+(available?'<button data-vpqv2-toggle="'+esc(x.id)+'" data-vpqv2-original="'+(original?'1':'0')+'" class="'+(yes?'active':'')+'">'+(yes?'✓ Unequip':'Equip')+'</button>':'<span class="vpqV2Pending">Owned · display mapping pending</span>')+'</article>';
  }).join('');
  showModal('💝 My Collection · Clinic Inventory','<p class="vpqV2Hint"><b>'+all.length+' owned items.</b> Equip or unequip directly. Fixed room positions only—no dragging, fake preview, or bouncing into another menu.</p><div class="vpqV2Toolbar"><input type="search" data-vpqv2-search="1" placeholder="Search owned items" aria-label="Search owned items"><button data-vpqv2-rewards="1">⭐ Reward boutique</button><button data-vpqv2-lounge="1">🌿 Lounge Studio</button></div><div class="vpqV2Tabs">'+tabs+'</div><div class="vpqV2Grid">'+(cards||'<p>No owned items in this room yet.</p>')+'</div>');
@@ -75,6 +76,7 @@ function toggle(id,original){
   if(x.furnitureKind==='flag')state.activeFlag=state.activeFlag===id?'':id;
   else if(x.furnitureKind==='sofa'&&x.levelRoom==='reception')state.activeReceptionLevelSofa=state.activeReceptionLevelSofa===id?'':id;
   else if(x.theme)state.activeTheme=state.activeTheme===x.theme?'default':x.theme;
+  else if(!x.furnitureKind){state.classicRewardHidden=Array.isArray(state.classicRewardHidden)?state.classicRewardHidden:[];state.classicRewardHidden=state.classicRewardHidden.includes(id)?state.classicRewardHidden.filter(v=>v!==id):[...state.classicRewardHidden,id];}
   else if(!state.furnitureHidden.includes(id))state.furnitureHidden.push(id);
   else {
    state.furnitureHidden=state.furnitureHidden.filter(v=>v!==id);
