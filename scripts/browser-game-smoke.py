@@ -158,6 +158,27 @@ try:
     shot("farm-hub-back-barn")
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
     wait.until(lambda _: room() == "farm_clinical")
+    # Four approved Equine Center scenes must load as navigable in-game views.
+    travel("farm_equine")
+    assert driver.execute_script("return document.querySelector('.vpqEquineScene image')?.getAttribute('href')==='01_main_stable_aisle.png'"), "Equine stable background missing"
+    assert driver.execute_script("return document.querySelectorAll('.vpqEquineHotspot').length===3"), "Stable stations missing"
+    shot("equine-stable-aisle")
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_exam]").click()')
+    wait.until(lambda _: room() == "equine_exam")
+    assert driver.execute_script("return document.querySelectorAll('.vpqEquineHotspot').length===5"), "Examination & Diagnostics stations missing"
+    shot("equine-exam-diagnostics")
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-station=rads]").click()')
+    wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
+    assert "Radiograph Viewer" in driver.find_element(By.ID, "modalTitle").text, "Radiograph focus did not open"
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_rehab]").click()')
+    wait.until(lambda _: room() == "equine_rehab")
+    shot("equine-rehab-lameness")
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=farm_equine]").click()')
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_farrier]").click()')
+    wait.until(lambda _: room() == "equine_farrier")
+    assert driver.execute_script("return !!document.querySelector('#stage [data-vpq-equine-station=hoofboard]')"), "Farrier hoof wall missing"
+    shot("equine-farrier-hoof-wall")
     travel("farm")
     driver.execute_script("""
       const door=document.querySelector('#stage [data-vpq-farmgo="farm_poultry"]');
