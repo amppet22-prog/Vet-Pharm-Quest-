@@ -1,283 +1,262 @@
 {
   "pack_version": "2026-11-29.v1",
-  "status": "draft asset bundle; NOT deployed to GitHub",
-  "source_image": "pastel_swine_veterinary_learning_center.png",
-  "room_id": "farm_swine",
-  "room_title": "Swine Center",
-  "background": "backgrounds/01_swine_center_approved.png",
+  "status": "asset preparation only\u2014not deployed",
+  "source_file": "a_bright_detailed_cartoon_barn_interior_identical.png",
+  "room_id": "farm_clinical",
+  "room_title": "Main Teaching Barn",
+  "background": "backgrounds/01_main_teaching_barn_approved.png",
   "coordinate_space": {
     "width": 1672,
-    "height": 941,
-    "unit": "pixels",
-    "origin": "top-left"
+    "height": 941
   },
-  "hotspot_file": "overlays/swine_hotspots_transparent.svg",
   "hotspots": [
     {
-      "id": "housing",
-      "name": "Adult & Growing Pig Housing",
-      "action": "swine:housing",
+      "id": "classroom",
+      "name": "Classroom & Lessons",
+      "action": "teaching:classroom",
       "rect": [
-        68,
-        418,
-        574,
-        680
+        53,
+        276,
+        297,
+        546
       ],
-      "category": "husbandry",
-      "detail": "Group housing, behavior, welfare, stage of production",
+      "category": "learning",
       "normalized_rect_pct": [
-        4.067,
-        44.421,
-        30.263,
-        27.843
+        3.17,
+        29.33,
+        14.593,
+        28.693
       ]
     },
     {
-      "id": "feed",
-      "name": "Feed & Nutrition Storage",
-      "action": "swine:nutrition",
+      "id": "horse_model",
+      "name": "Equine Practice Model",
+      "action": "teaching:equine_model",
       "rect": [
-        278,
-        219,
-        482,
-        411
+        326,
+        301,
+        619,
+        603
       ],
-      "category": "nutrition",
-      "detail": "Species- and growth-stage-appropriate nutrition, feed storage",
+      "category": "practice",
       "normalized_rect_pct": [
-        16.627,
-        23.273,
-        12.201,
-        20.404
+        19.498,
+        31.987,
+        17.524,
+        32.094
       ]
     },
     {
-      "id": "water_enrichment",
-      "name": "Water, Feeding & Enrichment",
-      "action": "swine:enrichment",
+      "id": "rope_board",
+      "name": "Ropes & Halter Identification",
+      "action": "teaching:ropes",
       "rect": [
-        87,
-        522,
-        470,
-        682
+        1348,
+        399,
+        1631,
+        523
       ],
-      "category": "husbandry",
-      "detail": "Water access, feeder and rooting/enrichment objects; shares adult pen, so choose smallest relevant object when linking",
+      "category": "practice",
       "normalized_rect_pct": [
-        5.203,
-        55.473,
-        22.907,
-        17.003
+        80.622,
+        42.402,
+        16.926,
+        13.177
       ]
     },
     {
-      "id": "farrowing",
-      "name": "Sow & Piglet Care",
-      "action": "swine:farrowing",
+      "id": "calf_model",
+      "name": "Calf Practice Model",
+      "action": "teaching:calf_model",
       "rect": [
-        600,
-        432,
-        954,
-        689
+        763,
+        421,
+        933,
+        582
       ],
-      "category": "reproduction",
-      "detail": "Farrowing, nursing, colostrum, newborn observation and welfare",
+      "category": "practice",
       "normalized_rect_pct": [
-        35.885,
-        45.909,
-        21.172,
+        45.634,
+        44.74,
+        10.167,
+        17.109
+      ]
+    },
+    {
+      "id": "cow_model",
+      "name": "Bovine Practice Model",
+      "action": "teaching:bovine_model",
+      "rect": [
+        939,
+        358,
+        1246,
+        612
+      ],
+      "category": "practice",
+      "normalized_rect_pct": [
+        56.16,
+        38.045,
+        18.361,
+        26.993
+      ]
+    },
+    {
+      "id": "medical_cart",
+      "name": "IV & Venipuncture Supplies",
+      "action": "teaching:iv_supplies",
+      "rect": [
+        646,
+        347,
+        777,
+        604
+      ],
+      "category": "practice",
+      "normalized_rect_pct": [
+        38.636,
+        36.876,
+        7.835,
         27.311
       ]
     },
     {
-      "id": "creep",
-      "name": "Piglet Warm Creep Area",
-      "action": "swine:creep",
+      "id": "bandage_table",
+      "name": "Bandaging & Hoof Model",
+      "action": "teaching:bandaging",
       "rect": [
-        941,
-        409,
-        1113,
-        664
+        1020,
+        483,
+        1293,
+        743
       ],
-      "category": "neonatal",
-      "detail": "Heat source, piglet microenvironment, and appropriate thermal safety",
+      "category": "practice",
       "normalized_rect_pct": [
-        56.28,
-        43.464,
-        10.287,
-        27.099
+        61.005,
+        51.328,
+        16.328,
+        27.63
       ]
     },
     {
-      "id": "health_supplies",
-      "name": "Swine Clinical Supplies",
-      "action": "swine:health",
+      "id": "skills_cabinet",
+      "name": "Equipment Identification",
+      "action": "teaching:equipment",
       "rect": [
-        1171,
-        219,
-        1430,
-        481
+        1249,
+        299,
+        1371,
+        609
       ],
-      "category": "clinical",
-      "detail": "Clinical health, prevention, safe sampling and educational station",
+      "category": "practice",
       "normalized_rect_pct": [
-        70.036,
-        23.273,
-        15.49,
-        27.843
+        74.701,
+        31.775,
+        7.297,
+        32.944
       ]
     },
     {
-      "id": "examination",
-      "name": "Examination Workbench",
-      "action": "swine:exam",
+      "id": "farm_exit",
+      "name": "Return to Farm Campus",
+      "action": "go:farm",
       "rect": [
-        1176,
-        471,
-        1525,
-        689
+        695,
+        286,
+        973,
+        512
       ],
-      "category": "clinical",
-      "detail": "Examination and health assessment learning; no simulated unsafe animal handling",
+      "category": "navigation",
       "normalized_rect_pct": [
-        70.335,
-        50.053,
-        20.873,
-        23.167
-      ]
-    },
-    {
-      "id": "biosecurity",
-      "name": "Biosecurity & PPE",
-      "action": "swine:biosecurity",
-      "rect": [
-        1480,
-        305,
-        1653,
-        637
-      ],
-      "category": "biosecurity",
-      "detail": "Dedicated clean/dirty workflow, PPE, footwear, and farm-entry procedures",
-      "normalized_rect_pct": [
-        88.517,
-        32.412,
-        10.347,
-        35.282
-      ]
-    },
-    {
-      "id": "anatomy",
-      "name": "Pig Anatomy and Reference",
-      "action": "swine:anatomy",
-      "rect": [
-        520,
-        36,
-        1145,
-        220
-      ],
-      "category": "learning",
-      "detail": "Room title only in artwork; use as contextual learning link only if desired; preferable access via existing help UI",
-      "normalized_rect_pct": [
-        31.1,
-        3.826,
-        37.38,
-        19.554
+        41.567,
+        30.393,
+        16.627,
+        24.017
       ]
     }
   ],
   "navigation": {
-    "return_to_farm": {
-      "action": "go:farm",
-      "type": "separate_game_UI_button",
-      "placement_hint_px": [
-        1490,
-        831
+    "main_exit": "farm"
+  },
+  "patient_selector": false,
+  "fixed_animal_models": [
+    "horse",
+    "cow",
+    "calf"
+  ],
+  "background_integrity": "Unmodified approved image. No interaction buttons embedded.",
+  "collision_first_pass": {
+    "blocked_rectangles": [
+      [
+        0,
+        320,
+        312,
+        620
       ],
-      "note": "The approved art has a window, NOT a doorway. Do not turn the window into an exit hotspot."
-    },
-    "avatar_enter_spawn_px": [
-      805,
-      832
+      [
+        318,
+        308,
+        632,
+        609
+      ],
+      [
+        649,
+        349,
+        781,
+        606
+      ],
+      [
+        765,
+        429,
+        938,
+        589
+      ],
+      [
+        930,
+        347,
+        1246,
+        615
+      ],
+      [
+        1260,
+        315,
+        1671,
+        617
+      ],
+      [
+        1018,
+        596,
+        1305,
+        751
+      ],
+      [
+        0,
+        0,
+        1671,
+        289
+      ]
+    ],
+    "open_floor_region": [
+      130,
+      600,
+      1000,
+      940
     ]
   },
-  "permanent_illustrated_pigs": true,
-  "patient_companion_selector": false,
-  "collision_first_pass": {
-    "blocked_rectangles_px": [
-      [
-        0,
-        0,
-        1671,
-        398
-      ],
-      [
-        39,
-        400,
-        580,
-        695
-      ],
-      [
-        581,
-        410,
-        1144,
-        704
-      ],
-      [
-        1159,
-        215,
-        1669,
-        709
-      ],
-      [
-        0,
-        690,
-        249,
-        940
-      ],
-      [
-        1332,
-        785,
-        1671,
-        940
-      ]
-    ],
-    "walkable_polygon_px": [
-      [
-        265,
-        700
-      ],
-      [
-        1300,
-        705
-      ],
-      [
-        1320,
-        925
-      ],
-      [
-        265,
-        925
-      ]
-    ],
-    "tested": false,
-    "note": "Draft visually estimated bounds; require viewport/avatar footprint testing."
-  },
   "customization": {
-    "template": "overlays/swine_customization_EMPTY.png",
-    "policy": "Only valid non-overlapping slot positions, do not place new pig sprites on illustrated pens; do not block walkway."
+    "template": "overlays/teaching_barn_customization_empty.png",
+    "rule": "decoration only; education never level gated; avoid equipment hitboxes and avatar corridor"
   },
-  "foreground": {
-    "template": "overlays/swine_foreground_mask_TEMPLATE.png",
-    "note": "Transparent blank only, no genuine traced rail cutouts included."
+  "foreground_depth": {
+    "template": "overlays/teaching_barn_foreground_mask_TEMPLATE.png",
+    "status": "blank placeholder: precise silhouettes not approved; do not overlay arbitrary rectangular crops"
   },
-  "notes": [
-    "Source image is unchanged, no HTML preview included.",
-    "Keep UI and hotspots as game layers, do not bake nav buttons into artwork.",
-    "Station rectangles are approximate and may overlap; resolve by priority/nearest station selection.",
-    "Do not level-gate lessons; preserve current game state and educational systems.",
-    "Do not use illustrations as medically verified anatomy.",
-    "The sow/piglets and two adults are background art, not separately placeable companions.",
-    "Only link existing verified educational content.",
-    "No live gameplay or repository changes made."
+  "integration_notes": [
+    "Keep existing farm_clinical room ID; preserve saved route and all existing educational content.",
+    "Overlay transparent hotspots separately, not baked into background PNG.",
+    "Connect activities only to verified existing coursework; action IDs here are integration hooks, not implemented lessons.",
+    "Use hover/focus visual highlighting and E-key approach logic based on actual stations.",
+    "Existing avatar/staff UI remains in the game layer; do not generate or place it in this static background.",
+    "Check front-to-back ordering, collision geometry, and responsive scaling in browser before release.",
+    "If adding interactive 3D-like depth, create manually checked occlusion masks from exact foreground shapes.",
+    "Training model animals in background are NOT live companions or clinical patient display slots."
   ]
 }

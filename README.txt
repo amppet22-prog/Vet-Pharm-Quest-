@@ -1,15 +1,25 @@
-SWINE CENTER — LAYER PACK (2026-11-29)
+MAIN TEACHING BARN — EQUINE-STYLE LAYER PACKAGE
 
-Exact approved pastel Swine Center background: 1672 x 941 pixels.
-Room ID: farm_swine (confirm against deployed router before integration).
+APPROVED IMAGE: the final corrected horse-hoof model version (1672 × 941).
+Room ID: farm_clinical (preserves current Farm Campus links and saved room IDs).
 
-backgrounds/01_swine_center_approved.png  - final background.
-overlays/swine_hotspots_transparent.svg - transparent clickable hitbox layout.
-guides/swine_hotspots_DEBUG.svg - visibly marked hitbox positions for developers.
-guides/swine_collision_FIRST_PASS.png - draft blocked / walkable zones (NOT tested).
-overlays/swine_customization_EMPTY.png - transparent decoration template.
-overlays/swine_foreground_mask_TEMPLATE.png - empty placeholder for hand-traced depth mask.
-room_manifest.json - metadata, normalised coordinates and planned actions.
+BACKGROUND
+  backgrounds/01_main_teaching_barn_approved.png — approved artwork untouched, no bottom UI buttons.
 
-NO HTML PREVIEW, as requested.
-IMPORTANT: The wide central landscape view is a WINDOW, not an exit door. Return to Farm Campus via existing separate UI navigation. No source art modifications, live code edits, or save state changes have been made. Test hitboxes/collision before deployment.
+OVERLAYS
+  overlays/teaching_barn_hotspots_transparent.svg — station rectangles hidden in the final view.
+  overlays/teaching_barn_customization_empty.png — transparent decoration template.
+  overlays/teaching_barn_foreground_mask_TEMPLATE.png — intentionally BLANK; true occlusion masks must be precisely traced and tested.
+
+GUIDES
+  guides/teaching_barn_hotspots_debug.svg — visible click bounds for inspection.
+  guides/teaching_barn_collision_FIRST_PASS.png — first-pass no-walk rectangles; these are proposals, not tested collision.
+  room_manifest.json — full coordinates, normalized percent positions, actions, routing, implementation notes.
+  preview/index.html — browser preview: click hotspots, toggle debug bounds.
+
+INTERACTION DESIGN
+  Classroom; horse model; cow model; calf model; ropes/halters; clinical supply cart; bandaging/hoof model; equipment storage; Farm Campus exit.
+  Reuse verified teaching material; future lessons may remain unavailable until coursework is uploaded.
+  Training mannequins are fixed imagery; no companion/patient selection here.
+
+Nothing in this package has been committed to GitHub or tested in the live game.
