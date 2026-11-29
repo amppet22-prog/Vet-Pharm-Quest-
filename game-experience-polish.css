@@ -160,3 +160,19 @@
  .modalwrap #modalBody button{min-height:44px}
 }
 @media(max-width:360px){.vpqV2Grid,.vpqQAGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Phase 3: one primary learning action and one quiet next-room action. */
+.vpqShiftGuide .vpqStartBtn{
+ background:linear-gradient(135deg,#6e9ac2,#7aa9a6);
+ border:2px solid #638d9a;color:#fff;
+ font-weight:900;box-shadow:0 3px 0 #567e8a40;
+ white-space:normal
+}
+.vpqShiftGuide .vpqStartBtn:hover:not(:disabled){background:linear-gradient(135deg,#5c89b4,#669d97);filter:none}
+.vpqShiftGuide .vpqNextBtn{background:#fffdfb;border:1.5px solid #afcaba;color:#477564;white-space:normal}
+@media(max-width:540px){
+ .vpqShiftGuide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+ .vpqShiftGuide span{grid-column:1/-1;min-width:0;flex:none}
+ .vpqShiftGuide button{min-height:42px;font-size:11px!important;padding:8px 7px}
+ .vpqShiftGuide .vpqNextBtn:only-of-type{grid-column:1/-1}
+}
