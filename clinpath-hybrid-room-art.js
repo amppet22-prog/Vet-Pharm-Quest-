@@ -149,6 +149,13 @@ function draw(){
  '<ellipse cx="500" cy="411" rx="151" ry="13" fill="#e4cae4" opacity=".7"/>'+
  R(78,412,844,83,'#fffaff','#b6a2d5',19)+
  P('M706 427V488','#cbb8dd',2)+
+ // Low-profile bench accessories distinguish analyzers without covering station labels.
+ '<g pointer-events="none" aria-label="Laboratory specimen rack and clean slide storage">'+
+ '<rect x="130" y="434" width="92" height="16" rx="5" fill="#a8c9c5" stroke="#87a9ad" stroke-width="3"/>'+
+ [146,166,186,206].map((x,i)=>'<g><rect x="'+x+'" y="418" width="12" height="23" rx="3" fill="'+['#d9eff4','#e8d8ef','#f4e4d5','#d5f0e2'][i]+'" stroke="#95b5bd" stroke-width="2"/><rect x="'+(x-1)+'" y="416" width="14" height="5" rx="2" fill="'+['#e2a4b3','#a5bed7','#c2a5d2','#b4cea3'][i]+'"/></g>').join('')+
+ '<rect x="777" y="434" width="82" height="19" rx="4" fill="#d7ebed" stroke="#a4b9cb" stroke-width="2"/>'+
+ '<path d="M788 440h61M788 447h61" stroke="#fffaf1" stroke-width="3"/>'+
+ '</g>'+
  '</svg>';
  return s;
 }
