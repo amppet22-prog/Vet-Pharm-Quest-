@@ -1,62 +1,64 @@
-/* Dog Yard foreground fence and top toolbar positioning.
-   Uses the approved background already in the repository. No extra characters.
-   Fence/gate are clipped from the SAME image, preserving visual alignment.
+/* Vet Pharm Quest: Approved dog yard foreground and accessible top toolbar.
+   Version 2026-11-29-verified-layout-v2. Does not modify avatar art, saved dogs, or navigation.
 */
 (function(){
 'use strict';
-function boot(){
- const stage=document.getElementById('stage');
- if(!stage||window.VPQ_YARD_FOREGROUND)return;
- const svgNS='http://www.w3.org/2000/svg';
- const layer=document.createElement('div');
- layer.id='vpqYardFenceForeground';
- layer.setAttribute('aria-hidden','true');
- layer.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" preserveAspectRatio="none">'+
- '<defs><clipPath id="vpqYardFenceClip">'+
- // Bottom rail / hedge bands on the left and right.
- '<path d="M0 496 L338 502 L352 621 L0 621 Z"/>'+
- '<path d="M650 510 L1000 504 L1000 622 L642 621 Z"/>'+
- // The gateposts, front gate and lamps from the existing drawing.
- '<path d="M338 479 L664 479 L674 625 L329 625 Z"/>'+
- // Front flowers and the fence foot; kept below the playable field.
- '<path d="M0 612 H1000 V660 H0 Z"/>'+
- '</clipPath></defs>'+
- '<image href="approved_dog_yard_background.png?v=20261129-approved" x="0" y="0" width="1000" height="660" preserveAspectRatio="none" clip-path="url(#vpqYardFenceClip)"/>'+
- '</svg>';
- stage.appendChild(layer);
- const css=document.createElement('style');css.id='vpqYardForegroundStyles';
- css.textContent=
- '.stage #vpqYardFenceForeground{display:none;position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}'+
- '.stage[data-room="yardview"] #vpqYardFenceForeground{display:block}'+
- '#vpqYardFenceForeground svg{width:100%;height:100%;display:block;pointer-events:none}'+
- // Keep the existing room toolbar controls above scenery; spread horizontally.
- '.stage[data-room="yardview"] .vpqYardPlaceBtn{top:13px!important;left:auto!important;right:291px!important;max-width:125px!important;white-space:nowrap!important;z-index:18!important}'+
- '.stage[data-room="yardview"] #vpqYardCustomButton{top:13px!important;left:auto!important;right:146px!important;max-width:130px!important;white-space:nowrap!important;z-index:18!important}'+
- '.stageframe:has(.stage[data-room="yardview"]) #vpqStaffRoomShortcut{top:13px!important;right:12px!important;z-index:18!important;white-space:nowrap!important}'+
- '@media(max-width:620px){'+
- '.stage[data-room="yardview"] .vpqYardPlaceBtn{right:207px!important;top:8px!important;max-width:98px!important;font-size:11px!important;padding:6px 7px!important}'+
- '.stage[data-room="yardview"] #vpqYardCustomButton{right:106px!important;top:8px!important;max-width:95px!important;font-size:11px!important;padding:6px 7px!important}'+
- '.stageframe:has(.stage[data-room="yardview"]) #vpqStaffRoomShortcut{right:6px!important;top:8px!important;max-width:96px!important;font-size:11px!important;padding:6px 7px!important}'+
- '}';
- css.textContent+=
- '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot{position:absolute!important;left:10.5%!important;top:17%!important;width:8.5%!important;height:23%!important;min-width:0!important;flex:none!important;z-index:19!important;pointer-events:auto!important;background:transparent!important;border:2px solid transparent!important;border-radius:12px!important;cursor:pointer!important;box-shadow:none!important;padding:0!important}'+
- '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:hover,.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:focus-visible{outline:2px solid #fbe7ac!important;border-color:#fff9d4!important;background:#fff9e61c!important}'+
- '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot span{display:none;position:absolute;top:-28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:#fffdf5;color:#5a4d69;padding:5px 8px;border:1px solid #ad91c8;border-radius:9px;box-shadow:0 3px 8px #51406444}'+
- '.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:hover span,.stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:focus-visible span{display:block}';
- document.head.appendChild(css);
- function render(){
-  const yard=stage.dataset.room==='yardview';
-  // At the absolute front edge of the lawn, characters walk toward the
-  // camera past the gate; otherwise the gate is in front of their legs.
-  const d=window.VPQ_HOSPITAL_DEPTH?.getDepth?.();
-  const inFront=Number.isFinite(d)&&d>.88;
-  layer.style.zIndex=yard&&!inFront?'12':'4';
+const stageId='stage';
+function mount(){
+ const stage=document.getElementById(stageId);
+ if(!stage)return;
+ let fence=stage.querySelector('#vpqYardFenceForeground');
+ if(!fence){
+  fence=document.createElement('div');fence.id='vpqYardFenceForeground';fence.setAttribute('aria-hidden','true');
+  fence.innerHTML='<svg viewBox="0 0 1000 660" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+
+   '<defs><clipPath id="vpqYardApprovedFenceMask">'+
+   '<path d="M0 500 L340 502 L350 625 L0 625Z"/>'+
+   '<path d="M650 506 L1000 501 L1000 625 L648 625Z"/>'+
+   '<path d="M342 480 L662 480 L674 624 L328 624Z"/>'+
+   '<path d="M0 615H1000V660H0Z"/>'+
+   '</clipPath></defs>'+
+   '<image href="approved_dog_yard_background.png?v=20261129-approved" width="1000" height="660" preserveAspectRatio="none" clip-path="url(#vpqYardApprovedFenceMask)"/>'+
+   '</svg>';
+  stage.appendChild(fence);
  }
- let frames=0;
- function tick(){if(++frames%5===0)render();requestAnimationFrame(tick)}
- render();requestAnimationFrame(tick);
- window.VPQ_YARD_FOREGROUND={refresh:render,version:'20261129-yard-gate-v1'};
+ // Stage-specific class for controls mounted outside #stage (staff sits in .stageframe).
+ const frame=stage.closest('.stageframe')||document.querySelector('.stageframe');
+ function refresh(){
+  const yard=stage.dataset.room==='yardview';
+  if(frame)frame.classList.toggle('vpq-yard-active',yard);
+  const depth=window.VPQ_HOSPITAL_DEPTH?.getDepth?.();
+  // The gate stays in front for ordinary walking. At the near-camera edge,
+  // it falls behind so the user can pass through the foreground naturally.
+  const front=Number.isFinite(depth)&&depth>=.96;
+  fence.style.zIndex=yard?(front?'6':'20'):'-1';
+  fence.hidden=!yard;
+  stage.dataset.yardFenceLoaded=yard?'true':'false';
+ }
+ refresh();
+ let n=0;
+ function loop(){if(++n%8===0)refresh();requestAnimationFrame(loop)}
+ requestAnimationFrame(loop);
+ window.VPQ_YARD_FOREGROUND={version:'20261129-layout-v2',refresh,element:fence};
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
-else boot();
+const style=document.createElement('style');style.id='vpqYardForegroundStylesV2';
+style.textContent=[
+'#stage #vpqYardFenceForeground{position:absolute!important;inset:0!important;display:block;pointer-events:none!important;overflow:hidden!important}',
+'#stage #vpqYardFenceForeground[hidden]{display:none!important}',
+'#stage #vpqYardFenceForeground svg{display:block;width:100%;height:100%;pointer-events:none}',
+'.vpq-yard-active #vpqStaffRoomShortcut{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;z-index:35!important;white-space:nowrap!important}',
+'#stage[data-room="yardview"] #vpqWingHits{z-index:30!important}',
+'#stage[data-room="yardview"] #vpqWingHits>.vpqYardPlaceBtn{position:absolute!important;top:12px!important;left:auto!important;right:310px!important;width:132px!important;max-width:132px!important;z-index:35!important;white-space:nowrap!important;box-sizing:border-box!important}',
+'#stage[data-room="yardview"] #vpqYardCustomButton{position:absolute!important;top:12px!important;left:auto!important;right:162px!important;width:132px!important;max-width:132px!important;z-index:35!important;white-space:nowrap!important;box-sizing:border-box!important}',
+'#stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot{position:absolute!important;left:10.5%!important;top:17%!important;width:9%!important;height:23%!important;right:auto!important;min-width:0!important;flex:0 0 auto!important;z-index:35!important;pointer-events:auto!important;border:2px solid transparent!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important;padding:0!important}',
+'#stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:hover,#stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:focus-visible{border-color:#ffe59d!important;outline:2px solid #fff1b7!important;background:#fff7d90f!important}',
+'#stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot span{display:none!important}',
+'#stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:hover span,#stage[data-room="yardview"] #vpqWingHits>.vpqYardDoorHotspot:focus-visible span{display:block!important;position:absolute!important;left:50%!important;top:-32px!important;transform:translateX(-50%)!important;background:#fffaf0!important;color:#66516d!important;padding:5px 7px!important;border-radius:8px!important;white-space:nowrap!important;font-size:11px!important;border:1px solid #bb9acb!important}',
+'@media(max-width:640px){',
+'.vpq-yard-active #vpqStaffRoomShortcut{right:5px!important;top:7px!important;max-width:95px!important;font-size:10px!important;padding:6px!important}',
+'#stage[data-room="yardview"] #vpqWingHits>.vpqYardPlaceBtn{right:211px!important;top:7px!important;width:98px!important;max-width:98px!important;font-size:10px!important;padding:6px 4px!important}',
+'#stage[data-room="yardview"] #vpqYardCustomButton{right:109px!important;top:7px!important;width:98px!important;max-width:98px!important;font-size:10px!important;padding:6px 4px!important}',
+'}'
+].join('');
+document.head.appendChild(style);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
