@@ -1,0 +1,4 @@
+Approved dog yard background chosen by the owner.
+Use this file as the authoritative visual reference/background for the dog yard customization system.
+Filename: approved_dog_yard_background.png
+Important: the painted-in agility equipment is already visible in this background, so overlay color swaps may show the original lavender set underneath unless the base art is split or replaced.

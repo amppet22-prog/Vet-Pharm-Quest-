@@ -1,0 +1,101 @@
+{
+  "pack_id": "dog-yard-custom-2026-11-29",
+  "pack_name": "Dog Yard Customization Pack",
+  "yard_canvas_reference": {
+    "width": 1672,
+    "height": 941,
+    "notes": "Overlay files keep full-canvas alignment for the approved dog-yard scene."
+  },
+  "categories": [
+    {
+      "id": "yard-agility-theme",
+      "display_name": "Agility Color Themes",
+      "type": "full_scene_overlay",
+      "selection_mode": "single",
+      "description": "Swap the color theme of the built-in agility set while preserving the equipment positions.",
+      "items": [
+        {
+          "id": "yard-agility-lavender",
+          "name": "Lavender Dreams",
+          "file": "overlays/agility_overlay_lavender.png",
+          "coin_cost": 0,
+          "level_required": 1,
+          "rarity": "starter"
+        },
+        {
+          "id": "yard-agility-blush",
+          "name": "Blush Bloom",
+          "file": "overlays/agility_overlay_blush.png",
+          "coin_cost": 180,
+          "level_required": 4,
+          "rarity": "common"
+        },
+        {
+          "id": "yard-agility-sky",
+          "name": "Sky Paws",
+          "file": "overlays/agility_overlay_sky.png",
+          "coin_cost": 260,
+          "level_required": 7,
+          "rarity": "common"
+        },
+        {
+          "id": "yard-agility-mint",
+          "name": "Mint Meadow",
+          "file": "overlays/agility_overlay_mint.png",
+          "coin_cost": 380,
+          "level_required": 10,
+          "rarity": "uncommon"
+        },
+        {
+          "id": "yard-agility-sunflower",
+          "name": "Sunflower Sprint",
+          "file": "overlays/agility_overlay_sunflower.png",
+          "coin_cost": 520,
+          "level_required": 14,
+          "rarity": "rare"
+        }
+      ]
+    },
+    {
+      "id": "yard-toy",
+      "display_name": "Placeable Yard Toys",
+      "type": "movable_sprite",
+      "selection_mode": "multi",
+      "description": "Tight-cropped transparent toys that can be placed around the yard as decoration and enrichment props.",
+      "items": [
+        {
+          "id": "yard-toy-tennis-ball",
+          "name": "Lavender Tennis Ball",
+          "file": "toys/toy_lavender_tennis_ball.png",
+          "coin_cost": 35,
+          "level_required": 2,
+          "rarity": "starter",
+          "suggested_scale": 0.18
+        },
+        {
+          "id": "yard-toy-rope",
+          "name": "Pastel Rope Toy",
+          "file": "toys/toy_pastel_rope.png",
+          "coin_cost": 60,
+          "level_required": 3,
+          "rarity": "starter",
+          "suggested_scale": 0.24
+        },
+        {
+          "id": "yard-toy-bone",
+          "name": "Pink Plush Bone",
+          "file": "toys/toy_pink_plush_bone.png",
+          "coin_cost": 85,
+          "level_required": 5,
+          "rarity": "common",
+          "suggested_scale": 0.2
+        }
+      ]
+    }
+  ],
+  "placement_notes": {
+    "companion_slots": "Use the existing purchased-companion placement system for yard pets. Do not duplicate the currently equipped follower.",
+    "avatar_movement": "Keep the existing playable avatar. Allow rearward movement to the kennel line. Sort avatar and companions by foot Y/depth so they can appear in front of or behind yard objects depending on location.",
+    "overlay_layering": "Agility theme overlays should sit above the static yard background but below placeable toys and the avatar unless you split foreground occluder cutouts later."
+  }
+}
