@@ -1,275 +1,283 @@
 {
   "pack_version": "2026-11-29.v1",
-  "status": "asset preparation only\u2014not deployed",
-  "source_file": "a_cute_pastel_cartoon_chibi_poultry_center_inter.png",
-  "room_id": "farm_poultry",
-  "room_title": "Poultry Center",
-  "background": "backgrounds/01_poultry_center_approved.png",
+  "status": "draft asset bundle; NOT deployed to GitHub",
+  "source_image": "pastel_swine_veterinary_learning_center.png",
+  "room_id": "farm_swine",
+  "room_title": "Swine Center",
+  "background": "backgrounds/01_swine_center_approved.png",
   "coordinate_space": {
-    "width": 1671,
+    "width": 1672,
     "height": 941,
-    "unit": "px",
+    "unit": "pixels",
     "origin": "top-left"
   },
-  "hotspot_file": "overlays/poultry_hotspots_transparent.svg",
+  "hotspot_file": "overlays/swine_hotspots_transparent.svg",
   "hotspots": [
     {
-      "id": "learning",
-      "name": "Poultry Learning Board",
-      "action": "poultry:learning",
+      "id": "housing",
+      "name": "Adult & Growing Pig Housing",
+      "action": "swine:housing",
       "rect": [
-        88,
-        245,
-        312,
-        529
+        68,
+        418,
+        574,
+        680
       ],
-      "kind": "learning",
-      "detail": "Husbandry, nutrition, poultry health and production learning links",
+      "category": "husbandry",
+      "detail": "Group housing, behavior, welfare, stage of production",
       "normalized_rect_pct": [
-        5.266,
-        26.036,
-        13.405,
-        30.181
-      ]
-    },
-    {
-      "id": "flock",
-      "name": "Chicken Coop & Flock Care",
-      "action": "poultry:flock",
-      "rect": [
-        317,
-        242,
-        647,
-        571
-      ],
-      "kind": "care",
-      "detail": "Housing, flock observation, behavior and welfare",
-      "normalized_rect_pct": [
-        18.971,
-        25.717,
-        19.749,
-        34.963
-      ]
-    },
-    {
-      "id": "rooster",
-      "name": "Rooster & Adult Bird Observation",
-      "action": "poultry:adult",
-      "rect": [
-        503,
-        453,
-        712,
-        646
-      ],
-      "kind": "care",
-      "detail": "Adult bird external anatomy and observation",
-      "normalized_rect_pct": [
-        30.102,
-        48.14,
-        12.507,
-        20.51
-      ]
-    },
-    {
-      "id": "incubator",
-      "name": "Egg Handling & Incubation",
-      "action": "poultry:eggs",
-      "rect": [
-        969,
-        368,
-        1153,
-        598
-      ],
-      "kind": "production",
-      "detail": "Egg collection, safe handling and incubation concepts",
-      "normalized_rect_pct": [
-        57.989,
-        39.107,
-        11.011,
-        24.442
-      ]
-    },
-    {
-      "id": "brooder",
-      "name": "Chick Brooder",
-      "action": "poultry:brooder",
-      "rect": [
-        1099,
-        467,
-        1350,
-        652
-      ],
-      "kind": "care",
-      "detail": "Brooder environment, temperature monitoring and chick welfare",
-      "normalized_rect_pct": [
-        65.769,
-        49.628,
-        15.021,
-        19.66
+        4.067,
+        44.421,
+        30.263,
+        27.843
       ]
     },
     {
       "id": "feed",
-      "name": "Feed & Nutrition Shelf",
-      "action": "poultry:feed",
+      "name": "Feed & Nutrition Storage",
+      "action": "swine:nutrition",
       "rect": [
-        1183,
-        236,
-        1356,
-        456
+        278,
+        219,
+        482,
+        411
       ],
-      "kind": "learning",
-      "detail": "Feed storage, poultry nutrition and feeding management",
+      "category": "nutrition",
+      "detail": "Species- and growth-stage-appropriate nutrition, feed storage",
       "normalized_rect_pct": [
-        70.796,
-        25.08,
-        10.353,
-        23.379
+        16.627,
+        23.273,
+        12.201,
+        20.404
+      ]
+    },
+    {
+      "id": "water_enrichment",
+      "name": "Water, Feeding & Enrichment",
+      "action": "swine:enrichment",
+      "rect": [
+        87,
+        522,
+        470,
+        682
+      ],
+      "category": "husbandry",
+      "detail": "Water access, feeder and rooting/enrichment objects; shares adult pen, so choose smallest relevant object when linking",
+      "normalized_rect_pct": [
+        5.203,
+        55.473,
+        22.907,
+        17.003
+      ]
+    },
+    {
+      "id": "farrowing",
+      "name": "Sow & Piglet Care",
+      "action": "swine:farrowing",
+      "rect": [
+        600,
+        432,
+        954,
+        689
+      ],
+      "category": "reproduction",
+      "detail": "Farrowing, nursing, colostrum, newborn observation and welfare",
+      "normalized_rect_pct": [
+        35.885,
+        45.909,
+        21.172,
+        27.311
+      ]
+    },
+    {
+      "id": "creep",
+      "name": "Piglet Warm Creep Area",
+      "action": "swine:creep",
+      "rect": [
+        941,
+        409,
+        1113,
+        664
+      ],
+      "category": "neonatal",
+      "detail": "Heat source, piglet microenvironment, and appropriate thermal safety",
+      "normalized_rect_pct": [
+        56.28,
+        43.464,
+        10.287,
+        27.099
+      ]
+    },
+    {
+      "id": "health_supplies",
+      "name": "Swine Clinical Supplies",
+      "action": "swine:health",
+      "rect": [
+        1171,
+        219,
+        1430,
+        481
+      ],
+      "category": "clinical",
+      "detail": "Clinical health, prevention, safe sampling and educational station",
+      "normalized_rect_pct": [
+        70.036,
+        23.273,
+        15.49,
+        27.843
+      ]
+    },
+    {
+      "id": "examination",
+      "name": "Examination Workbench",
+      "action": "swine:exam",
+      "rect": [
+        1176,
+        471,
+        1525,
+        689
+      ],
+      "category": "clinical",
+      "detail": "Examination and health assessment learning; no simulated unsafe animal handling",
+      "normalized_rect_pct": [
+        70.335,
+        50.053,
+        20.873,
+        23.167
+      ]
+    },
+    {
+      "id": "biosecurity",
+      "name": "Biosecurity & PPE",
+      "action": "swine:biosecurity",
+      "rect": [
+        1480,
+        305,
+        1653,
+        637
+      ],
+      "category": "biosecurity",
+      "detail": "Dedicated clean/dirty workflow, PPE, footwear, and farm-entry procedures",
+      "normalized_rect_pct": [
+        88.517,
+        32.412,
+        10.347,
+        35.282
       ]
     },
     {
       "id": "anatomy",
-      "name": "Avian Anatomy Posters",
-      "action": "poultry:anatomy",
+      "name": "Pig Anatomy and Reference",
+      "action": "swine:anatomy",
       "rect": [
-        1375,
-        233,
-        1631,
-        493
+        520,
+        36,
+        1145,
+        220
       ],
-      "kind": "learning",
-      "detail": "Poultry body structures and external anatomy; educational drawings require verification",
+      "category": "learning",
+      "detail": "Room title only in artwork; use as contextual learning link only if desired; preferable access via existing help UI",
       "normalized_rect_pct": [
-        82.286,
-        24.761,
-        15.32,
-        27.63
-      ]
-    },
-    {
-      "id": "exam",
-      "name": "Avian Examination & Biosecurity",
-      "action": "poultry:exam",
-      "rect": [
-        1346,
-        492,
-        1631,
-        687
-      ],
-      "kind": "care",
-      "detail": "Exam station, PPE, hygiene and safe bird handling",
-      "normalized_rect_pct": [
-        80.551,
-        52.285,
-        17.056,
-        20.723
-      ]
-    },
-    {
-      "id": "exit",
-      "name": "Return to Farm Campus",
-      "action": "go:farm",
-      "rect": [
-        679,
-        272,
-        976,
-        577
-      ],
-      "kind": "navigation",
-      "detail": "Main doors return to Farm Campus",
-      "normalized_rect_pct": [
-        40.634,
-        28.905,
-        17.774,
-        32.412
+        31.1,
+        3.826,
+        37.38,
+        19.554
       ]
     }
   ],
   "navigation": {
-    "exit": "farm",
-    "entrance_action": "farm_poultry"
+    "return_to_farm": {
+      "action": "go:farm",
+      "type": "separate_game_UI_button",
+      "placement_hint_px": [
+        1490,
+        831
+      ],
+      "note": "The approved art has a window, NOT a doorway. Do not turn the window into an exit hotspot."
+    },
+    "avatar_enter_spawn_px": [
+      805,
+      832
+    ]
   },
-  "patient_selector": false,
-  "permanent_illustrated_birds": true,
+  "permanent_illustrated_pigs": true,
+  "patient_companion_selector": false,
   "collision_first_pass": {
-    "blocked_rectangles": [
+    "blocked_rectangles_px": [
       [
         0,
         0,
-        1670,
-        270
+        1671,
+        398
+      ],
+      [
+        39,
+        400,
+        580,
+        695
+      ],
+      [
+        581,
+        410,
+        1144,
+        704
+      ],
+      [
+        1159,
+        215,
+        1669,
+        709
       ],
       [
         0,
-        270,
-        350,
-        660
+        690,
+        249,
+        940
       ],
       [
-        320,
-        248,
-        667,
-        596
-      ],
-      [
-        967,
-        361,
-        1165,
-        620
-      ],
-      [
-        1101,
-        461,
-        1365,
-        683
-      ],
-      [
-        1360,
-        230,
-        1670,
-        719
+        1332,
+        785,
+        1671,
+        940
       ]
     ],
-    "walkable_polygon": [
+    "walkable_polygon_px": [
       [
-        365,
+        265,
+        700
+      ],
+      [
+        1300,
         705
       ],
       [
-        1304,
-        705
+        1320,
+        925
       ],
       [
-        1396,
-        930
-      ],
-      [
-        280,
-        930
+        265,
+        925
       ]
     ],
-    "tested": false
+    "tested": false,
+    "note": "Draft visually estimated bounds; require viewport/avatar footprint testing."
   },
   "customization": {
-    "template": "overlays/poultry_customization_EMPTY.png",
-    "rule": "decorations only; do not block coop, brooder, equipment or avatar path"
+    "template": "overlays/swine_customization_EMPTY.png",
+    "policy": "Only valid non-overlapping slot positions, do not place new pig sprites on illustrated pens; do not block walkway."
   },
-  "foreground_depth": {
-    "template": "overlays/poultry_foreground_mask_TEMPLATE.png",
-    "status": "transparent placeholder only; precisely trace once depth behavior is approved"
+  "foreground": {
+    "template": "overlays/swine_foreground_mask_TEMPLATE.png",
+    "note": "Transparent blank only, no genuine traced rail cutouts included."
   },
-  "education": {
-    "rule": "Only link verified existing lecture content. Keep new modules as planned IDs without fabricated content. Never level-lock lessons."
-  },
-  "integration_notes": [
-    "Keep existing farm_poultry route and Farm Campus navigation; no save migrations.",
-    "Artwork must be rendered unmodified; UI buttons and staff/avatar are separate game layers.",
-    "Use responsive scaling from 1671 x 941: normalized coordinates included.",
-    "Use transparent hotspots for mouse/touch + E-key nearest station; keyboard focus required.",
-    "Avoid covering illustrated birds with extra purchased companion/patient sprites.",
-    "Do not use live animal procedure simulation without verified safety/curriculum sources.",
-    "Egg handling and chick-brooder stations are distinct; no redundant button stack.",
-    "The foreground and collision guides are proposals only; validate against real viewport.",
-    "Do not claim the anatomically stylized illustration is a verified diagnostic reference."
+  "notes": [
+    "Source image is unchanged, no HTML preview included.",
+    "Keep UI and hotspots as game layers, do not bake nav buttons into artwork.",
+    "Station rectangles are approximate and may overlap; resolve by priority/nearest station selection.",
+    "Do not level-gate lessons; preserve current game state and educational systems.",
+    "Do not use illustrations as medically verified anatomy.",
+    "The sow/piglets and two adults are background art, not separately placeable companions.",
+    "Only link existing verified educational content.",
+    "No live gameplay or repository changes made."
   ]
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+<rect id="housing" x="68" y="418" width="506" height="262" fill="none" stroke="none"><title>Adult &amp; Growing Pig Housing</title></rect>
+<rect id="feed" x="278" y="219" width="204" height="192" fill="none" stroke="none"><title>Feed &amp; Nutrition Storage</title></rect>
+<rect id="water_enrichment" x="87" y="522" width="383" height="160" fill="none" stroke="none"><title>Water, Feeding &amp; Enrichment</title></rect>
+<rect id="farrowing" x="600" y="432" width="354" height="257" fill="none" stroke="none"><title>Sow &amp; Piglet Care</title></rect>
+<rect id="creep" x="941" y="409" width="172" height="255" fill="none" stroke="none"><title>Piglet Warm Creep Area</title></rect>
+<rect id="health_supplies" x="1171" y="219" width="259" height="262" fill="none" stroke="none"><title>Swine Clinical Supplies</title></rect>
+<rect id="examination" x="1176" y="471" width="349" height="218" fill="none" stroke="none"><title>Examination Workbench</title></rect>
+<rect id="biosecurity" x="1480" y="305" width="173" height="332" fill="none" stroke="none"><title>Biosecurity &amp; PPE</title></rect>
+<rect id="anatomy" x="520" y="36" width="625" height="184" fill="none" stroke="none"><title>Pig Anatomy and Reference</title></rect>
+</svg>
