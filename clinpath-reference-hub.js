@@ -22,7 +22,7 @@ function open(){
  const tile=(key,icon,title,description)=>'<button type="button" data-cph-nav="'+key+'" style="display:block;min-height:105px;text-align:left;border:1px solid #b9cce8;border-radius:14px;background:#f8faff;padding:13px;white-space:normal"><span style="display:block;font-weight:800;font-size:15px">'+icon+' '+title+'</span><span style="display:block;margin-top:6px;font-size:12px;line-height:1.5">'+description+'</span></button>';
  api.showModal('🧭 Clinical Pathology · Reference Map','<p><b>Where should I go?</b> These are different views of the same subject. You do not need to memorize where each resource lives.</p>'+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+
- tile('idlab','🎯','Identify-It Lab (start here for photos)','Look at a microscope photo, name it, then say what it means: urine casts, crystals, cells (blood cells coming next)')+
+ tile('idlab','🎯','Identify-It Lab (start here for photos)','Look at a microscope photo, name it, then say what it means: RBC shapes, inclusions & parasites, urine casts, crystals, cells')+
  tile('learn','📚','Learn This First','Lecture-based instruction, objectives, physiology and explanations for Exams 1–4')+
  tile('atlas','🔬','Microscope Atlas','58 visual findings: RBCs, WBCs, platelets, urine, casts and crystals; identification and lookalikes')+
  tile('cells','🩸','Cell Recognition Reference','Full written descriptions, blood-cell significance and photographed examples where available')+
