@@ -42,7 +42,7 @@ function habitatDecor(room){
 window.VPQ_SCENERY.roomArt=function(room){
  const file=assets[room];
  if(!file)return original(room);
- return '<img class="vpqClinicBgImg" src="'+file+'?v=20261128-hallway-bilateral-plants" alt="Illustrated veterinary '+room+' environment with interactive equipment" draggable="false">'+habitatDecor(room);
+ return '<img class="vpqClinicBgImg" src="'+file+'?v=20261129-clinic-skills-tray-polish-v2" alt="Illustrated veterinary '+room+' environment with interactive equipment" draggable="false">'+habitatDecor(room);
 };
 return Object.freeze({assets});
 };
