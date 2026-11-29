@@ -1859,6 +1859,7 @@ function importJSON(file){if(!file)return;const reader=new FileReader;reader.onl
 function openHelp(){showModal('🎮 How to play Vet Pharm Quest 2D',`<div class="infobox"><h3>Movement</h3><p>Press <b>A/D</b> or <b>←/→</b> to walk left and right. Press <b>E</b> near a station to interact. On touch screens, use the Walk buttons. You can also tap a labeled object directly.</p><h3>Learning</h3><p>🩺 Exam Room: drug-selection cases. 💊 Pharmacy: searchable drug encyclopedia. 🛡️ Isolation: One Health and zoonosis cases. 📚 Study: spaced-like short practice sets.</p><h3>Study focus, reset & saves</h3><p>At the Study Desk, choose your lecture or One Health, start a shuffled round, and reset question history. Open Save & Reset in the dashboard to export a complete save or restore one on another browser.</p><h3>Progress</h3><p>Cases earn 45 XP + 20 coins the first time; correct study questions earn 6 XP + 2 coins. Coins buy cosmetic clinic upgrades. All rooms are open from the start.</p><h3>Corrections</h3><p>Visit the Study Lounge editor or the right sidebar to edit content. Export/import JSON corrections. Your progress is saved locally when browser storage permits.</p></div><p class="tiny">There is no online account, shared leaderboard or automatic updates in this prototype.</p>`)}
 function buyUpgrade(id){const u=upgrades.find(x=>x.id===id);if(!u||state.upgrades.includes(id)||state.coins<u.price||(u.levelRequired&&Math.floor((Number(state.xp)||0)/LEVEL_THRESH)+1<u.levelRequired))return;state.coins-=u.price;state.upgrades.push(id);if(u.furnitureKind&&u.furnitureKind!=='flag'){state.furnitureHidden=Array.isArray(state.furnitureHidden)?state.furnitureHidden:[];if(!state.furnitureHidden.includes(id))state.furnitureHidden.push(id)}persist();updateHUD();renderRoom()}
 $('scene').addEventListener('click',e=>{const p=e.target.closest('[data-prop]');if(p)doAction(ROOMS[activeRoom].props[Number(p.dataset.prop)].action)});
+$('scene').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('[data-prop]');if(!p)return;e.preventDefault();e.stopPropagation();p.click()});
 $('vpqShiftGuide')?.addEventListener('click',e=>{
  const start=e.target.closest('[data-vpq-journey-start]');
  if(start){const action=({reception:'queue',study:'study',exam:'patients',treatment:'advancedPatientJourney',pharmacy:'pharmacy',clinpath:'advancedCases',imaging:'imagingXray',necropsy:'necroGross',surgery:'surgCases',isolation:'onehealth'})[activeRoom];if(action)doAction(action);return}
@@ -1883,28 +1884,36 @@ $('roomnav').addEventListener('click',e=>{
 $('upgradeList').addEventListener('click',e=>{const b=e.target.closest('[data-upgrade]');if(b)buyUpgrade(b.dataset.upgrade)});
 $('ohLibraryBtn').onclick=()=>openOHLibrary();$('goExam').onclick=()=>changeRoom('exam');$('goIsol').onclick=()=>changeRoom('isolation');$('goStudy').onclick=()=>changeRoom('study');$('pharmArcadeBtn').onclick=()=>{window.location.href='pharm-arcade.html'};$('editorBtn').onclick=()=>openEditor();if($('saveBtn'))$('saveBtn').onclick=openSavePanel;$('avatarBtn').onclick=openAvatar;$('helpBtn').onclick=openHelp;$('closeModal').onclick=closeModal;/* Backdrop clicks intentionally do not dismiss an active study or game modal. Use the X. */
 const vpqKeysHeld=new Set();
+const vpqPointerHeld=new Map();
 function vpqResolveMovement(){
- hold=(vpqKeysHeld.has('d')||vpqKeysHeld.has('arrowright')?1:0)-(vpqKeysHeld.has('a')||vpqKeysHeld.has('arrowleft')?1:0);
- depthHold=(vpqKeysHeld.has('w')||vpqKeysHeld.has('arrowup')?1:0)-(vpqKeysHeld.has('s')||vpqKeysHeld.has('arrowdown')?1:0);
+ // Releasing a touch control must not cancel keyboard movement or another touch.
+ const pointers=[...vpqPointerHeld.values()];
+ const right=(vpqKeysHeld.has('d')||vpqKeysHeld.has('arrowright')?1:0)+pointers.filter(x=>x.axis==='x'&&x.dir===1).length;
+ const left=(vpqKeysHeld.has('a')||vpqKeysHeld.has('arrowleft')?1:0)+pointers.filter(x=>x.axis==='x'&&x.dir===-1).length;
+ const back=(vpqKeysHeld.has('w')||vpqKeysHeld.has('arrowup')?1:0)+pointers.filter(x=>x.axis==='y'&&x.dir===1).length;
+ const front=(vpqKeysHeld.has('s')||vpqKeysHeld.has('arrowdown')?1:0)+pointers.filter(x=>x.axis==='y'&&x.dir===-1).length;
+ hold=Math.sign(right-left);depthHold=Math.sign(back-front);
 }
-function beginHold(dir){if(modalVisible)return;hold=dir;$('stage').focus({preventScroll:true})}
-function stopHold(){vpqKeysHeld.clear();hold=0;depthHold=0;$('avatarSprite').classList.remove('walking')}
-// Pause both keyboard and touch movement whenever a modal opens or the room changes.
+function stopHold(){vpqKeysHeld.clear();vpqPointerHeld.clear();hold=0;depthHold=0;$('avatarSprite').classList.remove('walking')}
 window.VPQ_STOP_WALK=stopHold;
-// Prevent a stuck walking avatar if a pointer is interrupted, the tab is hidden,
-// or the player switches to another application while holding a movement key.
 window.addEventListener('blur',stopHold);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHold()});
 window.addEventListener('pointercancel',stopHold);
-for(const [id,dir] of [['leftBtn',-1],['rightBtn',1]]){
+for(const [id,axis,dir] of [['leftBtn','x',-1],['rightBtn','x',1],['depthBackBtn','y',1],['depthFrontBtn','y',-1]]){
  const el=$(id);
- el.addEventListener('pointerdown',e=>{if(modalVisible)return;e.preventDefault();beginHold(dir);try{el.setPointerCapture(e.pointerId)}catch{}});
- ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,stopHold));
-}
-for(const [id,dir] of [['depthBackBtn',1],['depthFrontBtn',-1]]){
- const el=$(id);
- el.addEventListener('pointerdown',e=>{if(modalVisible)return;e.preventDefault();depthHold=dir;$('stage').focus({preventScroll:true});try{el.setPointerCapture(e.pointerId)}catch{}});
- ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,stopHold));
+ el.addEventListener('pointerdown',e=>{
+  if(modalVisible)return;
+  e.preventDefault();
+  vpqPointerHeld.set(e.pointerId,{axis,dir,id});
+  vpqResolveMovement();$('stage').focus({preventScroll:true});
+  try{el.setPointerCapture(e.pointerId)}catch{}
+ });
+ const release=e=>{
+  if(vpqPointerHeld.get(e.pointerId)?.id!==id)return;
+  vpqPointerHeld.delete(e.pointerId);vpqResolveMovement();
+  if(!hold&&!depthHold)$('avatarSprite').classList.remove('walking');
+ };
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,release));
 }
 $('controlHelpBtn').onclick=()=>showModal('🐾 Moving around the clinic','<p><b>Walk:</b> use the five bottom controls or A/D and the left/right arrow keys. Back/Front move deeper into or closer to the room floor using W/S or up/down arrows.</p><p><b>Open activities:</b> tap or click a visible station, or stand nearby and press E (Interact).</p><p><b>Visit another area:</b> select any room from Hospital Rooms, or use the suggested next activity.</p><p>On a phone or tablet, press and hold a movement button to keep walking. Station labels identify existing learning activities; decoration is not required to progress.</p>');
 $('interactBtn').onclick=interact;
@@ -1935,8 +1944,6 @@ document.addEventListener('keyup',e=>{
  if(vpqKeysHeld.delete(k))vpqResolveMovement();
  if(!hold&&!depthHold)$('avatarSprite').classList.remove('walking');
 });
-window.addEventListener('blur',stopHold);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHold()});
 function loop(){
  if((hold||depthHold)&&!modalVisible)move(hold*.7,depthHold*.23);
  else $('avatarSprite').classList.remove('walking');
