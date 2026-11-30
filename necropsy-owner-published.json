@@ -4205,6 +4205,48 @@
       },
       "updated": "2026-11-30T00:45:15.007Z",
       "approvedBy": "amppet22-prog"
+    },
+    "obstetric-info-77-mare-umbilical-cord-torsion": {
+      "title": "Mare umbilical cord torsion",
+      "photos": [],
+      "photo": null,
+      "text": {
+        "title": "Mare umbilical cord torsion",
+        "gross": "Hemorrhagic, edematous cord with multiple twists; ± tearing, hemorrhage or edema of the fetal ventral body wall; enlarged urinary bladder.",
+        "dx": "Umbilical cord: torsion with hemorrhage and edema",
+        "visualClue": "Mare abortion: cord with MANY twists, hemorrhagic and edematous — noninfectious.",
+        "histo": "Venous congestion, hemorrhage, edema.",
+        "mechanismSummary": "",
+        "why": "Unknown cause; vascular obstruction → infarction (same principle as GDV or testicular torsion).",
+        "compare": "Twin placental surface insufficiency has avillous apposed contact regions rather than cord twisting.",
+        "notes": "",
+        "atlasComparison": false,
+        "dermComparison": false,
+        "grossSpecies": "[]",
+        "etiologyCategories": [
+          "idiopathic"
+        ],
+        "etiologyAgents": "",
+        "etiologyCertainty": "differential",
+        "catalogScope": "course",
+        "speciesOccurrence": "{\"horse\":\"common\"}",
+        "hostScope": "unspecified",
+        "speciesEvidence": "",
+        "breedSizes": "[]",
+        "breedTags": "[]",
+        "breedEvidence": "",
+        "conditionType": "",
+        "conditionSubtype": "",
+        "organSystem": "",
+        "affectedOrgan": "",
+        "pathogenNames": "",
+        "diseaseId": "",
+        "zoonoticStatus": "unknown",
+        "zoonoticNotes": "",
+        "reportabilityNotes": ""
+      },
+      "updated": "2026-11-30T00:51:56.170Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "lectures": {},
