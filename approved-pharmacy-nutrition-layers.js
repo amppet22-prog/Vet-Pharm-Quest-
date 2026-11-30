@@ -10,6 +10,7 @@ const cfg={w:1447,h:1087,table:{left:405,top:654,width:590,height:311,depthY:875
  bg:'pharmacy_approved_background.png',fg:'center_supply_table_foreground.png'};
 const css=document.createElement('style');css.id='vpqApprovedPharmacyStyle';
 css.textContent=[
+ '#stage[data-room="pharmacy"]{background:linear-gradient(90deg,#ece3f2,#f9f2fb 17%,#f9f2fb 83%,#ece3f2)!important}',
  '#stage[data-room="pharmacy"] .floor,#stage[data-room="pharmacy"] .walls{display:none!important}',
  '#stage[data-room="pharmacy"]:after{display:none!important}',
  '#stage[data-room="pharmacy"] #scene .vpqPharmNutritionArt{opacity:0!important}',
@@ -80,9 +81,9 @@ function setup(){
   }
   room=name;return;
  }
- fitPharmacyStage();
  const existing=scene.querySelector('.vpqApprovedPharmacyBg');
  if(room==='pharmacy'&&existing===bg&&fg?.isConnected)return;
+ fitPharmacyStage();
  reset();room='pharmacy';
  bg=document.createElement('img');bg.className='vpqApprovedPharmacyBg';bg.src=cfg.bg;bg.draggable=false;bg.alt='';bg.setAttribute('aria-hidden','true');
  bg.addEventListener('error',()=>{bg.style.display='none';if(fg)fg.style.display='none';const old=scene.querySelector('.vpqPharmNutritionArt');old?.style.setProperty('opacity','1','important');stage.dataset.pharmacyLayerStatus='background-missing'},{once:true});
