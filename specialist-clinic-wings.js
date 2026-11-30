@@ -108,9 +108,10 @@ const data={
   {x:83.2,y:31,w:15.6,h:40,walk:91,label:'🔬 Microscopy Lab',subtitle:'Image ID + smear quizzes',hint:'Open blood smear image-identification questions',kind:'practice',action:'vpqClassicSmear'}
  ],
  isolation:[
-  {x:10,y:35,w:27,h:34,walk:23,label:'🐾 Place Companion',action:'vpqIsoChooseCompanion'},
-  {x:41,y:36,w:25,h:31,walk:52,label:'📚 Disease Library',action:'ohLibrary'},
-  {x:68,y:35,w:23,h:33,walk:81,label:'🛡️ Public Health',action:'ohHub'}
+  {x:13,y:31,w:21,h:39,walk:24,label:'🩺 Isolation Cases',hint:'Open One Health clinical cases at the glass isolation suite',action:'onehealth'},
+  {x:54,y:26,w:16,h:28,walk:61,label:'📚 Disease Library',hint:'Open disease encyclopedia using the books on the lab shelves',action:'ohLibrary'},
+  {x:72,y:38,w:9,h:29,walk:75,label:'🧪 Lab Testing',hint:'Open diagnostic workflow at the microscope',action:'vpqIsoDiagnostics'},
+  {x:82,y:26,w:16,h:35,walk:90,label:'🌎 Public Health Office',hint:'Open One Health public-health and surveillance computer',action:'ohHub'}
  ],
  necropsy:[
   {x:3,y:25,w:20,h:45,walk:14,label:'🦴 Specimen Cabinet',subtitle:'Identify gross lesions',hint:'Gross pathology: recognize the organ, describe the lesion and practice gross diagnoses',action:'necroGross'},
@@ -204,7 +205,7 @@ function scene(key){
    '<path d="M354 343L308 493M674 343L700 493" fill="none" stroke="#f4f9f6" stroke-width="4" stroke-dasharray="12 9"/>'+
    // Clear circulation space in front of all three interactive stations.
    // Source-backed patient selected from existing game cases; expandable washable kennel with water.
-   isoPatientArt()+
+   '<g aria-label="Empty isolation suite"></g>'+
    // Dedicated specimen-processing visual with illustrated primary containment and testing.
    // Educational scenery only; no actual laboratory operating procedures.
    '<g aria-label="Specimen processing and diagnostic teaching bench">'+
@@ -643,6 +644,18 @@ document.head.appendChild(isoOverviewStyle);
  '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoHelp:hover,.stage[data-room="isolation"] #vpqSpecHits .vpqIsoHelp:focus-visible{background:#ffe9ad;outline:2px solid #3e68a4;outline-offset:2px}';
  document.head.appendChild(ohJPolish);
 
+const ohStationStyle=document.createElement('style');
+ohStationStyle.id='vpq-oh-isolation-study-stations-20261130';
+ohStationStyle.textContent=
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoStationLegend{position:absolute;left:9%;right:9%;top:87%;z-index:15;min-height:29px;padding:4px 8px;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid #a8c4d9;border-radius:11px;background:#fffdfbed;color:#385d80;font-size:clamp(9px,1.1vw,12px);font-weight:850;line-height:1.25}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"]{z-index:12;cursor:pointer;border-radius:9px}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"] span{display:block!important;position:absolute;top:auto;bottom:-20px;left:50%;transform:translateX(-50%);width:max-content;max-width:165px;min-width:0;padding:3px 6px;border:1.5px solid #a7bdd3;background:#fffdfaf2;color:#34557e;border-radius:9px;font-size:clamp(9px,1vw,11px);font-weight:850;white-space:nowrap;pointer-events:none}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoHelp{transform:translate(-50%,-50%);z-index:18}'+
+ '.stage[data-room="isolation"] #petSprite{display:none!important}'+
+ '@media(max-width:700px){.stage[data-room="isolation"] #vpqSpecHits .vpqIsoStationLegend{left:3%;right:3%;top:86%;font-size:9px;padding:3px 5px}}';
+document.head.appendChild(ohStationStyle);
+
+
 
 
 
@@ -700,9 +713,10 @@ function necroHelpModal(action){
 }
 
 const isoHelp={
- onehealth:['🐶 Isolation patient','Assess the patient, identify plausible transmission routes, and choose appropriate precautions based on the suspected or confirmed pathogen. Separate contaminated equipment and clean/disinfect between patients.'],
- ohLibrary:['📚 Disease library','Review pathogen reservoir, zoonotic potential, exposure routes, susceptible species, environmental persistence, infection-control guidance, and reporting considerations.'],
- ohHub:['🛡️ Public health','Explore surveillance, case reporting, source investigation and risk communication. Reporting requirements depend on disease and jurisdiction.'],
+ diagnostics:['🧪 Lab Testing','Select the microscope for diagnostic reasoning, specimen choices, testing and biosafety.'],
+ onehealth:['🩺 Isolation Cases','Open One Health clinical scenarios at the isolation suite; no placed room patient is required.'],
+ ohLibrary:['📚 Disease Library · Books','Use the small books on the laboratory shelves to review pathogen reservoirs, transmission, zoonotic potential, clinical signs and reporting.'],
+ ohHub:['🌎 Public Health Office · Computer','Select the surveillance computer for public-health reporting, surveillance and emerging-disease study activities.'],
  ppe:['🧤 PPE & entry','Use the isolation precautions appropriate to the suspected pathogen. Choose and don PPE before entering, and doff according to facility protocol while preventing contamination. Hand hygiene remains essential.'],
  wash:['🧼 Handwashing station','Perform hand hygiene at required points of care, especially after glove removal. Use soap and water when specifically required for a pathogen or when hands are visibly soiled.'],
  clean:['🧽 Decontamination &amp; doffing','Use patient-dedicated equipment and remove PPE according to the facility isolation protocol without contaminating clean surfaces. Perform hand hygiene after glove removal. Clean organic material before using a pathogen-appropriate disinfectant at its labeled contact time. The right-wall alcove is an educational illustration, not a real isolation airlock.'],
@@ -727,12 +741,10 @@ function refresh(){
  (room==='clinpath'?['coag','gas','urine','hybrid','cases','microscopy'].map((key,i)=>'<button type="button" class="vpqBenchGuide" style="left:'+([13.7,30.1,46.5,62.9,79.3,95.2][i])+'%" data-vpqbench-guide="'+key+'" title="What does this lab equipment do?" aria-label="About '+key+' equipment and specimen interpretation">?</button>').join(''):'')+
  (room==='isolation'?
  '<button type="button" class="vpqIsoOverview" data-vpqisooverview="1" title="Temporarily fade the player and following companion to inspect the clinical room" aria-label="Show room overview without character obstruction" aria-pressed="false">👁 Room View</button>'+
- '<button type="button" class="vpqIsoChoose" data-vpqisopatient="1" title="Choose from your owned companion collection">🐾 Place Pet</button>'+ 
- '<button type="button" class="vpqIsoCases" data-vpqisocases="1" title="Open separate One Health clinical cases">🩺 Cases</button>'+ 
- '<button type="button" class="vpqIsoTest" data-vpqisotest="1" title="Specimen testing and lab biosafety overview">🧪 Lab Testing</button>'+
+ '<div class="vpqIsoStationLegend" aria-label="One Health activity locations">Cases: isolation suite · Library: books · Lab: microscope · Public Health: computer</div>'+
  // Phase F: intentional help positions outside primary equipment and patient artwork.
- [['onehealth',35,32],['ohLibrary',67,32],['ohHub',91,32]].map(([key,left,top])=>'<button type="button" class="vpqIsoHelp" style="left:'+left+'%;top:'+top+'%" data-vpqisohelp="'+key+'" title="About '+isoHelp[key][0]+'" aria-label="Help: '+isoHelp[key][0]+'">?</button>').join('')+
- [['ppe',6,42],['wash',39,63],['clean',95,75],['waste',13,75]].map(([key,left,top])=>'<button type="button" class="vpqIsoHelp vpqIsoEquipmentHelp" style="left:'+left+'%;top:'+top+'%" data-vpqisohelp="'+key+'" title="About '+isoHelp[key][0]+'" aria-label="Help: '+isoHelp[key][0]+'">?</button>').join('')
+ [['onehealth',28,31],['ohLibrary',64,26],['diagnostics',76,38],['ohHub',91,26]].map(([key,left,top])=>'<button type="button" class="vpqIsoHelp" style="left:'+left+'%;top:'+top+'%" data-vpqisohelp="'+key+'" title="About '+isoHelp[key][0]+'" aria-label="Help: '+isoHelp[key][0]+'">?</button>').join('')+
+ [['ppe',9,43],['wash',43,63],['clean',95,73],['waste',15,76]].map(([key,left,top])=>'<button type="button" class="vpqIsoHelp vpqIsoEquipmentHelp" style="left:'+left+'%;top:'+top+'%" data-vpqisohelp="'+key+'" title="About '+isoHelp[key][0]+'" aria-label="Help: '+isoHelp[key][0]+'">?</button>').join('')
  :'')+
  (room==='necropsy'?data.necropsy.filter(p=>necroHelp[p.action]).map(p=>'<button type="button" class="vpqNecroHelp" data-vpqnecro-help="'+p.action+'" style="left:'+Math.min(95,p.x+p.w-2)+'%;top:'+Math.max(3,p.y-3)+'%" title="About '+p.label+'" aria-label="What does '+p.label+' teach?">?</button>').join(''):'')+
  (room==='necropsy'?'<button type="button" class="vpqNecroGuide" data-vpqnecro-guide="1" title="What does each Necropsy station do?" aria-label="Necropsy room guide: what each station teaches">? What’s where</button>':'')+
@@ -773,7 +785,7 @@ function refresh(){
    return window.VPQ_CLINPATH_BENCH_GUIDES?.open?.(station,api);
   }
  }
-if(b.dataset.vpqspecact==='vpqIsoChooseCompanion'){e.preventDefault();e.stopPropagation();isoPatientSelector();return}
+if(b.dataset.vpqspecact==='vpqIsoDiagnostics'){e.preventDefault();e.stopPropagation();isoSpecimenIntro();return}
  if(b.dataset.vpqspecact==='advancedCases'&&typeof window.VPQ_CLINPATH_REFERRAL_PILOT?.home==='function'){e.preventDefault();e.stopPropagation();return window.VPQ_CLINPATH_REFERRAL_PILOT.home()}return api.doAction(b.dataset.vpqspecact)}});
  stage.appendChild(div);
 }
@@ -789,7 +801,7 @@ function updateNearby(room,x){
 }
 function interactNearest(room,x){
  const best=updateNearby(room,x);if(!best)return false;
- if(best.action==='vpqIsoChooseCompanion'){isoPatientSelector();return true}
+ if(best.action==='vpqIsoDiagnostics'){isoSpecimenIntro();return true}
  if(best.action==='advancedCases'&&typeof window.VPQ_CLINPATH_REFERRAL_PILOT?.home==='function'){window.VPQ_CLINPATH_REFERRAL_PILOT.home();return true}api.doAction(best.action);return true;
 }
 const observer=new MutationObserver(()=>{const room=stage.dataset.room,present=stage.querySelector('#vpqSpecHits');if(!!data[room]!==!!present||(present&&present.dataset.room!==room))refresh()});
