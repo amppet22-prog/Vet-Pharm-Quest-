@@ -35,16 +35,46 @@ css.textContent=[
 ].join('');
 document.head.appendChild(css);
 let room='',bg=null,fg=null,hotspotNode=null;
+let artworkWidth=cfg.w,artworkHeight=cfg.h,lastWidth=0,lastHeight=0;
+function fitPharmacyStage(){
+ if(stage.dataset.room!=='pharmacy')return;
+ // The shared clinic uses a 470px-high stage. This room has taller, near-4:3 artwork.
+ // Its fixed-height layout was still squashing the approved picture on wide screens.
+ const width=stage.getBoundingClientRect().width;
+ if(!width)return;
+ const height=Math.round(width*artworkHeight/artworkWidth);
+ if(width===lastWidth&&height===lastHeight)return;
+ lastWidth=width;lastHeight=height;
+ stage.style.setProperty('height',height+'px','important');
+ stage.style.setProperty('min-height','0','important');
+ stage.style.setProperty('max-height','none','important');
+ stage.style.setProperty('aspect-ratio',artworkWidth+'/'+artworkHeight,'important');
+}
 function reset(){bg?.remove();fg?.remove();bg=null;fg=null;hotspotNode=null;}
 function setup(){
  const name=stage.dataset.room;
- if(name!=='pharmacy'){if(room==='pharmacy')reset();room=name;return;}
+ if(name!=='pharmacy'){
+  if(room==='pharmacy'){
+   reset();stage.style.removeProperty('height');stage.style.removeProperty('min-height');
+   stage.style.removeProperty('max-height');stage.style.removeProperty('aspect-ratio');
+   lastWidth=0;lastHeight=0;
+  }
+  room=name;return;
+ }
+ fitPharmacyStage();
  const existing=scene.querySelector('.vpqApprovedPharmacyBg');
  if(room==='pharmacy'&&existing===bg&&fg?.isConnected)return;
  reset();room='pharmacy';
  bg=document.createElement('img');bg.className='vpqApprovedPharmacyBg';bg.src=cfg.bg;bg.draggable=false;bg.alt='';bg.setAttribute('aria-hidden','true');
  bg.addEventListener('error',()=>{bg.style.display='none';if(fg)fg.style.display='none';const old=scene.querySelector('.vpqPharmNutritionArt');old?.style.setProperty('opacity','1','important');stage.dataset.pharmacyLayerStatus='background-missing'},{once:true});
- bg.addEventListener('load',()=>stage.dataset.pharmacyLayerStatus='loaded',{once:true});
+ bg.addEventListener('load',()=>{
+  stage.dataset.pharmacyLayerStatus='loaded';
+  if(bg.naturalWidth&&bg.naturalHeight){
+    artworkWidth=bg.naturalWidth;artworkHeight=bg.naturalHeight;
+    lastWidth=0;lastHeight=0;
+    fitPharmacyStage();
+  }
+ },{once:true});
  scene.insertBefore(bg,scene.firstChild);
  fg=document.createElement('img');fg.className='vpqApprovedPharmacyTable';fg.src=cfg.fg;fg.draggable=false;fg.alt='';fg.setAttribute('aria-hidden','true');
  Object.assign(fg.style,{left:(100*cfg.table.left/cfg.w)+'%',top:(100*cfg.table.top/cfg.h)+'%',width:(100*cfg.table.width/cfg.w)+'%',height:(100*cfg.table.height/cfg.h)+'%'});
@@ -66,6 +96,6 @@ function render(){
  }
  requestAnimationFrame(render);
 }
-window.VPQ_APPROVED_PHARMACY_LAYERS={version:'20261130-1',refresh:setup,audit:()=>({room:stage.dataset.room,status:stage.dataset.pharmacyLayerStatus,tableVisible:fg?.style.visibility,hotspots:stage.querySelectorAll('#vpqPNHotspots button').length})};
+window.VPQ_APPROVED_PHARMACY_LAYERS={version:'20261130-pharmacy-native-ratio-v2',refresh:setup,audit:()=>({room:stage.dataset.room,status:stage.dataset.pharmacyLayerStatus,tableVisible:fg?.style.visibility,hotspots:stage.querySelectorAll('#vpqPNHotspots button').length})};
 render();
 })();
