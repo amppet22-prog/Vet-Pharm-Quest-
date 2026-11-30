@@ -5,3 +5,6 @@ Before ANY game edit read `QUEST_MASTERY_IMPLEMENTATION_PLAN.md` and `GAME_REWAR
 Rules: live `main` is source of truth; work source-first/non-destructively; do not delete or reset old purchases, saved progress, XP, coins, rooms or cloud state. Never lock education behind levels. Add only optional room cosmetics for level unlocks; do not add avatar cosmetic reward gates. Preserve fixed item placement and approved graphics. Implement rewards only after verified source activity mapping, one-time ledger + cloud QA. For new challenges use the existing `VPQ_QUESTS` contract; do not invent activity IDs or claim rewards enabled. Check code syntax and deployed browser before stating changes are live.
 
 The detailed phased rollout and reward amounts are in `QUEST_MASTERY_IMPLEMENTATION_PLAN.md`. Do not bypass `payoutsEnabled:false` without explicit owner approval.
+
+## Phase 1 follow-up is mandatory
+Read `docs/QUEST_PHASE1_AUDIT_AND_PHASE2_HANDOFF.md`, `docs/QUEST_PHASE1_CANDIDATE_MANIFEST.json`, and the Phase 1 CSV inventories before registering sets. The complete repository catalog identifies 381 JS files that have not yet been source-scanned. Candidate ID counts are not evidence of actual gradeable completions. Phase 2 must establish legitimate scoring/terminal case events and test cloud-save behavior before any payouts.
