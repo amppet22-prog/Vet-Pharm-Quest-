@@ -1,6 +1,5 @@
 /* Pastel reception color-swap pilot: per-object transparent masks, never whole-room filters. */
 window.VPQ_PASTEL_RECEPTION_COLORS=function({state,persist}){
- 'use strict';
  const stage=document.getElementById('stage'),scene=document.getElementById('scene');
  const bar=document.querySelector('.stageframe .controls');
  if(!stage||!scene||!bar)return null;
