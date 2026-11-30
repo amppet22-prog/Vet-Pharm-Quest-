@@ -1135,7 +1135,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="reception-modular-assets.js?v=20261111-cat-hides21"></script>
 <script src="reception-customization.js?v=20261129-catio-tower-shop-v7"></script>
 <script src="reception-hall-25d.js?v=20261108-firsthall"></script>
-<script src="reception-shadowbox-phase-a.js?v=20261130-reception-occlusion-pastel-v2"></script>
+<script src="reception-shadowbox-phase-a.js?v=20261130-pastel-safe-walk-v3"></script>
 <script src="study-lounge-phase-a3.js?v=20261129-phase9-arcade-v22"></script>
 <script src="collection-v2.js?v=20261129-placement-slots-v11"></script>
 <script src="owner-collection-qa.js?v=20261128-slot-review-v3"></script>
@@ -1779,8 +1779,18 @@ if(farmTravel){
  }
 }
 updatePosition()}
-function updatePosition(){avatarX=Math.min(93,Math.max(7,avatarX));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='yardview'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='reception'&&state.receptionView==='isometric'?Math.min(42,Math.max(-8,avatarDepth)):Math.min(8,Math.max(-8,avatarDepth));$('avatarSprite').style.left=`calc(${avatarX}% - 28px)`;$('petSprite').style.left=`calc(${avatarX}% - 28px)`;const sharedFloor=`${17+avatarDepth}%`;$('avatarSprite').style.bottom=sharedFloor;$('petSprite').style.bottom=sharedFloor;if(window.VPQ_HOSPITAL_DEPTH?.setDepth)window.VPQ_HOSPITAL_DEPTH.setDepth(activeRoom==='farm'?(53-avatarDepth)/61:activeRoom==='yardview'?(53-avatarDepth)/61:activeRoom==='reception'&&state.receptionView==='isometric'?(42-avatarDepth)/50:(8-avatarDepth)/16);const nearest=ROOMS[activeRoom].props.reduce((a,p,i)=>Math.abs(p.x-avatarX)<a.dist?{idx:i,dist:Math.abs(p.x-avatarX)}:a,{idx:-1,dist:999});document.querySelectorAll('.prop').forEach((el,i)=>el.classList.toggle('near',i===nearest.idx&&nearest.dist<14));$('interactToast').textContent=nearest.dist<14?`Press E: ${ROOMS[activeRoom].props[nearest.idx].label}`:'Move near a station • WASD / arrows';}
-function move(delta,depthDelta=0){if(modalVisible)return;avatarX=Math.min(93,Math.max(7,avatarX+delta));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth+depthDelta)):activeRoom==='yardview'?Math.min(53,Math.max(-8,avatarDepth+depthDelta)):activeRoom==='reception'&&state.receptionView==='isometric'?Math.min(42,Math.max(-8,avatarDepth+depthDelta)):Math.min(8,Math.max(-8,avatarDepth+depthDelta));/* Pet shares both coordinates; never reintroduce independent interpolation. */if(delta!==0)$('avatarSprite').classList.toggle('left',delta<0);$('avatarSprite').classList.add('walking');updatePosition()}
+function updatePosition(){avatarX=Math.min(93,Math.max(7,avatarX));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='yardview'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='reception'&&state.receptionView==='isometric'?Math.min(42,Math.max(-8,avatarDepth)):Math.min(8,Math.max(-8,avatarDepth));if(activeRoom==='reception'&&state.receptionView==='isometric'){
+ // Temporary safe walking lanes: stay in front of furniture that has not yet
+ // been split into true foreground/background sprites.
+ const maxRearDepth=(avatarX>=39&&avatarX<=71)?19:(avatarX>=65&&avatarX<=94)?3:(avatarX>=9&&avatarX<=34)?11:42;
+ avatarDepth=Math.min(avatarDepth,maxRearDepth);
+}$('avatarSprite').style.left=`calc(${avatarX}% - 28px)`;$('petSprite').style.left=`calc(${avatarX}% - 28px)`;const sharedFloor=`${17+avatarDepth}%`;$('avatarSprite').style.bottom=sharedFloor;$('petSprite').style.bottom=sharedFloor;if(window.VPQ_HOSPITAL_DEPTH?.setDepth)window.VPQ_HOSPITAL_DEPTH.setDepth(activeRoom==='farm'?(53-avatarDepth)/61:activeRoom==='yardview'?(53-avatarDepth)/61:activeRoom==='reception'&&state.receptionView==='isometric'?(42-avatarDepth)/50:(8-avatarDepth)/16);const nearest=ROOMS[activeRoom].props.reduce((a,p,i)=>Math.abs(p.x-avatarX)<a.dist?{idx:i,dist:Math.abs(p.x-avatarX)}:a,{idx:-1,dist:999});document.querySelectorAll('.prop').forEach((el,i)=>el.classList.toggle('near',i===nearest.idx&&nearest.dist<14));$('interactToast').textContent=nearest.dist<14?`Press E: ${ROOMS[activeRoom].props[nearest.idx].label}`:'Move near a station • WASD / arrows';}
+function move(delta,depthDelta=0){if(modalVisible)return;avatarX=Math.min(93,Math.max(7,avatarX+delta));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth+depthDelta)):activeRoom==='yardview'?Math.min(53,Math.max(-8,avatarDepth+depthDelta)):activeRoom==='reception'&&state.receptionView==='isometric'?Math.min(42,Math.max(-8,avatarDepth+depthDelta)):Math.min(8,Math.max(-8,avatarDepth+depthDelta));if(activeRoom==='reception'&&state.receptionView==='isometric'){
+ // Temporary safe walking lanes: stay in front of furniture that has not yet
+ // been split into true foreground/background sprites.
+ const maxRearDepth=(avatarX>=39&&avatarX<=71)?19:(avatarX>=65&&avatarX<=94)?3:(avatarX>=9&&avatarX<=34)?11:42;
+ avatarDepth=Math.min(avatarDepth,maxRearDepth);
+}/* Pet shares both coordinates; never reintroduce independent interpolation. */if(delta!==0)$('avatarSprite').classList.toggle('left',delta<0);$('avatarSprite').classList.add('walking');updatePosition()}
 function interact(){const props=ROOMS[activeRoom].props,nearest=props.reduce((a,p,i)=>Math.abs(p.x-avatarX)<a.dist?{idx:i,dist:Math.abs(p.x-avatarX)}:a,{idx:-1,dist:999});if(nearest.dist<17)doAction(props[nearest.idx].action);else showModal('Find a station',`<p>Move closer to one of the labeled clinic stations or tap the object to open it.</p>`)}
 function doAction(action){
  if(typeof action==='string'&&action.startsWith('vpqFarmRoom:'))return changeRoom('farm_'+action.slice('vpqFarmRoom:'.length));
