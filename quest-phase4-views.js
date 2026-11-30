@@ -54,6 +54,8 @@ function courseView(sets){
     '<details class="vpqPhase4Details"><summary>Lecture '+esc(lecture)+' · '+items.filter(x=>x.a.mastered).length+'/'+items.length+' decisions mastered</summary>'+
     items.map(({a,title})=>row(title,(a.attempts? a.attempts+' recorded attempt(s) · ':'')+
       'Best score: '+(a.best===null?'—':Math.round(a.best)+'%'),entryStatus(a))).join('')+'</details>').join('')+
+   '<div class="vpqPhase4Actions"><button type="button" data-modalaction="'+esc(g.sets[0].scope.action)+'">'+
+   (g.course==="Clinical Pathology"?"Open Clinical Pathology guided course":"Open Pathology patient cases")+'</button></div>'+
    '</section>';
  }).join('');
 }
@@ -86,6 +88,7 @@ function render(){
   if(!document.getElementById("vpqPhase4Style")){
    const style=document.createElement("style");style.id="vpqPhase4Style";
    style.textContent='.vpqPhase4Card{border:1px solid #d9d3e8}.vpqPhase4Card h3{font-size:15px;margin:0 0 8px;color:#544478}.vpqPhase4Tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 11px}.vpqPhase4Tabs button{border:1px solid #d6c9e8;border-radius:9px;background:#fff;color:#51456d;padding:8px 12px;font-size:12px;font-weight:750}.vpqPhase4Tabs button[aria-selected=true]{background:#eee6fa;border-color:#8869ad}.vpqPhase4Group{padding:10px;border:1px solid #e2dbec;border-radius:10px;margin:9px 0;background:#fff}.vpqPhase4Group h4{font-size:13px;margin:0 0 5px;color:#4a4275}.vpqPhase4Note{font-size:11px;color:#606c7e;line-height:1.55;margin:6px 0 9px}.vpqPhase4Details{margin:8px 0;border:1px solid #e4dfef;border-radius:9px;padding:9px}.vpqPhase4Details summary{cursor:pointer;font-size:12px;font-weight:750}.vpqPhase4Row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eeeaf3}.vpqPhase4Row strong{font-size:12px}.vpqPhase4Row small{display:block;color:#6d788b;font-size:11px}.vpqPhase4Row em{font-style:normal;font-size:11px;color:#64517c;text-align:right;max-width:48%}';
+   style.textContent+='.vpqPhase4Actions{margin-top:9px}.vpqPhase4Actions button{font-size:12px;border-radius:9px;padding:8px 11px;border:1px solid #b8a5d3;background:#f5f0ff;color:#514078;font-weight:700}';
    document.head.appendChild(style);
   }
  }
@@ -103,6 +106,17 @@ document.addEventListener("click",e=>{
  if(!TABS.includes(next))return;
  tab=next;render();
  document.querySelector("#vpqQuestPhase4 [data-vpq-phase4-tab='"+next+"']")?.focus();
+});
+document.addEventListener("keydown",e=>{
+ const active=e.target?.closest?.("#vpqQuestPhase4 [data-vpq-phase4-tab]");
+ if(!active||!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;
+ const current=TABS.indexOf(active.getAttribute("data-vpq-phase4-tab"));
+ if(current<0)return;
+ e.preventDefault();
+ tab=e.key==="Home"?TABS[0]:e.key==="End"?TABS[TABS.length-1]:
+  TABS[(current+(e.key==="ArrowRight"?1:-1)+TABS.length)%TABS.length];
+ render();
+ document.querySelector("#vpqQuestPhase4 [data-vpq-phase4-tab='"+tab+"']")?.focus();
 });
 window.VPQ_QUEST_PHASE4=Object.freeze({render,verified,version:"phase4-pilot-v1"});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render,{once:true});else render();
