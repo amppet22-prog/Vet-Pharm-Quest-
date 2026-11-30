@@ -1695,9 +1695,26 @@ function changeRoom(room){
 function renderRoom(){const r=ROOMS[activeRoom];
  const medCaseRoomBtn=$('vpqPharmRoomCaseBtn');if(medCaseRoomBtn)medCaseRoomBtn.hidden=!['exam','treatment'].includes(activeRoom);$('roomTitle').textContent=r.name;$('roomHint').textContent=activeRoom==='isolation'?'Investigate zoonoses, host roles, infection control and reportability.':'Walk with A/D or ←/→, W/S or ↑/↓ for depth; E interacts near a station. Click equipment directly.';$('mission').textContent={reception:'🏥 Begin your shift',exam:'🐾 Choose a patient',pharmacy:'',treatment:'❤️ Clinical care',isolation:'🛡️ One Health response',study:'📚 Master your material',clinpath:'🩸 Read the smear'}[activeRoom];$('stage').style.background=r.color; $('stage').dataset.room=activeRoom;
 let dec=r.decor.map(d=>`<span class="roomdecor" style="left:${d[1]};top:${d[2]}">${d[0]}</span>`).join('');if(activeRoom==='reception'&&state.upgrades.includes('garden')&&!(state.classicRewardHidden||[]).includes('garden'))dec+='<span class="roomdecor" style="left:5%;top:53%">🌷🌼</span>';if(activeRoom==='pharmacy'&&state.upgrades.includes('pharmDeco')&&!(state.classicRewardHidden||[]).includes('pharmDeco'))dec+='<span class="roomdecor" style="left:53%;top:22%">🧸</span>';if(activeRoom==='treatment'&&state.upgrades.includes('wardDeco')&&!(state.classicRewardHidden||[]).includes('wardDeco'))dec+='<span class="roomdecor" style="left:68%;top:25%">🪴</span>';if(activeRoom==='reception'&&state.upgrades.includes('certificate')&&!(state.classicRewardHidden||[]).includes('certificate'))dec+='<span class="roomdecor" style="left:46%;top:12%">🏆</span>';
-$('scene').innerHTML=window.VPQ_SCENERY.roomArt(activeRoom)+dec+`<div class="roomBanner">${r.name}</div>`+
+$('scene').innerHTML=window.VPQ_SCENERY.roomArt(activeRoom)+
+ (activeRoom==='reception'?'<img class="vpqApprovedReceptionDirect" src="approved_furnished_reference.png?v=20261130-live-direct2" alt="Approved Vet Pharm Quest Reception" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2" />':'')+dec+`<div class="roomBanner">${r.name}</div>`+
 (activeRoom==='reception'?'<div class="vpqPatientQueueArt" aria-hidden="true"><span>🐕</span><span>🐈</span><span>🐇</span><small>Next patients</small></div>':'')+
 r.props.map((p,i)=>`<div class="prop" tabindex="0" role="button" aria-label="${p.label}" title="Open ${p.label}" data-prop="${i}" style="left:${p.x}%"><span class="bubble">${p.bubble}</span><div class="emoji">${p.emoji}</div><div class="sign">${p.label}</div></div>`).join('');
+// Direct image loading diagnostics. The legacy scenery remains a fallback if the new asset fails.
+if(activeRoom==='reception'){
+ const approvedImage=$('scene').querySelector('.vpqApprovedReceptionDirect');
+ if(approvedImage){
+  approvedImage.addEventListener('load',()=>{$('stage').dataset.receptionImage='loaded';});
+  approvedImage.addEventListener('error',()=>{
+   $('stage').dataset.receptionImage='failed';
+   approvedImage.style.display='none';
+   const warning=document.createElement('div');
+   warning.className='vpqReceptionImageWarning';
+   warning.textContent='New Reception artwork could not load. The original room is shown as a fallback.';
+   Object.assign(warning.style,{position:'absolute',top:'3%',left:'15%',width:'70%',zIndex:'20',padding:'9px',background:'#fff4e2',color:'#733c38',border:'2px solid #b46f54',borderRadius:'9px',fontWeight:'700',textAlign:'center'});
+   $('stage').appendChild(warning);
+  },{once:true});
+ }
+}
 // Hospital-level navigation shows hospital destinations only. Equine Center
 // interior rooms are registered for saves and barn-local navigation, but must
 // not appear as separate bottom room buttons (or show undefined icons).
