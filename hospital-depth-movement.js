@@ -43,7 +43,7 @@ function start(){
   const h=yard?Math.round(114+depth*169):farm?Math.round(92+depth*115):currentRoom==='reception'?Math.round((stage.clientHeight||470)*(.19+depth*.27)):currentRoom==='catcorner'?Math.round(228+depth*128):Math.round(181+depth*102);
   avatar.style.setProperty('--vpq-depth-height',h+'px');
   avatar.style.setProperty('--vpq-depth-width',Math.round(h*.55)+'px');
-  avatar.style.setProperty('--vpq-depth-bottom',(yard?(58-depth*56):farm?(70-depth*61):currentRoom==='reception'?(44-depth*36):(['surgery','treatment','pharmacy'].includes(currentRoom)?(46-depth*40):(27-depth*24)))+'%');
+  avatar.style.setProperty('--vpq-depth-bottom',(yard?(58-depth*56):farm?(70-depth*61):currentRoom==='reception'?(44-depth*36):(['surgery','treatment','pharmacy','clinpath'].includes(currentRoom)?(46-depth*40):(27-depth*24)))+'%');
   pet?.style.setProperty('--vpq-depth-pet-bottom',(yard?(55-depth*52):farm?(67-depth*58):currentRoom==='reception'?(42-depth*35):(24-depth*21))+'%');
   // Companion perspective follows the same measured avatar height rather than a separate scaling curve.
   // Keep the back row smaller and the front row full-size in every walkable room.

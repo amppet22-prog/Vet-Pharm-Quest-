@@ -1,0 +1,97 @@
+/* Approved Advanced Clinical Pathology room: image and central island depth.
+ * The room's existing station action handlers, cases, saved work and navigation
+ * are reused. Images are placed above the regenerated legacy SVG scene.
+ */
+(function(){
+'use strict';
+if(window.VPQ_APPROVED_CLINPATH_ROOM)return;
+const stage=document.getElementById('stage'),avatar=document.getElementById('avatarSprite'),pet=document.getElementById('petSprite');
+if(!stage||!avatar)return;
+const sourceRoot=document.currentScript?.src||document.baseURI;
+const bg=new Image(),front=new Image();
+bg.src=new URL('clinical_pathology_approved_background.png',sourceRoot).href;
+front.src=new URL('central_island_foreground.png',sourceRoot).href;
+bg.alt='';front.alt='';bg.draggable=front.draggable=false;
+bg.setAttribute('aria-hidden','true');front.setAttribute('aria-hidden','true');
+bg.className='vpqApprovedClinpathBg';front.className='vpqApprovedClinpathTable';
+const native={w:1672,h:941},island={left:450,right:1450,frontY:734};
+let backgroundReady=false,foregroundReady=false,failed=false,lastHotspots=null;
+bg.onload=()=>{backgroundReady=true;failed=false;stage.dataset.clinpathArtStatus='loaded'};
+bg.onerror=()=>{backgroundReady=false;failed=true;stage.dataset.clinpathArtStatus='fallback-legacy'};
+front.onload=()=>{foregroundReady=true;stage.dataset.clinpathTableStatus='loaded'};
+front.onerror=()=>{foregroundReady=false;stage.dataset.clinpathTableStatus='missing'};
+const css=document.createElement('style');
+css.id='vpq-approved-clinpath-style';
+css.textContent=[
+ '#stage[data-room="clinpath"]{height:auto!important;max-height:620px!important;min-height:0!important;aspect-ratio:1672/941!important;width:100%!important}',
+ '#stage .vpqApprovedClinpathBg,#stage .vpqApprovedClinpathTable{position:absolute;pointer-events:none;object-fit:fill!important}',
+ '#stage .vpqApprovedClinpathBg{z-index:6!important}',
+ '#stage .vpqApprovedClinpathTable{z-index:12!important}',
+ '#stage[data-room="clinpath"].vpqClinpathImageReady #scene .vpqSpecArt,#stage[data-room="clinpath"].vpqClinpathImageReady #scene .clinicArt{opacity:0!important}',
+ '#stage[data-room="clinpath"].vpqClinpathImageReady #scene .roomdecor,#stage[data-room="clinpath"].vpqClinpathImageReady #scene .prop{display:none!important}',
+ '#stage[data-room="clinpath"] #vpqSpecHits{z-index:16!important}',
+ '#stage[data-room="clinpath"] #vpqSpecHits .vpqClinpathQuickLinks{display:none!important}',
+ '#stage[data-room="clinpath"] #vpqSpecHits .vpqSpecHit>span{display:none!important}',
+ '#stage[data-room="clinpath"] #vpqSpecHits .vpqSpecHit{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important}',
+ '#stage[data-room="clinpath"] #vpqSpecHits .vpqSpecHit:hover,#stage[data-room="clinpath"] #vpqSpecHits .vpqSpecHit:focus-visible{outline:2px solid #a995d0!important;background:#ffffff22!important}',
+ '#stage[data-room="clinpath"] .vpqClinpathMapHotspot{position:absolute;z-index:17;pointer-events:auto;background:transparent;border:2px solid transparent;cursor:pointer;border-radius:12px;color:transparent;font-size:0}',
+ '#stage[data-room="clinpath"] .vpqClinpathMapHotspot:hover,#stage[data-room="clinpath"] .vpqClinpathMapHotspot:focus-visible{border-color:#b892db;background:#f7eaff44;outline:2px solid #fff}',
+ '#stage[data-room="clinpath"] #vpqSpecHits .vpqLearnShelfLink{display:none!important}'
+].join('');
+document.head.appendChild(css);
+const mapBtn=document.createElement('button');mapBtn.className='vpqClinpathMapHotspot';mapBtn.type='button';mapBtn.textContent='Reference Map: Start Here';mapBtn.title='Start Here · Open Clinical Pathology Reference Map';mapBtn.setAttribute('aria-label','Start Here: Clinical Pathology Reference Map');
+const libraryBtn=document.createElement('button');libraryBtn.className='vpqClinpathMapHotspot';libraryBtn.type='button';libraryBtn.textContent='Study Library';libraryBtn.title='Study Library · Learn This First';libraryBtn.setAttribute('aria-label','Open Clinical Pathology Study Library');
+mapBtn.addEventListener('click',()=>window.VPQ_CLINPATH_REFERENCE_HUB?.open?.());
+libraryBtn.addEventListener('click',()=>window.VPQ_CLINPATH_GUIDED?.home?.());
+function layout(){
+ const r=stage.getBoundingClientRect();
+ if(!r.width||!r.height)return null;
+ const scale=Math.min(r.width/native.w,r.height/native.h);
+ const w=native.w*scale,h=native.h*scale,x=(r.width-w)/2,y=(r.height-h)/2;
+ for(const img of [bg,front])Object.assign(img.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+ for(const [el,box] of [[mapBtn,[.039,.152,.160,.100]],[libraryBtn,[.035,.25,.16,.235]]]){
+  Object.assign(el.style,{left:(x+box[0]*w)+'px',top:(y+box[1]*h)+'px',width:(box[2]*w)+'px',height:(box[3]*h)+'px'});
+ }
+ const targets=stage.querySelector('#vpqSpecHits');
+ if(targets&&(targets!==lastHotspots||targets.dataset.clinpathFit!==[w,h,x,y].join(':'))){
+  Object.assign(targets.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',right:'auto',bottom:'auto'});
+  targets.dataset.clinpathFit=[w,h,x,y].join(':');
+  lastHotspots=targets;
+ }
+ return {r,scale,x,y,w,h};
+}
+function point(sprite,g){
+ if(!sprite||!g)return null;
+ const r=sprite.getBoundingClientRect();
+ return {x:(r.left+r.width/2-g.r.left-g.x)/g.scale,foot:(r.bottom-g.r.top-g.y)/g.scale};
+}
+function tick(){
+ if(stage.dataset.room==='clinpath'&&backgroundReady&&!failed){
+  stage.classList.add('vpqClinpathImageReady');
+  if(!bg.isConnected)stage.appendChild(bg);
+  if(foregroundReady&&!front.isConnected)stage.appendChild(front);
+  if(!mapBtn.isConnected)stage.appendChild(mapBtn);
+  if(!libraryBtn.isConnected)stage.appendChild(libraryBtn);
+  const g=layout();
+  if(g&&foregroundReady){
+   const a=point(avatar,g),p=point(pet,g);
+   const behind=q=>q&&q.x>island.left&&q.x<island.right&&q.foot<island.frontY;
+   // Front table is visible at all times. Characters nearer the viewer
+   // draw above it; characters in the rear aisle draw behind the table.
+   avatar.style.setProperty('z-index',behind(a)?'11':'13','important');
+   if(pet)pet.style.setProperty('z-index',behind(p)?'11':'13','important');
+  }
+ }else{
+  bg.remove();front.remove();mapBtn.remove();libraryBtn.remove();
+  stage.classList.remove('vpqClinpathImageReady');
+  avatar.style.removeProperty('z-index');pet?.style.removeProperty('z-index');
+  lastHotspots=null;
+ }
+ requestAnimationFrame(tick);
+}
+window.VPQ_APPROVED_CLINPATH_ROOM={version:'20261130-clinpath-layered-v1',audit:()=>({
+ room:stage.dataset.room,backgroundReady,foregroundReady,failed,backgroundVisible:bg.isConnected,
+ referenceMapReady:typeof window.VPQ_CLINPATH_REFERENCE_HUB?.open==='function'
+})};
+tick();
+})();
