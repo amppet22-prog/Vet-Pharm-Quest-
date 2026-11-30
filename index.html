@@ -4584,6 +4584,113 @@ const pharmFlowStyle=document.createElement('style');
  document.head.appendChild(style);
 })();
 
+
+/* VPQ OH3 FINAL CENTER NOV 2026 — provisional until faculty release 20-disease list. */
+(function(){
+  'use strict';
+  const source=window.VPQ_OH;
+  if(!source||!Array.isArray(source.study))return;
+  const escFinal=s=>escapeHtml(String(s==null?'':s));
+  const excluded=/\b(tularemia|plague|francisella|yersinia pestis)\b/i;
+  const examCourse=q=>/One Health · Exam [34]/.test(q.lecture||'');
+  const candidate=source.study.filter(q=>examCourse(q)&&!excluded.test([q.id,q.q,q.why,q.options?.join(' ')].join(' '))&&Array.isArray(q.options)&&Number.isInteger(q.answer)&&q.options[q.answer]);
+  const selected=shuffled(candidate.filter(q=>!/report|high-yield distinction/i.test(q.q))).slice(0,65);
+  const sars={
+    id:'oh3-final-sars-specific',q:'Which statement correctly distinguishes SARS-CoV-1 from SARS-CoV-2?',
+    options:['They are distinct coronaviruses; SARS-CoV-1 caused the original SARS outbreak','They are two names for the same virus','SARS-CoV-1 is caused by a bacterium','Only SARS-CoV-2 can infect humans'],
+    answer:0,why:'SARS-CoV-1 caused the 2002–2004 SARS outbreak and is distinct from SARS-CoV-2. Faculty confirmed SARS may appear on the final.',
+    source:'Faculty Q4; One Health integrated guide',lecture:'One Health · OH3 Final'
+  };
+  const pool=[sars,...selected];
+  const saved=state.oh3FinalProgress&&typeof state.oh3FinalProgress==='object'?state.oh3FinalProgress:{missed:[],attempted:0,correct:0};
+  state.oh3FinalProgress=saved;
+  let active=[],index=0,answer=null,correctCount=0,mode='practice',flash=0,reveal=false;
+  function home(){
+    showModal('🌎 OH3 Final Study Center',
+      '<div class="infobox"><b>Faculty guidance · November 2026</b><p>Approx. 20–25 questions; sessions 1–8 plus 20 selected diseases. SARS may appear. <b>Tularemia and plague are excluded from this final.</b></p>'+
+      '<p class="tiny">The official 20-disease list has not yet been supplied. All mock exams below are <b>provisional practice</b>, not an assertion that every included disease is on your actual exam. Existing Exam 1–4 content remains available.</p></div>'+
+      '<div class="buttonrow"><button data-ohfinal="learn">📖 Faculty scope / Learning</button><button data-ohfinal="compare">🔬 Disease comparison</button><button data-ohfinal="flash">🗂️ Flashcards</button><button data-ohfinal="practice">🧠 Practice questions</button><button data-ohfinal="mock20">📝 20-question mock</button><button data-ohfinal="mock25">📝 25-question mock</button><button data-ohfinal="missed">↺ Missed questions ('+(saved.missed||[]).length+')</button></div>'+
+      '<p class="small">Progress: '+(saved.correct||0)+' correct out of '+(saved.attempted||0)+' attempts. This progress is stored in your existing game save.</p>'+
+      '<div class="buttonrow"><button data-ohfinal="legacy">Original One Health Exams 1–4</button><button data-ohfinal="encyclopedia">📚 Disease encyclopedia</button></div>');
+  }
+  function learn(){
+    showModal('📖 OH3 Final · What to Study',
+      '<div class="infobox"><h3>Confirmed boundaries</h3><p>Study faculty-led sessions 1–8 and the selected 20 diseases once the official Canvas list is available. Final: approximately 20–25 questions. SARS is potentially testable. Tularemia and plague are not included.</p></div>'+
+      '<div class="infobox"><h3>One Health framework</h3><p>For each assigned disease distinguish: agent, animal reservoir versus vector versus accidental host, zoonotic potential, transmission route, clinical signs, diagnosis, reporting, and prevention. Do not assume zoonotic implies nationally notifiable.</p></div>'+
+      '<div class="infobox"><h3>Clinical nuance</h3><p>Inhalation of F. tularensis can cause pneumonic tularemia; no person-to-person spread has been documented. Wild rodents including some rats maintain plague cycles; pneumonic plague has respiratory spread, while septicemic plague is also life-threatening. These two are <b>extra learning only</b> for this final.</p></div>'+
+      '<p class="tiny">Source: faculty Dropbox Q2–Q4; CDC tularemia and plague guidance. Course alignment remains provisional pending the Canvas disease list.</p><button data-ohfinal="home">← Final Center</button>');
+  }
+  function compare(){
+    const rows=[
+      ['SARS-CoV-1','Coronaviridae; human respiratory spread','Bat-associated source; civets implicated','Faculty: potentially on final'],
+      ['West Nile virus','Culex mosquito','Bird amplification; horse/human dead-end','Arbovirus; no usual horse-to-human spread'],
+      ['MERS-CoV','Respiratory; camel-associated zoonosis','Dromedaries are important reservoirs','Human healthcare transmission can occur'],
+      ['Anthrax','Bacillus anthracis environmental spores','Grazing herbivores; contaminated carcasses','Do not necropsy suspect carcass'],
+      ['Tularemia','Ticks, deer flies, contact, aerosols','Rabbits/rodents; cats susceptible','EXCLUDED from OH3 final'],
+      ['Plague','Fleas, tissues, pneumonic droplets','Wild rodents including some rats','EXCLUDED from OH3 final']
+    ];
+    showModal('🔬 OH3 Final · Disease Comparison',
+      '<p class="small">Illustrative concepts; not a substitute for the unreleased official 20-disease list.</p>'+
+      '<div style="overflow-x:auto"><table class="vpq-table"><thead><tr><th>Disease</th><th>Transmission</th><th>Host distinction</th><th>Exam status</th></tr></thead><tbody>'+
+      rows.map(r=>'<tr>'+r.map(v=>'<td>'+escFinal(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><button data-ohfinal="home">← Final Center</button>');
+  }
+  function flashcards(){
+    const q=pool[flash%pool.length];
+    showModal('🗂️ OH3 Final · Flashcards',
+      '<p class="small">Card '+(flash%pool.length+1)+' / '+pool.length+' · Provisional coverage</p><h3>'+escFinal(q.q)+'</h3>'+
+      (reveal?'<div class="infobox"><b>'+escFinal(q.options[q.answer])+'</b><p>'+escFinal(q.why)+'</p></div>':'<p>Think of your answer, then reveal it.</p>')+
+      '<div class="buttonrow"><button data-ohfinal="reveal">Show / hide answer</button><button data-ohfinal="nextflash">Next card →</button><button data-ohfinal="home">← Final Center</button></div>');
+  }
+  function start(which){
+    mode=which;
+    const available=which==='missed'?pool.filter(q=>(saved.missed||[]).includes(q.id)):pool;
+    if(!available.length)return showModal('↺ Missed Questions','<p>You have no missed questions in this final-review pool yet.</p><button data-ohfinal="home">← Final Center</button>');
+    const n=which==='mock25'?25:which==='mock20'?20:which==='practice'?Math.min(10,available.length):available.length;
+    active=shuffled(available.filter(q=>q.id!=='oh3-final-sars-specific')).slice(0,Math.max(0,n-1));
+    if(which!=='missed'&&available.includes(sars))active.unshift(sars);
+    if(which==='missed')active=shuffled(available);
+    index=0;answer=null;correctCount=0;quiz();
+  }
+  function quiz(){
+    if(index>=active.length){
+      showModal('🎓 OH3 Final · Round Complete','<h3>'+correctCount+' / '+active.length+' correct</h3><p>Review missed items and their explanations. The official faculty-selected disease list is still pending.</p><div class="buttonrow"><button data-ohfinal="missed">Review missed</button><button data-ohfinal="home">← Final Center</button></div>');return;
+    }
+    const q=active[index],done=answer!==null;
+    showModal('📝 OH3 Final · '+(mode.startsWith('mock')?'Mock Exam':'Practice'),
+      '<p class="small">Question '+(index+1)+' / '+active.length+' · Provisional content</p><h3>'+escFinal(q.q)+'</h3>'+
+      q.options.map((opt,i)=>'<button class="choice '+(done?(i===q.answer?'right':i===answer?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+escFinal(opt)+'</button>').join('')+
+      (done?'<div class="infobox"><b>'+(answer===q.answer?'✅ Correct':'💡 Review')+'</b><p>'+escFinal(q.why)+'</p><p class="tiny">Source: '+escFinal(q.source||q.lecture)+'</p></div><button data-ohfinal="next">Next →</button>':'<p class="tiny">Single best answer. Rationale appears after answering.</p>')+
+      '<button data-ohfinal="home">← Final Center</button>');
+  }
+  const priorHub=openOHHub;
+  openOHHub=function(...args){priorHub(...args);const area=document.getElementById('modalBody');if(area&&!area.querySelector('[data-ohfinal]'))area.insertAdjacentHTML('afterbegin','<div class="infobox"><b>🌎 OH3 Final Study Center</b><p>20–25 question mock exams, flashcards, disease comparisons, and faculty exclusions.</p><button data-ohfinal="home">Open OH3 Final Study</button></div>');};
+  document.getElementById('modalBody').addEventListener('click',e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    const cmd=btn.dataset.ohfinal,choice=btn.dataset.ohfinalanswer;
+    if(cmd===undefined&&choice===undefined)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(choice!==undefined){
+      if(answer!==null)return;
+      const q=active[index];answer=Number(choice);
+      saved.attempted=(saved.attempted||0)+1;
+      if(answer===q.answer){correctCount++;saved.correct=(saved.correct||0)+1;saved.missed=(saved.missed||[]).filter(id=>id!==q.id)}
+      else if(!(saved.missed||[]).includes(q.id))(saved.missed=saved.missed||[]).push(q.id);
+      persist();quiz();return;
+    }
+    if(cmd==='home')return home();
+    if(cmd==='learn')return learn();
+    if(cmd==='compare')return compare();
+    if(cmd==='flash'){flash=0;reveal=false;return flashcards()}
+    if(cmd==='reveal'){reveal=!reveal;return flashcards()}
+    if(cmd==='nextflash'){flash++;reveal=false;return flashcards()}
+    if(['practice','mock20','mock25','missed'].includes(cmd))return start(cmd);
+    if(cmd==='next'){index++;answer=null;return quiz()}
+    if(cmd==='legacy')return window.vpqOpenOneHealthExamCenter?.();
+    if(cmd==='encyclopedia')return openOHLibrary();
+  },true);
+  window.VPQ_OH_FINAL={open:home,scope:'provisional pending faculty 20-disease list',questionCount:pool.length};
+})();
+
 /* Learning Desk clarity: the focus dropdown is the primary study selector;
    larger alternative game links move below it as secondary paths. */
 (function(){
