@@ -65,7 +65,7 @@ function roomView(sets){
   return '<section class="vpqPhase4Group"><h4>'+esc(r.name)+'</h4>'+
    (r.configured?'<p class="vpqPhase4Note">'+r.complete+'/'+r.total+' required quest sets · '+r.percent+'% · '+esc(r.tier||'No tier')+'</p>':
     '<p class="vpqPhase4Note">Full room mastery mapping pending; no tier or room bonus yet.</p>')+
-   (rr.length?rr.map(s=>row(s.title,s.complete+'/'+s.total+' decisions mastered · '+s.percent+'% · '+s.required?'':"","")).join(''):'<p class="vpqPhase4Note">No verified graded challenges registered yet.</p>')+
+   (rr.length?rr.map(s=>row(s.title,s.complete+'/'+s.total+' decisions mastered · '+s.percent+'% · pilot',s.mastered?'Pilot mastered':'In progress')).join(''):'<p class="vpqPhase4Note">No verified graded challenges registered yet.</p>')+
    (rr.length?'<p class="vpqPhase4Note">Pilot progress does not qualify for full-room Bronze, Silver, Gold, or Platinum.</p>':'')+
    '</section>';
  }).join('');
