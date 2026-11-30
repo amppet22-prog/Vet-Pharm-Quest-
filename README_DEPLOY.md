@@ -1,28 +1,26 @@
-# Vet Pharm Quest — Reception visual test package v2
+# Vet Pharm Quest — Reception standalone test (fixed paths)
 
-## Start here
-Open `reception_preview.html` in a browser (or serve the folder with `python -m http.server 8000`) to review the art, hotspot locations, and preliminary avatar occlusion. **No GitHub game files were changed.**
+## What this fixes
+The ZIP is intentionally **flat** because the files previously uploaded to GitHub are all at repository root. The HTML now loads image paths such as `approved_furnished_reference.png` from its own folder instead of missing `assets/reception/...` paths.
 
-## Assets
-- `assets/reception/approved_furnished_reference.png`: exact approved furnished artwork, 1672×941.
-- `assets/reception/bare_architecture_latest_TEST.png`: newest bare-background illustration, 1672×941. This has DIFFERENT geometry from the furnished reference; do not mix the furnished foreground sprites with it or deploy it as the permanent base yet.
-- Five foreground alpha-masked images: cut directly from the approved furnished scene.
-- `foreground_placement.json`: exact bounding coordinates for the masked pieces in 1672×941 reference space.
-- `reception_hotspots.json`: suggested nine interactive click targets and action identifiers.
-- `reception_object_level_zone_manifest.json` / CSV: proposed independent customization zones.
-- `reception_level_reward_slot_plan.csv`: mapping proposal for existing level reward IDs.
+## Test it
+- Locally: extract this whole ZIP into one folder and open `reception_preview.html` in a browser. All PNGs must stay next to the HTML.
+- On GitHub: upload/extract the contents into the *same folder* as `reception_preview.html` (currently your repository root), then open `https://amppet22-prog.github.io/Vet-Pharm-Quest-/reception_preview.html` once GitHub Pages has deployed.
+- Default furnished mode is the ONLY scene whose foreground occlusion pieces are aligned to the background. The "Compare bare concept" button merely displays a different, **not pixel-matched** bare illustration; no desk layers are shown in this mode.
+- W/A/S/D or arrow keys move the demonstration avatar. E or the interact button demonstrates hotspot actions. The on-screen controls can also be used. Toggle hotspot outlines to inspect the mapped clickable areas.
 
-## Testing instructions
-1. Default view uses the approved furnished source with placement aligned by exact crop bounding boxes. Move with WASD/arrow keys; click/press E near a station.
-2. Toggle hotspot zones to see proposed interactive regions; click to see the demo dialog (not actual game navigation).
-3. Toggle bare background to check the latest uncluttered architectural idea. Foreground pieces are hidden in this mode because they do NOT align to its geometry.
-4. Test the avatar behind the desk and kids partition. The front-facing cutouts are experimental and are not complete collision masks.
+## Known limits — not production-ready
+- This is a standalone page, NOT integrated into `index.html` or any existing game save/currency/level system.
+- Hotspots are demo dialogs, not real clinic navigation.
+- The bare draft has different architecture and CANNOT be used as a swap-compatible background with the supplied furniture masks.
+- Existing foreground masks are preliminary cutouts, not independently replaceable furniture sprites.
+- Real reception customization, collisions, polished avatar depth and save compatibility are still to be implemented.
 
-## Remaining before live release
-- Produce a truly pixel-matched bare base by painting/removing all furniture from the approved source WITHOUT changing perspective or architecture; alternatively approve the bare image as a NEW canonical design and rebuild all foreground layers/coords to its geometry.
-- Split independent chairs, table, rugs, plants, coffee equipment, and cabinet finishes into isolated transparent art; current preview has experimental foreground cutouts only.
-- Integrate click actions with existing `doAction` and `changeRoom` APIs, movement bounds and depth sorting, and existing persistence.
-- Test cloud save, keyboard, on-screen controls, responsive layouts, pets, access to clinical spaces.
-- Avoid overwrite of existing purchase / level reward data.
+## Files
+- `reception_preview.html`: standalone interactive visual test.
+- `approved_furnished_reference.png`: exact 1672 × 941 approved artwork.
+- `bare_architecture_latest_TEST.png`: unaligned reference draft, comparisons only.
+- `reception_counter_front.png`, `kids_partition_front.png`, `lounge_chair_left.png`, `lounge_chair_right.png`, `lounge_table.png`: experimental aligned overlays with the furnished source.
+- `foreground_placement.json`, `reception_hotspots.json`, `reception_object_level_zone_manifest.json` and `.csv`, `reception_level_reward_slot_plan.csv`: implementation planning data.
 
-Do not upload this archive directly into the repo root and expect a production game update: it is a local visual-integration test.
+Don't overwrite or replace the live game `index.html` with this preview.
