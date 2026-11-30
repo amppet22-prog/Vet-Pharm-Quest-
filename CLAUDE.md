@@ -1,0 +1,7 @@
+# Claude Code — Vet Pharm Quest
+
+Before ANY game edit read `QUEST_MASTERY_IMPLEMENTATION_PLAN.md` and `GAME_REWARDS_RULES.md` together. Those two are binding project instructions for quest/progression edits. The quest system is a DRAFT until the owner approves merging its draft PR.
+
+Rules: live `main` is source of truth; work source-first/non-destructively; do not delete or reset old purchases, saved progress, XP, coins, rooms or cloud state. Never lock education behind levels. Add only optional room cosmetics for level unlocks; do not add avatar cosmetic reward gates. Preserve fixed item placement and approved graphics. Implement rewards only after verified source activity mapping, one-time ledger + cloud QA. For new challenges use the existing `VPQ_QUESTS` contract; do not invent activity IDs or claim rewards enabled. Check code syntax and deployed browser before stating changes are live.
+
+The detailed phased rollout and reward amounts are in `QUEST_MASTERY_IMPLEMENTATION_PLAN.md`. Do not bypass `payoutsEnabled:false` without explicit owner approval.
