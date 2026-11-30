@@ -251,12 +251,15 @@ const LESSONS=[
    q('Insulinoma cells look most like…','Epithelial cells',['Epithelial cells','Spindle cells','Lymphocytes','Mast cells'],'Slide 44.')]},
 
  {id:'fluids',icon:'💧',title:'Fluids: transudate, modified transudate, exudate',min:8,
-  body:()=>box('Fluid handling'+SL,ul(['Collect in sterile <b>EDTA</b> (cytology) and <b>red top</b> (microbiology).','Make and stain slides for yourself and for send-out; leave 1–2 unstained.','If fluid is limited, prioritize by the case (culture? cytology? fluid analysis?).','Do not send with or store near formalin.','Centrifuge fluids like urine to concentrate cells — your note: note on the form that it has been spun.']),'linear-gradient(120deg,#f4eaff,#eaf4ff)')+
+  body:()=>box('Fluid handling'+SL,ul(['Collect in sterile <b>EDTA</b> (cytology) and <b>red top</b> (microbiology).','Make and stain slides for yourself and for send-out; leave 1–2 unstained.','If fluid is limited, prioritize by the case (culture? cytology? fluid analysis?).','Do not send with or store near formalin.','Centrifuge fluids like urine to concentrate cells — your note: note on the form that it has been spun.','For fluid slides, a <b>blood-smear (wedge) technique</b> often causes less cell rupture than pressing slides together; excessive pressure distorts cells. Prepare direct smears promptly. <small>Cross-reference: Lecture 41, slide 15.</small>']),'linear-gradient(120deg,#f4eaff,#eaf4ff)')+
    box('The three fluid classes'+SL,table(['','Transudate','Modified transudate','Exudate'],[
     ['Nucleated cells','<1,500/µL','1,500–<5,000/µL','>5,000/µL'],
     ['Total protein','<2.5 g/dL','2.5–3.5 g/dL','>3 g/dL'],
     ['Gross','Clear, colourless, transparent','Light yellow, slightly cloudy','Tan/yellow, cloudy'],
     ['Causes','Oncotic pressure (hypoalbuminemia, liver disease), lymphatic obstruction, venous stasis (heart disease)','Increased hydrostatic pressure, neoplasia, mild inflammation, liver disease, FIP','Increased vascular permeability: infection, pancreatitis, foreign body']]))+
+   box('🔬 Recognize the three patterns in the lecture figures'+SL,
+     '<p style="font-size:12px;margin:3px 0 8px">Look at both the gross sample and cytology: <b>transudate</b> is usually clear with very few cells; <b>modified transudate</b> is light yellow, sometimes slightly cloudy, with more cells/protein; <b>exudate</b> is often opaque and inflammatory. Appearance alone is not diagnostic.</p>'+
+     grid(SF(44,7,'Transudate · gross and smear'),SF(44,8,'Modified transudate · gross and smear'),SF(44,9,'Exudate · gross and smear')))+
    box('Specific fluids'+SL+SAID+NT,table(['Fluid','Key points'],[
     ['Synovial','Aseptic technique (sterile joint). Mucinous → <b>windrowing</b> (cells line up in rows). ~2 cells per 40× field is normal.'],
     ['CSF','Contraindicated: anesthetic risk, coagulopathy, cervical trauma, increased intracranial pressure. Normal ~5 cells/µL (should be nearly acellular); some collection hemorrhage is common.'],
@@ -266,8 +269,25 @@ const LESSONS=[
     ['Hemorrhagic','Neoplasia, trauma, torsion, coagulopathy, GI ulceration, idiopathic pericardial effusion'],
     ['Chylous','Milky white ("strawberry milk" with blood). Idiopathic, lymphatic obstruction, lymphangiectasia, ruptured lymphatic, right-sided heart failure, trauma'],
     ['Uroabdomen','Fluid creatinine 2× serum. Trauma, urolithiasis, neoplasia, patent urachus in foals']]))+
+   '<details style="margin:3px 0 11px;padding:9px 11px;border:1px solid #d8dfea;border-radius:10px;background:#f5f8ff"><summary style="cursor:pointer;font-weight:800;color:#3b4b71">🔎 TTW vs BAL — compare (Lecture 44, slide 12)</summary>'+
+   table(['Feature','Transtracheal wash (TTW)','Bronchoalveolar lavage (BAL)'],[
+     ['Collection site','Larger/proximal airways; mixed secretions','Smaller/distal airways; samples a more localized lung region'],
+     ['Typical material','Mucus; columnar and goblet epithelial cells; respiratory inflammatory cells','Alveolar macrophages with other leukocytes; few columnar/goblet cells'],
+     ['Primary evaluation','Cytology; consider culture for infection','Cytology, total cell count and differential cell count'],
+     ['Clinical use','Airway infection, inflammation, severe asthma, hemorrhage','Diffuse or extensive lower-airway disease: asthma, viral infection, inflammation, hemorrhage']])+
+   '<p style="font-size:12px;margin:7px 0 0">Lecture 44 slide 12 compares sampling sites and expected cells. Choose based on clinical localization and diagnostic question; cytology from either method does not reliably sample a discrete mass.</p></details>'+
    grid(SF(44,18,'uroabdomen'),SF(44,19,'centrifugation'))+
-   cmp('<b>Modified transudate</b> (FIP, neoplasia, heart/liver) vs <b>exudate</b> (infection, pancreatitis). FIP effusions are protein-rich but usually classified as modified transudate in this lecture.')
+   box('⚠️ Centrifugation and apparent cellularity'+SL+NT,
+    'A <b>sediment smear</b> concentrates nucleated cells and other material; it can appear dramatically more cellular than a direct, uncentrifuged smear. Identify it as a concentrated preparation on the submission form. <b>Do not use the visual density of a spun smear as the original fluid nucleated cell count.</b> Compare Lecture 44, slide 19 (direct, insufficiently spun, appropriately spun).','#fff8ef','#f1dcc0')+
+   cmp('<b>Modified transudate</b> (FIP, neoplasia, heart/liver) vs <b>exudate</b> (infection, pancreatitis). FIP effusions are protein-rich but usually classified as modified transudate in this lecture.')+
+   '<details style="margin:0 0 12px;border:1px solid #ead7bb;border-radius:10px;padding:10px;background:#fffaf2"><summary style="font-weight:800;cursor:pointer;color:#805626">📚 Additional clinical context — not required lecture cutoffs</summary>'+
+   ul([
+     '<b>Mechanisms and cutoffs:</b> protein and nucleated cell thresholds overlap; interpret them with cytology, clinical context and altered hydrostatic/oncotic pressure or inflammatory permeability. Retain Dr. Andersson\'s slide 6 values for her course.',
+     '<b>Chylous effusion:</b> milky gross appearance alone is not diagnostic. Compare fluid and serum triglyceride concentrations (fluid often higher); consider cholesterol and cytology as supporting information.',
+     '<b>True hemorrhage vs collection contamination:</b> assess fluid PCV versus peripheral PCV, gross appearance and cytologic evidence such as erythrophagocytosis or hemosiderin-laden macrophages (which take time to develop).',
+     '<b>Sepsis:</b> intracellular bacteria strongly support a septic effusion; their absence does not exclude infection. Degenerate neutrophils alone are not proof of sepsis; culture and clinical context matter.'
+   ])+
+   '<p style="font-size:11px;color:#775d44;margin:5px 0 0">Supplemental sources: '+link('https://eclinpath.com/cytology/','eClinpath cytology')+'; Stockham & Scott, <i>Fundamentals of Veterinary Clinical Pathology</i>, cavitary effusions. Not presented as Dr. Andersson\'s exam requirements.</p></details>'
   ,check:[q('Nucleated cells 800/µL, TP 1.8 g/dL, clear fluid =','Transudate',['Transudate','Modified transudate','Exudate','Chylous effusion'],'Slide 6.'),
    q('Nucleated cells 12,000/µL, TP 4.2 g/dL, cloudy =','Exudate',['Exudate','Transudate','Modified transudate','Normal'],'Slide 6.'),
    q('Uroabdomen is confirmed when fluid creatinine is…','≥2× serum creatinine',['≥2× serum creatinine','Equal to serum','Half of serum','Undetectable'],'Slide 18.'),
@@ -379,7 +399,11 @@ function skills(){
   T('f7','Effusion bilirubin 3× blood; green-black material in macrophages.','Bile peritonitis',['Bile peritonitis','Uroabdomen','Chylous effusion','FIP'],'Slide 15.'),
   T('f8','Milky white pleural fluid in a cat with right-sided heart failure.','Chylous effusion',['Chylous effusion','Bile peritonitis','Uroabdomen','Transudate'],'Slide 17.'),
   T('f9','CSF with obvious cellularity and inflammation.','Abnormal — CSF should be nearly acellular',['Abnormal — CSF should be nearly acellular','Normal — CSF is always cellular','Normal if from a large dog','Artifact'],'~5 cells/µL normal.'),
-  T('f10','Long spirals of deeply staining mucus in a BAL.','Curschmann spirals (chronic inflammation/obstruction)',['Curschmann spirals (chronic inflammation/obstruction)','Fungal hyphae','Cotton fibers','Nuclear streaming'],'Slide 13.')]};
+  T('f10','Long spirals of deeply staining mucus in a BAL.','Curschmann spirals (chronic inflammation/obstruction)',['Curschmann spirals (chronic inflammation/obstruction)','Fungal hyphae','Cotton fibers','Nuclear streaming'],'Slide 13.'),
+   T('f11','An abdominal fluid sample is clear and transparent, with very few nucleated cells on a direct smear and TP 1.7 g/dL. Which traditional effusion class best fits?','Transudate',['Transudate','Modified transudate','Exudate','Hemorrhagic effusion'],'The low protein, low cellularity and clear appearance fit a transudate under Lecture 44 slide 6. Appearance is supportive rather than diagnostic.',[QI(44,7)],KEY(44,7),'Lecture 44 slides 6–9'),
+   T('f12','A horse with suspected diffuse lower-airway inflammation needs a sample suitable for a differential cell count from distal airways. Which procedure best meets that goal?','Bronchoalveolar lavage',['Bronchoalveolar lavage','Transtracheal wash','Thoracocentesis','Tracheal mucosal biopsy'],'BAL targets distal airways and permits cytologic differential counts; TTW samples mixed secretions from larger airways. Lecture 44 slide 12.',[QI(44,12)],KEY(44,12),'Lecture 44 slide 12'),
+   T('f13','After centrifuging a low-cellularity abdominal fluid sample, the sediment smear looks markedly more cellular. What should you conclude?','The smear is concentrated; report that it was centrifuged',['The smear is concentrated; report that it was centrifuged','The original fluid TNCC must have increased after collection','The specimen has become an exudate','The fluid protein concentration must have doubled'],'Centrifugation enriches cellular material on the slide but does not change the measured TNCC of the original unspun fluid. Document preparation method. Lecture 44 slide 19.',[],'44-19','Lecture 44 slide 19'),
+   T('f14','A dog has opaque abdominal effusion with abundant neutrophils and intracellular bacteria; TP is 3.8 g/dL. Which interpretation best combines the findings?','Septic inflammatory exudate',['Septic inflammatory exudate','Protein-rich noninflammatory transudate','Chylous effusion confirmed by appearance','Hemorrhagic effusion from collection contamination'],'High protein and inflammatory cellularity support exudate; intracellular bacteria strongly support sepsis. The cellular findings matter more than gross opacity alone. Lecture 44 slide 9; Lecture 42 slide 8.',[QI(44,9)],KEY(44,9),'Lecture 44 slide 9 · Lecture 42 slide 8')]};
  const art={title:'Artifact or real?',icon:'🧩',items:[
   T('a1','Purple debris in clumps, extracellular only, no inflammation, slightly out of focus.','Stain precipitate',ART,'Not bacteria.',[],KEY(44,22),'Lecture 44'),
   T('a2','Granular purple material everywhere on an ultrasound-guided liver aspirate.','Ultrasound gel',ART,'Clean the skin first.',[],KEY(44,21),'Lecture 44'),
@@ -402,7 +426,9 @@ function skills(){
   T('t8','Fluid for cytology and culture goes in…','EDTA (cytology) + red top (micro)',['EDTA (cytology) + red top (micro)','Heparin only','Formalin','Citrate only'],'L44 slide 4.'),
   T('t9','Where is the diagnostic region of a blood smear?','The monolayer near the feathered edge',['The monolayer near the feathered edge','The thick body','The label end','Anywhere'],'L41 slide 23.'),
   T('t10','Why examine ALL slides?','Organisms and tumor cells can be on only one slide',['Organisms and tumor cells can be on only one slide','The first slide is always non-diagnostic','To use up stain','Labs require it'],'Your Blastomyces example.')]};
- return {cell,infl,cat,bugs,fluid,art,tech};
+ const groups={cell,infl,cat,bugs,fluid,art,tech,extra:{title:'Extra review',icon:'📚',items:[]}};
+ for(const it of (window.VPQ_CYTOLOGY_EXTRA?.items?.()||[])){const k=it.id.startsWith('cy:extra-')?'extra':it.skill;(groups[k]||groups.extra).items.push(it)}
+ return groups;
 }
 
 /* ================================================================== cases */
@@ -550,6 +576,7 @@ function home(){
   box('📖 1 · Start here — learn it','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Suggested order — everything is open. Each lesson ends with a 5-question quick check. Lessons 1–3 = L41, 4–5 = L42, 6–9 = L43, 10–11 = L44, 12 = how she reads a case (L45).</p>'+(nxt>=0?'<button type="button" data-vpqcy="lesson-'+nxt+'" style="margin:0 0 8px;background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800">▶ '+(nxt===0&&!Object.keys(Ls).length?'Start':'Continue')+': '+E(LESSONS[nxt].title)+'</button>':'')+rows,'linear-gradient(120deg,#f4eaff,#eaf4ff)','#ddd2ee')+
   box('🎯 2 · Practice by skill','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Practice photos are the clean images from the slides (no handwriting). After you answer, open the lecture info and your notes.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+Object.keys(sk).map(card).join('')+
    '<div style="background:#fff;border:1px solid #d8dfea;border-radius:12px;padding:9px 11px"><b style="color:#344f78">🔀 Mixed practice</b><small style="display:block;color:#68788a">Every skill, shuffled</small><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><button type="button" data-vpqcy="run-mixed-10" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">10 shuffled</button><button type="button" data-vpqcy="run-mixed-20" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">20 shuffled</button></div></div></div>','#fff')+
+  '<div style="margin:9px 0"><button type="button" data-vpqcy="add-open">➕ Add a question to a section (local draft)</button><small style="display:block;color:#68788a">One-best-answer questions appear in their selected skill and Mixed Practice. Saves on this device only.</small></div>'+
   box('🩺 3 · Dr. Andersson\'s 21 cases, step by step','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Her Lecture 45 cases in her order: describe → inflammation or neoplasia → category → diagnosis. <b>Beginner</b> = the multiple-choice steps. <b>Advanced</b> = the ✍️ box on describe-it cases: write your own description and compare it with her answer slide.</p>'+caseList,'#fff')+
   '<p style="font-size:11px;color:#6b7a90">Lectures 41–45 (Cell Basics, Inflammation, Neoplasia, Miscellaneous, Case Interpretations) — Amelia Andersson, DVM; adapted from Matthew Williams, DVM, DACVP. LMU CVM course material used with permission for non-commercial study. Added sources (paraphrased, no figures copied): Harshbarger & Meinkoth 2023; Meichner 2023; Selting; Barger (see each box). '+link('https://eclinpath.com/atlas/','eClinPath atlas')+' — Cornell University, CC BY-NC-SA. Badges: Slide · Said in lecture (recordings, L43–45) · Said in lecture · your notes (what she said, as you wrote it — the only record for L41–42) · Added source · Study aid · ⚠ Check.</p>');
 }
@@ -607,6 +634,8 @@ function init(ctx){api=ctx;if(!api?.body)return;
   if(a==='home')return home();
   if(a==='back'){if(back?.onBack)return back.onBack();return home()}
   if(a==='pn')return window.VPQ_PARANEOPLASTIC?.open?.();
+  if(a==='add-open')return shell('➕ Add a cytology question',navBtns()+window.VPQ_CYTOLOGY_EXTRA.formHtml());
+  if(a==='add-save'){const result=window.VPQ_CYTOLOGY_EXTRA.saveFrom(api.body);if(result.ok)return shell('✅ Saved locally',navBtns()+'<p>'+E(result.message)+'</p><button type="button" data-vpqcy="add-open">Add another question</button>');const prior=api.body.querySelector('#vpq-cyadd-error');if(prior)prior.textContent=result.message;else api.body.insertAdjacentHTML('beforeend','<p id="vpq-cyadd-error" role="alert" style="color:#a23926">'+E(result.message)+'</p>');return;}
   if(a.startsWith('lesson-'))return lesson(+a.slice(7));
   if(a==='check'){L.qi=0;return check()}
   if(a==='qnext'){L.qi++;return check()}
