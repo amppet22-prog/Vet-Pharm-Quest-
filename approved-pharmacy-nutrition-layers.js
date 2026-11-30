@@ -15,7 +15,7 @@ css.textContent=[
  '#stage[data-room="pharmacy"] #scene .vpqPharmNutritionArt{opacity:0!important}',
  '#stage[data-room="pharmacy"] #scene .roomBanner,#stage[data-room="pharmacy"] #scene .roomdecor{display:none!important}',
  '#stage[data-room="pharmacy"] #scene .prop{display:none!important}',
- '#stage .vpqApprovedPharmacyBg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2}',
+ '#stage .vpqApprovedPharmacyBg{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:2}',
  '#stage .vpqApprovedPharmacyTable{position:absolute;pointer-events:none;z-index:12;object-fit:fill}',
  '#stage[data-room="pharmacy"] #avatarSprite{z-index:11!important}',
  '#stage[data-room="pharmacy"] #petSprite{z-index:8!important}',
@@ -34,30 +34,49 @@ css.textContent=[
  '#stage[data-room="pharmacy"] .vpqPNStudyLink{left:2%;top:88%;width:14%}'
 ].join('');
 document.head.appendChild(css);
-let room='',bg=null,fg=null,hotspotNode=null;
-let artworkWidth=cfg.w,artworkHeight=cfg.h,lastWidth=0,lastHeight=0;
+let room='',bg=null,fg=null,lastWidth=0,lastHeight=0,lastHotspots=null;
+let artworkWidth=cfg.w,artworkHeight=cfg.h;
+let view={left:0,top:0,width:0,height:0,scale:1};
 function fitPharmacyStage(){
  if(stage.dataset.room!=='pharmacy')return;
- // The shared clinic uses a 470px-high stage. This room has taller, near-4:3 artwork.
- // Its fixed-height layout was still squashing the approved picture on wide screens.
- const width=stage.getBoundingClientRect().width;
+ // Keep this clinical room similar in size to other rooms. The approved art is 4:3,
+ // so it needs a proportional inner canvas, not a full-width forced 4:3 stage.
+ stage.style.setProperty('max-width','860px','important');
+ stage.style.setProperty('width','100%','important');
+ stage.style.setProperty('margin-inline','auto','important');
+ stage.style.setProperty('aspect-ratio','auto','important');
+ const width=stage.clientWidth;
  if(!width)return;
- const height=Math.round(width*artworkHeight/artworkWidth);
- if(width===lastWidth&&height===lastHeight)return;
- lastWidth=width;lastHeight=height;
+ const height=Math.min(545,Math.max(310,Math.round(width*.63)));
  stage.style.setProperty('height',height+'px','important');
  stage.style.setProperty('min-height','0','important');
- stage.style.setProperty('max-height','none','important');
- stage.style.setProperty('aspect-ratio',artworkWidth+'/'+artworkHeight,'important');
+ stage.style.setProperty('max-height','545px','important');
+ const actualW=stage.clientWidth,actualH=stage.clientHeight;
+ const scale=Math.min(actualW/artworkWidth,actualH/artworkHeight);
+ const w=artworkWidth*scale,h=artworkHeight*scale;
+ view={left:(actualW-w)/2,top:(actualH-h)/2,width:w,height:h,scale};
+ if(bg){Object.assign(bg.style,{left:view.left+'px',top:view.top+'px',width:w+'px',height:h+'px'});}
+ if(fg){
+   const t=cfg.table;
+   Object.assign(fg.style,{left:(view.left+t.left*scale)+'px',top:(view.top+t.top*scale)+'px',width:t.width*scale+'px',height:t.height*scale+'px'});
+ }
+ // Hit targets must share the exact same image coordinate system; they used to
+ // cover the entire 16:9 stage and became offset from the shelves.
+ const hits=stage.querySelector('#vpqPNHotspots');
+ if(hits){
+  Object.assign(hits.style,{left:view.left+'px',top:view.top+'px',width:w+'px',height:h+'px',right:'auto',bottom:'auto'});
+  lastHotspots=hits;
+ }
+ lastWidth=actualW;lastHeight=actualH;
 }
 function reset(){bg?.remove();fg?.remove();bg=null;fg=null;hotspotNode=null;}
 function setup(){
  const name=stage.dataset.room;
  if(name!=='pharmacy'){
   if(room==='pharmacy'){
-   reset();stage.style.removeProperty('height');stage.style.removeProperty('min-height');
-   stage.style.removeProperty('max-height');stage.style.removeProperty('aspect-ratio');
-   lastWidth=0;lastHeight=0;
+   reset();
+   for(const key of ['height','width','max-width','min-height','max-height','aspect-ratio','margin-inline'])stage.style.removeProperty(key);
+   lastWidth=0;lastHeight=0;lastHotspots=null;
   }
   room=name;return;
  }
@@ -77,7 +96,7 @@ function setup(){
  },{once:true});
  scene.insertBefore(bg,scene.firstChild);
  fg=document.createElement('img');fg.className='vpqApprovedPharmacyTable';fg.src=cfg.fg;fg.draggable=false;fg.alt='';fg.setAttribute('aria-hidden','true');
- Object.assign(fg.style,{left:(100*cfg.table.left/cfg.w)+'%',top:(100*cfg.table.top/cfg.h)+'%',width:(100*cfg.table.width/cfg.w)+'%',height:(100*cfg.table.height/cfg.h)+'%'});
+ fitPharmacyStage();
  fg.addEventListener('error',()=>{fg.style.display='none';stage.dataset.pharmacyLayerStatus='foreground-missing'},{once:true});
  stage.appendChild(fg);
  stage.dataset.pharmacyArtwork='approved-pastel';
@@ -85,17 +104,18 @@ function setup(){
 function render(){
  setup();
  if(room==='pharmacy'&&fg?.isConnected){
+  if(stage.clientWidth!==lastWidth||stage.clientHeight!==lastHeight||
+     (stage.querySelector('#vpqPNHotspots')!==lastHotspots))fitPharmacyStage();
   const r=stage.getBoundingClientRect(),a=avatar.getBoundingClientRect();
-  if(r.width&&r.height){
-   const foot=(a.bottom-r.top)/r.height*cfg.h;
-   const x=(a.left+a.width/2-r.left)/r.width*cfg.w;
+  if(r.width&&r.height&&view.scale){
+   const foot=(a.bottom-r.top-view.top)/view.scale;
+   const x=(a.left+a.width/2-r.left-view.left)/view.scale;
    const t=cfg.table;
-   // Real transparent furniture overlay, drawn over character only when walking behind it.
-   fg.style.visibility=(foot<t.depthY && x>t.left-85&&x<t.left+t.width+85)?'visible':'hidden';
+   fg.style.visibility=(foot<t.depthY&&x>t.left-85&&x<t.left+t.width+85)?'visible':'hidden';
   }
  }
  requestAnimationFrame(render);
 }
-window.VPQ_APPROVED_PHARMACY_LAYERS={version:'20261130-pharmacy-native-ratio-v2',refresh:setup,audit:()=>({room:stage.dataset.room,status:stage.dataset.pharmacyLayerStatus,tableVisible:fg?.style.visibility,hotspots:stage.querySelectorAll('#vpqPNHotspots button').length})};
+window.VPQ_APPROVED_PHARMACY_LAYERS={version:'20261130-pharmacy-compact-fit-v3',refresh:setup,audit:()=>({room:stage.dataset.room,status:stage.dataset.pharmacyLayerStatus,tableVisible:fg?.style.visibility,hotspots:stage.querySelectorAll('#vpqPNHotspots button').length})};
 render();
 })();
