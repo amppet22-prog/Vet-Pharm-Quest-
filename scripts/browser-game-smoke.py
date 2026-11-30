@@ -43,12 +43,12 @@ try:
     driver.get(BASE + "?vpq_enter=1&room=reception")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#roomnav button[data-room=study]')"))
     shot("reception")
-    assert driver.execute_script("return !!document.querySelector('#vpqShiftGuide .vpqStartBtn')"), "New learner has no Start activity button"
-    driver.execute_script("document.querySelector('#vpqShiftGuide .vpqStartBtn').click()")
+    assert driver.execute_script("return !!document.querySelector('#interactBtn')"), "Interact (E) control missing"
+    driver.execute_script("doAction('queue')")
     wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
     shot("reception-start-activity")
     driver.execute_script("document.querySelector('#closeModal').click()")
-    driver.execute_script("document.querySelector('#vpqShiftGuide .vpqNextBtn').click()")
+    go("study")
     wait.until(lambda _: room() == "study")
     shot("student-lounge")
     start = driver.execute_script("return document.querySelector('#avatarSprite').getBoundingClientRect().left")
