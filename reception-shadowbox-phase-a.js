@@ -357,31 +357,48 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
   '#vpqShadowHotspots .vpqShadow-kids{left:67%!important;top:66%!important;width:24%!important;height:18%!important}'+
   '#vpqShadowHotspots .vpqShadow-studio{left:1%!important;top:70%!important;width:12%!important;height:9%!important}'+
   '#vpqShadowHotspots .vpqShadowHotspot:focus-visible{outline:3px solid #ffdf76!important}';
+ // The approved art is already furnished: preserve its original aspect
+ // ratio and soften just the background, not the player or companions.
+ css.textContent+=
+  '#stage[data-room="reception"][data-reception-view="isometric"]{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1672/941!important}'+
+  '#stage[data-room="reception"][data-reception-view="isometric"] .vpqApprovedReceptionDirect{filter:saturate(.84) contrast(.94) brightness(1.025);object-fit:fill!important}'+
+  '#stage[data-room="reception"][data-reception-view="isometric"] .vpqPatientQueueArt{display:none!important}'+
+  '#stage[data-room="reception"][data-reception-view="isometric"] #avatarSprite{filter:drop-shadow(1px 3px 3px #423a4a88)!important}'+
+  '#stage[data-room="reception"][data-reception-view="isometric"] #petSprite{filter:drop-shadow(1px 3px 3px #423a4a77)!important}';
  document.head.appendChild(css);
- // Cropped original foreground components: render only when the avatar is behind them.
- const occlusions=[
-  ['reception_counter_front.png',672,505,1144,605,40,69,70],
-  ['kids_partition_front.png',1065,585,1491,719,63,90,80],
-  ['lounge_chair_left.png',141,566,269,715,8,18,80],
-  ['lounge_chair_right.png',352,565,502,703,20,31,80],
-  ['lounge_table.png',248,640,405,733,14,25,83]
- ];
- const layerNodes=occlusions.map(([file,x1,y1,x2,y2])=>{
-  const el=document.createElement('img');el.className='vpqApprovedReceptionForeground';
-  el.alt='';el.setAttribute('aria-hidden','true');el.draggable=false;el.src=file;
-  el.onerror=()=>{if(!el.dataset.fallback){el.dataset.fallback='1';el.src='https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/'+file;}};
-  Object.assign(el.style,{position:'absolute',left:(x1/1672*100)+'%',top:(y1/941*100)+'%',width:((x2-x1)/1672*100)+'%',height:((y2-y1)/941*100)+'%',zIndex:'13',pointerEvents:'none',display:'none'});
-  stage.appendChild(el);return el;
- });
+ // The approved image already includes the furniture. Never stamp a second
+ // cropped copy of that scenery over the avatar: it creates visible seams.
+ // Instead, mask only the lower part of the avatar/pet while walking behind
+ // architectural furniture, leaving the source artwork untouched.
  function tickReceptionLayers(){
-  const visible=stage.dataset.room==='reception'&&state.receptionView==='isometric'&&approvedArtReady;
+  const stageVisible=stage.dataset.room==='reception'&&state.receptionView==='isometric';
   const avatar=stage.querySelector('#avatarSprite');
-  const r=stage.getBoundingClientRect(),av=avatar?.getBoundingClientRect();
-  const x=av&&r.width?((av.left+av.width/2-r.left)/r.width*100):-1;
-  const foot=av&&r.height?((av.bottom-r.top)/r.height*100):100;
-  for(let i=0;i<occlusions.length;i++){
-   const cfg=occlusions[i];
-   layerNodes[i].style.display=visible&&x>=cfg[5]&&x<=cfg[6]&&foot<cfg[7]?'block':'none';
+  const pet=stage.querySelector('#petSprite');
+  const stageRect=stage.getBoundingClientRect();
+  if(stageVisible&&stageRect.width>0&&stageRect.height>0){
+   // Coordinates are fractions of the approved 1672 x 941 canvas.
+   // The desk, child partition, and waiting chairs are fixed architecture
+   // until we have genuinely isolated replacement assets.
+   const occludingZones=[
+    {left:.405,right:.695,footMax:.685,edge:.527}, // Reception desk front
+    {left:.645,right:.905,footMax:.795,edge:.674}, // Kids' partition
+    {left:.080,right:.180,footMax:.805,edge:.635}, // Left lounge chair
+    {left:.205,right:.320,footMax:.805,edge:.635}, // Right lounge chair
+    {left:.145,right:.270,footMax:.820,edge:.711}  // Coffee table
+   ];
+   for(const el of [avatar,pet]){
+    if(!el)continue;
+    const box=el.getBoundingClientRect();
+    const centerX=(box.left+box.width/2-stageRect.left)/stageRect.width;
+    const feet=(box.bottom-stageRect.top)/stageRect.height;
+    const zone=occludingZones.find(z=>centerX>=z.left&&centerX<=z.right&&feet<=z.footMax);
+    const edge=zone?stageRect.top+zone.edge*stageRect.height:Infinity;
+    const hiddenPx=zone?Math.max(0,Math.ceil(box.bottom-edge)):0;
+    el.style.clipPath=hiddenPx>0?'inset(0 0 '+hiddenPx+'px 0)':'none';
+   }
+  }else{
+   if(avatar)avatar.style.clipPath='none';
+   if(pet)pet.style.clipPath='none';
   }
   requestAnimationFrame(tickReceptionLayers);
  }
