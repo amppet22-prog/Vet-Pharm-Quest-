@@ -361,48 +361,23 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
  // ratio and soften just the background, not the player or companions.
  css.textContent+=
   '#stage[data-room="reception"][data-reception-view="isometric"]{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1672/941!important}'+
-  '#stage[data-room="reception"][data-reception-view="isometric"] .vpqApprovedReceptionDirect{filter:saturate(.84) contrast(.94) brightness(1.025);object-fit:fill!important}'+
+  '#stage[data-room="reception"][data-reception-view="isometric"] .vpqApprovedReceptionDirect{filter:saturate(.68) contrast(.88) brightness(1.045);object-fit:fill!important}'+
   '#stage[data-room="reception"][data-reception-view="isometric"] .vpqPatientQueueArt{display:none!important}'+
   '#stage[data-room="reception"][data-reception-view="isometric"] #avatarSprite{filter:drop-shadow(1px 3px 3px #423a4a88)!important}'+
   '#stage[data-room="reception"][data-reception-view="isometric"] #petSprite{filter:drop-shadow(1px 3px 3px #423a4a77)!important}';
  document.head.appendChild(css);
- // The approved image already includes the furniture. Never stamp a second
- // cropped copy of that scenery over the avatar: it creates visible seams.
- // Instead, mask only the lower part of the avatar/pet while walking behind
- // architectural furniture, leaving the source artwork untouched.
- function tickReceptionLayers(){
-  const stageVisible=stage.dataset.room==='reception'&&state.receptionView==='isometric';
-  const avatar=stage.querySelector('#avatarSprite');
-  const pet=stage.querySelector('#petSprite');
-  const stageRect=stage.getBoundingClientRect();
-  if(stageVisible&&stageRect.width>0&&stageRect.height>0){
-   // Coordinates are fractions of the approved 1672 x 941 canvas.
-   // The desk, child partition, and waiting chairs are fixed architecture
-   // until we have genuinely isolated replacement assets.
-   const occludingZones=[
-    {left:.405,right:.695,footMax:.685,edge:.527}, // Reception desk front
-    {left:.645,right:.905,footMax:.795,edge:.674}, // Kids' partition
-    {left:.080,right:.180,footMax:.805,edge:.635}, // Left lounge chair
-    {left:.205,right:.320,footMax:.805,edge:.635}, // Right lounge chair
-    {left:.145,right:.270,footMax:.820,edge:.711}  // Coffee table
-   ];
-   for(const el of [avatar,pet]){
-    if(!el)continue;
-    const box=el.getBoundingClientRect();
-    const centerX=(box.left+box.width/2-stageRect.left)/stageRect.width;
-    const feet=(box.bottom-stageRect.top)/stageRect.height;
-    const zone=occludingZones.find(z=>centerX>=z.left&&centerX<=z.right&&feet<=z.footMax);
-    const edge=zone?stageRect.top+zone.edge*stageRect.height:Infinity;
-    const hiddenPx=zone?Math.max(0,Math.ceil(box.bottom-edge)):0;
-    el.style.clipPath=hiddenPx>0?'inset(0 0 '+hiddenPx+'px 0)':'none';
-   }
-  }else{
-   if(avatar)avatar.style.clipPath='none';
-   if(pet)pet.style.clipPath='none';
-  }
-  requestAnimationFrame(tickReceptionLayers);
+ // The live background is a SINGLE furnished illustration. Cutout masks made
+ // from that same artwork cannot achieve accurate occlusion; disable them until
+ // independent matching front/back furniture assets are available.
+ // Preserve normal avatar and companion artwork, including their legs.
+ function clearReceptionMasks(){
+  const avatar=stage.querySelector('#avatarSprite'),pet=stage.querySelector('#petSprite');
+  if(avatar)avatar.style.clipPath='none';
+  if(pet)pet.style.clipPath='none';
  }
- requestAnimationFrame(tickReceptionLayers);
+ const clearMaskObserver=new MutationObserver(clearReceptionMasks);
+ clearMaskObserver.observe(stage,{attributes:true,attributeFilter:['data-room']});
+ clearReceptionMasks();
  // Add to every subsequent render, not the old 2D fallback.
  const observer=new MutationObserver(()=>{if(stage.dataset.room==='reception'&&state.receptionView==='isometric'&&!stage.querySelector('#vpqShadowHotspots'))refresh();else if((stage.dataset.room!=='reception'||state.receptionView!=='isometric')&&stage.querySelector('#vpqShadowHotspots'))refresh()});
  observer.observe(stage,{childList:true,attributes:true,attributeFilter:['data-room','data-reception-view']});
