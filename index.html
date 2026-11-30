@@ -4594,7 +4594,7 @@ const pharmFlowStyle=document.createElement('style');
   const excluded=/\b(tularemia|plague|francisella|yersinia pestis)\b/i;
   const examCourse=q=>/One Health · Exam [34]/.test(q.lecture||'');
   const candidate=source.study.filter(q=>examCourse(q)&&!excluded.test([q.id,q.q,q.why,q.options?.join(' ')].join(' '))&&Array.isArray(q.options)&&Number.isInteger(q.answer)&&q.options[q.answer]);
-  const selected=shuffled(candidate.filter(q=>!/report|high-yield distinction/i.test(q.q))).slice(0,65);
+  const selected=candidate.filter(q=>!/report|high-yield distinction/i.test(q.q));
   const sars={
     id:'oh3-final-sars-specific',q:'Which statement correctly distinguishes SARS-CoV-1 from SARS-CoV-2?',
     options:['They are distinct coronaviruses; SARS-CoV-1 caused the original SARS outbreak','They are two names for the same virus','SARS-CoV-1 is caused by a bacterium','Only SARS-CoV-2 can infect humans'],
