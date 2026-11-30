@@ -34,6 +34,8 @@ style.id='vpqApprovedClinicalLayersCss';
 style.textContent=[
  '#stage[data-room="surgery"] #scene .clinicArt,#stage[data-room="surgery"] #scene .vpqSpecArt,#stage[data-room="surgery"] #scene .vpqWalkArt,',
  '#stage[data-room="treatment"] #scene .clinicArt,#stage[data-room="treatment"] #scene .vpqWalkArt{opacity:0!important}',
+ '#stage[data-room="surgery"] .floor,#stage[data-room="treatment"] .floor,#stage[data-room="surgery"] .walls,#stage[data-room="treatment"] .walls{display:none!important}',
+ '#stage[data-room="surgery"]:after,#stage[data-room="treatment"]:after{display:none!important}',
  '#stage[data-room="surgery"] #scene .roomdecor,#stage[data-room="treatment"] #scene .roomdecor,',
  '#stage[data-room="surgery"] #scene .roomBanner,#stage[data-room="treatment"] #scene .roomBanner{display:none!important}',
  '#stage[data-room="surgery"] #scene .prop,#stage[data-room="treatment"] #scene .prop{opacity:0!important;pointer-events:auto!important}',
