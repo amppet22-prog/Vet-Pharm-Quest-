@@ -1,31 +1,23 @@
-# Surgery Suite layered occlusion kit — Vet Pharm Quest
+# Vet Pharm Quest — Treatment Ward layered scene kit
 
-This package uses the final approved **closer-cropped** surgery background (1672 × 941 pixels), and extracts transparent foreground cutouts for (1) the prep/exam table, (2) the wrap/instrument table, and (3) the central operating table behind the glass. The approved original is included unchanged.
+## What is included
+- Final selected full-size Treatment Ward image as unchanged background (1671 × 941)
+- Transparent **foreground occlusion copies** for left and right exam tables, central treatment supply cart, left/right stools and IV/infusion pole
+- `layer_manifest.json` with image coordinates, first-pass depth thresholds, and clickable zones
+- `treatment_depth_and_hotspots.js` — example drawing-order and hotspot conversion functions
+- `previews/foreground_alpha_check.png` and `previews/scene_with_hotspots.png` for placement verification
 
-## IMPORTANT — how this layering works
-These overlays are **occlusion copies**, extracted from the flattened artwork. Because the underlying background contains the same tables, draw the avatar **above the background** and reorder the foreground overlays relative to the avatar based on its **footY (bottom center)**, as illustrated by `surgery_depth_plan.js`. The furniture's position is fixed. These are not assets for relocating the tables or removing the furniture from the scene.
+## How to integrate safely
+1. Import PNGs/JSON into game assets, without removing or replacing activity logic, user data, or save systems.
+2. Render the background first, then foreground overlays and avatar by **avatar footY**, not the head/character center. In this rendering scheme, when avatar footY is behind a table's depthY, the cutout paints over it; in front, avatar paints on top.
+3. Ensure the avatar can enter rear and side aisles; map a walkable polygon/collision boundary in the *actual* game engine. Do not allow walking through a cage, desk or oxygen unit.
+4. Bind hotspot IDs in the JSON to existing activities (Patient Journey, Monitoring, Crash Cart, In-House Lab, Patient Records) and new activities as appropriate. These are proposed clickable rectangles, NOT wired game handlers.
+5. Maintain existing navigation bars and E-to-interact mechanic; actions should not trigger when the user just walks past a hotspot.
+6. Use one uniform image scale for all layers, avatar positions, and hotspots. Do NOT zoom only the foreground cutouts.
+7. Test avatar feet at `depthY - 30`, `depthY`, `depthY + 30` for each table/cart; check the feet stay on floor and no object edge masks neighboring objects.
 
-Example: while walking behind the prep table the foreground cutout draws over the avatar; when walking in front the avatar draws on top. Repeat this for the wrap table. `depthY` coordinates are first-pass tuning values; test with existing avatar size and collision zones and adjust as needed.
+### Limitations
+These overlays are copied from a **single flattened illustration**. They correctly provide the painter-order visual trick for moving behind objects, but they are not standalone furniture that can be moved around the scene without ghosts. In particular a separate clean background would be needed for genuinely relocating tables or swapping décor. Masks are approximate and require in-game edge QA. The current ZIP does NOT edit GitHub or publish the game.
 
-## Files
-- `assets/surgery_suite_background.png` — approved full-room image, 1672 × 941.
-- `assets/prep_exam_table_foreground.png` — cropped transparent alpha foreground.
-- `assets/wrap_instrument_table_foreground.png` — cropped transparent alpha foreground.
-- `assets/operating_table_foreground.png` — OR foreground for use **only when OR access is implemented**.
-- `layer_manifest.json` — exact image placements and depth sorting thresholds.
-- `surgery_depth_plan.js` — non-invasive engine-independent reference implementation.
-- `previews/occlusion_alpha_check.png` — transparent-layer overlays composited on a checker preview.
-
-## Integration
-1. Upload the files to the existing game asset folder (avoid overwriting other room files).
-2. Set the surgery background to `surgery_suite_background.png`. Render it at **contain** / aspect-locked ratio, never independent x/y stretching.
-3. Use the manifest's `left` / `top` values in the 1672×941 base coordinate space, preserving identical scale for avatar and layers.
-4. Render the avatar using the game's existing system. Use its footY to sort foreground layers with `surgeryDrawPlan`.
-5. Maintain existing clickable stations, buttons, and movement logic; remap hotspots to this image only after visual verification.
-6. The glass OR doors are still painted shut in the background, so actual passage into the OR requires a separate door-open/OR-interior scene treatment. Otherwise the avatar appears in front of the glass; do not pretend the room is enterable from these extracted layers alone.
-7. Test at desktop, tablet, and mobile dimensions, as well as left/right transitions at each table; test avatar overlap and ability to walk beside the scrub sink.
-
-## Known limitations
-- Object masks are manually estimated from a flattened image, and some outer edges may show adjacent artwork; a designer can refine the masks after an in-game test.
-- The prep table and instrument table are copied from the existing background and are not independent clean-background moveable objects.
-- No live GitHub files have been edited; this is an asset ZIP for implementation and verification.
+### Safety / care flow
+Two oxygen enclosures remain fixed near the oxygen source, not near walking traffic. The existing render shows a small pet carrier-sized unit and a larger unit; their cartoon design should not be interpreted as clinical oxygen enclosure technical guidance. Exotic habitats remain separate along the right rear wall.

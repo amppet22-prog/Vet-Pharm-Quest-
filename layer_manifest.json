@@ -1,100 +1,281 @@
 {
   "schemaVersion": 1,
-  "artwork": "approved surgery mockup / foreground occlusion extraction",
+  "name": "Vet Pharm Quest Treatment Ward layered foreground occlusion",
   "baseSize": {
-    "width": 1672,
+    "width": 1671,
     "height": 941
   },
-  "background": "assets/surgery_suite_background.png",
-  "coordinates": "unscaled top-left SVG-like pixel space; scale the full scene uniformly",
-  "compositing": "Background and extracted foreground layers intentionally duplicate pixels; draw avatar between background and a foreground layer only when avatar footY is behind that object. Do not treat these cutouts as relocation-ready furniture art.",
+  "background": "assets/treatment_ward_background.png",
+  "units": "source image pixels",
+  "note": "This is a depth-occlusion kit derived from a flattened approved illustration; the original art contains furniture beneath the foreground cutouts. Render the existing avatar between background and foreground overlays using footY. Not cleanly movable furniture.",
   "layers": [
     {
-      "id": "prep_exam_table",
-      "src": "assets/prep_exam_table_foreground.png",
-      "left": 15,
-      "top": 575,
-      "width": 330,
-      "height": 307,
-      "depthY": 675,
-      "description": "left-side prep/exam table, foot-level occluder",
-      "renderRule": "aboveAvatarIf avatar.footY < depthY; belowAvatar otherwise",
-      "editablePosition": false
+      "id": "left_exam_table",
+      "src": "assets/left_exam_table_foreground.png",
+      "left": 48,
+      "top": 595,
+      "width": 379,
+      "height": 240,
+      "depthY": 681,
+      "description": "Exam table on left",
+      "type": "foreground-occlusion",
+      "aboveAvatarWhen": "avatarFootY < depthY"
     },
     {
-      "id": "wrap_instrument_table",
-      "src": "assets/wrap_instrument_table_foreground.png",
-      "left": 1074,
-      "top": 602,
-      "width": 490,
-      "height": 233,
-      "depthY": 710,
-      "description": "right-side instrument and wrapping worktable",
-      "renderRule": "aboveAvatarIf avatar.footY < depthY; belowAvatar otherwise",
-      "editablePosition": false
+      "id": "right_exam_table",
+      "src": "assets/right_exam_table_foreground.png",
+      "left": 1172,
+      "top": 588,
+      "width": 409,
+      "height": 252,
+      "depthY": 686,
+      "description": "Exam table on right",
+      "type": "foreground-occlusion",
+      "aboveAvatarWhen": "avatarFootY < depthY"
     },
     {
-      "id": "operating_table",
-      "src": "assets/operating_table_foreground.png",
-      "left": 655,
-      "top": 459,
-      "width": 251,
-      "height": 176,
-      "depthY": 548,
-      "description": "operating table within OR; accessible only with OR depth mode",
-      "renderRule": "aboveAvatarIf avatar.footY < depthY; belowAvatar otherwise",
-      "editablePosition": false
+      "id": "treatment_supply_cart",
+      "src": "assets/treatment_supply_cart_foreground.png",
+      "left": 633,
+      "top": 544,
+      "width": 334,
+      "height": 229,
+      "depthY": 594,
+      "description": "Central treatment and supply cart",
+      "type": "foreground-occlusion",
+      "aboveAvatarWhen": "avatarFootY < depthY"
+    },
+    {
+      "id": "left_exam_stool",
+      "src": "assets/left_exam_stool_foreground.png",
+      "left": 364,
+      "top": 668,
+      "width": 123,
+      "height": 151,
+      "depthY": 713,
+      "description": "Left treatment stool",
+      "type": "foreground-occlusion",
+      "aboveAvatarWhen": "avatarFootY < depthY"
+    },
+    {
+      "id": "right_exam_stool",
+      "src": "assets/right_exam_stool_foreground.png",
+      "left": 1129,
+      "top": 664,
+      "width": 134,
+      "height": 159,
+      "depthY": 715,
+      "description": "Right treatment stool",
+      "type": "foreground-occlusion",
+      "aboveAvatarWhen": "avatarFootY < depthY"
+    },
+    {
+      "id": "iv_fluid_pole",
+      "src": "assets/iv_fluid_pole_foreground.png",
+      "left": 511,
+      "top": 375,
+      "width": 111,
+      "height": 280,
+      "depthY": 445,
+      "description": "IV fluids and infusion station",
+      "type": "foreground-occlusion",
+      "aboveAvatarWhen": "avatarFootY < depthY"
     }
   ],
-  "navigation": {
-    "primaryWalkableZone": [
+  "hotspots": [
+    {
+      "id": "exam-table-left",
+      "label": "Exam table on left",
+      "rect": [
+        48,
+        595,
+        379,
+        240
+      ],
+      "event": "map-to-existing-handler",
+      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
+    },
+    {
+      "id": "exam-table-right",
+      "label": "Exam table on right",
+      "rect": [
+        1172,
+        588,
+        409,
+        252
+      ],
+      "event": "map-to-existing-handler",
+      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
+    },
+    {
+      "id": "treatment-station",
+      "label": "Central treatment and supply cart",
+      "rect": [
+        633,
+        544,
+        334,
+        229
+      ],
+      "event": "map-to-existing-handler",
+      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
+    },
+    {
+      "id": "iv-fluids",
+      "label": "IV fluids and infusion station",
+      "rect": [
+        511,
+        375,
+        111,
+        280
+      ],
+      "event": "map-to-existing-handler",
+      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
+    },
+    {
+      "id": "patient-records",
+      "label": "Patient Records",
+      "rect": [
+        168,
+        266,
+        385,
+        338
+      ],
+      "event": "existing-patient-records"
+    },
+    {
+      "id": "oxygen-therapy",
+      "label": "Oxygen therapy (2 chambers)",
+      "rect": [
+        1012,
+        284,
+        185,
+        294
+      ],
+      "event": "existing-oxygen-therapy"
+    },
+    {
+      "id": "exotics-care",
+      "label": "Exotics care",
+      "rect": [
+        1281,
+        257,
+        181,
+        322
+      ],
+      "event": "existing-exotics-care"
+    },
+    {
+      "id": "crash-cart",
+      "label": "Crash Cart",
+      "rect": [
+        864,
+        386,
+        139,
+        198
+      ],
+      "event": "existing-crash-cart"
+    },
+    {
+      "id": "in-house-lab",
+      "label": "In-House Lab",
+      "rect": [
+        1460,
+        250,
+        208,
+        336
+      ],
+      "event": "existing-in-house-lab"
+    },
+    {
+      "id": "monitor",
+      "label": "Monitoring",
+      "rect": [
+        865,
+        267,
+        129,
+        110
+      ],
+      "event": "existing-monitor"
+    },
+    {
+      "id": "patient-journey",
+      "label": "Patient Journey",
+      "rect": [
+        560,
+        239,
+        306,
+        315
+      ],
+      "event": "existing-patient-journey"
+    }
+  ],
+  "movement": {
+    "avatarFootCoordinate": "bottom center in native image space",
+    "starterWalkablePolygon": [
       [
-        20,
-        610
+        18,
+        830
       ],
       [
-        550,
-        610
+        110,
+        827
       ],
       [
-        550,
+        374,
+        827
+      ],
+      [
+        512,
+        770
+      ],
+      [
+        580,
         700
       ],
       [
+        620,
+        630
+      ],
+      [
         1050,
+        630
+      ],
+      [
+        1130,
         700
       ],
       [
-        1050,
-        590
+        1260,
+        830
       ],
       [
-        1650,
-        590
+        1640,
+        830
       ],
       [
-        1650,
+        1640,
         940
       ],
       [
-        20,
+        18,
         940
       ]
     ],
-    "operatingRoomEntrance": {
-      "xMin": 555,
-      "xMax": 1020,
-      "yMin": 470,
-      "yMax": 690,
-      "note": "Doorway transition requires a door interaction/scene layer: existing painted glass doors are not an open-door animation."
-    },
-    "collisionMode": "manual zone test against current game movement logic; no automatic map edits"
+    "sideAisles": "Allow exploration behind exam tables within clinic depth, but collision-test against furniture silhouettes; do not permit walking through kennel banks, oxygen enclosures or counters.",
+    "suggestedAvatarDepthRange": [
+      540,
+      930
+    ]
   },
-  "notes": [
-    "Do not change existing activity buttons or player controls.",
-    "No characters are baked into background.",
-    "Avatar should sort by feet/bottom-center position, not head/top coordinate.",
-    "OR view is decorative through glass until the game supplies actual OR entry/depth mask.",
-    "This is a non-destructive occlusion implementation from flattened approved art, not separately redrawn furniture."
-  ]
+  "existingGameFeatures": [
+    "Patient Journey",
+    "Monitoring",
+    "Crash Cart",
+    "In-House Lab",
+    "Patient Records",
+    "Microscope",
+    "Oxygen Therapy",
+    "Exotics Care"
+  ],
+  "roomScale": "Scale background, overlays, hotspots and avatar coordinates together to same 1671x941 reference space; use aspect ratio contain."
 }
