@@ -8,6 +8,18 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
  const sceneArt=window.VPQ_SCENERY;
  if(!stage||!sceneArt)return null;
  const previousArt=sceneArt.roomArt.bind(sceneArt);
+ // Apply the approved room to existing players once; keep purchases and other room state.
+ if(!state.receptionApprovedArtV1){state.receptionView='isometric';state.receptionApprovedArtV1=true;persist();}
+ let approvedArtSrc='approved_furnished_reference.png',approvedArtReady=false;
+ function tryApprovedArt(n){
+  const urls=['approved_furnished_reference.png','https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/approved_furnished_reference.png'];
+  if(n>=urls.length)return; // Preserve legacy live SVG if image fails to load.
+  const img=new Image();
+  img.onload=()=>{approvedArtSrc=urls[n];approvedArtReady=true;if(stage.dataset.room==='reception')renderRoom();};
+  img.onerror=()=>tryApprovedArt(n+1);
+  img.src=urls[n];
+ }
+ tryApprovedArt(0);
  const palette={
  'paint-peach':['#fff0e6','#ead1c9','#b9a1aa','#e5d0d3','#b39b91'],
  'paint-mint':['#e5f5ed','#c1ded4','#83b2a4','#d5e8df','#8aa79a'],
@@ -48,6 +60,8 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
  };
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function drawing(){
+  if(approvedArtReady)return '<svg class="vpqShadowboxArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" preserveAspectRatio="none" role="img" aria-label="Approved Vet Pharm Quest teaching hospital reception"><image href="'+approvedArtSrc+'" width="1672" height="941" preserveAspectRatio="none"/></svg>';
+
   const bag=state.receptionCollection||{},c=palette[bag.equippedWall]||palette['paint-peach'];
   // Use the SAME purchased pattern on the back and both perspective side walls.
   // Each narrow side wall has its own cropped image so the pattern remains visible;
@@ -276,24 +290,35 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
  sceneArt.roomArt=function(key){return key==='reception'&&state.receptionView==='isometric'?drawing():previousArt(key)};
  // Existing nearest-station E interaction follows these spatial coordinates.
  rooms.reception.props=[
-  {x:15,emoji:'🛎️',label:'Front Desk',action:'welcome',bubble:'Check in'},
-  {x:32,emoji:'📋',label:'Patient Queue',action:'queue',bubble:'Patients'},
-  {x:51,emoji:'🚪',label:'Clinical Hall',action:'vpqGoExam',bubble:'Exam rooms'},
-  {x:73,emoji:'💊',label:'Pharmacy',action:'vpqGoPharmacy',bubble:'Medications'},
-  {x:88,emoji:'📚',label:'Study Lounge',action:'vpqGoStudy',bubble:'Study'}
+  {x:14,emoji:'🐕',label:'Dog Waiting Area',action:'vpqGoYard',bubble:'Dogs'},
+  {x:27,emoji:'📋',label:'Hospital Directory',action:'vpqGoHallway',bubble:'Explore'},
+  {x:39,emoji:'🚪',label:'Clinic Hall',action:'vpqGoHallway',bubble:'Hall'},
+  {x:55,emoji:'🛎️',label:'Reception Check-In',action:'queue',bubble:'Patients'},
+  {x:69,emoji:'💊',label:'Pharmacy',action:'vpqGoPharmacy',bubble:'Medicine'},
+  {x:81,emoji:'🐈',label:'Cat Waiting Area',action:'vpqGoCat',bubble:'Cats'},
+  {x:92,emoji:'🎨',label:'Reception Studio',action:'receptionStudio',bubble:'Decorate'}
  ];
  const jump={vpqGoExam:'exam',vpqGoPharmacy:'pharmacy',vpqGoStudy:'study'};
- function action(name){if(jump[name])return changeRoom(jump[name]);return doAction(name)}
+ function action(name){
+  const destinations={vpqGoHallway:'hallway',vpqGoCat:'catcorner',vpqGoYard:'yardview',vpqGoPharmacy:'pharmacy'};
+  if(destinations[name])return changeRoom(destinations[name]);
+  if(jump[name])return changeRoom(jump[name]);
+  return doAction(name);
+ }
  function refresh(){
   stage.querySelector('#vpqShadowHotspots')?.remove();
   if(stage.dataset.room!=='reception'||state.receptionView!=='isometric')return;
   const node=document.createElement('div');node.id='vpqShadowHotspots';
   const hotspots=[
-   ['front','Open patient list on reception computer','queue'],
-   ['exam','Enter the examination room','vpqGoExam'],
-   ['clinical','Enter the main clinical hallway','vpqGoHallway'],
-   ['pharmacy','Enter pharmacy and drug shelves','vpqGoPharmacy'],
-   ['studio','Customize waiting room · Reception Studio','receptionStudio']
+   ['dog','Dog Waiting Area and Yard','vpqGoYard'],
+   ['directory','Hospital Directory and Clinic Hall','vpqGoHallway'],
+   ['clinical','Walk to Clinic Hall','vpqGoHallway'],
+   ['front','Reception check-in and patient list','queue'],
+   ['pharmacy','Enter Pharmacy','vpqGoPharmacy'],
+   ['cat','Enter Cat Waiting / Cat Studio','vpqGoCat'],
+   ['coffee','Customize Coffee Bar','receptionStudio'],
+   ['kids','Customize Kids Area','receptionStudio'],
+   ['studio','Reception Studio','receptionStudio']
   ];
   node.innerHTML=hotspots.map(([id,label,name])=>'<button type="button" class="vpqShadowHotspot vpqShadow-'+id+'" data-shadowaction="'+name+'" aria-label="'+label+'" title="'+label+'"><span>'+({front:'↗',exam:'↗',clinical:'↗',pharmacy:'↗',studio:'🎨 Decorate'}[id])+'</span></button>').join('');
   node.addEventListener('click',ev=>{const button=ev.target.closest('[data-shadowaction]');if(button)action(button.dataset.shadowaction)});
@@ -318,6 +343,20 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
  '.vpqShadow-clinical.vpqApproachNear:after{display:none!important;content:none!important}'+
  '.vpqShadow-studio{right:1%;top:3%;width:16%;height:9%;border-radius:12px;background:#fff8edbb}.vpqShadow-studio span{bottom:0;transform:translate(-50%,0);font-size:11px}'+
  '@media(max-width:600px){.vpqShadowHotspot span{font-size:9px;padding:3px 5px}.vpqShadow-front span,.vpqShadow-patients span{bottom:15%}}';
+ // Actual approved-reception pixel placement, replacing old room hotspot geometry.
+ css.textContent+=
+  '#vpqShadowHotspots .vpqShadowHotspot{border:0!important;background:transparent!important;box-shadow:none!important;pointer-events:auto!important}'+
+  '#vpqShadowHotspots .vpqShadowHotspot span{display:none!important}'+
+  '#vpqShadowHotspots .vpqShadow-dog{left:3%!important;top:26%!important;width:18%!important;height:33%!important}'+
+  '#vpqShadowHotspots .vpqShadow-directory{left:23%!important;top:28%!important;width:9%!important;height:28%!important}'+
+  '#vpqShadowHotspots .vpqShadow-clinical{left:34%!important;top:28%!important;width:9%!important;height:26%!important}'+
+  '#vpqShadowHotspots .vpqShadow-front{left:41%!important;top:48%!important;width:28%!important;height:18%!important}'+
+  '#vpqShadowHotspots .vpqShadow-pharmacy{left:66%!important;top:35%!important;width:8%!important;height:23%!important}'+
+  '#vpqShadowHotspots .vpqShadow-cat{left:75%!important;top:28%!important;width:16%!important;height:30%!important}'+
+  '#vpqShadowHotspots .vpqShadow-coffee{left:82%!important;top:54%!important;width:16%!important;height:15%!important}'+
+  '#vpqShadowHotspots .vpqShadow-kids{left:67%!important;top:66%!important;width:24%!important;height:18%!important}'+
+  '#vpqShadowHotspots .vpqShadow-studio{left:1%!important;top:70%!important;width:12%!important;height:9%!important}'+
+  '#vpqShadowHotspots .vpqShadowHotspot:focus-visible{outline:3px solid #ffdf76!important}';
  document.head.appendChild(css);
  // Add to every subsequent render, not the old 2D fallback.
  const observer=new MutationObserver(()=>{if(stage.dataset.room==='reception'&&state.receptionView==='isometric'&&!stage.querySelector('#vpqShadowHotspots'))refresh();else if((stage.dataset.room!=='reception'||state.receptionView!=='isometric')&&stage.querySelector('#vpqShadowHotspots'))refresh()});
