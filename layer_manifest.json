@@ -1,281 +1,263 @@
 {
   "schemaVersion": 1,
-  "name": "Vet Pharm Quest Treatment Ward layered foreground occlusion",
+  "roomId": "pharmacy-nutrition",
+  "name": "Vet Pharm Quest Pharmacy & Nutrition",
   "baseSize": {
-    "width": 1671,
-    "height": 941
+    "width": 1447,
+    "height": 1087
   },
-  "background": "assets/treatment_ward_background.png",
-  "units": "source image pixels",
-  "note": "This is a depth-occlusion kit derived from a flattened approved illustration; the original art contains furniture beneath the foreground cutouts. Render the existing avatar between background and foreground overlays using footY. Not cleanly movable furniture.",
+  "background": "assets/pharmacy_approved_background.png",
+  "rendering": "scene-coordinate painter depth; avatar foot position controls occlusion",
+  "important": "The source artwork is flattened. This is an occlusion overlay, NOT freely repositionable furniture; original furniture remains painted on the background.",
   "layers": [
     {
-      "id": "left_exam_table",
-      "src": "assets/left_exam_table_foreground.png",
-      "left": 48,
-      "top": 595,
-      "width": 379,
-      "height": 240,
-      "depthY": 681,
-      "description": "Exam table on left",
-      "type": "foreground-occlusion",
-      "aboveAvatarWhen": "avatarFootY < depthY"
-    },
-    {
-      "id": "right_exam_table",
-      "src": "assets/right_exam_table_foreground.png",
-      "left": 1172,
-      "top": 588,
-      "width": 409,
-      "height": 252,
-      "depthY": 686,
-      "description": "Exam table on right",
-      "type": "foreground-occlusion",
-      "aboveAvatarWhen": "avatarFootY < depthY"
-    },
-    {
-      "id": "treatment_supply_cart",
-      "src": "assets/treatment_supply_cart_foreground.png",
-      "left": 633,
-      "top": 544,
-      "width": 334,
-      "height": 229,
-      "depthY": 594,
-      "description": "Central treatment and supply cart",
-      "type": "foreground-occlusion",
-      "aboveAvatarWhen": "avatarFootY < depthY"
-    },
-    {
-      "id": "left_exam_stool",
-      "src": "assets/left_exam_stool_foreground.png",
-      "left": 364,
-      "top": 668,
-      "width": 123,
-      "height": 151,
-      "depthY": 713,
-      "description": "Left treatment stool",
-      "type": "foreground-occlusion",
-      "aboveAvatarWhen": "avatarFootY < depthY"
-    },
-    {
-      "id": "right_exam_stool",
-      "src": "assets/right_exam_stool_foreground.png",
-      "left": 1129,
-      "top": 664,
-      "width": 134,
-      "height": 159,
-      "depthY": 715,
-      "description": "Right treatment stool",
-      "type": "foreground-occlusion",
-      "aboveAvatarWhen": "avatarFootY < depthY"
-    },
-    {
-      "id": "iv_fluid_pole",
-      "src": "assets/iv_fluid_pole_foreground.png",
-      "left": 511,
-      "top": 375,
-      "width": 111,
-      "height": 280,
-      "depthY": 445,
-      "description": "IV fluids and infusion station",
-      "type": "foreground-occlusion",
-      "aboveAvatarWhen": "avatarFootY < depthY"
-    }
-  ],
-  "hotspots": [
-    {
-      "id": "exam-table-left",
-      "label": "Exam table on left",
-      "rect": [
-        48,
-        595,
-        379,
-        240
-      ],
-      "event": "map-to-existing-handler",
-      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
-    },
-    {
-      "id": "exam-table-right",
-      "label": "Exam table on right",
-      "rect": [
-        1172,
-        588,
-        409,
-        252
-      ],
-      "event": "map-to-existing-handler",
-      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
-    },
-    {
-      "id": "treatment-station",
-      "label": "Central treatment and supply cart",
-      "rect": [
-        633,
-        544,
-        334,
-        229
-      ],
-      "event": "map-to-existing-handler",
-      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
-    },
-    {
-      "id": "iv-fluids",
-      "label": "IV fluids and infusion station",
-      "rect": [
-        511,
-        375,
-        111,
-        280
-      ],
-      "event": "map-to-existing-handler",
-      "note": "Hit testing uses scene coords and must not override avatar movement unless interact key/button is used."
-    },
-    {
-      "id": "patient-records",
-      "label": "Patient Records",
-      "rect": [
-        168,
-        266,
-        385,
-        338
-      ],
-      "event": "existing-patient-records"
-    },
-    {
-      "id": "oxygen-therapy",
-      "label": "Oxygen therapy (2 chambers)",
-      "rect": [
-        1012,
-        284,
-        185,
-        294
-      ],
-      "event": "existing-oxygen-therapy"
-    },
-    {
-      "id": "exotics-care",
-      "label": "Exotics care",
-      "rect": [
-        1281,
-        257,
-        181,
-        322
-      ],
-      "event": "existing-exotics-care"
-    },
-    {
-      "id": "crash-cart",
-      "label": "Crash Cart",
-      "rect": [
-        864,
-        386,
-        139,
-        198
-      ],
-      "event": "existing-crash-cart"
-    },
-    {
-      "id": "in-house-lab",
-      "label": "In-House Lab",
-      "rect": [
-        1460,
-        250,
-        208,
-        336
-      ],
-      "event": "existing-in-house-lab"
-    },
-    {
-      "id": "monitor",
-      "label": "Monitoring",
-      "rect": [
-        865,
-        267,
-        129,
-        110
-      ],
-      "event": "existing-monitor"
-    },
-    {
-      "id": "patient-journey",
-      "label": "Patient Journey",
-      "rect": [
-        560,
-        239,
-        306,
-        315
-      ],
-      "event": "existing-patient-journey"
+      "id": "center-supply-table",
+      "src": "assets/center_supply_table_foreground.png",
+      "left": 405,
+      "top": 654,
+      "width": 590,
+      "height": 311,
+      "depthY": 875,
+      "occludesAvatarWhen": "avatarFootY < 875",
+      "description": "Front counter and stocked shelves; avatar can pass behind at rear aisle or in front at front aisle."
     }
   ],
   "movement": {
-    "avatarFootCoordinate": "bottom center in native image space",
-    "starterWalkablePolygon": [
+    "avatarFootCoordinate": "bottom center of avatar in 1447x1087 artwork space",
+    "start": {
+      "x": 720,
+      "y": 985
+    },
+    "walkablePolygon": [
       [
         18,
-        830
+        745
       ],
       [
-        110,
-        827
+        215,
+        744
       ],
       [
-        374,
-        827
+        398,
+        748
       ],
       [
-        512,
-        770
+        403,
+        663
       ],
       [
-        580,
-        700
+        984,
+        663
       ],
       [
-        620,
-        630
+        998,
+        743
       ],
       [
-        1050,
-        630
+        1199,
+        743
       ],
       [
-        1130,
-        700
+        1430,
+        745
       ],
       [
-        1260,
-        830
-      ],
-      [
-        1640,
-        830
-      ],
-      [
-        1640,
-        940
+        1430,
+        1060
       ],
       [
         18,
-        940
+        1060
       ]
     ],
-    "sideAisles": "Allow exploration behind exam tables within clinic depth, but collision-test against furniture silhouettes; do not permit walking through kennel banks, oxygen enclosures or counters.",
-    "suggestedAvatarDepthRange": [
-      540,
-      930
-    ]
+    "furnitureCollision": {
+      "id": "center-supply-table",
+      "polygon": [
+        [
+          424,
+          748
+        ],
+        [
+          966,
+          748
+        ],
+        [
+          966,
+          944
+        ],
+        [
+          424,
+          944
+        ]
+      ],
+      "avoidEntering": true
+    },
+    "rearAisle": {
+      "yRange": [
+        675,
+        743
+      ],
+      "xRange": [
+        410,
+        993
+      ]
+    },
+    "frontAisle": {
+      "yRange": [
+        952,
+        1055
+      ],
+      "xRange": [
+        30,
+        1410
+      ]
+    },
+    "sideAisles": "Walk around the table via left and right side gaps; the avatar never physically walks through its solid top or shelves.",
+    "depthThresholds": {
+      "center-supply-table": 875
+    },
+    "note": "Keep the existing game\u2019s walk controller and collision logic; these are integration hints, not a replacement."
   },
-  "existingGameFeatures": [
-    "Patient Journey",
-    "Monitoring",
-    "Crash Cart",
-    "In-House Lab",
-    "Patient Records",
-    "Microscope",
-    "Oxygen Therapy",
-    "Exotics Care"
+  "hotspots": [
+    {
+      "id": "drug-shelves",
+      "label": "Drug Shelves",
+      "rect": [
+        226,
+        254,
+        263,
+        344
+      ],
+      "existingActivity": "Drug Shelves"
+    },
+    {
+      "id": "monthly-preventatives",
+      "label": "Monthly Preventatives",
+      "rect": [
+        226,
+        469,
+        267,
+        133
+      ],
+      "existingActivity": "Monthly Preventatives / pharmacy education"
+    },
+    {
+      "id": "compounding-dispensing",
+      "label": "Compounding & Dispensing",
+      "rect": [
+        498,
+        237,
+        111,
+        359
+      ],
+      "existingActivity": "Compounding & Dispensing"
+    },
+    {
+      "id": "nutrition-food",
+      "label": "Food & Nutrition",
+      "rect": [
+        625,
+        231,
+        418,
+        365
+      ],
+      "existingActivity": "Nutrition"
+    },
+    {
+      "id": "therapeutic-diets",
+      "label": "Therapeutic Diets",
+      "rect": [
+        628,
+        316,
+        414,
+        106
+      ],
+      "existingActivity": "Nutrition"
+    },
+    {
+      "id": "species-diets",
+      "label": "Specialty & Exotic Diets",
+      "rect": [
+        627,
+        492,
+        415,
+        105
+      ],
+      "existingActivity": "Nutrition"
+    },
+    {
+      "id": "toxicology",
+      "label": "Toxicology / Poison Reference",
+      "rect": [
+        1054,
+        236,
+        157,
+        320
+      ],
+      "existingActivity": "Toxicology / Caution Book"
+    },
+    {
+      "id": "e-collars",
+      "label": "Hard and Soft E-Collars",
+      "rect": [
+        19,
+        233,
+        203,
+        220
+      ],
+      "existingActivity": "E-Collars"
+    },
+    {
+      "id": "restraints",
+      "label": "Head Wraps, Leashes & Harnesses",
+      "rect": [
+        18,
+        449,
+        206,
+        307
+      ],
+      "existingActivity": "Leashes & Collars"
+    },
+    {
+      "id": "wound-care",
+      "label": "Wound Care & Clinic Supplies",
+      "rect": [
+        1210,
+        225,
+        224,
+        309
+      ],
+      "existingActivity": "Wound Care"
+    },
+    {
+      "id": "medicated-shampoos",
+      "label": "Medicated Shampoos",
+      "rect": [
+        1225,
+        545,
+        207,
+        144
+      ],
+      "existingActivity": "Medicated Shampoos"
+    },
+    {
+      "id": "center-supply-table",
+      "label": "Bandages, PPE and General Supplies",
+      "rect": [
+        415,
+        695,
+        564,
+        259
+      ],
+      "existingActivity": "Supplies"
+    }
   ],
-  "roomScale": "Scale background, overlays, hotspots and avatar coordinates together to same 1671x941 reference space; use aspect ratio contain."
+  "integration": {
+    "preserveExistingNav": true,
+    "preserveExistingStaff": true,
+    "preserveCloudSave": true,
+    "interaction": "E near station or click station, not auto-trigger during walking",
+    "hotspotRectFormat": "[x, y, width, height], source image pixels",
+    "priority": "Existing game activities and current handler names take precedence over example labels."
+  }
 }
