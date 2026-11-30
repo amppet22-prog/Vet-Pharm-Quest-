@@ -1,0 +1,69 @@
+id,group,label,x1,y1,x2,y2,layer,actions,default,notes
+A01,architecture,Reception rear wall,725,278,1078,476,wall,recolor; surface_style,sage tongue-and-groove,Keep back-wall logo separate from surface
+A02,architecture,Main hospital wall finish,24,216,1660,318,wall,recolor; wallpaper; surface_style,warm cream and sage,"Mask excludes sign, hall, windows and doorways; region is nonrectangular"
+A03,architecture,Dog alcove wall finish,44,279,366,502,wall,recolor; wallpaper,"cream, wood and sage",Exclude yard window
+A04,architecture,Cat waiting wall finish,1236,282,1513,490,wall,recolor; wallpaper,soft lilac,Exclude clear glass frame
+A05,architecture,Reception counter face,670,509,1143,605,foreground,recolor; swap_front_panel,sage vertical fluting,Keep front desk silhouette and occlusion mask stable
+A06,architecture,Kids partition face,1063,600,1493,725,foreground,recolor; swap_panel,warm oak,Front panel remains an occluder for walking behind
+A07,architecture,Coffee cabinet face,1320,540,1607,621,furniture,recolor; swap_cabinet_finish,sage cabinet,
+A08,architecture,Reception sign trim,574,147,1080,242,signage,recolor_border,lavender trim,Main name lettering stays fixed and legible
+A09,architecture,Ceiling beam finish,65,60,1594,224,architecture,recolor_finish,natural warm wood,Optional; whole-set palette mask; do not overwrite lamps
+A10,architecture,Reception counter top,672,471,1140,519,furniture,swap_countertop_finish,cream solid surface,
+A11,architecture,Hospital directory — DEV ONLY,378,268,529,511,fixed,developer_edit_text,complete directory,Fixed and functional in main game; editable only by game author
+O01,overhead,Left hanging banner,446,134,539,267,foreground,swap; hide; recolor,purple veterinary banner,
+O02,overhead,Right hanging banner,1108,134,1210,267,foreground,swap; hide; recolor,purple veterinary banner,
+O03,overhead,Upper-left hanging greenery,0,0,240,211,foreground,swap; hide; recolor_pot,wisteria and green vines,Separate from hanging banner
+O04,overhead,Left-of-center hanging plant,367,151,458,277,foreground,swap; hide; recolor_pot,green hanging vine,
+O05,overhead,Right-of-center hanging plant,1190,153,1290,275,foreground,swap; hide; recolor_pot,green hanging vine,
+O06,overhead,Upper-right hanging greenery,1432,0,1672,206,foreground,swap; hide; recolor_pot,wisteria and green vines,
+O07,overhead,Reception pendant fixtures (4),730,235,1062,354,overhead,swap_set; recolor_fixture,four identical pendants,"Keep exactly four, evenly spaced; group only for this set"
+O08,overhead,Left ceiling pendant fixture,354,28,452,160,overhead,swap; recolor_fixture,warm dome pendant,
+O09,overhead,Right ceiling pendant fixture,1206,26,1310,165,overhead,swap; recolor_fixture,warm dome pendant,
+F01,furniture,Lounge left armchair,147,568,274,720,foreground,swap; recolor_upholstery,lavender chair left,Independent from right chair
+F02,furniture,Lounge right armchair,356,568,495,711,foreground,swap; recolor_upholstery,lavender chair right,
+F03,furniture,Lounge coffee table,250,648,411,729,foreground,swap; recolor; change_style,round oak table,Can mix with any chair set
+F04,furniture,Lounge area rug,87,663,555,783,floor,swap; recolor; hide,lavender patterned oval rug,
+F05,furniture,Lounge table vase,267,563,353,674,decor,swap; hide,purple hydrangeas,On table only; do not merge with table
+F06,furniture,Lounge tabletop reading items,289,652,381,678,decor,swap; hide,"books, pamphlets",Can coexist with vase
+F07,furniture,Dog alcove sofa,109,453,290,551,foreground,swap; recolor_upholstery,sage sofa,
+F08,furniture,Dog alcove right chair,280,457,360,535,foreground,swap; recolor_upholstery,sage chair,
+F09,furniture,Dog alcove side table and lamp,273,423,329,500,foreground,swap; hide,wood end table and lamp,Separate table and lamp into sublayers at extraction
+F10,furniture,Cat waiting sofa,1282,450,1431,515,foreground,swap; recolor_upholstery,lavender sofa,Visible behind cat glass
+F11,furniture,Cat waiting table,1431,468,1486,518,foreground,swap; recolor,small table,Visible behind cat glass
+F12,furniture,Kids rug,1084,703,1520,816,floor,swap; recolor; hide,lavender oval rug,
+F13,furniture,Kids table,1181,676,1351,777,foreground,swap; recolor; change_style,round low table,
+F14,furniture,Kids left chair,1139,683,1222,797,foreground,swap; recolor; change_style,green-purple little chair,
+F15,furniture,Kids right chair,1294,690,1356,797,foreground,swap; recolor; change_style,green little chair,
+F16,furniture,Kids bookcase,1334,635,1485,762,foreground,swap; recolor_shelf,built-in bookshelf,Books treated as separate decorations
+F17,furniture,Kids toys and basket,1344,698,1489,800,decor,swap; hide; add_variant,"stuffed toys, basket and floor toys",Separate selectable toy variants; hygiene-appropriate durable options
+F18,furniture,Kids coloring items,1204,669,1283,704,decor,swap; hide,pencils and paper,
+F19,furniture,Main entrance rug,542,806,1121,942,floor,swap; recolor; hide,purple paw entrance mat,"When hidden, reveal underlying tile"
+F20,furniture,Center floor paw medallion,593,626,988,738,floor,swap_style,hospital paw-and-cross emblem,Keep fixed default hospital identity unless approved alternate
+C01,counter,Reception computer left,806,459,884,504,countertop,swap_model; hide_optional,computer terminal 1,
+C02,counter,Reception computer right,973,458,1059,504,countertop,swap_model; hide_optional,computer terminal 2,
+C03,counter,Reception desk bell,920,475,950,503,countertop,swap; hide,gold bell,
+C04,counter,Reception pamphlets left,686,471,737,506,countertop,swap; hide,pamphlets,
+C05,counter,Reception brochures right,1053,466,1101,513,countertop,swap; hide,brochures,
+C06,counter,Reception flowers,718,437,803,508,countertop,swap; hide,lavender hydrangeas,
+C07,counter,Reception back wall left plant,766,358,833,418,shelf,swap; hide,leafy planter,
+C08,counter,Reception back wall right plant,979,352,1048,419,shelf,swap; hide,leafy planter,
+C09,counter,Reception file folder display,838,407,1019,481,shelf,swap_contents; recolor_folders,purple binders and filing baskets,
+C10,counter,Reception back wall paw medical light,859,332,935,406,wall_sign,swap_sign_style; recolor_glow,paw-cross logo,
+C11,counter,Reception shelf display details,776,402,1054,472,shelf,add; hide; swap,"plants, card holders, folders",Keep independent from wall color
+C12,counter,Coffee machine,1375,445,1478,539,countertop,swap_model; level_upgrade,basic coffee machine,Machine footprint and outlet stay fixed
+C13,counter,Coffee mugs/cups,1415,496,1492,542,countertop,swap; hide; recolor,stacked cups,
+C14,counter,Coffee syrups and condiments,1492,473,1586,544,countertop,swap; hide; level_upgrade,syrup bottles and jars,
+C15,counter,Coffee seasonal décor,1542,474,1611,545,countertop,add; swap; hide,small flowers / décor,No loose food in animal zones
+C16,counter,Coffee signboard,1491,534,1609,671,foreground,swap_art; recolor_frame; hide,coffee chalkboard,
+C17,counter,Treats retail shelf contents,1510,379,1608,518,shelf,swap_stock; hide_optional,treats and supplies,
+C18,counter,Pharmacy shelf display,1097,364,1210,516,fixed,swap_display_style,pharmacy cabinetry,Entrance must stay navigable; display change cosmetic only
+C19,counter,Wall photos in dog alcove,305,361,355,431,wall_decor,swap_photo; hide,dog portrait,
+C20,counter,Wall photos in cat waiting,1374,359,1418,408,wall_decor,swap_photo; hide,cat portrait,
+C21,counter,Dog alcove floor plant,0,421,110,644,foreground,swap; hide; recolor_pot,large dog-area planter,
+C22,counter,Reception directory flower bed,367,512,543,580,decor,swap_plants; hide_plants,flowers below directory,Directory text and shape unchanged
+C23,counter,Cat waiting side planter,1208,435,1290,561,foreground,swap; hide; recolor_pot,cat-area plant,
+C24,counter,Entrance lower-left planter,0,640,150,923,foreground,swap; hide; recolor_pot,entrance planter left,
+C25,counter,Entrance lower-right planter,1513,643,1672,931,foreground,swap; hide; recolor_pot,entrance planter right,
+C26,counter,Retail top plant,1501,203,1612,292,foreground,swap; hide; recolor_pot,plant above treats area,
+C27,counter,Pet-yard view,125,319,284,452,architecture,fixed_view,dog kennel yard view,Window should display approved yard; not user-customizable from reception
+C28,counter,Kids-area sign,1198,558,1348,668,signage,swap_sign_style,Kids Waiting Area paw sign,Wording fixed

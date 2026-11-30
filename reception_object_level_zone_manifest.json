@@ -1,0 +1,2011 @@
+{
+  "project": "Vet Pharm Quest",
+  "room": "reception",
+  "reference_image": "reception_approved_reference.png",
+  "reference_dimensions_px": [
+    1672,
+    941
+  ],
+  "status": "proposed precision-alignment anchors; require on-stage tests and asset separation",
+  "coordinate_system": "pixel bounds from approved reference, origin at top-left; bounds are visual footprints, not collision polygons",
+  "zone_count": 68,
+  "rules": {
+    "slots": "Each slot has independent selected item, color/style state and visibility when allowed",
+    "presets": "Theme presets populate multiple individual slot selections without changing unlock ownership",
+    "saves": "Preserve purchase IDs and legacy positions; migrate into versioned receptionDecorSlots state",
+    "avatar": "Dynamic depth occlusion; foreground desk face, children partition and seating front edges; movement collision separate from visual bounds",
+    "architecture": "Directory is fixed for players, blank directory is developer-only; doors and window views fixed; no pet scale placed in the room",
+    "default": "All editable slots initially reproduce the selected approved visual reference"
+  },
+  "zones": [
+    {
+      "id": "A01",
+      "group": "architecture",
+      "label": "Reception rear wall",
+      "bounds_px": [
+        725,
+        278,
+        1078,
+        476
+      ],
+      "bounds_percent": [
+        43.36,
+        29.54,
+        64.47,
+        50.58
+      ],
+      "anchor_percent": [
+        53.92,
+        50.58
+      ],
+      "actions": [
+        "recolor",
+        "surface_style"
+      ],
+      "layer": "wall",
+      "default": "sage tongue-and-groove",
+      "notes": "Keep back-wall logo separate from surface",
+      "exclusive_group": null
+    },
+    {
+      "id": "A02",
+      "group": "architecture",
+      "label": "Main hospital wall finish",
+      "bounds_px": [
+        24,
+        216,
+        1660,
+        318
+      ],
+      "bounds_percent": [
+        1.44,
+        22.95,
+        99.28,
+        33.79
+      ],
+      "anchor_percent": [
+        50.36,
+        33.79
+      ],
+      "actions": [
+        "recolor",
+        "wallpaper",
+        "surface_style"
+      ],
+      "layer": "wall",
+      "default": "warm cream and sage",
+      "notes": "Mask excludes sign, hall, windows and doorways; region is nonrectangular",
+      "exclusive_group": null
+    },
+    {
+      "id": "A03",
+      "group": "architecture",
+      "label": "Dog alcove wall finish",
+      "bounds_px": [
+        44,
+        279,
+        366,
+        502
+      ],
+      "bounds_percent": [
+        2.63,
+        29.65,
+        21.89,
+        53.35
+      ],
+      "anchor_percent": [
+        12.26,
+        53.35
+      ],
+      "actions": [
+        "recolor",
+        "wallpaper"
+      ],
+      "layer": "wall",
+      "default": "cream, wood and sage",
+      "notes": "Exclude yard window",
+      "exclusive_group": null
+    },
+    {
+      "id": "A04",
+      "group": "architecture",
+      "label": "Cat waiting wall finish",
+      "bounds_px": [
+        1236,
+        282,
+        1513,
+        490
+      ],
+      "bounds_percent": [
+        73.92,
+        29.97,
+        90.49,
+        52.07
+      ],
+      "anchor_percent": [
+        82.21,
+        52.07
+      ],
+      "actions": [
+        "recolor",
+        "wallpaper"
+      ],
+      "layer": "wall",
+      "default": "soft lilac",
+      "notes": "Exclude clear glass frame",
+      "exclusive_group": null
+    },
+    {
+      "id": "A05",
+      "group": "architecture",
+      "label": "Reception counter face",
+      "bounds_px": [
+        670,
+        509,
+        1143,
+        605
+      ],
+      "bounds_percent": [
+        40.07,
+        54.09,
+        68.36,
+        64.29
+      ],
+      "anchor_percent": [
+        54.22,
+        64.29
+      ],
+      "actions": [
+        "recolor",
+        "swap_front_panel"
+      ],
+      "layer": "foreground",
+      "default": "sage vertical fluting",
+      "notes": "Keep front desk silhouette and occlusion mask stable",
+      "exclusive_group": null
+    },
+    {
+      "id": "A06",
+      "group": "architecture",
+      "label": "Kids partition face",
+      "bounds_px": [
+        1063,
+        600,
+        1493,
+        725
+      ],
+      "bounds_percent": [
+        63.58,
+        63.76,
+        89.29,
+        77.05
+      ],
+      "anchor_percent": [
+        76.44,
+        77.05
+      ],
+      "actions": [
+        "recolor",
+        "swap_panel"
+      ],
+      "layer": "foreground",
+      "default": "warm oak",
+      "notes": "Front panel remains an occluder for walking behind",
+      "exclusive_group": null
+    },
+    {
+      "id": "A07",
+      "group": "architecture",
+      "label": "Coffee cabinet face",
+      "bounds_px": [
+        1320,
+        540,
+        1607,
+        621
+      ],
+      "bounds_percent": [
+        78.95,
+        57.39,
+        96.11,
+        65.99
+      ],
+      "anchor_percent": [
+        87.53,
+        65.99
+      ],
+      "actions": [
+        "recolor",
+        "swap_cabinet_finish"
+      ],
+      "layer": "furniture",
+      "default": "sage cabinet",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "A08",
+      "group": "architecture",
+      "label": "Reception sign trim",
+      "bounds_px": [
+        574,
+        147,
+        1080,
+        242
+      ],
+      "bounds_percent": [
+        34.33,
+        15.62,
+        64.59,
+        25.72
+      ],
+      "anchor_percent": [
+        49.46,
+        25.72
+      ],
+      "actions": [
+        "recolor_border"
+      ],
+      "layer": "signage",
+      "default": "lavender trim",
+      "notes": "Main name lettering stays fixed and legible",
+      "exclusive_group": null
+    },
+    {
+      "id": "A09",
+      "group": "architecture",
+      "label": "Ceiling beam finish",
+      "bounds_px": [
+        65,
+        60,
+        1594,
+        224
+      ],
+      "bounds_percent": [
+        3.89,
+        6.38,
+        95.33,
+        23.8
+      ],
+      "anchor_percent": [
+        49.61,
+        23.8
+      ],
+      "actions": [
+        "recolor_finish"
+      ],
+      "layer": "architecture",
+      "default": "natural warm wood",
+      "notes": "Optional; whole-set palette mask; do not overwrite lamps",
+      "exclusive_group": null
+    },
+    {
+      "id": "A10",
+      "group": "architecture",
+      "label": "Reception counter top",
+      "bounds_px": [
+        672,
+        471,
+        1140,
+        519
+      ],
+      "bounds_percent": [
+        40.19,
+        50.05,
+        68.18,
+        55.15
+      ],
+      "anchor_percent": [
+        54.19,
+        55.15
+      ],
+      "actions": [
+        "swap_countertop_finish"
+      ],
+      "layer": "furniture",
+      "default": "cream solid surface",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "A11",
+      "group": "architecture",
+      "label": "Hospital directory \u2014 DEV ONLY",
+      "bounds_px": [
+        378,
+        268,
+        529,
+        511
+      ],
+      "bounds_percent": [
+        22.61,
+        28.48,
+        31.64,
+        54.3
+      ],
+      "anchor_percent": [
+        27.12,
+        54.3
+      ],
+      "actions": [
+        "developer_edit_text"
+      ],
+      "layer": "fixed",
+      "default": "complete directory",
+      "notes": "Fixed and functional in main game; editable only by game author",
+      "exclusive_group": null
+    },
+    {
+      "id": "O01",
+      "group": "overhead",
+      "label": "Left hanging banner",
+      "bounds_px": [
+        446,
+        134,
+        539,
+        267
+      ],
+      "bounds_percent": [
+        26.67,
+        14.24,
+        32.24,
+        28.37
+      ],
+      "anchor_percent": [
+        29.46,
+        28.37
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor"
+      ],
+      "layer": "foreground",
+      "default": "purple veterinary banner",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "O02",
+      "group": "overhead",
+      "label": "Right hanging banner",
+      "bounds_px": [
+        1108,
+        134,
+        1210,
+        267
+      ],
+      "bounds_percent": [
+        66.27,
+        14.24,
+        72.37,
+        28.37
+      ],
+      "anchor_percent": [
+        69.32,
+        28.37
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor"
+      ],
+      "layer": "foreground",
+      "default": "purple veterinary banner",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "O03",
+      "group": "overhead",
+      "label": "Upper-left hanging greenery",
+      "bounds_px": [
+        0,
+        0,
+        240,
+        211
+      ],
+      "bounds_percent": [
+        0.0,
+        0.0,
+        14.35,
+        22.42
+      ],
+      "anchor_percent": [
+        7.18,
+        22.42
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "wisteria and green vines",
+      "notes": "Separate from hanging banner",
+      "exclusive_group": null
+    },
+    {
+      "id": "O04",
+      "group": "overhead",
+      "label": "Left-of-center hanging plant",
+      "bounds_px": [
+        367,
+        151,
+        458,
+        277
+      ],
+      "bounds_percent": [
+        21.95,
+        16.05,
+        27.39,
+        29.44
+      ],
+      "anchor_percent": [
+        24.67,
+        29.44
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "green hanging vine",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "O05",
+      "group": "overhead",
+      "label": "Right-of-center hanging plant",
+      "bounds_px": [
+        1190,
+        153,
+        1290,
+        275
+      ],
+      "bounds_percent": [
+        71.17,
+        16.26,
+        77.15,
+        29.22
+      ],
+      "anchor_percent": [
+        74.16,
+        29.22
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "green hanging vine",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "O06",
+      "group": "overhead",
+      "label": "Upper-right hanging greenery",
+      "bounds_px": [
+        1432,
+        0,
+        1672,
+        206
+      ],
+      "bounds_percent": [
+        85.65,
+        0.0,
+        100.0,
+        21.89
+      ],
+      "anchor_percent": [
+        92.82,
+        21.89
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "wisteria and green vines",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "O07",
+      "group": "overhead",
+      "label": "Reception pendant fixtures (4)",
+      "bounds_px": [
+        730,
+        235,
+        1062,
+        354
+      ],
+      "bounds_percent": [
+        43.66,
+        24.97,
+        63.52,
+        37.62
+      ],
+      "anchor_percent": [
+        53.59,
+        37.62
+      ],
+      "actions": [
+        "swap_set",
+        "recolor_fixture"
+      ],
+      "layer": "overhead",
+      "default": "four identical pendants",
+      "notes": "Keep exactly four, evenly spaced; group only for this set",
+      "exclusive_group": null
+    },
+    {
+      "id": "O08",
+      "group": "overhead",
+      "label": "Left ceiling pendant fixture",
+      "bounds_px": [
+        354,
+        28,
+        452,
+        160
+      ],
+      "bounds_percent": [
+        21.17,
+        2.98,
+        27.03,
+        17.0
+      ],
+      "anchor_percent": [
+        24.1,
+        17.0
+      ],
+      "actions": [
+        "swap",
+        "recolor_fixture"
+      ],
+      "layer": "overhead",
+      "default": "warm dome pendant",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "O09",
+      "group": "overhead",
+      "label": "Right ceiling pendant fixture",
+      "bounds_px": [
+        1206,
+        26,
+        1310,
+        165
+      ],
+      "bounds_percent": [
+        72.13,
+        2.76,
+        78.35,
+        17.53
+      ],
+      "anchor_percent": [
+        75.24,
+        17.53
+      ],
+      "actions": [
+        "swap",
+        "recolor_fixture"
+      ],
+      "layer": "overhead",
+      "default": "warm dome pendant",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F01",
+      "group": "furniture",
+      "label": "Lounge left armchair",
+      "bounds_px": [
+        147,
+        568,
+        274,
+        720
+      ],
+      "bounds_percent": [
+        8.79,
+        60.36,
+        16.39,
+        76.51
+      ],
+      "anchor_percent": [
+        12.59,
+        76.51
+      ],
+      "actions": [
+        "swap",
+        "recolor_upholstery"
+      ],
+      "layer": "foreground",
+      "default": "lavender chair left",
+      "notes": "Independent from right chair",
+      "exclusive_group": null
+    },
+    {
+      "id": "F02",
+      "group": "furniture",
+      "label": "Lounge right armchair",
+      "bounds_px": [
+        356,
+        568,
+        495,
+        711
+      ],
+      "bounds_percent": [
+        21.29,
+        60.36,
+        29.61,
+        75.56
+      ],
+      "anchor_percent": [
+        25.45,
+        75.56
+      ],
+      "actions": [
+        "swap",
+        "recolor_upholstery"
+      ],
+      "layer": "foreground",
+      "default": "lavender chair right",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F03",
+      "group": "furniture",
+      "label": "Lounge coffee table",
+      "bounds_px": [
+        250,
+        648,
+        411,
+        729
+      ],
+      "bounds_percent": [
+        14.95,
+        68.86,
+        24.58,
+        77.47
+      ],
+      "anchor_percent": [
+        19.77,
+        77.47
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "change_style"
+      ],
+      "layer": "foreground",
+      "default": "round oak table",
+      "notes": "Can mix with any chair set",
+      "exclusive_group": null
+    },
+    {
+      "id": "F04",
+      "group": "furniture",
+      "label": "Lounge area rug",
+      "bounds_px": [
+        87,
+        663,
+        555,
+        783
+      ],
+      "bounds_percent": [
+        5.2,
+        70.46,
+        33.19,
+        83.21
+      ],
+      "anchor_percent": [
+        19.2,
+        83.21
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "hide"
+      ],
+      "layer": "floor",
+      "default": "lavender patterned oval rug",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F05",
+      "group": "furniture",
+      "label": "Lounge table vase",
+      "bounds_px": [
+        267,
+        563,
+        353,
+        674
+      ],
+      "bounds_percent": [
+        15.97,
+        59.83,
+        21.11,
+        71.63
+      ],
+      "anchor_percent": [
+        18.54,
+        71.63
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "decor",
+      "default": "purple hydrangeas",
+      "notes": "On table only; do not merge with table",
+      "exclusive_group": null
+    },
+    {
+      "id": "F06",
+      "group": "furniture",
+      "label": "Lounge tabletop reading items",
+      "bounds_px": [
+        289,
+        652,
+        381,
+        678
+      ],
+      "bounds_percent": [
+        17.28,
+        69.29,
+        22.79,
+        72.05
+      ],
+      "anchor_percent": [
+        20.04,
+        72.05
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "decor",
+      "default": "books, pamphlets",
+      "notes": "Can coexist with vase",
+      "exclusive_group": null
+    },
+    {
+      "id": "F07",
+      "group": "furniture",
+      "label": "Dog alcove sofa",
+      "bounds_px": [
+        109,
+        453,
+        290,
+        551
+      ],
+      "bounds_percent": [
+        6.52,
+        48.14,
+        17.34,
+        58.55
+      ],
+      "anchor_percent": [
+        11.93,
+        58.55
+      ],
+      "actions": [
+        "swap",
+        "recolor_upholstery"
+      ],
+      "layer": "foreground",
+      "default": "sage sofa",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F08",
+      "group": "furniture",
+      "label": "Dog alcove right chair",
+      "bounds_px": [
+        280,
+        457,
+        360,
+        535
+      ],
+      "bounds_percent": [
+        16.75,
+        48.57,
+        21.53,
+        56.85
+      ],
+      "anchor_percent": [
+        19.14,
+        56.85
+      ],
+      "actions": [
+        "swap",
+        "recolor_upholstery"
+      ],
+      "layer": "foreground",
+      "default": "sage chair",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F09",
+      "group": "furniture",
+      "label": "Dog alcove side table and lamp",
+      "bounds_px": [
+        273,
+        423,
+        329,
+        500
+      ],
+      "bounds_percent": [
+        16.33,
+        44.95,
+        19.68,
+        53.13
+      ],
+      "anchor_percent": [
+        18.0,
+        53.13
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "foreground",
+      "default": "wood end table and lamp",
+      "notes": "Separate table and lamp into sublayers at extraction",
+      "exclusive_group": null
+    },
+    {
+      "id": "F10",
+      "group": "furniture",
+      "label": "Cat waiting sofa",
+      "bounds_px": [
+        1282,
+        450,
+        1431,
+        515
+      ],
+      "bounds_percent": [
+        76.67,
+        47.82,
+        85.59,
+        54.73
+      ],
+      "anchor_percent": [
+        81.13,
+        54.73
+      ],
+      "actions": [
+        "swap",
+        "recolor_upholstery"
+      ],
+      "layer": "foreground",
+      "default": "lavender sofa",
+      "notes": "Visible behind cat glass",
+      "exclusive_group": null
+    },
+    {
+      "id": "F11",
+      "group": "furniture",
+      "label": "Cat waiting table",
+      "bounds_px": [
+        1431,
+        468,
+        1486,
+        518
+      ],
+      "bounds_percent": [
+        85.59,
+        49.73,
+        88.88,
+        55.05
+      ],
+      "anchor_percent": [
+        87.23,
+        55.05
+      ],
+      "actions": [
+        "swap",
+        "recolor"
+      ],
+      "layer": "foreground",
+      "default": "small table",
+      "notes": "Visible behind cat glass",
+      "exclusive_group": null
+    },
+    {
+      "id": "F12",
+      "group": "furniture",
+      "label": "Kids rug",
+      "bounds_px": [
+        1084,
+        703,
+        1520,
+        816
+      ],
+      "bounds_percent": [
+        64.83,
+        74.71,
+        90.91,
+        86.72
+      ],
+      "anchor_percent": [
+        77.87,
+        86.72
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "hide"
+      ],
+      "layer": "floor",
+      "default": "lavender oval rug",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F13",
+      "group": "furniture",
+      "label": "Kids table",
+      "bounds_px": [
+        1181,
+        676,
+        1351,
+        777
+      ],
+      "bounds_percent": [
+        70.63,
+        71.84,
+        80.8,
+        82.57
+      ],
+      "anchor_percent": [
+        75.72,
+        82.57
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "change_style"
+      ],
+      "layer": "foreground",
+      "default": "round low table",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F14",
+      "group": "furniture",
+      "label": "Kids left chair",
+      "bounds_px": [
+        1139,
+        683,
+        1222,
+        797
+      ],
+      "bounds_percent": [
+        68.12,
+        72.58,
+        73.09,
+        84.7
+      ],
+      "anchor_percent": [
+        70.6,
+        84.7
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "change_style"
+      ],
+      "layer": "foreground",
+      "default": "green-purple little chair",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F15",
+      "group": "furniture",
+      "label": "Kids right chair",
+      "bounds_px": [
+        1294,
+        690,
+        1356,
+        797
+      ],
+      "bounds_percent": [
+        77.39,
+        73.33,
+        81.1,
+        84.7
+      ],
+      "anchor_percent": [
+        79.25,
+        84.7
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "change_style"
+      ],
+      "layer": "foreground",
+      "default": "green little chair",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F16",
+      "group": "furniture",
+      "label": "Kids bookcase",
+      "bounds_px": [
+        1334,
+        635,
+        1485,
+        762
+      ],
+      "bounds_percent": [
+        79.78,
+        67.48,
+        88.82,
+        80.98
+      ],
+      "anchor_percent": [
+        84.3,
+        80.98
+      ],
+      "actions": [
+        "swap",
+        "recolor_shelf"
+      ],
+      "layer": "foreground",
+      "default": "built-in bookshelf",
+      "notes": "Books treated as separate decorations",
+      "exclusive_group": null
+    },
+    {
+      "id": "F17",
+      "group": "furniture",
+      "label": "Kids toys and basket",
+      "bounds_px": [
+        1344,
+        698,
+        1489,
+        800
+      ],
+      "bounds_percent": [
+        80.38,
+        74.18,
+        89.06,
+        85.02
+      ],
+      "anchor_percent": [
+        84.72,
+        85.02
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "add_variant"
+      ],
+      "layer": "decor",
+      "default": "stuffed toys, basket and floor toys",
+      "notes": "Separate selectable toy variants; hygiene-appropriate durable options",
+      "exclusive_group": null
+    },
+    {
+      "id": "F18",
+      "group": "furniture",
+      "label": "Kids coloring items",
+      "bounds_px": [
+        1204,
+        669,
+        1283,
+        704
+      ],
+      "bounds_percent": [
+        72.01,
+        71.09,
+        76.73,
+        74.81
+      ],
+      "anchor_percent": [
+        74.37,
+        74.81
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "decor",
+      "default": "pencils and paper",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "F19",
+      "group": "furniture",
+      "label": "Main entrance rug",
+      "bounds_px": [
+        542,
+        806,
+        1121,
+        942
+      ],
+      "bounds_percent": [
+        32.42,
+        85.65,
+        67.05,
+        100.11
+      ],
+      "anchor_percent": [
+        49.73,
+        100.11
+      ],
+      "actions": [
+        "swap",
+        "recolor",
+        "hide"
+      ],
+      "layer": "floor",
+      "default": "purple paw entrance mat",
+      "notes": "When hidden, reveal underlying tile",
+      "exclusive_group": null
+    },
+    {
+      "id": "F20",
+      "group": "furniture",
+      "label": "Center floor paw medallion",
+      "bounds_px": [
+        593,
+        626,
+        988,
+        738
+      ],
+      "bounds_percent": [
+        35.47,
+        66.52,
+        59.09,
+        78.43
+      ],
+      "anchor_percent": [
+        47.28,
+        78.43
+      ],
+      "actions": [
+        "swap_style"
+      ],
+      "layer": "floor",
+      "default": "hospital paw-and-cross emblem",
+      "notes": "Keep fixed default hospital identity unless approved alternate",
+      "exclusive_group": null
+    },
+    {
+      "id": "C01",
+      "group": "counter",
+      "label": "Reception computer left",
+      "bounds_px": [
+        806,
+        459,
+        884,
+        504
+      ],
+      "bounds_percent": [
+        48.21,
+        48.78,
+        52.87,
+        53.56
+      ],
+      "anchor_percent": [
+        50.54,
+        53.56
+      ],
+      "actions": [
+        "swap_model",
+        "hide_optional"
+      ],
+      "layer": "countertop",
+      "default": "computer terminal 1",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C02",
+      "group": "counter",
+      "label": "Reception computer right",
+      "bounds_px": [
+        973,
+        458,
+        1059,
+        504
+      ],
+      "bounds_percent": [
+        58.19,
+        48.67,
+        63.34,
+        53.56
+      ],
+      "anchor_percent": [
+        60.77,
+        53.56
+      ],
+      "actions": [
+        "swap_model",
+        "hide_optional"
+      ],
+      "layer": "countertop",
+      "default": "computer terminal 2",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C03",
+      "group": "counter",
+      "label": "Reception desk bell",
+      "bounds_px": [
+        920,
+        475,
+        950,
+        503
+      ],
+      "bounds_percent": [
+        55.02,
+        50.48,
+        56.82,
+        53.45
+      ],
+      "anchor_percent": [
+        55.92,
+        53.45
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "countertop",
+      "default": "gold bell",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C04",
+      "group": "counter",
+      "label": "Reception pamphlets left",
+      "bounds_px": [
+        686,
+        471,
+        737,
+        506
+      ],
+      "bounds_percent": [
+        41.03,
+        50.05,
+        44.08,
+        53.77
+      ],
+      "anchor_percent": [
+        42.55,
+        53.77
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "countertop",
+      "default": "pamphlets",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C05",
+      "group": "counter",
+      "label": "Reception brochures right",
+      "bounds_px": [
+        1053,
+        466,
+        1101,
+        513
+      ],
+      "bounds_percent": [
+        62.98,
+        49.52,
+        65.85,
+        54.52
+      ],
+      "anchor_percent": [
+        64.41,
+        54.52
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "countertop",
+      "default": "brochures",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C06",
+      "group": "counter",
+      "label": "Reception flowers",
+      "bounds_px": [
+        718,
+        437,
+        803,
+        508
+      ],
+      "bounds_percent": [
+        42.94,
+        46.44,
+        48.03,
+        53.99
+      ],
+      "anchor_percent": [
+        45.48,
+        53.99
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "countertop",
+      "default": "lavender hydrangeas",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C07",
+      "group": "counter",
+      "label": "Reception back wall left plant",
+      "bounds_px": [
+        766,
+        358,
+        833,
+        418
+      ],
+      "bounds_percent": [
+        45.81,
+        38.04,
+        49.82,
+        44.42
+      ],
+      "anchor_percent": [
+        47.82,
+        44.42
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "shelf",
+      "default": "leafy planter",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C08",
+      "group": "counter",
+      "label": "Reception back wall right plant",
+      "bounds_px": [
+        979,
+        352,
+        1048,
+        419
+      ],
+      "bounds_percent": [
+        58.55,
+        37.41,
+        62.68,
+        44.53
+      ],
+      "anchor_percent": [
+        60.62,
+        44.53
+      ],
+      "actions": [
+        "swap",
+        "hide"
+      ],
+      "layer": "shelf",
+      "default": "leafy planter",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C09",
+      "group": "counter",
+      "label": "Reception file folder display",
+      "bounds_px": [
+        838,
+        407,
+        1019,
+        481
+      ],
+      "bounds_percent": [
+        50.12,
+        43.25,
+        60.94,
+        51.12
+      ],
+      "anchor_percent": [
+        55.53,
+        51.12
+      ],
+      "actions": [
+        "swap_contents",
+        "recolor_folders"
+      ],
+      "layer": "shelf",
+      "default": "purple binders and filing baskets",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C10",
+      "group": "counter",
+      "label": "Reception back wall paw medical light",
+      "bounds_px": [
+        859,
+        332,
+        935,
+        406
+      ],
+      "bounds_percent": [
+        51.38,
+        35.28,
+        55.92,
+        43.15
+      ],
+      "anchor_percent": [
+        53.65,
+        43.15
+      ],
+      "actions": [
+        "swap_sign_style",
+        "recolor_glow"
+      ],
+      "layer": "wall_sign",
+      "default": "paw-cross logo",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C11",
+      "group": "counter",
+      "label": "Reception shelf display details",
+      "bounds_px": [
+        776,
+        402,
+        1054,
+        472
+      ],
+      "bounds_percent": [
+        46.41,
+        42.72,
+        63.04,
+        50.16
+      ],
+      "anchor_percent": [
+        54.72,
+        50.16
+      ],
+      "actions": [
+        "add",
+        "hide",
+        "swap"
+      ],
+      "layer": "shelf",
+      "default": "plants, card holders, folders",
+      "notes": "Keep independent from wall color",
+      "exclusive_group": null
+    },
+    {
+      "id": "C12",
+      "group": "counter",
+      "label": "Coffee machine",
+      "bounds_px": [
+        1375,
+        445,
+        1478,
+        539
+      ],
+      "bounds_percent": [
+        82.24,
+        47.29,
+        88.4,
+        57.28
+      ],
+      "anchor_percent": [
+        85.32,
+        57.28
+      ],
+      "actions": [
+        "swap_model",
+        "level_upgrade"
+      ],
+      "layer": "countertop",
+      "default": "basic coffee machine",
+      "notes": "Machine footprint and outlet stay fixed",
+      "exclusive_group": null
+    },
+    {
+      "id": "C13",
+      "group": "counter",
+      "label": "Coffee mugs/cups",
+      "bounds_px": [
+        1415,
+        496,
+        1492,
+        542
+      ],
+      "bounds_percent": [
+        84.63,
+        52.71,
+        89.23,
+        57.6
+      ],
+      "anchor_percent": [
+        86.93,
+        57.6
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor"
+      ],
+      "layer": "countertop",
+      "default": "stacked cups",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C14",
+      "group": "counter",
+      "label": "Coffee syrups and condiments",
+      "bounds_px": [
+        1492,
+        473,
+        1586,
+        544
+      ],
+      "bounds_percent": [
+        89.23,
+        50.27,
+        94.86,
+        57.81
+      ],
+      "anchor_percent": [
+        92.05,
+        57.81
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "level_upgrade"
+      ],
+      "layer": "countertop",
+      "default": "syrup bottles and jars",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C15",
+      "group": "counter",
+      "label": "Coffee seasonal d\u00e9cor",
+      "bounds_px": [
+        1542,
+        474,
+        1611,
+        545
+      ],
+      "bounds_percent": [
+        92.22,
+        50.37,
+        96.35,
+        57.92
+      ],
+      "anchor_percent": [
+        94.29,
+        57.92
+      ],
+      "actions": [
+        "add",
+        "swap",
+        "hide"
+      ],
+      "layer": "countertop",
+      "default": "small flowers / d\u00e9cor",
+      "notes": "No loose food in animal zones",
+      "exclusive_group": null
+    },
+    {
+      "id": "C16",
+      "group": "counter",
+      "label": "Coffee signboard",
+      "bounds_px": [
+        1491,
+        534,
+        1609,
+        671
+      ],
+      "bounds_percent": [
+        89.17,
+        56.75,
+        96.23,
+        71.31
+      ],
+      "anchor_percent": [
+        92.7,
+        71.31
+      ],
+      "actions": [
+        "swap_art",
+        "recolor_frame",
+        "hide"
+      ],
+      "layer": "foreground",
+      "default": "coffee chalkboard",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C17",
+      "group": "counter",
+      "label": "Treats retail shelf contents",
+      "bounds_px": [
+        1510,
+        379,
+        1608,
+        518
+      ],
+      "bounds_percent": [
+        90.31,
+        40.28,
+        96.17,
+        55.05
+      ],
+      "anchor_percent": [
+        93.24,
+        55.05
+      ],
+      "actions": [
+        "swap_stock",
+        "hide_optional"
+      ],
+      "layer": "shelf",
+      "default": "treats and supplies",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C18",
+      "group": "counter",
+      "label": "Pharmacy shelf display",
+      "bounds_px": [
+        1097,
+        364,
+        1210,
+        516
+      ],
+      "bounds_percent": [
+        65.61,
+        38.68,
+        72.37,
+        54.84
+      ],
+      "anchor_percent": [
+        68.99,
+        54.84
+      ],
+      "actions": [
+        "swap_display_style"
+      ],
+      "layer": "fixed",
+      "default": "pharmacy cabinetry",
+      "notes": "Entrance must stay navigable; display change cosmetic only",
+      "exclusive_group": null
+    },
+    {
+      "id": "C19",
+      "group": "counter",
+      "label": "Wall photos in dog alcove",
+      "bounds_px": [
+        305,
+        361,
+        355,
+        431
+      ],
+      "bounds_percent": [
+        18.24,
+        38.36,
+        21.23,
+        45.8
+      ],
+      "anchor_percent": [
+        19.74,
+        45.8
+      ],
+      "actions": [
+        "swap_photo",
+        "hide"
+      ],
+      "layer": "wall_decor",
+      "default": "dog portrait",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C20",
+      "group": "counter",
+      "label": "Wall photos in cat waiting",
+      "bounds_px": [
+        1374,
+        359,
+        1418,
+        408
+      ],
+      "bounds_percent": [
+        82.18,
+        38.15,
+        84.81,
+        43.36
+      ],
+      "anchor_percent": [
+        83.49,
+        43.36
+      ],
+      "actions": [
+        "swap_photo",
+        "hide"
+      ],
+      "layer": "wall_decor",
+      "default": "cat portrait",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C21",
+      "group": "counter",
+      "label": "Dog alcove floor plant",
+      "bounds_px": [
+        0,
+        421,
+        110,
+        644
+      ],
+      "bounds_percent": [
+        0.0,
+        44.74,
+        6.58,
+        68.44
+      ],
+      "anchor_percent": [
+        3.29,
+        68.44
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "large dog-area planter",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C22",
+      "group": "counter",
+      "label": "Reception directory flower bed",
+      "bounds_px": [
+        367,
+        512,
+        543,
+        580
+      ],
+      "bounds_percent": [
+        21.95,
+        54.41,
+        32.48,
+        61.64
+      ],
+      "anchor_percent": [
+        27.21,
+        61.64
+      ],
+      "actions": [
+        "swap_plants",
+        "hide_plants"
+      ],
+      "layer": "decor",
+      "default": "flowers below directory",
+      "notes": "Directory text and shape unchanged",
+      "exclusive_group": null
+    },
+    {
+      "id": "C23",
+      "group": "counter",
+      "label": "Cat waiting side planter",
+      "bounds_px": [
+        1208,
+        435,
+        1290,
+        561
+      ],
+      "bounds_percent": [
+        72.25,
+        46.23,
+        77.15,
+        59.62
+      ],
+      "anchor_percent": [
+        74.7,
+        59.62
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "cat-area plant",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C24",
+      "group": "counter",
+      "label": "Entrance lower-left planter",
+      "bounds_px": [
+        0,
+        640,
+        150,
+        923
+      ],
+      "bounds_percent": [
+        0.0,
+        68.01,
+        8.97,
+        98.09
+      ],
+      "anchor_percent": [
+        4.49,
+        98.09
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "entrance planter left",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C25",
+      "group": "counter",
+      "label": "Entrance lower-right planter",
+      "bounds_px": [
+        1513,
+        643,
+        1672,
+        931
+      ],
+      "bounds_percent": [
+        90.49,
+        68.33,
+        100.0,
+        98.94
+      ],
+      "anchor_percent": [
+        95.25,
+        98.94
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "entrance planter right",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C26",
+      "group": "counter",
+      "label": "Retail top plant",
+      "bounds_px": [
+        1501,
+        203,
+        1612,
+        292
+      ],
+      "bounds_percent": [
+        89.77,
+        21.57,
+        96.41,
+        31.03
+      ],
+      "anchor_percent": [
+        93.09,
+        31.03
+      ],
+      "actions": [
+        "swap",
+        "hide",
+        "recolor_pot"
+      ],
+      "layer": "foreground",
+      "default": "plant above treats area",
+      "notes": "",
+      "exclusive_group": null
+    },
+    {
+      "id": "C27",
+      "group": "counter",
+      "label": "Pet-yard view",
+      "bounds_px": [
+        125,
+        319,
+        284,
+        452
+      ],
+      "bounds_percent": [
+        7.48,
+        33.9,
+        16.99,
+        48.03
+      ],
+      "anchor_percent": [
+        12.23,
+        48.03
+      ],
+      "actions": [
+        "fixed_view"
+      ],
+      "layer": "architecture",
+      "default": "dog kennel yard view",
+      "notes": "Window should display approved yard; not user-customizable from reception",
+      "exclusive_group": null
+    },
+    {
+      "id": "C28",
+      "group": "counter",
+      "label": "Kids-area sign",
+      "bounds_px": [
+        1198,
+        558,
+        1348,
+        668
+      ],
+      "bounds_percent": [
+        71.65,
+        59.3,
+        80.62,
+        70.99
+      ],
+      "anchor_percent": [
+        76.14,
+        70.99
+      ],
+      "actions": [
+        "swap_sign_style"
+      ],
+      "layer": "signage",
+      "default": "Kids Waiting Area paw sign",
+      "notes": "Wording fixed",
+      "exclusive_group": null
+    }
+  ]
+}

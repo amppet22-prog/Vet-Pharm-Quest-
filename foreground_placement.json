@@ -1,0 +1,67 @@
+{
+  "reception_counter_front": {
+    "bbox": [
+      672,
+      505,
+      1144,
+      605
+    ],
+    "canvas": [
+      1672,
+      941
+    ],
+    "note": "experimental occlusion mask from approved furnished reference"
+  },
+  "kids_partition_front": {
+    "bbox": [
+      1065,
+      585,
+      1491,
+      719
+    ],
+    "canvas": [
+      1672,
+      941
+    ],
+    "note": "experimental occlusion mask from approved furnished reference"
+  },
+  "lounge_chair_left": {
+    "bbox": [
+      141,
+      566,
+      269,
+      715
+    ],
+    "canvas": [
+      1672,
+      941
+    ],
+    "note": "experimental occlusion mask from approved furnished reference"
+  },
+  "lounge_chair_right": {
+    "bbox": [
+      352,
+      565,
+      502,
+      703
+    ],
+    "canvas": [
+      1672,
+      941
+    ],
+    "note": "experimental occlusion mask from approved furnished reference"
+  },
+  "lounge_table": {
+    "bbox": [
+      248,
+      640,
+      405,
+      733
+    ],
+    "canvas": [
+      1672,
+      941
+    ],
+    "note": "experimental occlusion mask from approved furnished reference"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "hotspots": [
+    {
+      "id": "clinical_hall",
+      "label": "Clinic Hall",
+      "x": 540,
+      "y": 274,
+      "w": 180,
+      "h": 265,
+      "action": "hallway"
+    },
+    {
+      "id": "pharmacy",
+      "label": "Pharmacy",
+      "x": 1090,
+      "y": 313,
+      "w": 130,
+      "h": 222,
+      "action": "pharmacy"
+    },
+    {
+      "id": "cat_waiting",
+      "label": "Cat Waiting",
+      "x": 1230,
+      "y": 265,
+      "w": 260,
+      "h": 285,
+      "action": "catcorner"
+    },
+    {
+      "id": "dog_waiting",
+      "label": "Dog Waiting",
+      "x": 55,
+      "y": 245,
+      "w": 295,
+      "h": 300,
+      "action": "yardview"
+    },
+    {
+      "id": "directory",
+      "label": "Hospital Directory",
+      "x": 375,
+      "y": 266,
+      "w": 157,
+      "h": 280,
+      "action": "directory"
+    },
+    {
+      "id": "reception_counter",
+      "label": "Check in / Check out",
+      "x": 665,
+      "y": 435,
+      "w": 490,
+      "h": 170,
+      "action": "queue"
+    },
+    {
+      "id": "coffee_bar",
+      "label": "Coffee Bar",
+      "x": 1315,
+      "y": 452,
+      "w": 295,
+      "h": 183,
+      "action": "coffee"
+    },
+    {
+      "id": "pet_supplies",
+      "label": "Treats & Supplies",
+      "x": 1484,
+      "y": 282,
+      "w": 142,
+      "h": 270,
+      "action": "shop"
+    },
+    {
+      "id": "kids_area",
+      "label": "Kids Waiting",
+      "x": 1055,
+      "y": 567,
+      "w": 442,
+      "h": 240,
+      "action": "kids"
+    }
+  ]
+}
