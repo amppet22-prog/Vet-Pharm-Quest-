@@ -206,6 +206,8 @@ function atlasCardTags(x){
  return '<span class="atlas-tag atlas-system" style="--tag-bg:'+sys[3]+';--tag-ink:'+sys[4]+'">'+atlasIcon(ATLAS_ICON_KEYS[sys[0]])+' '+h(sys[2])+'</span>'+tags.join('');
 }
 const atlasStyle=String.raw`<style>
+.atlas-starred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}.atlas-starred-grid>[role=heading]{grid-column:1/-1}
+
 .atlas-starred-entry{position:relative;min-width:0}.atlas-starred-entry>button:first-child{width:100%;padding-right:43px!important;min-height:100%}.atlas-star-toggle{position:absolute;right:7px;top:7px;z-index:2;border:1px solid #d1b46c!important;border-radius:9px!important;background:#fff9e7!important;color:#946219!important;font-size:21px!important;width:33px;height:33px;padding:0!important;line-height:1!important}.atlas-star-toggle[aria-pressed="true"]{background:#ffe4a6!important;color:#75500d!important}.atlas-star-toggle:focus-visible{outline:3px solid #9c7bce;outline-offset:2px}
 
 .atlas-derm-comparison{margin:13px 0;border:1px solid #d4c9ed;border-radius:14px;padding:12px;background:#fcfaff}
@@ -357,6 +359,13 @@ function menu(){
  const pageItems=selected.slice(listPage*pageSize,(listPage+1)*pageSize);
  const lectures=['all',...[...new Set(base.filter(x=>!x.normal).map(x=>String(x.lecture)))].sort(nameSorter.compare)];
  const tabs='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px"><button data-path7-tab="lesions" aria-pressed="'+(tab==='lesions')+'" style="flex:1;min-width:130px;padding:11px;border:2px solid '+(tab==='lesions'?'#6b9cc8':'#cad7e5')+';border-radius:10px;font-weight:800;background:'+(tab==='lesions'?'#edf5ff':'white')+'">'+atlasIcon('flask')+' Disease specimens</button><button data-path7-tab="normals" aria-pressed="'+(tab==='normals')+'" style="flex:1;min-width:130px;padding:11px;border:2px solid '+(tab==='normals'?'#69a68a':'#cad7e5')+';border-radius:10px;font-weight:800;background:'+(tab==='normals'?'#edf9f1':'white')+'">'+atlasIcon('book')+' Normals · reference atlas</button><button data-path7-starred-filter="1" aria-pressed="'+starredOnly+'" style="flex:1;min-width:130px;padding:11px;border:2px solid '+(starredOnly?'#d29e45':'#cad7e5')+';border-radius:10px;font-weight:800;background:'+(starredOnly?'#fff1cd':'white')+'">'+(starredOnly?'★':'☆')+' Starred review ('+starredIDs().size+')</button></div>';
+ if(starredOnly){
+  const ids=starredIDs();
+  const saved=base.map((x,i)=>Object.assign({index:i},record(i))).filter(x=>ids.has(x.id)).sort((a,b)=>nameSorter.compare(a.title||'',b.title||''));
+  return modal('⭐ Pathology Atlas · Starred Review',
+   tabs+'<p class="small"><b>'+saved.length+' starred specimens</b> · A personal study and editing shortlist. Stars are saved in this browser and do not publish content changes. Normal references and disease specimens can both appear here.</p>'+
+   '<div class="atlas-starred-grid">'+(saved.length?alphaGrid(saved,x=>'<div class="atlas-starred-entry"><button type="button" data-path7-view="'+x.index+'" style="text-align:left;padding:12px;border:1px solid #cfc1df;border-radius:11px;background:#fffaf4"><strong>'+h(x.title)+'</strong><small style="display:block;margin-top:6px">'+(x.normal?'Normal reference':'Lecture '+h(x.lecture))+'</small></button><button type="button" class="atlas-star-toggle" data-path7-star="'+h(x.id)+'" aria-pressed="true" aria-label="Remove '+h(x.title)+' from starred review">★</button></div>'):'<p>No specimens starred yet. Open any atlas card and choose ☆ Star for review.</p>')+'</div>');
+ }
  if(tab==='normals'){
   const systems=['all',...new Set(base.filter(x=>x.normal).map(x=>x.system))];
   const selected=visible();
