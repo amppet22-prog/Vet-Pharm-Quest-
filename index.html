@@ -1549,7 +1549,7 @@ function roomArt(key){const r=details[key]||details.reception;return `<svg class
 ${detail(r.kind)}</svg>`}
 return {roomArt};
 })();
-</script><script src="one-health-data.js"></script><script src="one-health-final-scope.js?v=20261129-official"></script><script>
+</script><script src="one-health-data.js"></script><script src="one-health-final-scope.js?v=20261129-official"></script><script src="one-health-final-navle-80.js?v=20261130-80"></script><script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), D=window.VPQ_DATA;
 D.cases.push(...window.VPQ_OH.cases);D.study.push(...window.VPQ_OH.study);
@@ -4617,8 +4617,8 @@ const listButtons=entries=>entries.map((x,i)=>'<button class="quest" data-ohfina
 function home(){
  showModal('🌎 OH3 Final · Official Faculty Review',
  '<div class="infobox"><b>Confirmed by faculty</b><p>Final: approximately 20–25 questions, covering all 8 faculty-led sessions and the 20 named disease topics. Tularemia and plague are excluded. SARS-CoV-1 is <b>not one of the named 20 diseases</b>, but faculty separately said a SARS question could appear, so a SARS review item is included under emerging zoonoses.</p></div>'+
- '<div class="buttonrow">'+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 Practice questions','practice')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
- '<p class="small"><b>'+scope.diseases.length+'</b> official diseases · <b>'+scope.lectureSessions.length+'</b> faculty topics · <b>'+bank.length+'</b> curated questions. '+(saved.correct||0)+'/'+(saved.attempted||0)+' correct across saved attempts.</p>'+
+ '<div class="buttonrow">'+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
+ '<p class="small"><b>'+scope.diseases.length+'</b> official diseases · <b>'+scope.lectureSessions.length+'</b> faculty topics · <b>'+bank.length+'</b> questions, including 4 clinical-vignette questions per disease (transmission, vector/reservoir, zoonotic potential, clinical signs). '+(saved.correct||0)+'/'+(saved.attempted||0)+' correct across saved attempts.</p>'+
  '<div class="buttonrow">'+btn('Original Exams 1–4','legacy')+btn('Full disease encyclopedia','encyclopedia')+'</div>');
 }
 function lectures(){
@@ -4648,15 +4648,25 @@ function flashcards(){
  (flipped?'<div class="infobox"><b>'+E(q.options[q.answer])+'</b><p>'+E(q.why)+'</p></div>':'<p>Recall the answer before revealing it.</p>')+
  '<div class="buttonrow">'+btn('Reveal / hide','flip')+btn('Next →','nextflash')+btn('← Final center','home')+'</div>');
 }
+
+function drills(){
+ showModal('🎯 OH3 Final · Disease-specific Drills',
+ '<p class="small">Each disease has four new NAVLE-inspired questions: transmission, vector/reservoir or host role, zoonotic potential, and clinical signs. Original review questions also remain available elsewhere in the final bank.</p>'+
+ '<div class="oh-cards">'+listButtons(scope.diseases.map((d,i)=>({title:(i+1)+'. '+d.name,description:'4 clinical case questions covering all four objectives',action:'drill-'+d.name})))+'</div>'+btn('← Final center','home'));
+}
 function begin(kind){
  mode=kind;
- const choices=kind==='missed'?bank.filter(q=>saved.missed.includes(q.id)):bank;
+ let choices=kind==='missed'?bank.filter(q=>saved.missed.includes(q.id)):bank;
+ if(kind.startsWith('drill-')){const name=kind.slice(6);choices=bank.filter(q=>q.disease===name);if(!choices.length)return drills();}
  if(!choices.length){showModal('↺ Missed Questions','<p>No missed questions yet in the official OH3 final question bank.</p>'+btn('← Final center','home'));return;}
  const n=kind==='mock25'?25:kind==='mock20'?20:kind==='practice'?10:choices.length;
  if(kind==='mock20'||kind==='mock25'){
-  const d=shuffled(choices.filter(q=>q.id.startsWith('oh3-official-disease-')));
-  const l=shuffled(choices.filter(q=>q.id.startsWith('oh3-official-lecture-')));
-  active=shuffled([...d.slice(0,kind==='mock25'?18:15),...l.slice(0,kind==='mock25'?7:5)]);
+  const diseaseQuestions=choices.filter(q=>q.id.startsWith('oh3-navle-'));
+  const lectureQuestions=choices.filter(q=>q.id.startsWith('oh3-official-lecture-'));
+  const diseaseNames=shuffled(scope.diseases.map(d=>d.name)).slice(0,kind==='mock25'?20:16);
+  const diseasesPicked=diseaseNames.map(name=>shuffled(diseaseQuestions.filter(q=>q.disease===name))[0]).filter(Boolean);
+  const lecturesPicked=shuffled(lectureQuestions).slice(0,kind==='mock25'?5:4);
+  active=shuffled([...diseasesPicked,...lecturesPicked]);
  }else active=shuffled(choices).slice(0,n);
  idx=0;answered=null;score=0;question();
 }
@@ -4692,6 +4702,8 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  if(a==='lectures')return lectures();
  if(a.startsWith('lecture-'))return lecture(Number(a.slice(8)));
  if(a==='diseases')return diseases();
+ if(a==='drills')return drills();
+ if(a.startsWith('drill-'))return begin(a);
  if(a.startsWith('disease-'))return openOHCard(a.slice(8));
  if(a==='compare')return compare();
  if(a==='flash'){flash=0;flipped=false;return flashcards()}
