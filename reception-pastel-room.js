@@ -1,6 +1,5 @@
 /* Pastel Reception adapter. Never show old foreground cutouts over this art. */
 window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
- 'use strict';
  const stage=document.getElementById('stage'),scene=document.getElementById('scene');
  if(!stage||!scene)return null;
  const asset='assets/reception/pastel-reception-approved.png';
