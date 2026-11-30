@@ -4247,6 +4247,103 @@
       },
       "updated": "2026-11-30T00:51:56.170Z",
       "approvedBy": "amppet22-prog"
+    },
+    "obstetric-compare-77-placenta-types": {
+      "title": "OBSTETRIC COMPARISON · Placenta by species and exchange surface",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/obstetric-compare-77-placenta-types-1796002063008-0.jpg",
+          "source": "",
+          "credit": "https://doi.org/10.1016/j.smallrumres.2025.107632.",
+          "caption": "Cotyledon vs intracotyledon Ruminents",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "77"
+          ],
+          "systems": [],
+          "conditionId": "obstetric-compare-77-placenta-types"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/obstetric-compare-77-placenta-types-1796002063008-0.jpg",
+        "source": "",
+        "credit": "https://doi.org/10.1016/j.smallrumres.2025.107632.",
+        "caption": "Cotyledon vs intracotyledon Ruminents",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "77"
+        ],
+        "systems": [],
+        "conditionId": "obstetric-compare-77-placenta-types"
+      },
+      "text": {
+        "title": "OBSTETRIC COMPARISON · Placenta by species and exchange surface",
+        "gross": "Shape of the exchange surface differs by species.",
+        "why": "Placental shape decides where lesions are described (e.g., intercotyledonary placentitis in ruminants).",
+        "compare": "",
+        "notes": "",
+        "comparisonRows": [
+          [
+            "Dogs/cats",
+            "Zonary girdle of placental attachment",
+            "Fetal/maternal interface in zone",
+            "Carnivores",
+            "Circumferential placental band",
+            "Ruminants have placentomes"
+          ],
+          [
+            "Cattle/sheep/goats",
+            "Multicotyledonary placentomes",
+            "Maternal caruncle + fetal cotyledon",
+            "Ruminants",
+            "Discrete placentomes separated by intercotyledonary tissue",
+            "Pigs and horses diffuse villi"
+          ],
+          [
+            "Mares",
+            "Diffuse microcotyledonary placenta",
+            "Broad chorionic exchange surface",
+            "Horses",
+            "Diffuse distribution; cervical star is normally avillous",
+            "Ruminant discrete placentomes"
+          ],
+          [
+            "Pigs",
+            "Diffuse folded placenta",
+            "Widespread chorionic interface",
+            "Swine",
+            "Exchange across broad attached surface",
+            "Carnivores zonary attachment"
+          ]
+        ],
+        "atlasComparison": true,
+        "dermComparison": false,
+        "etiologyCategories": [],
+        "etiologyAgents": "",
+        "etiologyCertainty": "differential",
+        "catalogScope": "course",
+        "speciesOccurrence": "{}",
+        "hostScope": "unspecified",
+        "speciesEvidence": "",
+        "breedSizes": "[]",
+        "breedTags": "[]",
+        "breedEvidence": "",
+        "conditionType": "",
+        "conditionSubtype": "",
+        "organSystem": "",
+        "affectedOrgan": "",
+        "pathogenNames": "",
+        "diseaseId": "",
+        "zoonoticStatus": "unknown",
+        "zoonoticNotes": "",
+        "reportabilityNotes": ""
+      },
+      "updated": "2026-11-30T01:27:44.707Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "lectures": {},
