@@ -4169,24 +4169,25 @@
       "photo": null,
       "text": {
         "title": "Contagious equine metritis and mycotic abortion",
-        "gross": "CEM: mucopurulent discharge for 2–3 weeks; no lesions in the clitoral fossa. Mycotic: enlarged necrotic cotyledons with swollen margins (\"cupping\"), thick opaque intercaruncular areas; fetal skin plaques (periorbital, poll, shoulders, back, sides); retained placenta.",
-        "dx": "Mare: endometritis (Taylorella equigenitalis) · Cow: placentitis, necrotizing, with fetal dermatitis (Aspergillus)",
-        "visualClue": "CEM: mare with mucopurulent discharge + temporary infertility; stallion carries Taylorella. Mycotic: cow aborts months 6–8, CUPPED cotyledons, gray ringworm-like fetal skin plaques.",
+        "gross": "CEM: mucopurulent discharge for 2–3 weeks; no lesions in the clitoral fossa. \nMycotic: enlarged necrotic cotyledons with swollen margins (\"cupping\"), thick opaque intercaruncular areas; fetal skin plaques (periorbital, poll, shoulders, back, sides); retained placenta.",
+        "dx": "Mare: endometritis (Taylorella equigenitalis) · \nCow: placentitis, necrotizing, with fetal dermatitis (Aspergillus)",
+        "visualClue": "CEM: mare with mucopurulent discharge + temporary infertility; stallion carries Taylorella.\n Mycotic: cow aborts months 6–8, CUPPED cotyledons, gray ringworm-like fetal skin plaques.",
         "histo": "Endometritis; fungal hyphae in placenta and fetal skin.",
         "mechanismSummary": "",
-        "why": "CEM: venereal, stallions are asymptomatic carriers. Mycotic: Aspergillus fumigatus most common in North America; mixed infections common.",
+        "why": "**CEM:** venereal, stallions are asymptomatic carriers. \n\n**Mycotic:** Aspergillus fumigatus most common in North America; mixed infections common.",
         "compare": "",
-        "notes": "**L77 · instructor speaker notes (43–44)**\n****CEM cause**:** Taylorella equigenitalis, Gram-negative microaerophilic coccobacillus.\n****CEM signs****: Temporary infertility (hallmark) and mucopurulent discharge for 2–3 weeks; mild–moderate endometritis; persists in mares for months; NO lesions in the clitoral fossa.\n**CEM history**: Appeared suddenly in English studs in 1977 and spread worldwide; strict control made clinical disease rare.\n**Mycotic — cause**: ***Aspergillus fumigatus ***is the most frequent North American isolate; mixed fungi common. Abortion months 6–8; placenta often firmly retained.",
+        "notes": "****CEM cause**:** Taylorella equigenitalis, Gram-negative microaerophilic coccobacillus.\n****CEM signs****: Temporary infertility (hallmark) and mucopurulent discharge for 2–3 weeks; mild–moderate endometritis; persists in mares for months; NO lesions in the clitoral fossa.\n****CEM history****: Appeared suddenly in English studs in 1977 and spread worldwide; strict control made clinical disease rare.\n****Mycotic — cause****: ***Aspergillus fumigatus ***is the most frequent North American isolate; mixed fungi common. Abortion months 6–8; placenta often firmly retained.",
         "atlasComparison": false,
         "dermComparison": false,
-        "grossSpecies": "[]",
+        "grossSpecies": "[{\"name\":\"Equine\",\"clue\":\"Mucopurulent discharge\",\"text\":\"mucopurulent discharge for 2–3 weeks; no lesions in the clitoral fossa\"},{\"name\":\"Cow\",\"clue\":\"Enlarge necrotic cotyledons with swollen margins, fetal skin plaques\",\"text\":\"Enlarged necrotic cotyledons with swollen margins (\\\"cupping\\\"), thick opaque intercaruncular areas; fetal skin plaques (periorbital, poll, shoulders, back, sides); retained placenta.\"}]",
         "etiologyCategories": [
+          "bacterial",
           "fungal"
         ],
-        "etiologyAgents": "Aspergillus fumigatus",
+        "etiologyAgents": "Aspergillus fumigatus- Mycotic\nTaylorella equigenitalis- CEM",
         "etiologyCertainty": "differential",
         "catalogScope": "course",
-        "speciesOccurrence": "{\"horse\":\"common\"}",
+        "speciesOccurrence": "{\"horse\":\"common\",\"cattle\":\"common\"}",
         "hostScope": "unspecified",
         "speciesEvidence": "",
         "breedSizes": "[]",
@@ -4202,7 +4203,7 @@
         "zoonoticNotes": "",
         "reportabilityNotes": ""
       },
-      "updated": "2026-11-30T00:39:39.613Z",
+      "updated": "2026-11-30T00:45:15.007Z",
       "approvedBy": "amppet22-prog"
     }
   },
