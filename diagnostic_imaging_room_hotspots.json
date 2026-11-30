@@ -1,0 +1,119 @@
+{
+  "room_name": "Diagnostic Imaging",
+  "canvas": {
+    "width": 1828,
+    "height": 860
+  },
+  "notes": [
+    "Background only; no characters or floating UI included.",
+    "CT scanner is the large cross-sectional machine in the art.",
+    "MRI should remain available through the top modality selector instead of a second large machine.",
+    "Coordinates are provided in both pixels and percentages for easy game integration."
+  ],
+  "hotspots": [
+    {
+      "id": "modality_selector",
+      "label": "Imaging Modalities",
+      "purpose": "Top navigation selector for Rads / US / CT / MRI.",
+      "x": 198,
+      "y": 97,
+      "w": 382,
+      "h": 136,
+      "x_pct": 10.83,
+      "y_pct": 11.28,
+      "w_pct": 20.9,
+      "h_pct": 15.81
+    },
+    {
+      "id": "xray_machine",
+      "label": "X-Ray",
+      "purpose": "Radiography station / rads activity.",
+      "x": 178,
+      "y": 240,
+      "w": 391,
+      "h": 454,
+      "x_pct": 9.74,
+      "y_pct": 27.91,
+      "w_pct": 21.39,
+      "h_pct": 52.79
+    },
+    {
+      "id": "positioning_aids",
+      "label": "Positioning Aids",
+      "purpose": "Foam wedges, troughs, sandbags, tape and positioning tools.",
+      "x": 529,
+      "y": 271,
+      "w": 208,
+      "h": 415,
+      "x_pct": 28.94,
+      "y_pct": 31.51,
+      "w_pct": 11.38,
+      "h_pct": 48.26
+    },
+    {
+      "id": "ultrasound",
+      "label": "Ultrasound",
+      "purpose": "Ultrasound station and ultrasound learning content.",
+      "x": 764,
+      "y": 281,
+      "w": 205,
+      "h": 401,
+      "x_pct": 41.79,
+      "y_pct": 32.67,
+      "w_pct": 11.21,
+      "h_pct": 46.63
+    },
+    {
+      "id": "ct_scanner",
+      "label": "CT Scanner",
+      "purpose": "Cross-sectional imaging station for CT content.",
+      "x": 995,
+      "y": 250,
+      "w": 318,
+      "h": 465,
+      "x_pct": 54.43,
+      "y_pct": 29.07,
+      "w_pct": 17.4,
+      "h_pct": 54.07
+    },
+    {
+      "id": "shielded_control_area",
+      "label": "Shielded Control Area",
+      "purpose": "Protected reading / interpretation area and reading workflow.",
+      "x": 1296,
+      "y": 220,
+      "w": 462,
+      "h": 476,
+      "x_pct": 70.9,
+      "y_pct": 25.58,
+      "w_pct": 25.27,
+      "h_pct": 55.35
+    },
+    {
+      "id": "reading_desk",
+      "label": "Reading Desk",
+      "purpose": "Primary study desk for image review and interpretation.",
+      "x": 1361,
+      "y": 408,
+      "w": 249,
+      "h": 242,
+      "x_pct": 74.45,
+      "y_pct": 47.44,
+      "w_pct": 13.62,
+      "h_pct": 28.14
+    },
+    {
+      "id": "radiation_safety",
+      "label": "Radiation Safety",
+      "purpose": "ALARA sign and lead aprons.",
+      "x": 32,
+      "y": 166,
+      "w": 117,
+      "h": 381,
+      "x_pct": 1.75,
+      "y_pct": 19.3,
+      "w_pct": 6.4,
+      "h_pct": 44.3
+    }
+  ]
+}

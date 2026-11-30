@@ -1,24 +1,26 @@
-# Vet Pharm Quest — Advanced Clinical Pathology Layered Kit
+# Vet Pharm Quest — Diagnostic Imaging Room Asset Kit
 
-**Artwork:** Last approved pastel diagnostic lab with two microscopes and centered/wider island. Source is 1672 × 941 PNG.
+## Included files
+- `diagnostic_imaging_room_background.png` — approved background art with no characters or floating UI.
+- `diagnostic_imaging_room_hotspots.json` — suggested interactive regions in pixels and percentages.
+- `diagnostic_imaging_room_hotspots.js` — simple JS object version of the hotspot map.
 
-## Contents
-- `assets/clinical_pathology_approved_background.png`: approved untouched room art.
-- `assets/central_island_foreground.png`: transparent PNG with tabletop + structural cabinet fronts from the same source image (full-canvas aligned, 1672 × 941).
-- `preview/table_outline_and_collision.jpg`: teal traced table overlay and orange floor obstacle guide.
-- `preview/walk_behind_test.html`: interactive local walk-behind demonstration. Open from extracted ZIP. Arrow keys or WASD.
-- `integration/manifest.json`: world coordinates, walking paths, approximate clickable station regions.
-- `integration/clinical_pathology_layer.js`: example browser JavaScript for avatar depth occlusion and cleanup.
+## Naming / terminology
+- The large gantry machine in the room is best labeled **CT Scanner**.
+- **Cross-sectional imaging** is the broader category and is medically correct, but it includes both **CT** and **MRI**.
+- MRI can remain accessible in the game through the **Imaging Modalities** selector rather than needing a second large machine in the art.
 
-## Placement / movement design
-- Render background at the room's image aspect ratio **1672:941**, avoiding any `object-fit:fill` stretching between unequal aspect ratios.
-- Table layer aligns *pixel-for-pixel* with the background. Never re-center / separately scale foreground.
-- Avatar moving behind the tabletop: foreground composited **over** avatar when avatar feet are north of the table's ~734px baseline, within table horizontal range (x = 445–1466).
-- When walking in front, foreground occlusion is disabled; the already-drawn table remains visible in the background.
-- Treat island floor footprint (approximately x=484..1425, y=562..741) as blocked. Walk around the **left or right side** to reach back aisle. This avoids walking *through* the cabinet.
-- Left side between table and library is tight: confirm whether player collider fits and adjust room scale or movement bounds accordingly.
+## Suggested clickable stations
+1. Imaging Modalities
+2. X-Ray
+3. Positioning Aids
+4. Ultrasound
+5. CT Scanner
+6. Shielded Control Area
+7. Reading Desk
+8. Radiation Safety / ALARA
 
-## Integration cautions
-This ZIP does **not** modify GitHub, game actions, save data or current study stations. The interactive preview uses a simplified avatar placeholder for depth QA. Reconnect the existing Reference Map / library, CBC, Chemistry, Coag, Blood Gas, Urinalysis, Specialty Assays, Fecal Diagnostics, Microscopy and Referral Cases through existing real handlers, rather than generating new dead buttons. All hotspots are first-pass rectangles and require in-game visual review.
-
-**Artwork limitation:** Foreground was extracted from a flattened image. It is *not* a freely movable furniture asset; the identical cabinet remains beneath it in the background. Soft edges were added to reduce hard cut lines. Very close inspection may show traces at the mask contour, and a future genuine layer-ready redraw could improve those contours.
+## Implementation notes
+- These hotspot coordinates are approximate but aligned to the approved final art.
+- The shielded reading space is intentionally separated from the imaging equipment so the reading desk feels safer and more realistic.
+- If you later want question-mark overlays or custom labels, place them as separate game layers rather than baking them into the background art.
