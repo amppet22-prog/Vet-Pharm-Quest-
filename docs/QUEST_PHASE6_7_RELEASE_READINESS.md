@@ -53,3 +53,9 @@ Date: 2026-11-30 · PR #164 · Draft only, main unaffected
 
 ## Educational-content division
 Cytology Exam 5 is the approved visual/teaching scaffold (Learn → Practice by Skill → Cases). Claude handles lecture photos/content unless asked otherwise. This quest project does not rewrite those materials.
+
+## Follow-up regression hardening
+- Added `.github/workflows/quest-progression-regression.yml`: pull-request/manual read-only CI runner using Node 22, no credentials or write privileges. Commit created; workflow run result was **not available in this session**, so do not claim CI green yet.
+- Corrected `quest-mastery-foundation.js`: `status()` and `details()` now use `readStore()` rather than the mutating `store()` initializer. Opening dashboard or checking pilot status no longer writes new `questProgress` into an old in-memory save before a graded attempt.
+- Re-ran isolated V8 bootstrap and case test after that fix: all three dashboard cards mounted, `state` unchanged on initial render, zero persistence calls on opening, a first Scout mastery produced one first-mastery event and a replay did not, wallet/owned furniture unchanged.
+- Still need checked-in Node regression run and browser/cloud QA; the suite and workflow are *prepared*, not verified green.
