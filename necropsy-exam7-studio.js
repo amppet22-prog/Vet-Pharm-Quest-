@@ -320,7 +320,7 @@ const atlasStyle=String.raw`<style>
 </style>`;
 function atlasShell(body,isDetail=false){return atlasStyle+'<div class="'+(isDetail?'atlas-detail':'atlas-hub')+'">'+body+'</div>'}
 
-function modal(title,body){if(ui)ui.showModal(title,/^(🔬 Necropsy · Specimen Cabinet|🔬 Specimen Cabinet · Normal Atlas)$/.test(title)?atlasShell(body):/^(Lecture \d+ · |🌱 Normal reference · )/.test(title)?atlasShell(body,true):body)}
+function modal(title,body){if(ui)ui.showModal(title,/^(🔬 Necropsy · Specimen Cabinet|🔬 Specimen Cabinet · Normal Atlas|⭐ Pathology Atlas · Starred Review)$/.test(title)?atlasShell(body):/^(Lecture \d+ · |🌱 Normal reference · )/.test(title)?atlasShell(body,true):body)}
 const nameSorter=new Intl.Collator(undefined,{sensitivity:'base',numeric:true,ignorePunctuation:true});
 function isUncustomizedDuplicate(x){
  if(!x?.canonicalDuplicateOf)return false;
