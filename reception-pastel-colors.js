@@ -3,14 +3,17 @@ window.VPQ_PASTEL_RECEPTION_COLORS=function({state,persist}){
  const stage=document.getElementById('stage'),scene=document.getElementById('scene');
  const bar=document.querySelector('.stageframe .controls');
  if(!stage||!scene||!bar)return null;
- const slots=[['chair-left','Left waiting chair'],['chair-right','Right waiting chair'],['counter-front','Reception counter front'],['lounge-rug','Waiting rug'],['kids-rug','Kids rug'],['entry-rug','Entrance rug'],['banner-left','Left banner'],['banner-right','Right banner']];
+ // Temporary safe recolor pilot: only larger upholstery and counter panels.
+ // Rug and banner masks are intentionally excluded: color-mode staining
+ // produced ugly flat fills on their small patterns.
+ const slots=[['chair-left','Left waiting chair'],['chair-right','Right waiting chair'],['counter-front','Reception counter front']];
  const colors={default:null,sage:'#a3b8a0',lavender:'#bf9bcf',babyblue:'#a8cce8',navy:'#536b9b',maroon:'#9c657a',pink:'#e6a6c8',orange:'#dfaa80',cream:'#e9ddd0',charcoal:'#888c92'};
  if(!state.receptionPastelColors||typeof state.receptionPastelColors!=='object')state.receptionPastelColors={};
  const saved=state.receptionPastelColors;
  const resolved=new Map(),failed=new Set();
  const css=document.createElement('style');css.textContent=
  '#vpqPastelRoom{isolation:isolate}'+
- '#vpqPastelRoom .vpqPastelMask{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;opacity:.84;z-index:1}'+
+ '#vpqPastelRoom .vpqPastelMask{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;opacity:.32;z-index:1}'+
  '#vpqPastelRoom .vpqPastelDirectory,#vpqPastelRoom .vpqPastelTag{z-index:3}'+
  '#vpqPastelColorDialog{max-width:min(94vw,470px);max-height:85vh;overflow:auto;border:2px solid #c6afd8;border-radius:16px;padding:18px;background:#fffafc;color:#463a5a;box-shadow:0 12px 45px #2b254855}'+
  '#vpqPastelColorDialog::backdrop{background:#26213888}'+
@@ -18,10 +21,10 @@ window.VPQ_PASTEL_RECEPTION_COLORS=function({state,persist}){
  '#vpqPastelColorDialog select{min-width:145px;border:1px solid #bea3cc;border-radius:8px;padding:7px;background:white}'+
  '#vpqPastelColorDialog button{margin-top:12px;padding:8px 14px;border-radius:8px;background:#eee1f7;border:1px solid #b9a5cc}';
  document.head.appendChild(css);
- const btn=document.createElement('button');btn.type='button';btn.textContent='🎨 Reception colors';btn.title='Change independently masked Reception colors';btn.hidden=true;bar.appendChild(btn);
+ const btn=document.createElement('button');btn.type='button';btn.textContent='🎨 Color accents (test)';btn.title='Change independently masked Reception colors';btn.hidden=true;bar.appendChild(btn);
  const dlg=document.createElement('dialog');dlg.id='vpqPastelColorDialog';
  const heading=document.createElement('h3');heading.textContent='Reception · Individual colors';dlg.appendChild(heading);
- const note=document.createElement('p');note.textContent='Recolors only: furniture shapes and rug visibility stay fixed until approved transparent object layers are ready.';dlg.appendChild(note);
+ const note=document.createElement('p');note.textContent='Subtle preview for chair upholstery and the counter. Rug, banner and furniture-set swaps are paused until their transparent artwork is aligned.';dlg.appendChild(note);
  for(const [id,label] of slots){
   const row=document.createElement('label');row.className='vpqColorRow';row.append(document.createTextNode(label));
   const select=document.createElement('select');select.dataset.slot=id;
