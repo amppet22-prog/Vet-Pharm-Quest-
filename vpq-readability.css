@@ -24,3 +24,18 @@
 #modalBody details>summary{line-height:1.5}
 @media (max-width:520px){#modalBody{font-size:15.5px}}
 #modalBody button small,#modalBody button span:not(:first-child){font-weight:500}
+
+/* OH3 final — readable clinical cases, scoped to the exam questions only. */
+#modalBody .vpq-oh3-question{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#233b58}
+#modalBody .vpq-oh3-progress{font-size:15px!important;font-weight:650;color:#4c6381;line-height:1.45;margin:0 0 14px}
+#modalBody .vpq-oh3-question h3{font-family:inherit;font-size:clamp(19px,2.5vw,22px)!important;font-weight:750!important;letter-spacing:0!important;line-height:1.48!important;color:#203f63;background:#eaf3ff;border-left:5px solid #5685cb;border-radius:10px;padding:16px 18px;margin:0 0 18px}
+#modalBody .vpq-oh3-option{display:block;width:100%;min-height:54px;text-align:left;font-family:inherit!important;font-size:16px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:normal!important;color:#294765!important;background:#fff!important;border:2px solid #cbdcf0!important;border-radius:12px;margin:8px 0;padding:13px 16px;white-space:normal;opacity:1!important;transform:none}
+#modalBody .vpq-oh3-option:hover:not(:disabled){background:#f0f6ff!important;border-color:#739bd0!important}
+#modalBody .vpq-oh3-option:focus-visible{outline:3px solid #648bd4;outline-offset:2px}
+#modalBody .vpq-oh3-option:disabled{opacity:1!important;cursor:default}
+#modalBody .vpq-oh3-option.right{background:#e0f6e9!important;border-color:#35a778!important;color:#12543d!important;font-weight:750!important}
+#modalBody .vpq-oh3-option.wrong{background:#fff0e7!important;border-color:#d88b49!important;color:#874a21!important;font-weight:750!important}
+#modalBody .vpq-oh3-question .infobox{font-size:15px;line-height:1.6;color:#284460;border-color:#cadbed;background:#f3f7fc;margin:12px 0}
+#modalBody .vpq-oh3-question .infobox p{font-size:15px;line-height:1.6}
+#modalBody .vpq-oh3-question .infobox .tiny{font-size:12.5px!important;font-weight:450;color:#536982}
+@media(max-width:520px){#modalBody .vpq-oh3-question h3{padding:14px;font-size:19px!important}#modalBody .vpq-oh3-option{padding:12px 13px;font-size:15.5px!important}}
