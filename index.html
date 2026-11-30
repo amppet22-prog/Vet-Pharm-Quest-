@@ -1229,7 +1229,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="clinpath-renal-exercises.js?v=20261113-renalcases1"></script>
 <script src="clinpath-exam-objective-cases.js?v=20261113-originalcases1"></script>
 <script src="clinpath-marrow-thyroid-cases.js?v=20261113-marrowthyroid1"></script>
-<script src="clinpath-interactive-cases.js?v=20261114-c35-bridge1"></script>
+<script src="clinpath-interactive-cases.js?v=20261129-mastery-phase2"></script>
 <script src="clinpath-guided-course.js?v=20261129-cyto2"></script>
 <script src="microscope-detective.js?v=20261129-idlab3"></script>
 <script src="skills-animal-illustrations.js?v=20261110-allanimals1"></script>
@@ -1409,7 +1409,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="necropsy-differential-new-species-cases.js?v=20261122-species12"></script>
 <script src="necropsy-differential-new-species-images.js?v=20261122-photos1"></script>
 <script src="necropsy-differential-drills.js?v=20261128-drills-v1"></script>
-<script src="necropsy-differential-lab.js?v=20261128-drills-v1"></script>
+<script src="necropsy-differential-lab.js?v=20261129-mastery-phase2"></script>
 <script src="necropsy-paraneoplastic.js?v=20261129-pn2"></script>
 <script src="pathology-exam4-l49-deep-dive.js?v=20261119-l49-deep-v1"></script>
 <script src="pathology-exams45-cabinet-bridge.js?v=20261120-exams45-linked1"></script>
@@ -1655,7 +1655,7 @@ function bookmarkRoom(room){
 }
 const unlocks={isolation:true,study:true};
 function roomsUnlocked(){return Object.keys(ROOMS).filter(k=>ROOMS[k]&&(!ROOMS[k].requires||state.upgrades.includes(k)))}
-function updateHUD(){const lv=Math.floor(state.xp/LEVEL_THRESH)+1;$('xp').textContent=state.xp;$('coins').textContent=state.coins;$('level').textContent=lv;$('playerName').textContent=`🩺 Dr. ${state.name} · ${state.petName} ${state.pet}`;$('caseCount').textContent=state.completed.length;$('studyCount').textContent=state.studyCorrect;$('roomCount').textContent=roomsUnlocked().length;$('accuracy').textContent=state.attempts?Math.round(100*state.correct/state.attempts)+'%':'—';$('xpMeter').style.width=(state.xp%LEVEL_THRESH)/LEVEL_THRESH*100+'%';$('levelNote').textContent=`${state.xp%LEVEL_THRESH}/${LEVEL_THRESH} XP to next level`;renderUpgrades();}
+function updateHUD(){const lv=Math.floor(state.xp/LEVEL_THRESH)+1;$('xp').textContent=state.xp;$('coins').textContent=state.coins;$('level').textContent=lv;$('playerName').textContent=`🩺 Dr. ${state.name} · ${state.petName} ${state.pet}`;$('caseCount').textContent=state.completed.length;$('studyCount').textContent=state.studyCorrect;$('roomCount').textContent=roomsUnlocked().length;$('accuracy').textContent=state.attempts?Math.round(100*state.correct/state.attempts)+'%':'—';$('xpMeter').style.width=(state.xp%LEVEL_THRESH)/LEVEL_THRESH*100+'%';$('levelNote').textContent=`${state.xp%LEVEL_THRESH}/${LEVEL_THRESH} XP to next level`;renderUpgrades();window.VPQ_QUESTS?.render();}
 const upgrades=[{id:'garden',label:'🌼 Waiting room garden',price:30,desc:'Bring a little joy to reception.'},{id:'pharmDeco',label:'🧸 Pharmacy mascot',price:45,desc:'Decorate your drug reference shelves.'},{id:'wardDeco',label:'🪴 Recovery room plants',price:60,desc:'A cozier treatment ward.'},{id:'certificate',label:'🏆 Hall of mastery',price:75,desc:'Celebrate your clinic achievements.'}];
 function renderUpgrades(){$('upgradeList').innerHTML=upgrades.map(u=>`<div class="upgrade"><div><b>${u.label}</b><p>${u.desc}</p></div><button data-upgrade="${u.id}" ${state.upgrades.includes(u.id)||state.coins<u.price?'disabled':''}>${state.upgrades.includes(u.id)?'Owned':u.price+' 🪙'}</button></div>`).join('')}
 function award(xp,coins){state.xp+=xp;state.coins+=coins;persist();updateHUD()}
@@ -7445,4 +7445,7 @@ window.VPQ_CLINPATH_REFERRAL_PILOT={home,open:render};
 <script src="necropsy-atlas-L64.js?v=20261128-v1"></script>
 <script src="necropsy-atlas-L65.js?v=20261128-v1"></script>
 <script src="necropsy-atlas-L66.js?v=20261128-v1"></script>
+<script src="quest-mastery-foundation.js?v=20261129-phase2"></script>
+<script src="quest-phase4-views.js?v=20261130-phase4-draft1"></script>
+<script src="quest-phase6-certificate.js?v=20261130-phase6-readiness1"></script>
 </body></html>

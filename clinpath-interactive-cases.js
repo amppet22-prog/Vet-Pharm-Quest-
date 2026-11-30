@@ -61,7 +61,7 @@ let api,active=null,stage=0,chosen=null;
 function state(){if(!api?.state)return {answers:{},finished:{}};const root=api.state;if(!root.clinpathCasePractice||typeof root.clinpathCasePractice!=='object')root.clinpathCasePractice={answers:{},finished:{}};root.clinpathCasePractice.answers ||= {};root.clinpathCasePractice.finished ||= {};return root.clinpathCasePractice;}
 function save(){if(typeof api?.persist==='function')api.persist();}
 function stepKey(c,i){return c.id+':'+i;}
-function nav(){const s=state();return '<h3 style="font-size:15px">🏥 Practice reading the whole patient</h3><p>Choose the interpretation before seeing the explanation. These are source-grounded training decisions—not additional details silently attributed to the lecture.</p>'+[1,2,3,4].map(exam=>'<details open style="border:1px solid #dce5f0;border-radius:12px;padding:10px;margin:10px 0"><summary style="font-weight:700">Exam '+exam+' cases</summary>'+cases.filter(c=>c.exam===exam).map(c=>'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid #e7eef5"><div><b>'+html(c.title)+'</b><small style="display:block;color:#66788d">Lecture '+c.lecture+' · '+c.steps.length+' decisions'+(c.id.startsWith('sim-')?' · Simulated':'')+(s.finished[c.id]?' · ✓ Completed':'')+'</small></div><button data-cic-open="'+html(c.id)+'" style="font-size:12px;padding:7px 9px">Study case</button></div>').join('')+'</details>').join('')+'<button data-cic-back="1">← Clinical Pathology lectures</button>';}
+function nav(){const s=state();return '<h3 style="font-size:15px">🏥 Practice reading the whole patient</h3><p>Choose the interpretation before seeing the explanation. These are source-grounded training decisions—not additional details silently attributed to the lecture.</p>'+[1,2,3,4].map(exam=>'<details open style="border:1px solid #dce5f0;border-radius:12px;padding:10px;margin:10px 0"><summary style="font-weight:700">Exam '+exam+' cases</summary>'+cases.filter(c=>c.exam===exam).map(c=>'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid #e7eef5"><div><b>'+html(c.title)+'</b><small style="display:block;color:#66788d">Lecture '+c.lecture+' · '+c.steps.length+' decisions'+(c.id.startsWith('sim-')?' · Simulated':'')+(s.finished[c.id]?' · ✓ Completed':'')+'</small></div><button data-cic-open="'+html(c.id)+'" style="font-size:12px;padding:7px 9px">Study case</button>'+(s.finished[c.id]&&['creamsicle','reginald','scout'].includes(c.id)?'<button data-cic-retry="'+html(c.id)+'" style="font-size:12px;padding:7px 9px">↺ Retake graded case</button>':'')+'</div>').join('')+'</details>').join('')+'<button data-cic-back="1">← Clinical Pathology lectures</button>';}
 function photoPanel(item,answered){if(!item.photoId)return '';const p=photoFields[item.photoId];if(!p)return '';return '<figure style="margin:9px 0;padding:10px;border:1px solid #d1deed;background:#f2f7ff;border-radius:12px;text-align:center"><img loading="lazy" src="'+html(p[0])+'" alt="Authentic veterinary morphology teaching specimen" style="width:100%;max-height:285px;object-fit:contain" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><p hidden>External photo blocked. <a href="'+html(p[1])+'" target="_blank" rel="noopener noreferrer">View the source photomicrograph.</a></p><figcaption style="font-size:11px;color:#60728b;margin-top:6px">'+(answered?html(p[2]):'Unlabeled real morphology teaching example')+' · <a href="'+html(p[1])+'" target="_blank" rel="noopener noreferrer">Photo source</a></figcaption></figure>';}
 function render(){
  if(!active)return api.showModal('🏥 Interactive Clinical Pathology Cases',nav());
@@ -85,9 +85,28 @@ function render(){
 }
 function start(id){const c=cases.find(x=>x.id===id);if(!c)return;active=id;stage=c.steps.findIndex((_,i)=>!state().answers[stepKey(c,i)]);if(stage<0)stage=0;chosen=null;render();}
 function select(i){if(!active)return;const c=cases.find(x=>x.id===active);if(!c||chosen!==null)return;const key=stepKey(c,stage),s=state();if(s.answers[key])return;chosen=i;s.answers[key]={choice:i,correct:i===c.steps[stage].answer};save();render();}
-function next(){if(!active)return;const c=cases.find(x=>x.id===active);if(stage+1<c.steps.length){stage++;chosen=null;render();return;}state().finished[c.id]=true;save();active=null;render();}
+function next(){
+ if(!active)return;
+ const c=cases.find(x=>x.id===active);if(!c)return;
+ const progress=state();
+ // A result exists only after the student answered every step and explicitly finished.
+ if(!progress.answers[stepKey(c,stage)])return;
+ if(stage+1<c.steps.length){stage++;chosen=null;render();return;}
+ if(!c.steps.every((_,i)=>progress.answers[stepKey(c,i)]&&typeof progress.answers[stepKey(c,i)].correct==="boolean"))return;
+ const correct=c.steps.reduce((count,_,i)=>count+(progress.answers[stepKey(c,i)].correct?1:0),0);
+ progress.finished[c.id]=true;save();
+ if(["creamsicle","reginald","scout"].includes(c.id)){
+  window.VPQ_QUESTS?.recordActivity({setId:"clinpath.exam3.case-decisions-pilot.v1",activityId:c.id,correct,total:c.steps.length});
+ }
+ active=null;render();
+}
+function retry(id){
+ const c=cases.find(x=>x.id===id);if(!c)return;
+ const progress=state();for(let i=0;i<c.steps.length;i++)delete progress.answers[stepKey(c,i)];
+ save();start(id);
+}
 function prev(){if(stage>0){stage--;chosen=null;render();}}
 function resume(){if(active)render();else menu();}
-function init(context){api=context;context.body.addEventListener('click',ev=>{const el=ev.target.closest('[data-cic-atlas],[data-cic-open],[data-cic-choice],[data-cic-next],[data-cic-prev],[data-cic-index],[data-cic-back]');if(!el)return;const d=el.dataset;if(d.cicAtlas!==undefined)return window.VPQ_CLINPATH_VISUAL_ATLAS?.openFromCase?.(d.cicAtlas);if(d.cicOpen!==undefined)return start(d.cicOpen);if(d.cicChoice!==undefined)return select(Number(d.cicChoice));if(d.cicNext!==undefined)return next();if(d.cicPrev!==undefined)return prev();if(d.cicIndex!==undefined){active=null;return render();}if(d.cicBack!==undefined)return window.VPQ_CLINPATH_GUIDED?.home?.();});}
+function init(context){api=context;context.body.addEventListener('click',ev=>{const el=ev.target.closest('[data-cic-atlas],[data-cic-open],[data-cic-choice],[data-cic-next],[data-cic-prev],[data-cic-index],[data-cic-back],[data-cic-retry]');if(!el)return;const d=el.dataset;if(d.cicAtlas!==undefined)return window.VPQ_CLINPATH_VISUAL_ATLAS?.openFromCase?.(d.cicAtlas);if(d.cicOpen!==undefined)return start(d.cicOpen);if(d.cicRetry!==undefined)return retry(d.cicRetry);if(d.cicChoice!==undefined)return select(Number(d.cicChoice));if(d.cicNext!==undefined)return next();if(d.cicPrev!==undefined)return prev();if(d.cicIndex!==undefined){active=null;return render();}if(d.cicBack!==undefined)return window.VPQ_CLINPATH_GUIDED?.home?.();});}
 function menu(exam){active=null;if(exam){const match=cases.filter(c=>c.exam===Number(exam));if(match.length===1)return start(match[0].id);}render();}
 return Object.freeze({init,menu,start,resume,cases});})();

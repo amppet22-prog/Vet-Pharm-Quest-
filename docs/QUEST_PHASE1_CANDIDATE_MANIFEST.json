@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "vpq-phase1-candidates-2026-11-29",
+  "status": "AUDIT_ONLY_DO_NOT_AUTO_REGISTER",
+  "curriculumVersion": "TBD_OWNER_APPROVAL",
+  "description": "Existing source-backed IDs and modules that could become tracked quest sets after score/completion events are inspected. No payout activation, no generated production set IDs.",
+  "evidenceLevels": {
+    "EXPLICIT_SOURCE_IDS": "id strings visible in corresponding source file, but may be question IDs, lesion IDs, options, or UI identifiers until data shape verified",
+    "SCORING_HOOK_PRESENT": "real question player calls shared awardQuestion; this is NOT sufficient proof that whole case set has been mastered",
+    "LOCAL_COMPLETION": "module persists a completion flag, but needs revalidation and cloud-save support"
+  },
+  "rooms": [
+    {
+      "roomId": "necropsy",
+      "label": "Pathology & Necropsy",
+      "candidateSources": [
+        {
+          "path": "necropsy-differential-cases.js",
+          "idKind": "case",
+          "candidateCount": 127,
+          "sampleIDs": [
+            "n68-brainstem",
+            "n68-feedlot",
+            "n69-white-matter",
+            "n70-flaccid"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "completionHook": "necropsy-differential-lab.js",
+          "status": "NEEDS_GRADED_DDX_CASE_COMPLETE_EVENT"
+        },
+        {
+          "path": "necropsy-differential-exam7-navle-cases.js",
+          "idKind": "appended_case",
+          "candidateCount": 49,
+          "sampleIDs": [
+            "exam7-navle-n1",
+            "exam7-navle-n2",
+            "exam7-navle-n3"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "CHECK_DUPLICATION_WITH_BASE_CASE_BANK"
+        },
+        {
+          "path": "necropsy-differential-drills.js",
+          "idKind": "drill",
+          "candidateCount": 27,
+          "sampleIDs": [
+            "drill-loc-lung-cranioventral",
+            "drill-loc-kidney-wedge-vs-pinpoint"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_DRILL_SCORE_EVENT"
+        },
+        {
+          "path": "surgery-necropsy-learning.js",
+          "idKind": "bank_question",
+          "sampleIDs": [
+            "timeout",
+            "bp"
+          ],
+          "evidence": "SCORING_HOOK_PRESENT",
+          "status": "BANK_Q_HELPER_IDS_REQUIRE_NAMESPACE_AND_SET_COMPLETION"
+        }
+      ]
+    },
+    {
+      "roomId": "clinpath",
+      "label": "Clinical Pathology",
+      "candidateSources": [
+        {
+          "path": "clinpath-interactive-cases.js",
+          "idKind": "case",
+          "candidateCount": 19,
+          "sampleIDs": [
+            "creamsicle",
+            "reginald",
+            "scout",
+            "milo"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_CASE_FINAL_GRADE_EVENT"
+        },
+        {
+          "path": "clinpath-referral-case-library.js",
+          "idKind": "mixed_identifier",
+          "candidateCount": 150,
+          "sampleIDs": [
+            "1.2",
+            "1.3",
+            "2.1"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "DO_NOT_TREAT_ALL_AS_PATIENT_CASE_IDS"
+        },
+        {
+          "path": "clinpath-diagnostic-rounds.js",
+          "idKind": "simulated_case",
+          "candidateCount": 3,
+          "sampleIDs": [
+            "sim-lab-anemia",
+            "sim-lab-urine",
+            "sim-lab-coag"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_RESULT_ADAPTER"
+        },
+        {
+          "path": "clinpath-station-bank.js",
+          "idKind": "station_question",
+          "candidateCount": 76,
+          "sampleIDs": [
+            "CO.1",
+            "CO.2",
+            "CO.3"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_GRADING_ADAPTER"
+        }
+      ]
+    },
+    {
+      "roomId": "pharmacy",
+      "label": "Pharmacology",
+      "candidateSources": [
+        {
+          "path": "pharm-carlson-186.js",
+          "idKind": "study_question",
+          "candidateCount": 186,
+          "sampleIDs": [
+            "carlson186-001",
+            "carlson186-002"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "VERIFY_WHETHER_EXISTING_FIRST_CORRECT_LEDGER_CAN_BACKFILL"
+        },
+        {
+          "path": "pharm-exam2-patient-cases-uploaded.js",
+          "idKind": "clinical_question_or_case",
+          "candidateCount": 48,
+          "sampleIDs": [
+            "E2-001",
+            "E2-002"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_ACTIVITY_FINISH_SEMANTICS"
+        },
+        {
+          "path": "pharm-exam2-pdf-practice.js",
+          "idKind": "question",
+          "candidateCount": 96,
+          "sampleIDs": [
+            "exam2-pdf-practice-001",
+            "exam2-pdf-practice-002"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_PASS_AND_SET_GROUPING"
+        },
+        {
+          "path": "pharm-exam2-flashcards.js",
+          "idKind": "flashcard",
+          "candidateCount": 142,
+          "sampleIDs": [
+            "pharm-e2-1",
+            "pharm-e2-2"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "SELF_RATED_FLASHCARDS_NOT_PROOF_OF_MASTERY"
+        }
+      ]
+    },
+    {
+      "roomId": "imaging",
+      "label": "Diagnostic Imaging",
+      "candidateSources": [
+        {
+          "path": "radiology-case-player.js",
+          "idKind": "case_player",
+          "sampleIDs": [],
+          "evidence": "SCORING_HOOK_PRESENT",
+          "progressKey": "vpq-lecture-case-progress-v1",
+          "status": "AWARDS_QUESTION_BUT_PROGRESS_KEY_NOT_IN_CLOUD_ALLOWLIST"
+        },
+        {
+          "path": "radiology-exam2-abdomen.js",
+          "idKind": "mixed_module_ids",
+          "sampleIDs": [
+            "approach",
+            "serosal",
+            "organs"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "MODULE_IDS_NOT_ALL_GRADEABLE_CASES"
+        },
+        {
+          "path": "diagnostic-imaging-suite.js",
+          "idKind": "question_or_station",
+          "candidateCount": 19,
+          "sampleIDs": [
+            "beam-vd",
+            "kvp",
+            "mas"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_RESULT_LINKING"
+        }
+      ]
+    },
+    {
+      "roomId": "isolation",
+      "label": "One Health",
+      "candidateSources": [
+        {
+          "path": "one-health-final-navle-80.js",
+          "idKind": "MCQ",
+          "candidateCount": 80,
+          "sampleIDs": [
+            "oh3-navle-01-transmission",
+            "oh3-navle-01-reservoir",
+            "oh3-navle-01-zoonosis",
+            "oh3-navle-01-signs"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "ID_MAP_AVAILABLE;VERIFY_MOCK_COMPLETION_AND_GRADES"
+        },
+        {
+          "path": "one-health-final-scope.js",
+          "idKind": "mixed_scope_and_question",
+          "candidateCount": 49,
+          "sampleIDs": [
+            "oh-final-fmd",
+            "oh-ex2-01"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "MIXED_CONTENT;NOT_ALL_IDS_ARE_QUEST_QUESTIONS"
+        },
+        {
+          "path": "oh3-final-review.js",
+          "idKind": "session_player",
+          "sampleIDs": [],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "SESSION_QUESTIONS_MAY_LACK_STABLE_IDS"
+        }
+      ]
+    },
+    {
+      "roomId": "surgery",
+      "label": "Surgery Suite",
+      "candidateSources": [
+        {
+          "path": "surgery-necropsy-learning.js",
+          "idKind": "station_bank_question",
+          "sampleIDs": [
+            "timeout",
+            "bp"
+          ],
+          "evidence": "SCORING_HOOK_PRESENT",
+          "status": "NAMESPACE_EXISTING;NEEDS_BANK_COMPLETION"
+        },
+        {
+          "path": "surgery-spay-simulation.js",
+          "idKind": "simulation",
+          "sampleIDs": [],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_GRADED_MILESTONE_EVENT"
+        }
+      ]
+    },
+    {
+      "roomId": "farm",
+      "label": "Barn & Field",
+      "candidateSources": [
+        {
+          "path": "farm-campus-live.js",
+          "idKind": "room_navigation",
+          "sampleIDs": [],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "LOCATION_NOT_PROOF_OF_EDUCATIONAL_MASTERY"
+        },
+        {
+          "path": "advanced-patient-journey.js",
+          "idKind": "patient_case_spanning_rooms",
+          "candidateCount": 3,
+          "sampleIDs": [
+            "ferret",
+            "rabbit",
+            "pony"
+          ],
+          "evidence": "LOCAL_COMPLETION",
+          "status": "DO_NOT_CREDIT_FARM_WITH_ALL_PATIENT_JOURNEYS;MAP_BY_PEDAGOGICAL_OBJECTIVE"
+        }
+      ]
+    },
+    {
+      "roomId": "study",
+      "label": "Student Study Lounge / NAVLE",
+      "candidateSources": [
+        {
+          "path": "advanced-patient-journey.js",
+          "idKind": "cross_room_case",
+          "candidateCount": 3,
+          "sampleIDs": [
+            "ferret",
+            "rabbit",
+            "pony"
+          ],
+          "evidence": "SCORING_HOOK_PRESENT",
+          "status": "CROSS_ROOM_CASES_NEED_SINGLE_CANONICAL_QUEST_OWNER"
+        },
+        {
+          "path": "hospital-patient-journeys-20261121.js",
+          "idKind": "journey_case",
+          "candidateCount": 8,
+          "sampleIDs": [
+            "hospital-cat-urethral-obstruction-26",
+            "hospital-dog-hemolytic-anemia-26"
+          ],
+          "evidence": "EXPLICIT_SOURCE_IDS",
+          "status": "NEEDS_COMPLETION_AND_DIFFICULTY_AUDIT"
+        }
+      ]
+    }
+  ],
+  "crossRoomOrOptional": [
+    {
+      "path": "feline-enrichment-game.js",
+      "sampleIDs": [
+        "mochi",
+        "juniper",
+        "pebble",
+        "luna",
+        "biscuit"
+      ],
+      "evidence": "LOCAL_COMPLETION",
+      "status": "EXISTING_DIRECT_XP_COIN_REWARDS;DO_NOT_DOUBLE_PAY;CLOUD_PROGRESS_AUDIT"
+    },
+    {
+      "path": "feline-behavior-game.js",
+      "sampleIDs": [
+        "mochi",
+        "juniper"
+      ],
+      "evidence": "LOCAL_COMPLETION",
+      "status": "SEPARATE_QUEST_NAMESPACE_REQUIRED;DIRECT_WALLET_MUTATIONS"
+    },
+    {
+      "path": "index.html",
+      "status": "SHARED_MASTER_QUESTION_10XP_PER_FIRST_CORRECT_AND_10_COINS_PER_100_STUDY_XP;EXISTING_PHARM_CASE_AWARD_45XP_20COINS"
+    }
+  ],
+  "safety": {
+    "registeredProductionSets": 0,
+    "payoutsEnabled": false,
+    "sourceCandidateCountsAreNotVerifiedCompletedSets": true,
+    "legacyAwardsNotBackfilled": true,
+    "roomIDsMatchedToActualMainRoom": [
+      "pharmacy",
+      "clinpath",
+      "imaging",
+      "necropsy",
+      "isolation",
+      "surgery",
+      "farm",
+      "study"
+    ]
+  }
+}

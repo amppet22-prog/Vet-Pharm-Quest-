@@ -1,0 +1,29 @@
+name: Quest Progression Regression
+on:
+  pull_request:
+    paths:
+      - 'quest-*.js'
+      - 'clinpath-interactive-cases.js'
+      - 'necropsy-differential-cases.js'
+      - 'necropsy-differential-lab.js'
+      - 'level-themed-furniture.js'
+      - 'index.html'
+      - 'tests/quest-release-regression.cjs'
+      - '.github/workflows/quest-progression-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-quest-progression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out proposed change
+        uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Parse and test source-backed progression
+        run: node tests/quest-release-regression.cjs
+# No credentials, deployment, artifact uploads, or permissions to write player data.
