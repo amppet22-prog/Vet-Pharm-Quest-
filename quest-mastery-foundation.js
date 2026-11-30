@@ -61,6 +61,22 @@ function roomStatus(id){
  const done=required.filter(s=>status(s.id).mastered).length,pct=Math.round(100*done/required.length);
  return {configured:true,percent:pct,complete:done,total:required.length,tier:[...TIERS].reverse().find(t=>pct>=t.at)?.id||null};
 }
+/* Read-only Phase 4 scope: only registered, verified activity IDs.
+ * Missing curricula are absent, never inferred from legacy XP. */
+function details(){
+ const p=store();
+ return [...registry.values()].map(s=>({
+  id:s.id,room:s.room,title:s.title,course:s.course,version:s.version,
+  difficulty:s.difficulty,required:s.required,passPercent:s.passPercent,
+  ...status(s.id),
+  activities:s.activityIds.map(id=>{
+   const v=p.activities[s.id+":"+id];
+   return {id,attempted:!!v&&Number(v.attempts)>0,mastered:!!v?.mastered,
+     attempts:Number.isSafeInteger(v?.attempts)&&v.attempts>=0?v.attempts:0,
+     best:Number.isFinite(v?.best)?Math.min(100,Math.max(0,v.best)):null};
+  })
+ }));
+}
 function snapshot(){
  const xp=Number(state.xp)||0;
  return {version:VERSION,xp,coins:Number(state.coins)||0,level:Math.floor(xp/(typeof LEVEL_THRESH==="number"?LEVEL_THRESH:130))+1,
@@ -72,6 +88,7 @@ function snapshot(){
 function render(){
  const el=document.getElementById("vpqQuestDashboard");if(!el)return;
  const x=snapshot();
+ window.VPQ_QUEST_PHASE4?.render?.();
  const pilotRows=x.sets.map(s=>'<div class="vpqQuestRow"><span><strong>'+esc(s.title)+'</strong><small>'+s.complete+'/'+s.total+' graded decisions mastered · '+s.percent+'% · pilot, no bonuses</small></span><em>'+(s.mastered?'Mastered':'In progress')+'</em></div>').join("");
  const rows=x.rooms.map(r=>'<div class="vpqQuestRow"><span><strong>'+esc(r.name)+'</strong><small>'+(r.configured?r.complete+"/"+r.total+" sets · "+r.percent+"%":"Awaiting verified case-set mapping")+'</small></span><em>'+(r.tier?esc(r.tier):"Not yet graded")+'</em></div>').join("");
  el.innerHTML='<div class="vpqQuestTotals"><span><b>'+x.xp+'</b><small>Shared XP</small></span><span><b>'+x.coins+'</b><small>Shared coins</small></span><span><b>'+x.level+'</b><small>Player level</small></span></div><p class="vpqQuestNote">Existing records: '+x.historicalFirstCorrect+' first-mastered study questions and '+x.historicalCases+' completed cases. Previous activity is not assigned to room tiers without evidence.</p><details><summary>🏅 Room mastery and challenges</summary>'+rows+(pilotRows?'<h4 style="margin:12px 0 4px;font-size:13px">Graded pilot challenges</h4>'+pilotRows:'')+'<p class="vpqQuestNote">Bronze 25% · Silver 50% · Gold 75% · Platinum 100%. Milestone bonuses will activate after a tested mapping and owner approval.</p></details>';
@@ -81,7 +98,7 @@ function mount(){
  const el=document.createElement("section");el.id="vpqQuestDashboard";el.className="card vpqQuestCard";el.setAttribute("aria-label","Hospital mastery and quest progress");next.parentNode.insertBefore(el,next);
  const css=document.createElement("style");css.id="vpqQuestFoundationStyle";css.textContent='.vpqQuestCard{border:2px solid #d7c7e9}.vpqQuestCard:before{content:"🏅 Quest Progress & Room Mastery";display:block;font-weight:850;font-size:16px;margin-bottom:10px;color:#654e8d}.vpqQuestTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.vpqQuestTotals span{background:#fbf6ff;border:1px solid #e6d9ef;border-radius:11px;padding:8px 5px;text-align:center}.vpqQuestTotals b{display:block;font-size:18px;color:#57417e}.vpqQuestTotals small{font-size:10px;color:#66718d}.vpqQuestNote{font-size:11px;color:#53627a;line-height:1.5;margin-top:9px}.vpqQuestRow{display:flex;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #ebe5f2}.vpqQuestRow strong{font-size:12px}.vpqQuestRow small{display:block;color:#738098;font-size:10px}.vpqQuestRow em{font-size:10px;font-style:normal;text-transform:capitalize;color:#74618e;white-space:nowrap}';document.head.appendChild(css);render();
 }
-window.VPQ_QUESTS=Object.freeze({version:VERSION,tiers:TIERS,policy:POLICY,rooms:ROOMS,registerSet,recordActivity,status,roomStatus,snapshot,render,trackMasteredQuestion:render});
+window.VPQ_QUESTS=Object.freeze({version:VERSION,tiers:TIERS,policy:POLICY,rooms:ROOMS,registerSet,recordActivity,status,roomStatus,snapshot,details,render,trackMasteredQuestion:render});
 registerPhase2Pilots();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
