@@ -689,6 +689,25 @@ necroQuestionStyle.textContent='.stage[data-room="necropsy"] .vpqNecroHelp{posit
 '@media(max-width:640px){.stage[data-room="necropsy"] .vpqNecroHelp{width:23px;height:23px;font-size:13px}}';
 document.head.appendChild(necroQuestionStyle);
 
+/* Necropsy art stays unchanged. Keep the interaction targets on their depicted stations. */
+const necroInSceneStyle=document.createElement('style');
+necroInSceneStyle.id='vpq-necro-in-scene-stations-v1';
+necroInSceneStyle.textContent=
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit{z-index:12;cursor:pointer;background:transparent!important;border:1px solid transparent!important;outline:0!important;box-shadow:none!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit:hover,.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit:focus-visible{background:#ecddff27!important;border:2px solid #ab8ac7!important;outline:2px solid #f9efff!important;box-shadow:inset 0 0 14px #d7b6ff40!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit span{display:block!important;position:absolute!important;left:50%!important;top:7%!important;bottom:auto!important;transform:translateX(-50%)!important;opacity:.91!important;max-width:90%!important;min-width:0!important;width:max-content!important;white-space:normal!important;padding:5px 7px!important;border:1.5px solid #c2a8d5!important;border-radius:9px!important;background:#fffaf5f2!important;color:#51426b!important;box-shadow:0 2px 6px #4f3e6230!important;font-size:clamp(9px,.95vw,12px)!important;font-weight:850!important;line-height:1.2!important;text-align:center!important;pointer-events:none}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroGross"] span{top:5%!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroShelf"] span{top:6%!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroDx"] span{top:8%!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroHisto"] span{top:8%!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroCases"] span{top:6%!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroSpecPrep"] span,.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="necroBio"] span{top:auto!important;bottom:10%!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit.vpqSpecNear:after{display:none!important}'+
+ '.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit.vpqSpecNear span{background:#fff1dd!important;opacity:1!important}'+
+ '@media(max-width:650px){.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit span{font-size:9px!important;padding:3px 5px!important}.stage[data-room="necropsy"] #vpqSpecHits .vpqSpecHit span small{display:none!important}}';
+document.head.appendChild(necroInSceneStyle);
+
+
 
 
 
