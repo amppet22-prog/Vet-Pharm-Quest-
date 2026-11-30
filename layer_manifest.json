@@ -1,263 +1,158 @@
 {
-  "schemaVersion": 1,
-  "roomId": "pharmacy-nutrition",
-  "name": "Vet Pharm Quest Pharmacy & Nutrition",
-  "baseSize": {
-    "width": 1447,
-    "height": 1087
+  "roomId": "necropsy",
+  "version": "1.0.0",
+  "nativeCanvas": {
+    "width": 1672,
+    "height": 941
   },
-  "background": "assets/pharmacy_approved_background.png",
-  "rendering": "scene-coordinate painter depth; avatar foot position controls occlusion",
-  "important": "The source artwork is flattened. This is an occlusion overlay, NOT freely repositionable furniture; original furniture remains painted on the background.",
-  "layers": [
-    {
-      "id": "center-supply-table",
-      "src": "assets/center_supply_table_foreground.png",
-      "left": 405,
-      "top": 654,
-      "width": 590,
-      "height": 311,
-      "depthY": 875,
-      "occludesAvatarWhen": "avatarFootY < 875",
-      "description": "Front counter and stocked shelves; avatar can pass behind at rear aisle or in front at front aisle."
-    }
-  ],
-  "movement": {
-    "avatarFootCoordinate": "bottom center of avatar in 1447x1087 artwork space",
-    "start": {
-      "x": 720,
-      "y": 985
+  "background": "assets/necropsy_approved_background.png",
+  "foreground": {
+    "src": "assets/necropsy_main_table_foreground.png",
+    "rect": [
+      500,
+      540,
+      605,
+      220
+    ],
+    "depthThresholdY": 700,
+    "occlusionZone": {
+      "xMin": 505,
+      "xMax": 1100,
+      "avatarFootYLessThan": 700
     },
-    "walkablePolygon": [
+    "note": "Visual depth overlay only; this is copied from the approved flattened artwork, not movable furniture."
+  },
+  "walkable": {
+    "suggestedDepthY": [
+      625,
+      920
+    ],
+    "frontAisleY": [
+      765,
+      920
+    ],
+    "rearAisleY": [
+      620,
+      700
+    ],
+    "tableCollisionPolygon": [
       [
-        18,
-        745
+        518,
+        616
       ],
       [
-        215,
-        744
+        1061,
+        615
       ],
       [
-        398,
-        748
+        1061,
+        733
       ],
       [
-        403,
-        663
-      ],
-      [
-        984,
-        663
-      ],
-      [
-        998,
-        743
-      ],
-      [
-        1199,
-        743
-      ],
-      [
-        1430,
-        745
-      ],
-      [
-        1430,
-        1060
-      ],
-      [
-        18,
-        1060
+        519,
+        733
       ]
     ],
-    "furnitureCollision": {
-      "id": "center-supply-table",
-      "polygon": [
-        [
-          424,
-          748
-        ],
-        [
-          966,
-          748
-        ],
-        [
-          966,
-          944
-        ],
-        [
-          424,
-          944
-        ]
-      ],
-      "avoidEntering": true
-    },
-    "rearAisle": {
-      "yRange": [
-        675,
-        743
-      ],
-      "xRange": [
-        410,
-        993
-      ]
-    },
-    "frontAisle": {
-      "yRange": [
-        952,
-        1055
-      ],
-      "xRange": [
-        30,
-        1410
-      ]
-    },
-    "sideAisles": "Walk around the table via left and right side gaps; the avatar never physically walks through its solid top or shelves.",
-    "depthThresholds": {
-      "center-supply-table": 875
-    },
-    "note": "Keep the existing game\u2019s walk controller and collision logic; these are integration hints, not a replacement."
+    "note": "Use current game movement code; polygon is guidance for future collision, not installed collision physics."
   },
-  "hotspots": [
-    {
-      "id": "drug-shelves",
-      "label": "Drug Shelves",
+  "hotspots": {
+    "specimen_atlas": {
+      "action": "necroGross",
       "rect": [
-        226,
-        254,
-        263,
-        344
+        53,
+        215,
+        296,
+        337
       ],
-      "existingActivity": "Drug Shelves"
+      "label": "Specimen Atlas"
     },
-    {
-      "id": "monthly-preventatives",
-      "label": "Monthly Preventatives",
+    "pathology_handbook": {
+      "action": "necroShelf",
       "rect": [
-        226,
-        469,
+        361,
+        318,
+        195,
+        164
+      ],
+      "label": "Pathology Handbook"
+    },
+    "diagnosis_challenge": {
+      "action": "necroDx",
+      "rect": [
+        570,
+        250,
+        327,
+        206
+      ],
+      "label": "Diagnosis Challenge"
+    },
+    "histopathology": {
+      "action": "necroHisto",
+      "rect": [
+        922,
+        257,
+        247,
+        218
+      ],
+      "label": "Histopathology"
+    },
+    "case_files": {
+      "action": "necroCases",
+      "rect": [
+        1185,
+        235,
         267,
-        133
+        244
       ],
-      "existingActivity": "Monthly Preventatives / pharmacy education"
+      "label": "Case Files"
     },
-    {
-      "id": "compounding-dispensing",
-      "label": "Compounding & Dispensing",
+    "specimen_collection": {
+      "action": "necroSpecPrep",
       "rect": [
-        498,
-        237,
-        111,
-        359
+        380,
+        486,
+        257,
+        62
       ],
-      "existingActivity": "Compounding & Dispensing"
+      "label": "Specimen Collection"
     },
-    {
-      "id": "nutrition-food",
-      "label": "Food & Nutrition",
+    "tissue_processing": {
+      "action": "necroSpecPrep",
       "rect": [
-        625,
-        231,
-        418,
-        365
+        654,
+        486,
+        258,
+        62
       ],
-      "existingActivity": "Nutrition"
+      "label": "Tissue Processing"
     },
-    {
-      "id": "therapeutic-diets",
-      "label": "Therapeutic Diets",
+    "ppe_biosecurity": {
+      "action": "necroBio",
       "rect": [
-        628,
-        316,
-        414,
-        106
+        1451,
+        280,
+        198,
+        244
       ],
-      "existingActivity": "Nutrition"
+      "label": "PPE & Biosecurity"
     },
-    {
-      "id": "species-diets",
-      "label": "Specialty & Exotic Diets",
+    "necropsy_table": {
+      "action": "necroCases",
       "rect": [
-        627,
-        492,
-        415,
-        105
+        515,
+        548,
+        555,
+        113
       ],
-      "existingActivity": "Nutrition"
-    },
-    {
-      "id": "toxicology",
-      "label": "Toxicology / Poison Reference",
-      "rect": [
-        1054,
-        236,
-        157,
-        320
-      ],
-      "existingActivity": "Toxicology / Caution Book"
-    },
-    {
-      "id": "e-collars",
-      "label": "Hard and Soft E-Collars",
-      "rect": [
-        19,
-        233,
-        203,
-        220
-      ],
-      "existingActivity": "E-Collars"
-    },
-    {
-      "id": "restraints",
-      "label": "Head Wraps, Leashes & Harnesses",
-      "rect": [
-        18,
-        449,
-        206,
-        307
-      ],
-      "existingActivity": "Leashes & Collars"
-    },
-    {
-      "id": "wound-care",
-      "label": "Wound Care & Clinic Supplies",
-      "rect": [
-        1210,
-        225,
-        224,
-        309
-      ],
-      "existingActivity": "Wound Care"
-    },
-    {
-      "id": "medicated-shampoos",
-      "label": "Medicated Shampoos",
-      "rect": [
-        1225,
-        545,
-        207,
-        144
-      ],
-      "existingActivity": "Medicated Shampoos"
-    },
-    {
-      "id": "center-supply-table",
-      "label": "Bandages, PPE and General Supplies",
-      "rect": [
-        415,
-        695,
-        564,
-        259
-      ],
-      "existingActivity": "Supplies"
+      "label": "Necropsy Table \u2014 case activity"
     }
-  ],
+  },
   "integration": {
-    "preserveExistingNav": true,
-    "preserveExistingStaff": true,
-    "preserveCloudSave": true,
-    "interaction": "E near station or click station, not auto-trigger during walking",
-    "hotspotRectFormat": "[x, y, width, height], source image pixels",
-    "priority": "Existing game activities and current handler names take precedence over example labels."
+    "preserveExistingActivities": true,
+    "preserveCurrentNav": true,
+    "caseFilesExistingAction": "necroCases",
+    "forensicPathologyContent": "not yet implemented; do not mislabel as completed",
+    "necropsyProceduresContent": "planned to live under case files; existing case action used",
+    "tissueProcessingAction": "necroSpecPrep (existing activity until dedicated content exists)"
   }
 }
