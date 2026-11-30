@@ -358,6 +358,34 @@ window.VPQ_SHADOWBOX_RECEPTION=function(api){
   '#vpqShadowHotspots .vpqShadow-studio{left:1%!important;top:70%!important;width:12%!important;height:9%!important}'+
   '#vpqShadowHotspots .vpqShadowHotspot:focus-visible{outline:3px solid #ffdf76!important}';
  document.head.appendChild(css);
+ // Cropped original foreground components: render only when the avatar is behind them.
+ const occlusions=[
+  ['reception_counter_front.png',672,505,1144,605,40,69,70],
+  ['kids_partition_front.png',1065,585,1491,719,63,90,80],
+  ['lounge_chair_left.png',141,566,269,715,8,18,80],
+  ['lounge_chair_right.png',352,565,502,703,20,31,80],
+  ['lounge_table.png',248,640,405,733,14,25,83]
+ ];
+ const layerNodes=occlusions.map(([file,x1,y1,x2,y2])=>{
+  const el=document.createElement('img');el.className='vpqApprovedReceptionForeground';
+  el.alt='';el.setAttribute('aria-hidden','true');el.draggable=false;el.src=file;
+  el.onerror=()=>{if(!el.dataset.fallback){el.dataset.fallback='1';el.src='https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/'+file;}};
+  Object.assign(el.style,{position:'absolute',left:(x1/1672*100)+'%',top:(y1/941*100)+'%',width:((x2-x1)/1672*100)+'%',height:((y2-y1)/941*100)+'%',zIndex:'13',pointerEvents:'none',display:'none'});
+  stage.appendChild(el);return el;
+ });
+ function tickReceptionLayers(){
+  const visible=stage.dataset.room==='reception'&&state.receptionView==='isometric'&&approvedArtReady;
+  const avatar=stage.querySelector('#avatarSprite');
+  const r=stage.getBoundingClientRect(),av=avatar?.getBoundingClientRect();
+  const x=av&&r.width?((av.left+av.width/2-r.left)/r.width*100):-1;
+  const foot=av&&r.height?((av.bottom-r.top)/r.height*100):100;
+  for(let i=0;i<occlusions.length;i++){
+   const cfg=occlusions[i];
+   layerNodes[i].style.display=visible&&x>=cfg[5]&&x<=cfg[6]&&foot<cfg[7]?'block':'none';
+  }
+  requestAnimationFrame(tickReceptionLayers);
+ }
+ requestAnimationFrame(tickReceptionLayers);
  // Add to every subsequent render, not the old 2D fallback.
  const observer=new MutationObserver(()=>{if(stage.dataset.room==='reception'&&state.receptionView==='isometric'&&!stage.querySelector('#vpqShadowHotspots'))refresh();else if((stage.dataset.room!=='reception'||state.receptionView!=='isometric')&&stage.querySelector('#vpqShadowHotspots'))refresh()});
  observer.observe(stage,{childList:true,attributes:true,attributeFilter:['data-room','data-reception-view']});
