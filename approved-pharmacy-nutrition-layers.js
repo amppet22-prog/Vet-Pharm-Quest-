@@ -9,8 +9,8 @@ if(window.VPQ_APPROVED_PHARMACY_LAYERS)return;
 const stage=document.getElementById('stage');
 const avatar=document.getElementById('avatarSprite');
 if(!stage||!avatar)return;
-const source='pharmacy_approved_background.png';
-const overlay='center_supply_table_foreground.png';
+const source=new URL('pharmacy_approved_background.png',document.currentScript?.src||document.baseURI).href;
+const overlay=new URL('center_supply_table_foreground.png',document.currentScript?.src||document.baseURI).href;
 const art={width:1447,height:1087};
 const table={left:405,top:654,width:590,height:311,depthY:875};
 let loaded=false,failed=false,foregroundReady=false;
@@ -18,7 +18,8 @@ const style=document.createElement('style');
 style.id='vpqPharmacyStableBackgroundStyles';
 style.textContent=[
  '#stage[data-room="pharmacy"]{width:100%!important;max-width:960px!important;height:auto!important;min-height:0!important;max-height:600px!important;aspect-ratio:8/5!important;margin-inline:auto!important}',
- '#stage[data-room="pharmacy"].vpqPharmacyImageReady{background-image:url("'+source+'")!important;background-repeat:no-repeat!important;background-size:contain!important;background-position:center!important;background-color:#f4edf7!important}',
+ '#stage[data-room="pharmacy"].vpqPharmacyImageReady{background-color:#f4edf7!important}',
+ '#stage .vpqPharmacyApprovedImage{position:absolute;pointer-events:none;z-index:6!important;object-fit:fill!important}',
  // Do not hide the original SVG until background loading succeeds.
  '#stage[data-room="pharmacy"].vpqPharmacyImageReady #scene .vpqPharmNutritionArt{opacity:0!important}',
  '#stage[data-room="pharmacy"].vpqPharmacyImageReady .floor,#stage[data-room="pharmacy"].vpqPharmacyImageReady .walls{display:none!important}',
@@ -39,9 +40,15 @@ style.textContent=[
  '#stage[data-room="pharmacy"] .vpqPNStudyLink{left:2%;top:88%;width:14%}'
 ].join('');
 document.head.appendChild(style);
+// This <img> lives ABOVE the legacy scene, so scene re-renders and
+// stage background CSS cannot make the old turtle room cover the approved art.
 const bgPreload=new Image();
+bgPreload.className='vpqPharmacyApprovedImage';
+bgPreload.alt='';
+bgPreload.draggable=false;
+bgPreload.setAttribute('aria-hidden','true');
 bgPreload.onload=function(){
- loaded=true;
+ loaded=true;failed=false;
  if(bgPreload.naturalWidth&&bgPreload.naturalHeight){
   art.width=bgPreload.naturalWidth;
   art.height=bgPreload.naturalHeight;
@@ -86,10 +93,15 @@ function tick(){
  const isRoom=stage.dataset.room==='pharmacy';
  if(isRoom&&loaded&&!failed){
   stage.classList.add('vpqPharmacyImageReady');
+  if(!bgPreload.isConnected)stage.appendChild(bgPreload);
   if(!fg.isConnected)stage.appendChild(fg);
   const rect=stage.getBoundingClientRect();
   if(rect.width&&rect.height){
    const g=fitArtwork(rect);
+   // Keep the visible approved artwork, foreground and targets in one frame.
+   Object.assign(bgPreload.style,{
+    left:g.left+'px',top:g.top+'px',width:g.imgW+'px',height:g.imgH+'px'
+   });
    // All layers and clickable shelf positions use the same fitted image rect.
    const tableGeometry={
     left:g.left+(table.left/1447*art.width)*g.scale,
@@ -122,7 +134,8 @@ function tick(){
    if(pet)pet.style.setProperty('z-index',behind(comp)?'11':'13','important');
   }
  }else{
-  fg.remove();
+  bgPreload.remove();fg.remove();
+  stage.classList.remove('vpqPharmacyImageReady');
   lastGeometry='';lastHotspot=null;
   avatar.style.removeProperty('z-index');
   pet?.style.removeProperty('z-index');
@@ -130,8 +143,8 @@ function tick(){
  requestAnimationFrame(tick);
 }
 window.VPQ_APPROVED_PHARMACY_LAYERS={
- version:'20261130-pharmacy-proportional-v6',
- audit:()=>({room:stage.dataset.room,loaded,failed,overlayLoaded:foregroundReady,status:stage.dataset.pharmacyLayerStatus,visible:stage.classList.contains('vpqPharmacyImageReady')})
+ version:'20261130-pharmacy-top-image-v7',
+ audit:()=>({room:stage.dataset.room,loaded,failed,overlayLoaded:foregroundReady,status:stage.dataset.pharmacyLayerStatus,visible:bgPreload.isConnected&&loaded,sourceUrl:source,imageWidth:bgPreload.naturalWidth,imageHeight:bgPreload.naturalHeight})
 };
 tick();
 })();
