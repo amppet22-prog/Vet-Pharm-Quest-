@@ -402,7 +402,9 @@ function skills(){
   T('t8','Fluid for cytology and culture goes in…','EDTA (cytology) + red top (micro)',['EDTA (cytology) + red top (micro)','Heparin only','Formalin','Citrate only'],'L44 slide 4.'),
   T('t9','Where is the diagnostic region of a blood smear?','The monolayer near the feathered edge',['The monolayer near the feathered edge','The thick body','The label end','Anywhere'],'L41 slide 23.'),
   T('t10','Why examine ALL slides?','Organisms and tumor cells can be on only one slide',['Organisms and tumor cells can be on only one slide','The first slide is always non-diagnostic','To use up stain','Labs require it'],'Your Blastomyces example.')]};
- return {cell,infl,cat,bugs,fluid,art,tech};
+ const groups={cell,infl,cat,bugs,fluid,art,tech,extra:{title:'Extra review',icon:'📚',items:[]}};
+ for(const it of (window.VPQ_CYTOLOGY_EXTRA?.items?.()||[])){const k=it.id.startsWith('cy:extra-')?'extra':it.skill;(groups[k]||groups.extra).items.push(it)}
+ return groups;
 }
 
 /* ================================================================== cases */
@@ -550,6 +552,7 @@ function home(){
   box('📖 1 · Start here — learn it','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Suggested order — everything is open. Each lesson ends with a 5-question quick check. Lessons 1–3 = L41, 4–5 = L42, 6–9 = L43, 10–11 = L44, 12 = how she reads a case (L45).</p>'+(nxt>=0?'<button type="button" data-vpqcy="lesson-'+nxt+'" style="margin:0 0 8px;background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800">▶ '+(nxt===0&&!Object.keys(Ls).length?'Start':'Continue')+': '+E(LESSONS[nxt].title)+'</button>':'')+rows,'linear-gradient(120deg,#f4eaff,#eaf4ff)','#ddd2ee')+
   box('🎯 2 · Practice by skill','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Practice photos are the clean images from the slides (no handwriting). After you answer, open the lecture info and your notes.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+Object.keys(sk).map(card).join('')+
    '<div style="background:#fff;border:1px solid #d8dfea;border-radius:12px;padding:9px 11px"><b style="color:#344f78">🔀 Mixed practice</b><small style="display:block;color:#68788a">Every skill, shuffled</small><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><button type="button" data-vpqcy="run-mixed-10" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">10 shuffled</button><button type="button" data-vpqcy="run-mixed-20" style="padding:4px 9px;border-radius:8px;font-weight:800;font-size:12px">20 shuffled</button></div></div></div>','#fff')+
+  '<div style="margin:9px 0"><button type="button" data-vpqcy="add-open">➕ Add a question to a section (local draft)</button><small style="display:block;color:#68788a">One-best-answer questions appear in their selected skill and Mixed Practice. Saves on this device only.</small></div>'+
   box('🩺 3 · Dr. Andersson\'s 21 cases, step by step','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Her Lecture 45 cases in her order: describe → inflammation or neoplasia → category → diagnosis. <b>Beginner</b> = the multiple-choice steps. <b>Advanced</b> = the ✍️ box on describe-it cases: write your own description and compare it with her answer slide.</p>'+caseList,'#fff')+
   '<p style="font-size:11px;color:#6b7a90">Lectures 41–45 (Cell Basics, Inflammation, Neoplasia, Miscellaneous, Case Interpretations) — Amelia Andersson, DVM; adapted from Matthew Williams, DVM, DACVP. LMU CVM course material used with permission for non-commercial study. Added sources (paraphrased, no figures copied): Harshbarger & Meinkoth 2023; Meichner 2023; Selting; Barger (see each box). '+link('https://eclinpath.com/atlas/','eClinPath atlas')+' — Cornell University, CC BY-NC-SA. Badges: Slide · Said in lecture (recordings, L43–45) · Said in lecture · your notes (what she said, as you wrote it — the only record for L41–42) · Added source · Study aid · ⚠ Check.</p>');
 }
@@ -607,6 +610,8 @@ function init(ctx){api=ctx;if(!api?.body)return;
   if(a==='home')return home();
   if(a==='back'){if(back?.onBack)return back.onBack();return home()}
   if(a==='pn')return window.VPQ_PARANEOPLASTIC?.open?.();
+  if(a==='add-open')return shell('➕ Add a cytology question',navBtns()+window.VPQ_CYTOLOGY_EXTRA.formHtml());
+  if(a==='add-save'){const result=window.VPQ_CYTOLOGY_EXTRA.saveFrom(api.body);if(result.ok)return shell('✅ Saved locally',navBtns()+'<p>'+E(result.message)+'</p><button type="button" data-vpqcy="add-open">Add another question</button>');const prior=api.body.querySelector('#vpq-cyadd-error');if(prior)prior.textContent=result.message;else api.body.insertAdjacentHTML('beforeend','<p id="vpq-cyadd-error" role="alert" style="color:#a23926">'+E(result.message)+'</p>');return;}
   if(a.startsWith('lesson-'))return lesson(+a.slice(7));
   if(a==='check'){L.qi=0;return check()}
   if(a==='qnext'){L.qi++;return check()}
