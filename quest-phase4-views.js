@@ -98,6 +98,7 @@ function render(){
  '<div class="vpqPhase4Tabs" role="tablist" aria-label="Progress view">'+
  TABS.map(k=>'<button type="button" role="tab" aria-controls="vpqPhase4Panel" aria-selected="'+(tab===k)+'" tabindex="'+(tab===k?'0':'-1')+'" data-vpq-phase4-tab="'+k+'">'+({overview:"Overview",courses:"Courses & exams",rooms:"Room boards"}[k])+'</button>').join('')+'</div>'+
  '<div id="vpqPhase4Panel" role="tabpanel">'+selected+'</div>';
+ window.VPQ_QUEST_COSMETICS?.render?.();
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest?.("[data-vpq-phase4-tab]");
