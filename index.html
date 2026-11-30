@@ -4617,7 +4617,7 @@ const listButtons=entries=>entries.map((x,i)=>'<button class="quest" data-ohfina
 function home(){
  showModal('🌎 OH3 Final · Official Faculty Review',
  '<div class="infobox"><b>Confirmed by faculty</b><p>Final: approximately 20–25 questions, covering all 8 faculty-led sessions and the 20 named disease topics. Tularemia and plague are excluded. SARS-CoV-1 is <b>not one of the named 20 diseases</b>, but faculty separately said a SARS question could appear, so a SARS review item is included under emerging zoonoses.</p></div>'+
- '<div class="buttonrow">'+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
+ '<div class="buttonrow">'+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full 109-question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
  '<p class="small"><b>'+scope.diseases.length+'</b> official diseases · <b>'+scope.lectureSessions.length+'</b> faculty topics · <b>'+bank.length+'</b> questions, including 4 clinical-vignette questions per disease (transmission, vector/reservoir, zoonotic potential, clinical signs). '+(saved.correct||0)+'/'+(saved.attempted||0)+' correct across saved attempts.</p>'+
  '<div class="buttonrow">'+btn('Original Exams 1–4','legacy')+btn('Full disease encyclopedia','encyclopedia')+'</div>');
 }
@@ -4656,7 +4656,7 @@ function drills(){
 }
 function begin(kind){
  mode=kind;
- let choices=kind==='missed'?bank.filter(q=>saved.missed.includes(q.id)):bank;
+ let choices=kind==='missed'?bank.filter(q=>saved.missed.includes(q.id)):kind==='clinical80'?bank.filter(q=>q.id.startsWith('oh3-navle-')):bank;
  if(kind.startsWith('drill-')){const name=kind.slice(6);choices=bank.filter(q=>q.disease===name);if(!choices.length)return drills();}
  if(!choices.length){showModal('↺ Missed Questions','<p>No missed questions yet in the official OH3 final question bank.</p>'+btn('← Final center','home'));return;}
  const n=kind==='mock25'?25:kind==='mock20'?20:kind==='practice'?10:choices.length;
@@ -4678,10 +4678,10 @@ function question(){
  }
  const q=active[idx],done=answered!==null;
  showModal('📝 OH3 Final · '+(mode.startsWith('mock')?'Mock Exam':'Review'),
-  '<p class="small">Question '+(idx+1)+' / '+active.length+' · '+E(q.topic)+'</p><h3>'+E(q.q)+'</h3>'+
-  q.options.map((v,i)=>'<button class="choice '+(done?(i===q.answer?'right':i===answered?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+E(v)+'</button>').join('')+
+  '<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">Question '+(idx+1)+' / '+active.length+' · '+E(q.topic)+'</p><h3>'+E(q.q)+'</h3>'+
+  q.options.map((v,i)=>'<button class="choice vpq-oh3-option '+(done?(i===q.answer?'right':i===answered?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+E(v)+'</button>').join('')+
   (done?'<div class="infobox"><b>'+(answered===q.answer?'✅ Correct':'💡 Review')+'</b><p>'+E(q.why)+'</p><p class="tiny">'+E(q.source)+'</p></div>'+btn(idx===active.length-1?'Finish round':'Next →','next'):'<p class="tiny">Choose one best answer. The rationale appears after selection.</p>')+
-  btn('← Final center','home'));
+  btn('← Final center','home')+'</div>');
 }
 const previousHub=openOHHub;
 openOHHub=function(...args){previousHub(...args);const body=document.getElementById('modalBody');if(body&&!body.querySelector('[data-ohfinal="home"]'))body.insertAdjacentHTML('afterbegin','<div class="infobox"><b>🌎 OH3 Final — Official Faculty Scope</b><p>8 lectures, 20 confirmed diseases, study cards and mock finals.</p>'+btn('Open OH3 Final Study','home')+'</div>');};
@@ -4709,7 +4709,7 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  if(a==='flash'){flash=0;flipped=false;return flashcards()}
  if(a==='flip'){flipped=!flipped;return flashcards()}
  if(a==='nextflash'){flash++;flipped=false;return flashcards()}
- if(['practice','mock20','mock25','missed'].includes(a))return begin(a);
+ if(['practice','mock20','mock25','missed','clinical80','all'].includes(a))return begin(a);
  if(a==='next'){idx++;answered=null;return question()}
  if(a==='legacy')return window.vpqOpenOneHealthExamCenter?.();
  if(a==='encyclopedia')return openOHLibrary();
