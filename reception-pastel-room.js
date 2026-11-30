@@ -22,13 +22,7 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
  '#vpqPastelRoom .vpqPastelDirRows{display:grid;flex:1;min-height:0;grid-template-rows:repeat(9,minmax(0,1fr))}'+
  '#vpqPastelRoom .vpqPastelDirectory button{display:flex;align-items:center;justify-content:flex-start;gap:2px;width:100%;min-width:0;min-height:0;padding:0 2px;border:0;border-bottom:1px solid #e5dbe5;border-radius:0;background:transparent;color:#4a3b5d;white-space:nowrap;overflow:hidden;text-align:left;font:600 clamp(6px,.55vw,9px)/1 Arial,sans-serif;cursor:pointer}'+
  '#vpqPastelRoom .vpqPastelDirectory button:hover{background:#f2e5f6}'+
- '#vpqPastelRoom .vpqPastelDirectory button:focus-visible{outline:2px solid #7654a9;outline-offset:-2px;background:#f4e4f5}'+
- '#vpqPastelRoom .vpqPastelTag{position:absolute;color:#3c3553;text-align:center;font:bold clamp(7px,.9vw,13px)/1.1 Arial,sans-serif;pointer-events:none;display:flex;justify-content:center;align-items:center;overflow:hidden}'+
- '#vpqPastelRoom .vpqPastelCat{left:78.1%;top:25.8%;width:11.6%;height:5.6%;font-size:clamp(8px,.89vw,14px)}'+
- '#vpqPastelRoom .vpqPastelRetail{left:91.8%;top:30.8%;width:5.6%;height:9%;font-size:clamp(7px,.68vw,11px)}'+
- '#vpqPastelRoom .vpqPastelDog{left:4.9%;top:38.2%;width:7.7%;height:10%;font-size:clamp(8px,.9vw,14px)}'+
- '#vpqPastelRoom .vpqPastelKids{left:74.7%;top:65.9%;width:6%;height:10%;font-size:clamp(6px,.7vw,11px)}'+
- '#vpqPastelRoom .vpqPastelCoffee{left:92.8%;top:63.2%;width:4.9%;height:10%;color:#fff8ef;font-size:clamp(6px,.65vw,11px);transform:rotate(2deg)}';
+ '#vpqPastelRoom .vpqPastelDirectory button:focus-visible{outline:2px solid #7654a9;outline-offset:-2px;background:#f4e4f5}';
  document.head.appendChild(style);
  function build(){
   const root=document.createElement('div');root.id='vpqPastelRoom';
@@ -44,9 +38,8 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
    rows.appendChild(button);
   });
   dir.appendChild(rows);root.appendChild(dir);
-  [['Cat Waiting','vpqPastelCat'],['Treats & Pet Supplies','vpqPastelRetail'],['Dog Waiting','vpqPastelDog'],['Kids Waiting','vpqPastelKids'],['Coffee & Study Fuel','vpqPastelCoffee']].forEach(([label,cl])=>{
-   const node=document.createElement('div');node.className='vpqPastelTag '+cl;node.textContent=label;root.appendChild(node);
-  });
+  // No painted-on UI labels: the room art already provides the visual context.
+  // Keep the interactive Hospital Directory above as its own navigation layer.
   return root;
  }
  function refresh(){
