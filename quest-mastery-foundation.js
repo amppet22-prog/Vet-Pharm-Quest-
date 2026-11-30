@@ -17,6 +17,13 @@ function store(){
  if(!p.milestones||typeof p.milestones!=="object"||Array.isArray(p.milestones))p.milestones={};
  return p;
 }
+/* Dashboards are read-only: do not create questProgress while inspecting a legacy account. */
+function readStore(){
+ const p=state.questProgress;
+ if(!p||typeof p!=="object"||Array.isArray(p))return {activities:{},milestones:{}};
+ return {activities:p.activities&&typeof p.activities==="object"&&!Array.isArray(p.activities)?p.activities:{},
+  milestones:p.milestones&&typeof p.milestones==="object"&&!Array.isArray(p.milestones)?p.milestones:{}};
+}
 function registerSet(spec){
  if(!spec||!valid(spec.id)||!ids.has(spec.room)||!["standard","advanced"].includes(spec.difficulty)||!Array.isArray(spec.activityIds)||!spec.activityIds.length||spec.activityIds.some(id=>!valid(id))||new Set(spec.activityIds).size!==spec.activityIds.length)return {ok:false,reason:"invalid-manifest"};
  if(registry.has(spec.id))return {ok:false,reason:"duplicate-id"};
@@ -25,7 +32,7 @@ function registerSet(spec){
 }
 function status(id){
  const spec=registry.get(id);if(!spec)return null;
- const p=store();const complete=spec.activityIds.filter(k=>p.activities[spec.id+":"+k]?.mastered).length;
+ const p=readStore();const complete=spec.activityIds.filter(k=>p.activities[spec.id+":"+k]?.mastered).length;
  return {id:spec.id,room:spec.room,title:spec.title,complete,total:spec.activityIds.length,percent:Math.round(100*complete/spec.activityIds.length),mastered:complete===spec.activityIds.length,coins:spec.difficulty==="advanced"?200:100};
 }
 function recordActivity(input){
@@ -64,7 +71,7 @@ function roomStatus(id){
 /* Read-only Phase 4 scope: only registered, verified activity IDs.
  * Missing curricula are absent, never inferred from legacy XP. */
 function details(){
- const p=store();
+ const p=readStore();
  return [...registry.values()].map(s=>({
   id:s.id,room:s.room,title:s.title,course:s.course,version:s.version,
   difficulty:s.difficulty,required:s.required,passPercent:s.passPercent,
