@@ -1,0 +1,31 @@
+{
+  "canvas": {
+    "width": 1799,
+    "height": 874
+  },
+  "background": "pastel-reception-approved.png",
+  "hasPaintedGameControls": false,
+  "pixelMasks": [
+    "pastel-mask-banner-left.png",
+    "pastel-mask-banner-right.png",
+    "pastel-mask-chair-left.png",
+    "pastel-mask-chair-right.png",
+    "pastel-mask-counter-front.png",
+    "pastel-mask-entry-rug.png",
+    "pastel-mask-kids-rug.png",
+    "pastel-mask-lounge-rug.png"
+  ],
+  "swappableFurnitureReady": false,
+  "uploadLocation": "repository root",
+  "sha256": {
+    "pastel-reception-approved.png": "0fe0dba2bbd5590559d39eae65709e18afa5a98260bb0090ddd29db947a41526",
+    "pastel-mask-banner-left.png": "e80a198ed57c80d6864016e0e1bd8abf179a8b441d7f9f5779ef8fee5a37fbfa",
+    "pastel-mask-banner-right.png": "5b849a08575fba0d84a6f6f10d0cd916c1f777d5c612cb9df0f5e4ef4500a4a6",
+    "pastel-mask-chair-left.png": "e9518dfa21d3577a6e203c01a91f2b9352a398aca3ae1a7b78635d9f88abf543",
+    "pastel-mask-chair-right.png": "1005105ef6f21b5dad2f4ab7f8402f3cee4266ad1dbf9d762fa269092277211d",
+    "pastel-mask-counter-front.png": "490b6b35fac36c73698fc37c7d8cd9e4942110c734462fdb5c20b64dac1d455a",
+    "pastel-mask-entry-rug.png": "50ad8cadb3c1138d8f00faa4afd962a70127c0dcf30cf0b5626519ea6ddf0403",
+    "pastel-mask-kids-rug.png": "89ba0eaac139eaca50684036e2594ae875c06aff36e387afd3f53927e65a8f41",
+    "pastel-mask-lounge-rug.png": "b2289bd0c0ead641d1ab29f20ad2f238b580d0d9426eaa256b41a1218553f565"
+  }
+}
