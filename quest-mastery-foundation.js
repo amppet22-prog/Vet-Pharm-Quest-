@@ -6,7 +6,7 @@ if(typeof state==="undefined"||typeof persist!=="function"||typeof updateHUD!=="
 const VERSION="2026-11-29-foundation";
 const TIERS=Object.freeze([{id:"bronze",at:25,coins:50},{id:"silver",at:50,coins:75},{id:"gold",at:75,coins:100},{id:"platinum",at:100,coins:125}]);
 const POLICY=Object.freeze({standardSetCoins:100,advancedSetCoins:200,roomTotalTierCoins:350,tenLevelCoins:100,passPercent:80,payoutsEnabled:false,educationIsFree:true,reviewBonusEnabled:false});
-const ROOMS=Object.freeze([{id:"pharmacy",name:"Pharmacology"},{id:"clinpath",name:"Clinical Pathology"},{id:"imaging",name:"Diagnostic Imaging"},{id:"necropsy",name:"Pathology & Necropsy"},{id:"isolation",name:"One Health"},{id:"surgery",name:"Surgery Suite"},{id:"barn",name:"Barn & Field"},{id:"study",name:"NAVLE Study Center"}]);
+const ROOMS=Object.freeze([{id:"pharmacy",name:"Pharmacology"},{id:"clinpath",name:"Clinical Pathology"},{id:"imaging",name:"Diagnostic Imaging"},{id:"necropsy",name:"Pathology & Necropsy"},{id:"isolation",name:"One Health"},{id:"surgery",name:"Surgery Suite"},{id:"farm",name:"Barn & Field"},{id:"study",name:"NAVLE Study Center"}]);
 const registry=new Map(),ids=new Set(ROOMS.map(r=>r.id));
 const valid=s=>typeof s==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{1,119}$/.test(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
