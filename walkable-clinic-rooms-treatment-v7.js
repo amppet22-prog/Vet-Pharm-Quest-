@@ -18,15 +18,14 @@ const spec={
   {x:64,y:35,w:11,h:35,label:'🧲 MRI',action:'imagingMRI'},
   {x:77,y:35,w:19,h:34,label:'📋 Reading desk',action:'radiologyDesk'}],
  treatment:[
-  // The clickable scene and E-key nearest stations use the same existing actions.
-  // Keep the empty patient bed and all care stations independently accessible.
-  {x:9,y:33,w:18,h:41,label:'📋 Patient Records',action:'unifiedPatientRecords'},
-  {x:36,y:33,w:20,h:33,label:'🐾 Patient Journey',action:'advancedPatientJourney'},
-  {x:62,y:58,w:9,h:18,label:'🚨 Crash Cart',action:'hospitalAdjust'},
-  {x:56,y:31,w:13,h:19,label:'💗 Monitor',action:'hospitalMonitor'},
-  {x:74,y:43,w:16,h:24,label:'🧪 In-house Lab',action:'treatmentDiagnostics'},
-  {x:88,y:68,w:10,h:18,label:'🔬 Microscope',action:'microscopeDetective'}]
-};
+  // Hotspots aligned with the approved 1671x941 Treatment Ward image.
+  // Original action names are retained: case content and station routing are untouched.
+  {x:10,y:28,w:23,h:33,label:'📋 Patient Records',action:'unifiedPatientRecords'},
+  {x:38,y:51,w:19,h:23,label:'🐾 Patient Journey',action:'advancedPatientJourney'},
+  {x:53,y:43,w:9,h:20,label:'🚨 Crash Cart',action:'hospitalAdjust'},
+  {x:52,y:28,w:10,h:14,label:'💗 Monitor',action:'hospitalMonitor'},
+  {x:89,y:36,w:10,h:26,label:'🧪 In-house Lab',action:'treatmentDiagnostics'},
+  {x:90,y:25,w:9,h:15,label:'🔬 Microscope',action:'microscopeDetective'}]};
 
 /* Small informational ? targets, separate from the playable stations (Necropsy-style). */
 const wardHelp={
@@ -40,9 +39,9 @@ const wardHelp={
  lab:{title:'🧪 In-House Laboratory',tag:'DIAGNOSTICS · SAMPLE QUALITY',opens:'In-house analyzers and sampling workspace for initial diagnostic testing.',learn:'Correct sample identity, anticoagulant, collection technique, analyzer quality control and species-specific reference intervals all affect interpretation.',different:'An in-house value may need smear review, repeat testing, urinalysis or send-out confirmation; interpret results with the patient.',next:'Choose Send to Lab for advanced clinical pathology work.'}
 };
 const wardHelpPins=[
- {key:'kennels',x:31.5,y:29},{key:'tables',x:60,y:59},
- {key:'supplies',x:59,y:33},{key:'monitor',x:73.5,y:34},{key:'crash',x:71,y:61},
- {key:'oxygen',x:85,y:33},{key:'exotics',x:96,y:33},{key:'lab',x:96,y:59}
+ {key:'kennels',x:31,y:26},{key:'tables',x:27,y:65},
+ {key:'supplies',x:46,y:31},{key:'monitor',x:61,y:29},{key:'crash',x:60,y:55},
+ {key:'oxygen',x:75,y:30},{key:'exotics',x:87,y:29},{key:'lab',x:96,y:40}
 ];
 function wardHelpModal(key){
  const h=wardHelp[key];if(!h||typeof api.showModal!=='function')return;
