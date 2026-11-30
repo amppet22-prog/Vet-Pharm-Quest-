@@ -4264,6 +4264,20 @@
           ],
           "systems": [],
           "conditionId": "obstetric-compare-77-placenta-types"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/obstetric-compare-77-placenta-types-1796002471580-0.jpg",
+          "source": "",
+          "credit": "https://doi.org/10.3390/cells11152458",
+          "caption": "Diagram of placenta types",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "77"
+          ],
+          "systems": [],
+          "conditionId": "obstetric-compare-77-placenta-types"
         }
       ],
       "photo": {
@@ -4342,7 +4356,7 @@
         "zoonoticNotes": "",
         "reportabilityNotes": ""
       },
-      "updated": "2026-11-30T01:27:44.707Z",
+      "updated": "2026-11-30T01:34:33.256Z",
       "approvedBy": "amppet22-prog"
     }
   },
