@@ -39,6 +39,21 @@ function recordActivity(input){
  persist();render();
  return {ok:true,firstMastery:first,setStatus:status(spec.id),coinsGranted:0,xpGranted:0,reason:"payouts-disabled"};
 }
+/* Phase 2 pilot: source-verified modules only, registered AFTER the underlying data files load.
+ * These track graded decisions, not complete diagnostic proficiency or clinical certification.
+ * No bonus rewards are enabled. New sets cannot reinterpret existing earned XP. */
+function registerPhase2Pilots(){
+ const pathology=["n68-brainstem","n68-feedlot","n69-white-matter"];
+ const p=window.VPQ_NECROPSY_DIFFERENTIAL_CASES?.cases;
+ if(Array.isArray(p)&&pathology.every(id=>p.some(c=>c.id===id&&Array.isArray(c.options)&&c.options.some(o=>o.role==="best")))){
+  registerSet({id:"pathology.exam7.leading-diagnosis-pilot.v1",room:"necropsy",title:"Exam 7 · Leading diagnosis decisions (pilot)",course:"Pathology Exam 7",difficulty:"standard",activityIds:pathology,passPercent:80,required:false,version:"pilot-2026-11-v1"});
+ }
+ const clinpath=["creamsicle","reginald","scout"];
+ const cases=window.VPQ_CLINPATH_CASES?.cases||window.VPQ_CLINPATH_INTERACTIVE_CASES?.cases;
+ if(Array.isArray(cases)&&clinpath.every(id=>cases.some(c=>c.id===id&&Array.isArray(c.steps)&&c.steps.length>=3&&c.steps.every(q=>Number.isInteger(q.answer)&&Array.isArray(q.options)&&q.answer<q.options.length)))){
+  registerSet({id:"clinpath.exam3.case-decisions-pilot.v1",room:"clinpath",title:"Exam 3 · Case decision rounds (pilot)",course:"Clinical Pathology Exam 3",difficulty:"standard",activityIds:clinpath,passPercent:80,required:false,version:"pilot-2026-11-v1"});
+ }
+}
 function roomStatus(id){
  if(!ids.has(id))return null;
  const required=[...registry.values()].filter(s=>s.room===id&&s.required);
@@ -66,5 +81,6 @@ function mount(){
  const css=document.createElement("style");css.id="vpqQuestFoundationStyle";css.textContent='.vpqQuestCard{border:2px solid #d7c7e9}.vpqQuestCard:before{content:"🏅 Quest Progress & Room Mastery";display:block;font-weight:850;font-size:16px;margin-bottom:10px;color:#654e8d}.vpqQuestTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.vpqQuestTotals span{background:#fbf6ff;border:1px solid #e6d9ef;border-radius:11px;padding:8px 5px;text-align:center}.vpqQuestTotals b{display:block;font-size:18px;color:#57417e}.vpqQuestTotals small{font-size:10px;color:#66718d}.vpqQuestNote{font-size:11px;color:#53627a;line-height:1.5;margin-top:9px}.vpqQuestRow{display:flex;justify-content:space-between;gap:9px;padding:8px 0;border-bottom:1px solid #ebe5f2}.vpqQuestRow strong{font-size:12px}.vpqQuestRow small{display:block;color:#738098;font-size:10px}.vpqQuestRow em{font-size:10px;font-style:normal;text-transform:capitalize;color:#74618e;white-space:nowrap}';document.head.appendChild(css);render();
 }
 window.VPQ_QUESTS=Object.freeze({version:VERSION,tiers:TIERS,policy:POLICY,rooms:ROOMS,registerSet,recordActivity,status,roomStatus,snapshot,render,trackMasteredQuestion:render});
+registerPhase2Pilots();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
