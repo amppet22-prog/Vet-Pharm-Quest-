@@ -1,4 +1,4 @@
-/* OH3 2026 faculty-announced final scope; no tularemia or plague in this examination pool. */
+/* Faculty-confirmed 20 disease list plus SARS potential from earlier faculty clarification. */
 window.VPQ_OH_FINAL_SCOPE={
   "version": "2026-11-29-faculty-official",
   "status": "faculty-confirmed",
@@ -133,7 +133,7 @@ window.VPQ_OH_FINAL_SCOPE={
     "Plague"
   ],
   "supplementalNotOnOfficialList": [
-    "SARS-CoV-1"
+    "SARS-CoV-1 (faculty previously said SARS could appear; context may come from Session 8)"
   ],
   "questions": [
     {
@@ -555,6 +555,21 @@ window.VPQ_OH_FINAL_SCOPE={
       "answer": 0,
       "why": "One Health integrates human, animal and environmental data, including ecological drivers and surveillance.",
       "source": "Faculty-led sessions 1–8; course foundations"
+    },
+    {
+      "id": "oh3-official-lecture-8-sars",
+      "topic": "Session 8 · Emerging zoonoses (faculty SARS clarification)",
+      "lecture": "OH3 Final",
+      "q": "Which statement correctly distinguishes SARS-CoV-1 from SARS-CoV-2?",
+      "options": [
+        "SARS-CoV-1 and SARS-CoV-2 are identical names for the same virus",
+        "SARS-CoV-1 caused the original 2002–2004 SARS outbreak and differs from SARS-CoV-2",
+        "SARS is a tick-transmitted bacterial disease",
+        "SARS-CoV-1 causes only gastrointestinal disease in pigs"
+      ],
+      "answer": 1,
+      "why": "SARS-CoV-1 caused the original SARS epidemic; SARS-CoV-2 caused COVID-19. Faculty separately stated that SARS may be asked, despite not appearing as one of the 20 listed diseases.",
+      "source": "Faculty Q4; session 8 emerging zoonoses; existing SARS-CoV-1 encyclopedia card"
     }
   ]
 };
