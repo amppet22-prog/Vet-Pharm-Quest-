@@ -4,7 +4,7 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
  const stage=document.getElementById('stage'),scene=document.getElementById('scene');
  if(!stage||!scene)return null;
  const asset='assets/reception/pastel-reception-approved.png';
- let ready=false,host=null;
+ let ready=false,host=null,imageSource=asset;
  const destinations=[['Exam Rooms','exam'],['Treatment Ward','treatment'],['Imaging','imaging'],['Surgery','surgery'],['Necropsy Lab','necropsy'],['One Health','isolation'],['Large Animal','farm'],['Exotics / Zoo','hallway'],['Emergency','treatment']];
  const style=document.createElement('style');style.textContent=
  '#stage[data-room="reception"][data-pastel-ready="yes"]{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1799/874!important}'+
@@ -23,7 +23,7 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
  document.head.appendChild(style);
  function build(){
   const root=document.createElement('div');root.id='vpqPastelRoom';
-  const art=document.createElement('img');art.src=asset;art.alt='Vet Pharm Quest pastel Reception';art.draggable=false;root.appendChild(art);
+  const art=document.createElement('img');art.src=imageSource;art.alt='Vet Pharm Quest pastel Reception';art.draggable=false;root.appendChild(art);
   const dir=document.createElement('div');dir.className='vpqPastelDirectory';dir.setAttribute('aria-label','Hospital directory');
   destinations.forEach(([label,room])=>{const b=document.createElement('button');b.type='button';b.textContent='› '+label;b.title='Go to '+label;b.addEventListener('click',e=>{e.stopPropagation();changeRoom(room)});dir.appendChild(b)});
   root.appendChild(dir);
@@ -36,7 +36,15 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
   if(!active){host?.remove();host=null;return}
   if(!host||!scene.contains(host)){host=build();scene.appendChild(host)}
  }
- const probe=new Image();probe.onload=()=>{ready=true;refresh()};probe.onerror=()=>{ready=false;refresh()};probe.src=asset;
+ const sources=[asset,'pastel-reception-approved.png'];
+ function loadCandidate(i){
+  if(i>=sources.length){ready=false;refresh();return}
+  const probe=new Image();
+  probe.onload=()=>{imageSource=sources[i];ready=true;refresh()};
+  probe.onerror=()=>loadCandidate(i+1);
+  probe.src=sources[i];
+ }
+ loadCandidate(0);
  let queued=false;const obs=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});
  obs.observe(scene,{childList:true});obs.observe(stage,{attributes:true,attributeFilter:['data-room','data-reception-view']});
  refresh();
