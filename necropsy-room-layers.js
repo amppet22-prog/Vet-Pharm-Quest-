@@ -84,9 +84,11 @@
       const g=geometry();
       if(g){
         const imageSignature=[g.x,g.y,g.w,g.h].join(':');
-        if(imageSignature!==lastSignature){
+        if(imageSignature!==lastSignature||!base.style.width){
           setRect(base,[0,0,native.w,native.h],g);
-          if(tableReady)setRect(table,[foregroundRect.x,foregroundRect.y,foregroundRect.w,foregroundRect.h],g);
+        }
+        if(tableReady&&(imageSignature!==lastSignature||!table.style.width)){
+          setRect(table,[foregroundRect.x,foregroundRect.y,foregroundRect.w,foregroundRect.h],g);
         }
         const hits=stage.querySelector('#vpqSpecHits');
         const signature=[g.x,g.y,g.w,g.h].join(':');
