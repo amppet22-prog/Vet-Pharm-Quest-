@@ -80,14 +80,3 @@ s=s.replace('</svg>','<g pointer-events="none" aria-label="Pathology slide stora
 '</g></svg>');
 return s;
 };
-/* Load the approved layered necropsy assets after the existing specialist room code. */
-(function(){
-  function boot(){
-    if(document.querySelector('script[data-vpq-necro-layer-loader]'))return;
-    const script=document.createElement('script');
-    script.src=new URL('necropsy-room-layers.js?v=20261130-approved-v1',document.currentScript?.src||document.baseURI).href;
-    script.dataset.vpqNecroLayerLoader='1';
-    document.head.appendChild(script);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();
