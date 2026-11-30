@@ -18,7 +18,7 @@
   const table=new Image();table.src=new URL('necropsy_main_table_foreground.png',root).href;
   for(const im of [base,table]){im.alt='';im.draggable=false;im.setAttribute('aria-hidden','true')}
   base.className='vpqNecropsyApprovedBackground';table.className='vpqNecropsyMainTableForeground';
-  let ready=false,tableReady=false,lastTarget=null,lastSignature='';
+  let ready=false,tableReady=false,lastTarget=null,lastSignature='',lastDepth='',lastRoom='';
   base.onload=()=>{ready=true;stage.dataset.necropsyArtStatus='loaded'};
   base.onerror=()=>{ready=false;stage.dataset.necropsyArtStatus='fallback-legacy'};
   table.onload=()=>{tableReady=true;stage.dataset.necropsyTableStatus='loaded'};
@@ -76,14 +76,18 @@
     return {x:(b.left+b.width/2-g.stageRect.left-g.x)/g.scale,y:(b.bottom-g.stageRect.top-g.y)/g.scale};
   }
   function tick(){
-    if(stage.dataset.room==='necropsy'&&ready){
+    const active=stage.dataset.room==='necropsy';
+    if(active&&ready){
       stage.classList.add('vpqNecropsyApproved');
       if(!base.isConnected)stage.appendChild(base);
       if(tableReady&&!table.isConnected)stage.appendChild(table);
       const g=geometry();
       if(g){
-        setRect(base,[0,0,native.w,native.h],g);
-        if(tableReady)setRect(table,[foregroundRect.x,foregroundRect.y,foregroundRect.w,foregroundRect.h],g);
+        const imageSignature=[g.x,g.y,g.w,g.h].join(':');
+        if(imageSignature!==lastSignature){
+          setRect(base,[0,0,native.w,native.h],g);
+          if(tableReady)setRect(table,[foregroundRect.x,foregroundRect.y,foregroundRect.w,foregroundRect.h],g);
+        }
         const hits=stage.querySelector('#vpqSpecHits');
         const signature=[g.x,g.y,g.w,g.h].join(':');
         if(hits&&(hits!==lastTarget||signature!==lastSignature)){
@@ -101,24 +105,34 @@
         }
         for(const b of additional){
           if(hits&&!b.isConnected)hits.appendChild(b);
-          // Additional buttons live inside the fitted-image hotspot container.
-          const r=b.dataset.baseRect.split(',').map(Number);
-          Object.assign(b.style,{left:r[0]/native.w*100+'%',top:r[1]/native.h*100+'%',width:r[2]/native.w*100+'%',height:r[3]/native.h*100+'%'});
+          if(b.dataset.placedSignature!==signature){
+            const r=b.dataset.baseRect.split(',').map(Number);
+            Object.assign(b.style,{left:r[0]/native.w*100+'%',top:r[1]/native.h*100+'%',width:r[2]/native.w*100+'%',height:r[3]/native.h*100+'%'});
+            b.dataset.placedSignature=signature;
+          }
         }
         const behind=(p)=>p&&p.x>tabletop.x0&&p.x<tabletop.x1&&p.y<tabletop.depth;
         if(tableReady){
-          avatar.style.setProperty('z-index',behind(foot(avatar,g))?'11':'13','important');
-          if(pet)pet.style.setProperty('z-index',behind(foot(pet,g))?'11':'13','important');
+          const depth=(behind(foot(avatar,g))?'11':'13')+':' +(pet?(behind(foot(pet,g))?'11':'13'):'');
+          if(depth!==lastDepth){
+            const [avatarZ,petZ]=depth.split(':');
+            avatar.style.setProperty('z-index',avatarZ,'important');
+            if(pet)pet.style.setProperty('z-index',petZ,'important');
+            lastDepth=depth;
+          }
         }
       }
-    }else{
+    }else if(lastRoom==='necropsy'||base.isConnected||table.isConnected){
       base.remove();table.remove();additional.forEach(b=>b.remove());
       stage.classList.remove('vpqNecropsyApproved');
       avatar.style.removeProperty('z-index');pet?.style.removeProperty('z-index');
-      lastTarget=null;lastSignature='';
+      lastTarget=null;lastSignature='';lastDepth='';
     }
-    requestAnimationFrame(tick);
+    lastRoom=stage.dataset.room;
+    // 10 checks/s while active is sufficient for depth changes; no 60fps DOM polling.
+    // When in other rooms, reduce checks further and avoid unnecessary DOM writes.
+    setTimeout(tick,active?100:500);
   }
-  window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.0.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
+  window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.1.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
   tick();
 })();
