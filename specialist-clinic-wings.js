@@ -108,10 +108,11 @@ const data={
   {x:83.2,y:31,w:15.6,h:40,walk:91,label:'🔬 Microscopy Lab',subtitle:'Image ID + smear quizzes',hint:'Open blood smear image-identification questions',kind:'practice',action:'vpqClassicSmear'}
  ],
  isolation:[
-  {x:13,y:31,w:21,h:39,walk:24,label:'🩺 Isolation Cases',hint:'Open One Health clinical cases at the glass isolation suite',action:'onehealth'},
-  {x:54,y:26,w:16,h:28,walk:61,label:'📚 Disease Library',hint:'Open disease encyclopedia using the books on the lab shelves',action:'ohLibrary'},
-  {x:72,y:38,w:9,h:29,walk:75,label:'🧪 Lab Testing',hint:'Open diagnostic workflow at the microscope',action:'vpqIsoDiagnostics'},
-  {x:82,y:26,w:16,h:35,walk:90,label:'🌎 Public Health Office',hint:'Open One Health public-health and surveillance computer',action:'ohHub'}
+  // Targets follow the illustrated physical stations, not decorative floor space.
+  {x:12,y:27,w:27,h:44,walk:25,label:'🩺 Isolation Cases',hint:'Open One Health cases by clicking the isolation suite doors',action:'onehealth'},
+  {x:52,y:29,w:18,h:18,walk:60,label:'📚 Disease Library',hint:'Open the disease library by clicking the reference books',action:'ohLibrary'},
+  {x:67.5,y:44,w:10,h:18,walk:72,label:'🧪 Lab Testing',hint:'Open diagnostic testing at the microscope',action:'vpqIsoDiagnostics'},
+  {x:77,y:30,w:20,h:26,walk:88,label:'🌎 Public Health',hint:'Open the Public Health Office by clicking the surveillance computer',action:'ohHub'}
  ],
  necropsy:[
   {x:3,y:25,w:20,h:45,walk:14,label:'🦴 Specimen Cabinet',subtitle:'Identify gross lesions',hint:'Gross pathology: recognize the organ, describe the lesion and practice gross diagnoses',action:'necroGross'},
@@ -645,14 +646,19 @@ document.head.appendChild(isoOverviewStyle);
  document.head.appendChild(ohJPolish);
 
 const ohStationStyle=document.createElement('style');
-ohStationStyle.id='vpq-oh-isolation-study-stations-20261130';
+ohStationStyle.id='vpq-oh-isolation-stations-aligned-20261130';
 ohStationStyle.textContent=
- '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoStationLegend{position:absolute;left:9%;right:9%;top:87%;z-index:15;min-height:29px;padding:4px 8px;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid #a8c4d9;border-radius:11px;background:#fffdfbed;color:#385d80;font-size:clamp(9px,1.1vw,12px);font-weight:850;line-height:1.25}'+
- '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"]{z-index:12;cursor:pointer;border-radius:9px}'+
- '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"] span{display:block!important;position:absolute;top:auto;bottom:-20px;left:50%;transform:translateX(-50%);width:max-content;max-width:165px;min-width:0;padding:3px 6px;border:1.5px solid #a7bdd3;background:#fffdfaf2;color:#34557e;border-radius:9px;font-size:clamp(9px,1vw,11px);font-weight:850;white-space:nowrap;pointer-events:none}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoStationLegend{display:none!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"],.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"]{z-index:12;cursor:pointer;border-radius:10px}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"] span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"] span{display:block!important;position:absolute!important;top:auto!important;bottom:3px!important;left:50%!important;transform:translateX(-50%)!important;width:max-content!important;max-width:98%!important;min-width:0!important;padding:4px 8px!important;border:1.5px solid #b4a8d4!important;border-radius:12px!important;background:#fffaf9ed!important;color:#534278!important;font-size:clamp(10px,1.1vw,12px)!important;line-height:1.2!important;font-weight:850!important;white-space:nowrap!important;pointer-events:none!important;box-shadow:0 2px 6px #55436c35!important;opacity:.94!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="onehealth"] span{bottom:10%!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohLibrary"] span{bottom:0!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="vpqIsoDiagnostics"] span{bottom:-5px!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact="ohHub"] span{bottom:0!important}'+
+ '.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit:hover span,.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit:focus-visible span{background:#f1e6ff!important;border-color:#8c72bf!important;opacity:1!important}'+
  '.stage[data-room="isolation"] #vpqSpecHits .vpqIsoHelp{transform:translate(-50%,-50%);z-index:18}'+
  '.stage[data-room="isolation"] #petSprite{display:none!important}'+
- '@media(max-width:700px){.stage[data-room="isolation"] #vpqSpecHits .vpqIsoStationLegend{left:3%;right:3%;top:86%;font-size:9px;padding:3px 5px}}';
+ '@media(max-width:700px){.stage[data-room="isolation"] #vpqSpecHits .vpqSpecHit[data-vpqspecact] span{font-size:9px!important;padding:2px 4px!important;white-space:normal!important;min-width:0!important;text-align:center!important}}';
 document.head.appendChild(ohStationStyle);
 
 
@@ -760,9 +766,9 @@ function refresh(){
  (room==='clinpath'?['coag','gas','urine','hybrid','cases','microscopy'].map((key,i)=>'<button type="button" class="vpqBenchGuide" style="left:'+([13.7,30.1,46.5,62.9,79.3,95.2][i])+'%" data-vpqbench-guide="'+key+'" title="What does this lab equipment do?" aria-label="About '+key+' equipment and specimen interpretation">?</button>').join(''):'')+
  (room==='isolation'?
  '<button type="button" class="vpqIsoOverview" data-vpqisooverview="1" title="Temporarily fade the player and following companion to inspect the clinical room" aria-label="Show room overview without character obstruction" aria-pressed="false">👁 Room View</button>'+
- '<div class="vpqIsoStationLegend" aria-label="One Health activity locations">Cases: isolation suite · Library: books · Lab: microscope · Public Health: computer</div>'+
+ 
  // Phase F: intentional help positions outside primary equipment and patient artwork.
- [['onehealth',28,31],['ohLibrary',64,26],['diagnostics',76,38],['ohHub',91,26]].map(([key,left,top])=>'<button type="button" class="vpqIsoHelp" style="left:'+left+'%;top:'+top+'%" data-vpqisohelp="'+key+'" title="About '+isoHelp[key][0]+'" aria-label="Help: '+isoHelp[key][0]+'">?</button>').join('')+
+ 
  [['ppe',9,43],['wash',43,63],['clean',95,73],['waste',15,76]].map(([key,left,top])=>'<button type="button" class="vpqIsoHelp vpqIsoEquipmentHelp" style="left:'+left+'%;top:'+top+'%" data-vpqisohelp="'+key+'" title="About '+isoHelp[key][0]+'" aria-label="Help: '+isoHelp[key][0]+'">?</button>').join('')
  :'')+
  (room==='necropsy'?data.necropsy.filter(p=>necroHelp[p.action]).map(p=>'<button type="button" class="vpqNecroHelp" data-vpqnecro-help="'+p.action+'" style="left:'+Math.min(95,p.x+p.w-2)+'%;top:'+Math.max(3,p.y-3)+'%" title="About '+p.label+'" aria-label="What does '+p.label+' teach?">?</button>').join(''):'')+
