@@ -14,8 +14,8 @@
   const native={w:1672,h:941};
   const foregroundRect={x:500,y:540,w:605,h:220};
   const tabletop={x0:515,x1:1090,depth:698};
-  const base=new Image();base.src=new URL('assets/necropsy_approved_background.png',root).href;
-  const table=new Image();table.src=new URL('assets/necropsy_main_table_foreground.png',root).href;
+  const base=new Image();base.src=new URL('necropsy_approved_background.png',root).href;
+  const table=new Image();table.src=new URL('necropsy_main_table_foreground.png',root).href;
   for(const im of [base,table]){im.alt='';im.draggable=false;im.setAttribute('aria-hidden','true')}
   base.className='vpqNecropsyApprovedBackground';table.className='vpqNecropsyMainTableForeground';
   let ready=false,tableReady=false,lastTarget=null,lastSignature='';
