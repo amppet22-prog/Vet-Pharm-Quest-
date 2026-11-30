@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "artwork": "approved surgery mockup / foreground occlusion extraction",
+  "baseSize": {
+    "width": 1672,
+    "height": 941
+  },
+  "background": "assets/surgery_suite_background.png",
+  "coordinates": "unscaled top-left SVG-like pixel space; scale the full scene uniformly",
+  "compositing": "Background and extracted foreground layers intentionally duplicate pixels; draw avatar between background and a foreground layer only when avatar footY is behind that object. Do not treat these cutouts as relocation-ready furniture art.",
+  "layers": [
+    {
+      "id": "prep_exam_table",
+      "src": "assets/prep_exam_table_foreground.png",
+      "left": 15,
+      "top": 575,
+      "width": 330,
+      "height": 307,
+      "depthY": 675,
+      "description": "left-side prep/exam table, foot-level occluder",
+      "renderRule": "aboveAvatarIf avatar.footY < depthY; belowAvatar otherwise",
+      "editablePosition": false
+    },
+    {
+      "id": "wrap_instrument_table",
+      "src": "assets/wrap_instrument_table_foreground.png",
+      "left": 1074,
+      "top": 602,
+      "width": 490,
+      "height": 233,
+      "depthY": 710,
+      "description": "right-side instrument and wrapping worktable",
+      "renderRule": "aboveAvatarIf avatar.footY < depthY; belowAvatar otherwise",
+      "editablePosition": false
+    },
+    {
+      "id": "operating_table",
+      "src": "assets/operating_table_foreground.png",
+      "left": 655,
+      "top": 459,
+      "width": 251,
+      "height": 176,
+      "depthY": 548,
+      "description": "operating table within OR; accessible only with OR depth mode",
+      "renderRule": "aboveAvatarIf avatar.footY < depthY; belowAvatar otherwise",
+      "editablePosition": false
+    }
+  ],
+  "navigation": {
+    "primaryWalkableZone": [
+      [
+        20,
+        610
+      ],
+      [
+        550,
+        610
+      ],
+      [
+        550,
+        700
+      ],
+      [
+        1050,
+        700
+      ],
+      [
+        1050,
+        590
+      ],
+      [
+        1650,
+        590
+      ],
+      [
+        1650,
+        940
+      ],
+      [
+        20,
+        940
+      ]
+    ],
+    "operatingRoomEntrance": {
+      "xMin": 555,
+      "xMax": 1020,
+      "yMin": 470,
+      "yMax": 690,
+      "note": "Doorway transition requires a door interaction/scene layer: existing painted glass doors are not an open-door animation."
+    },
+    "collisionMode": "manual zone test against current game movement logic; no automatic map edits"
+  },
+  "notes": [
+    "Do not change existing activity buttons or player controls.",
+    "No characters are baked into background.",
+    "Avatar should sort by feet/bottom-center position, not head/top coordinate.",
+    "OR view is decorative through glass until the game supplies actual OR entry/depth mask.",
+    "This is a non-destructive occlusion implementation from flattened approved art, not separately redrawn furniture."
+  ]
+}
