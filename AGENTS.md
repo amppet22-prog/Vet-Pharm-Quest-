@@ -1,0 +1,7 @@
+# Contributor and AI Agent Instructions — Vet Pharm Quest
+
+**Read first:** `GAME_REWARDS_RULES.md` and `QUEST_MASTERY_IMPLEMENTATION_PLAN.md`, particularly the mandatory cross-assistant contract, release blockers, and Phase 0 vs. Phase 1 distinctions.
+
+Game source of truth: GitHub `main`. Prototype progression on `feature/quest-mastery-foundation-20261129`; no merge/publish until the owner approves. Never reset or replace persistent state, purchases, ledger, cloud save, companion system, or functioning educational modules. XP/coins belong to the existing shared wallet. No rewards for repeated first-mastery IDs, no student-content level gates, no imagined completion events, and no unverified live claims. The `VPQ_QUESTS` API is a gated foundation for future registered case sets. Do not enable payout rules before full audit and testing. Preserve versioned room mastery and existing account histories.
+
+This file intentionally aligns all AI coding contributors, including ChatGPT and Claude, with the same rules.
