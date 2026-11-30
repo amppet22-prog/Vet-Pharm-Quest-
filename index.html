@@ -1049,7 +1049,24 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 #modalBody .vpqHyObjectiveReveal .vpqHyWhySoft .vpqObjectiveChunks{font-weight:500;font-size:14px}
 #modalBody .vpqHyObjectiveReveal .vpqHyWhySoft .vpqObjectiveChunks strong{color:#5b478e}
 #modalBody .vpqHyObjectiveReveal .vpqHyWhySoft .vpqObjectiveChunks p{border-color:#b8a9d955}
-</style><link rel="stylesheet" href="vpq-readability.css?v=20261129-1"></head><body>
+</style><link rel="stylesheet" href="vpq-readability.css?v=20261129-1">
+<style id="vpq-oh3-final-comparison-layout">
+/* Only the OH3 final comparison chart can widen its modal; other study/room dialogs are unchanged. */
+#modalWrap > .modal:has(.vpq-oh-final-comparison){width:min(1360px,calc(100vw - 24px))!important;max-width:none!important;max-height:calc(100dvh - 24px)}
+#modalWrap > .modal:has(.vpq-oh-final-comparison) #modalBody{padding:18px clamp(12px,2.5vw,28px) 24px;min-width:0}
+.vpq-oh-final-comparison{width:100%;max-width:100%;min-width:0}
+.vpq-oh-final-table-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #dce5f0;border-radius:12px}
+.vpq-oh-final-table{width:100%;min-width:900px;table-layout:fixed;border-collapse:collapse}
+.vpq-oh-final-table th,.vpq-oh-final-table td{box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;word-break:normal;vertical-align:top;text-align:left;padding:14px 16px;line-height:1.5}
+.vpq-oh-final-table th:nth-child(1),.vpq-oh-final-table td:nth-child(1){width:17%}
+.vpq-oh-final-table th:nth-child(2),.vpq-oh-final-table td:nth-child(2){width:23%}
+.vpq-oh-final-table th:nth-child(3),.vpq-oh-final-table td:nth-child(3){width:29%}
+.vpq-oh-final-table th:nth-child(4),.vpq-oh-final-table td:nth-child(4){width:31%}
+.vpq-oh-final-table thead th{position:sticky;top:0;background:#eaf0fa;color:#233d61;z-index:1}
+.vpq-oh-final-table tbody tr:nth-child(even){background:#f7f8fc}
+@media(max-width:700px){#modalWrap > .modal:has(.vpq-oh-final-comparison){width:calc(100vw - 12px)!important;max-height:calc(100dvh - 12px)}.vpq-oh-final-table{min-width:860px}.vpq-oh-final-table th,.vpq-oh-final-table td{padding:10px 12px}}
+</style>
+</head><body>
 <header class="head"><div class="brand">🐾 <span>Vet Pharm Quest</span><small>2D TEACHING HOSPITAL • v4.0</small></div><div class="hud"><span>⭐ <b id="xp">0</b> XP</span><span>🪙 <b id="coins">0</b></span><span>🏥 Lv <b id="level">1</b></span><button id="avatarBtn" class="mini">🧑‍⚕️ Customize</button><button id="vpqReceptionQuickBtn" class="mini">🎨 Reception Studio</button><button id="vpqLevelTopBtn" class="mini" type="button" style="background:#fff2d6;border-color:#d2ad64">⭐ Level Themes</button><button id="vpqCollectionTopBtn" class="mini" type="button" style="background:#fff0f8;border-color:#d8a8c8">💝 My Collection</button><button id="vpqArcadeTopBtn" class="mini">🕹️ Arcade</button><button id="vpqViewAvatarBtn" class="mini">👀 View My Avatar</button><button id="helpBtn" class="mini">❔ Help</button></div></header>
 <section class="vpq-welcome-section" aria-label="Hospital welcome"><div class="vpq-welcome-copy"><div class="vpq-welcome-kicker">🐾 VET PHARM QUEST · STUDENT TEACHING HOSPITAL</div><h1>Welcome to Alexandria’s Teaching Hospital!</h1><p>A safe and fun place to learn, grow, and build clinical skills connected to our studies.</p><p class="vpq-welcome-small" style="display:block;margin:5px 0 10px;line-height:1.45">📧 Creating an account? The confirmation email is sent through <strong>Supabase</strong>, our sign-in provider. Please check your inbox or spam/junk folder for the verification link.</p><button id="vpqHowToPlayTop" class="vpq-howtoplay" type="button">🎮 How to Play</button><button id="vpqMeetTeamBtn" type="button" class="vpq-meet-team-button" aria-label="Meet the Vet Pharm Quest team">🐾 Meet the Team</button><span class="vpq-welcome-small">Pharmacology · Toxicology (expanding) · One Health · Patient Rounds · More departments in development</span><div class="vpq-available-tox"><strong>☣️ Toxicology is here!</strong><span>Explore 11 lecture chapters, 48 toxicant cards and mechanism practice.</span><button type="button" id="vpqWelcomeToxBtn">Open Toxicology Atlas</button></div></div><div class="vpq-mera-portrait" aria-label="Mera Munchasurus, hospital mascot"><img src="assets/mera-munchasurus-family.webp" alt="Mera Munchasurus and Family illustrated portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="vpq-mera-placeholder" style="display:none" aria-hidden="true">🦈🐕</span><strong>Mera Munchasurus and Family</strong><small>Hospital Mascots · Chiefs of Snacks &amp; Encouragement</small></div></section>
 <main class="app"><section class="gamecol"><div class="banner"><div><span class="eyebrow">WELCOME TO THE TEACHING HOSPITAL</span><h1 id="roomTitle">Reception</h1><p id="roomHint">Move with A/D or ←/→. Press E near stations, or tap objects directly.</p><button type="button" id="vpqPharmRoomCaseBtn" hidden aria-label="Open Pharmacology Exam 2 patient cases">💊 Pharmacology Patient Cases · Exam 2</button></div><div class="statusbubble" id="mission">🩺 Your first shift</div></div>
@@ -4623,7 +4640,7 @@ function diseases(){
 function compare(){
  const rows=scope.diseases.map(s=>{const d=window.VPQ_OH.diseases.find(v=>v.id===s.id)||{};return '<tr><td><b>'+E(s.name)+'</b></td><td>'+E(d.agent||'')+'</td><td>'+E(d.transmission||'See disease card')+'</td><td>'+E(d.highYield||d.pearl||'See disease card')+'</td></tr>'}).join('');
  showModal('🔬 OH3 Final · Comparison Chart','<p class="small">All 20 faculty-confirmed diseases. Compare agents, transmission and differentiating findings; scroll horizontally when necessary.</p>'+
- '<div style="overflow-x:auto"><table class="vpq-table"><thead><tr><th>Disease</th><th>Agent</th><th>Transmission</th><th>High-yield distinction</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+btn('← Final center','home'));
+ '<div class="vpq-oh-final-comparison"><div class="vpq-oh-final-table-scroll" tabindex="0" aria-label="Horizontally scrollable OH3 disease comparison"><table class="vpq-table vpq-oh-final-table"><thead><tr><th>Disease</th><th>Agent</th><th>Transmission</th><th>High-yield distinction</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+btn('← Final center','home'));
 }
 function flashcards(){
  const q=bank[flash%bank.length];
