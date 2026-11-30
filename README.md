@@ -1,23 +1,24 @@
-# Vet Pharm Quest — Pharmacy & Nutrition layered scene kit
+# Vet Pharm Quest — Advanced Clinical Pathology Layered Kit
 
-## Approved source and assets
-This kit uses the **most recently approved** muted lavender/mint Pharmacy & Nutrition image (1447 × 1087) exactly as provided; it does not redesign the room or alter the existing learning content.
+**Artwork:** Last approved pastel diagnostic lab with two microscopes and centered/wider island. Source is 1672 × 941 PNG.
 
-- `assets/pharmacy_approved_background.png` — full approved art
-- `assets/center_supply_table_foreground.png` — transparent silhouette cutout of the center table, including contents
-- `layer_manifest.json` — source-pixel placement, depth logic, collision region and proposed clickable rectangles
-- `pharmacy_depth_and_hotspots.js` — framework-agnostic reference for mapping clicks, depth order and collision
-- `local_preview.html` — optional walk-and-click prototype (serve the extracted directory using `python -m http.server`)
-- `previews/foreground_on_checkerboard.png` and `previews/clickable_zones.png` — QA reference images
+## Contents
+- `assets/clinical_pathology_approved_background.png`: approved untouched room art.
+- `assets/central_island_foreground.png`: transparent PNG with tabletop + structural cabinet fronts from the same source image (full-canvas aligned, 1672 × 941).
+- `preview/table_outline_and_collision.jpg`: teal traced table overlay and orange floor obstacle guide.
+- `preview/walk_behind_test.html`: interactive local walk-behind demonstration. Open from extracted ZIP. Arrow keys or WASD.
+- `integration/manifest.json`: world coordinates, walking paths, approximate clickable station regions.
+- `integration/clinical_pathology_layer.js`: example browser JavaScript for avatar depth occlusion and cleanup.
 
-## Behavior
-- Existing avatar starts in the front aisle. The foreground table is painted **above** the avatar when avatar footY < 875 and **below** the avatar when avatar footY >= 875 (source coordinates). This visually supports walking behind/in front of the table.
-- Do not let the avatar walk **through** the table: provide passable rear and side aisles and a furniture collision zone. The avatar travels around the table, then can move along the narrow gap between table and rear-wall stations. The game’s engine should control the final walkable polygon.
-- Keep existing activity UI, bottom navigation, staff menu, request-to-publish, game save/account logic, and existing pharmacy lesson behavior intact.
-- Proposed clickable stations: Drug Shelves, Monthly Preventatives, Compounding & Dispensing, Nutrition / therapeutic diets / specialty diets, Toxicology, E-Collars, Leashes & Harnesses, Wound Care, Medicated Shampoos, General Supplies.
-- Each clicked zone MUST invoke its corresponding **existing game handler**; the JSON deliberately does not invent a real handler name. For keyboard E-to-interact use a short distance check near station; a player should not trigger an activity merely by walking.
+## Placement / movement design
+- Render background at the room's image aspect ratio **1672:941**, avoiding any `object-fit:fill` stretching between unequal aspect ratios.
+- Table layer aligns *pixel-for-pixel* with the background. Never re-center / separately scale foreground.
+- Avatar moving behind the tabletop: foreground composited **over** avatar when avatar feet are north of the table's ~734px baseline, within table horizontal range (x = 445–1466).
+- When walking in front, foreground occlusion is disabled; the already-drawn table remains visible in the background.
+- Treat island floor footprint (approximately x=484..1425, y=562..741) as blocked. Walk around the **left or right side** to reach back aisle. This avoids walking *through* the cabinet.
+- Left side between table and library is tight: confirm whether player collider fits and adjust room scale or movement bounds accordingly.
 
-## Known limitations / QA
-This is an **occlusion cutout from a flattened image**, not an independent piece of furniture. Because the original table still exists in the background, do not move the overlay or apply a different scale from the background; otherwise it will duplicate. The cutout's hand-traced shape is approximate and needs QA against a real in-game avatar. Moving the table to new furniture slots would require a newly generated clean-background image and new PNG asset. The local HTML demo simulates a simple avatar and click zones; it is not the game engine. Small UI labels in the illustration are decorative, while actual clicks and pedagogy should be supplied by the game's existing station components.
+## Integration cautions
+This ZIP does **not** modify GitHub, game actions, save data or current study stations. The interactive preview uses a simplified avatar placeholder for depth QA. Reconnect the existing Reference Map / library, CBC, Chemistry, Coag, Blood Gas, Urinalysis, Specialty Assays, Fecal Diagnostics, Microscopy and Referral Cases through existing real handlers, rather than generating new dead buttons. All hotspots are first-pass rectangles and require in-game visual review.
 
-The final integration/publish step has **not** been performed on GitHub.
+**Artwork limitation:** Foreground was extracted from a flattened image. It is *not* a freely movable furniture asset; the identical cabinet remains beneath it in the background. Soft edges were added to reduce hard cut lines. Very close inspection may show traces at the mask contour, and a future genuine layer-ready redraw could improve those contours.
