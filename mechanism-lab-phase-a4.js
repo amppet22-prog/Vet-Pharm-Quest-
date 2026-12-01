@@ -82,7 +82,7 @@ function drawing(){
 }
 // The approved classroom image is added directly by renderRoom() in index.html.
 // Retain the previous SVG as a fallback only if the uploaded image fails to load.
-art.roomArt=function(k){return k==='mechanism'?drawing():previousArt(k)};
+art.roomArt=function(k){return k==='mechanism'?'<img class="vpqMechanismApprovedScene" src="mechanism-physiology-lab-approved.png?v=20261201-direct-art-v6" alt="Veterinary teaching laboratory" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none" />':previousArt(k)};
 rooms.mechanism={name:'Mechanism & Physiology Lab',color:'#e6f5f4',banner:'MECHANISM LAB',decor:[],props:[
  {x:22,emoji:'🧬',label:'Receptor Board',action:'vpqMechReceptor',bubble:'Signals & drug actions'},
  {x:45,emoji:'🔬',label:'Why Lab',action:'vpqMechMenu',bubble:'Explore atlas'},
