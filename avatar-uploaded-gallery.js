@@ -4,7 +4,7 @@
  */
 window.VPQ_UPLOADED_AVATAR_GALLERY=function(api){
  'use strict';
- const {gallery,getForm,getState,modalBody}=api;
+ const {gallery,getForm,getState,modalBody,applyDefaultAvatar}=api;
  const items=Array.isArray(window.VPQ_UPLOADED_AVATARS)?window.VPQ_UPLOADED_AVATARS:[];
  const byId=new Map(items.map(x=>[x.id,x]));
  const UNSELECTED='avatar-placeholder';
@@ -65,7 +65,7 @@ window.VPQ_UPLOADED_AVATAR_GALLERY=function(api){
   const wrap=document.createElement('section');wrap.id='vpqUploadedGallery';wrap.className='vpq-uploaded-gallery';
   wrap.innerHTML='<h3>🐾 Choose Your Veterinarian</h3>'+
    '<p class="tiny">Select a standing character by scrub color. The same illustration appears in the gallery, preview, and hospital. Alexandria and Gary are preserved.</p>'+
-   '<div class="vpq-uploaded-special"><button type="button" class="vpq-placeholder-avatar-choice" data-vpqportrait="avatar-placeholder"><img src="'+placeholderURL+'" alt="" aria-hidden="true"><span>Pick Your Avatar! (not selected)</span></button><button type="button" data-vpqportrait="roster-29">🧢 Gary</button></div>'+
+   '<div class="vpq-uploaded-special"><button type="button" class="vpq-placeholder-avatar-choice" data-vpq-avatar-default="1"><img src="'+placeholderURL+'" alt="" aria-hidden="true"><span>Pick Your Avatar! · Use as Default</span></button><button type="button" data-vpqportrait="roster-29">🧢 Gary</button></div>'+
    '<div class="vpq-uploaded-filters" role="group" aria-label="Scrub color">'+cats.map((c,i)=>'<button type="button" class="'+(i===0?'active':'')+'" data-vpqcolor="'+escape(c)+'">'+escape(c)+'</button>').join('')+'</div>'+
    '<p class="tiny" id="vpqUploadedCount"></p><div class="vpq-uploaded-grid" id="vpqUploadedGrid"></div>'+
    '<details class="vpq-owner-collection" id="vpqAlexandriaChoices"><summary>🌷 Alexandria · Personal Characters <small>(optional)</small></summary><p class="tiny">Personal character options are tucked away so the full veterinarian roster stays front and center.</p><div class="vpq-uploaded-special"><button type="button" data-vpqportrait="roster-28">Alexandria · Original</button></div>'+
@@ -96,6 +96,15 @@ window.VPQ_UPLOADED_AVATAR_GALLERY=function(api){
   };
   wrap.addEventListener('keydown',e=>{const zoom=e.target.closest('[data-vpq-avatar-zoom]');if(zoom&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();showZoom(zoom.dataset.vpqAvatarZoom)}});
   wrap.addEventListener('click',e=>{
+    const defaultPick=e.target.closest('[data-vpq-avatar-default]');
+    if(defaultPick){
+      e.preventDefault();e.stopPropagation();
+      if(f.elements.portraitId)f.elements.portraitId.value=UNSELECTED;
+      applyDefaultAvatar?.();
+      gallery.creator();
+      draw();
+      return;
+    }
     const filter=e.target.closest('[data-vpqcolor]');
     if(filter){currentColor=filter.dataset.vpqcolor;draw();return}
     const zoom=e.target.closest('[data-vpq-avatar-zoom]');
