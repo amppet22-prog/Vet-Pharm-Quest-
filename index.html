@@ -1172,6 +1172,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="toxicology-study-game.js?v=20261108-why2"></script>
 <script src="mechanism-lab-atlas.js?v=20261108-toxlink2"></script>
 <script src="mechanism-lab-phase-a4.js?v=20261201-direct-art-v6"></script>
+<script src="small-animal-clinical-skills-room.js?v=20261201-small-skills-v1"></script>
 <script src="exam-room-traditional.js?v=20261201-compact-exam-v3"></script>
 <script src="exam-room-live-depth.js?v=20261129-approved-exam-depth-v1"></script>
 <script src="exam-case-library.js?v=20261121-pharm-next-case6"></script>
@@ -4867,6 +4868,7 @@ const vpqPhaseAStudyLounge=window.VPQ_STUDY_LOUNGE_A3({rooms:ROOMS,doAction:a=>d
 const vpqStudyLoungeDecor=window.VPQ_STUDY_LOUNGE_DECOR({state,persist,updateHUD,renderRoom,showModal,changeRoom,doAction:a=>doAction(a)});
 window.VPQ_OPEN_LOUNGE_DECOR=()=>vpqStudyLoungeDecor?.studio();
 const vpqPhaseAMechanism=window.VPQ_MECHANISM_LAB_A4({rooms:ROOMS,showModal,changeRoom,doAction:a=>doAction(a)});
+const vpqSmallAnimalSkills=window.VPQ_SMALL_ANIMAL_SKILLS({rooms:ROOMS,showModal,doAction:a=>doAction(a)});
 // Traditional exam-room scenery retains the existing patient charts, cases, and protocol actions.
 const vpqTraditionalExam=window.VPQ_EXAM_ROOM_A5({rooms:ROOMS,doAction:a=>doAction(a),changeRoom});
 const vpqPharmVisualRounds=window.VPQ_PHARM_VISUAL_ROUNDS({state,showModal,persist,updateHUD,modalBody:$('modalBody')});
