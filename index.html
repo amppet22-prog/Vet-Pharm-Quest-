@@ -1635,8 +1635,22 @@ let state={...DEFAULT,...safeRead(KEY,{})}, edits=safeRead(EDITS_KEY,{cases:{},d
 /* Explicit first-time selection flags. Existing saved players are grandfathered.
  * Do not confuse the auto-filled Buddy/Mera starter values with a user's choice. */
 const vpqExistingProfileBeforePlaceholders=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}})();
-if(typeof state.vpqAvatarChosen!=='boolean')state.vpqAvatarChosen=!!vpqExistingProfileBeforePlaceholders;
-if(typeof state.vpqCompanionChosen!=='boolean')state.vpqCompanionChosen=!!vpqExistingProfileBeforePlaceholders;
+// A routine auto-save is NOT proof of avatar or companion selection.
+// Keep older customized profiles; recognize untouched built-in starter appearances.
+const vpqStarterAvatar=state.name===DEFAULT.name&&
+ state.skin===DEFAULT.skin&&state.hair===DEFAULT.hair&&state.scrubs===DEFAULT.scrubs&&
+ !state.avatarArtStyle&&(!state.avatarBase||state.avatarBase==='androgynous')&&
+ (!state.hairStyle||state.hairStyle==='classic')&&!state.avatarImage;
+const vpqStarterCompanion=state.pet===DEFAULT.pet&&state.petName===DEFAULT.petName&&
+ (!state.petBreed||state.petBreed==='husky-shepherd'||state.petBreed==='dog-mera-regular'||state.petBreed==='dog-mera')&&
+ (!state.vpqCompanionId||state.vpqCompanionId==='dog-mera-regular'||state.vpqCompanionId==='dog-mera')&&
+ (!state.petCoat||state.petCoat===DEFAULT.petCoat);
+if(typeof state.vpqAvatarChosen!=='boolean')state.vpqAvatarChosen=!!vpqExistingProfileBeforePlaceholders&&!vpqStarterAvatar;
+if(typeof state.vpqCompanionChosen!=='boolean')state.vpqCompanionChosen=!!vpqExistingProfileBeforePlaceholders&&!vpqStarterCompanion;
+// Repair the initial placeholder rollout which grandfathered even untouched auto-saves.
+// Never erase character values, purchases, XP or other player progress.
+if(vpqStarterAvatar)state.vpqAvatarChosen=false;
+if(vpqStarterCompanion)state.vpqCompanionChosen=false;
 let vpqFirstPickTarget=null;
 
 if(!state.questionHistory||typeof state.questionHistory!=='object')state.questionHistory={};
