@@ -18,9 +18,9 @@ const configs={
   {selector:'#vpqShadowHotspots [data-shadowaction="receptionStudio"]',x:96,label:'🎨 Reception Studio',max:4}
  ],
  exam:[
-  {selector:'#vpqExamHotspots [data-vpqexamaction="medicalCharts"]',x:42,label:'📋 Patient Charts'},
-  {selector:'#vpqExamHotspots [data-vpqexamaction="patients"]',x:76,label:'🩺 Examination Table'},
-  {selector:'#vpqExamHotspots [data-vpqexamaction="protocols"]',x:34,label:'📖 Clinical Protocols'}
+  {selector:'#vpqExamHotspots .vpqExamPatient[data-vpqexamaction="medicalCharts"]',x:72,label:'📋 Patient Charts',max:15},
+  {selector:'#vpqExamHotspots .vpqExamPatientCases[data-vpqexamaction="patients"]',x:85,label:'🩺 Patient Cases',max:8},
+  {selector:'#vpqExamHotspots .vpqExamSkills[data-vpqexamaction="skillsWing"]',x:94,label:'💉 Clinical Skills',max:6}
  ],
  pharmacy:[
   {selector:'#vpqPNHotspots [data-vpqpnaction="pharmacy"]',x:21,label:'💊 Drug Shelves'},
