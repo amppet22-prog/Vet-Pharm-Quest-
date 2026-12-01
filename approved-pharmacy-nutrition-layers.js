@@ -140,13 +140,19 @@ function tick(){
   avatar.style.removeProperty('z-index');
   pet?.style.removeProperty('z-index');
  }
- // Keep depth/occlusion smooth only in its active room; avoid idle 60fps polling.
- if(stage.dataset.room==='pharmacy')requestAnimationFrame(tick);
- else setTimeout(tick,120);
+ // Avoid background timers when the pharmacy is not visible.
+ if(isActive())requestAnimationFrame(tick);
+ else running=false;
 }
+function isActive(){return stage.dataset.room==='pharmacy'}
+let running=false;
+function wake(){if(running||!isActive())return;running=true;requestAnimationFrame(tick)}
 window.VPQ_APPROVED_PHARMACY_LAYERS={
  version:'20261130-pharmacy-top-image-v7',
  audit:()=>({room:stage.dataset.room,loaded,failed,overlayLoaded:foregroundReady,status:stage.dataset.pharmacyLayerStatus,visible:bgPreload.isConnected&&loaded,sourceUrl:source,imageWidth:bgPreload.naturalWidth,imageHeight:bgPreload.naturalHeight})
 };
-tick();
+// Room transitions are signaled by the stage attribute; scene rebuilds are also handled.
+const roomWatch=new MutationObserver(wake);
+roomWatch.observe(stage,{attributes:true,attributeFilter:['data-room'],childList:true});
+if(isActive())wake();
 })();
