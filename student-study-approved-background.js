@@ -7,7 +7,7 @@ window.VPQ_STUDY_APPROVED_BACKGROUND=function(){
  const art=window.VPQ_SCENERY;
  if(!art||typeof art.roomArt!=='function')return null;
  const previous=art.roomArt.bind(art);
- const src='veterinary-student-study-center-background.png?v=20261201-approved-study-v1';
+ const src='Veterinary%20Student%20Study%20Center%20Lounge.png?v=20261201-student-upload-v2';
  art.roomArt=function(room){
   if(room!=='study')return previous(room);
   return '<img class="vpqStudyApprovedFullRoom" src="'+src+'" alt="Approved Veterinary Student Study Center with bearded dragon habitat, study desks, Bug Battles and Drug Match arcade machines, lounge seating and kitchenette" draggable="false">';
