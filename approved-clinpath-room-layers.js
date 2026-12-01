@@ -9,17 +9,22 @@ const stage=document.getElementById('stage'),avatar=document.getElementById('ava
 if(!stage||!avatar)return;
 const sourceRoot=document.currentScript?.src||document.baseURI;
 const bg=new Image(),front=new Image();
-bg.src=new URL('clinical_pathology_approved_background.png',sourceRoot).href;
-front.src=new URL('central_island_foreground.png',sourceRoot).href;
+const backgroundURL=new URL('clinical_pathology_approved_background.png',sourceRoot).href;
+const foregroundURL=new URL('central_island_foreground.png',sourceRoot).href;
+bg.decoding='async';front.decoding='async';
 bg.alt='';front.alt='';bg.draggable=front.draggable=false;
 bg.setAttribute('aria-hidden','true');front.setAttribute('aria-hidden','true');
 bg.className='vpqApprovedClinpathBg';front.className='vpqApprovedClinpathTable';
 const native={w:1672,h:941},island={left:450,right:1450,frontY:734};
 let backgroundReady=false,foregroundReady=false,failed=false,lastHotspots=null;
-bg.onload=()=>{backgroundReady=true;failed=false;stage.dataset.clinpathArtStatus='loaded'};
-bg.onerror=()=>{backgroundReady=false;failed=true;stage.dataset.clinpathArtStatus='fallback-legacy'};
-front.onload=()=>{foregroundReady=true;stage.dataset.clinpathTableStatus='loaded'};
-front.onerror=()=>{foregroundReady=false;stage.dataset.clinpathTableStatus='missing'};
+let lastImageGeometry='';
+bg.onload=()=>{backgroundReady=true;failed=false;stage.dataset.clinpathArtStatus='loaded';wake()};
+bg.onerror=()=>{backgroundReady=false;failed=true;stage.dataset.clinpathArtStatus='fallback-legacy';wake()};
+front.onload=()=>{foregroundReady=true;stage.dataset.clinpathTableStatus='loaded';wake()};
+front.onerror=()=>{foregroundReady=false;stage.dataset.clinpathTableStatus='missing';wake()};
+// Bind handlers before assigning src, including when the browser has cached art.
+bg.src=backgroundURL;
+front.src=foregroundURL;
 const css=document.createElement('style');
 css.id='vpq-approved-clinpath-style';
 css.textContent=[
@@ -48,7 +53,11 @@ function layout(){
  if(!r.width||!r.height)return null;
  const scale=Math.min(r.width/native.w,r.height/native.h);
  const w=native.w*scale,h=native.h*scale,x=(r.width-w)/2,y=(r.height-h)/2;
- for(const img of [bg,front])Object.assign(img.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+ const geometrySignature=[x,y,w,h].join(':');
+ if(geometrySignature!==lastImageGeometry){
+  for(const img of [bg,front])Object.assign(img.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  lastImageGeometry=geometrySignature;
+ }
  for(const [el,box] of [[mapBtn,[.039,.152,.160,.100]],[libraryBtn,[.035,.25,.16,.235]]]){
   Object.assign(el.style,{left:(x+box[0]*w)+'px',top:(y+box[1]*h)+'px',width:(box[2]*w)+'px',height:(box[3]*h)+'px'});
  }
@@ -85,7 +94,7 @@ function tick(){
   bg.remove();front.remove();mapBtn.remove();libraryBtn.remove();
   stage.classList.remove('vpqClinpathImageReady');
   avatar.style.removeProperty('z-index');pet?.style.removeProperty('z-index');
-  lastHotspots=null;
+  lastHotspots=null;lastImageGeometry='';
  }
  // No idle polling outside the Clinical Pathology room.
  if(isActive())requestAnimationFrame(tick);
@@ -94,7 +103,7 @@ function tick(){
 function isActive(){return stage.dataset.room==='clinpath'}
 let running=false;
 function wake(){if(running||!isActive())return;running=true;requestAnimationFrame(tick)}
-window.VPQ_APPROVED_CLINPATH_ROOM={version:'20261130-clinpath-layered-v1',audit:()=>({
+window.VPQ_APPROVED_CLINPATH_ROOM={version:'20261201-clinpath-immediate-art-v2',audit:()=>({
  room:stage.dataset.room,backgroundReady,foregroundReady,failed,backgroundVisible:bg.isConnected,
  referenceMapReady:typeof window.VPQ_CLINPATH_REFERENCE_HUB?.open==='function'
 })};
