@@ -353,7 +353,7 @@ const LESSONS=[
 ];
 
 /* ================================================================== skill banks */
-const T=(id,qq,a,o,ex,img,key,src)=>({id:'us:'+id,q:qq,a,o,ex,img:img?[].concat(img):[],key,src});
+const T=(id,qq,a,o,ex,img,key,src)=>window.VPQ_IMAGING_STUDY_EDITOR?.apply?.('ultrasound',{id:'us:'+id,q:qq,a,o,ex,img:img?[].concat(img):[],key,src})||({id:'us:'+id,q:qq,a,o,ex,img:img?[].concat(img):[],key,src});
 const ART=['Acoustic enhancement','Mirror image','Edge shadowing','Comet tail / reverberation','Acoustic shadowing','Slice thickness'];
 const ORG=['Liver (with gallbladder)','Liver','Spleen','Kidney','Urinary bladder','Stomach','Small intestine (jejunum)','Adrenal gland','Ileocolic junction'];
 const PLANE=['Sagittal','Transverse'];
@@ -559,6 +559,7 @@ function runRender(){const it=R.list[R.at],n=R.list.length,o=opts(it),ch=R.chose
  shell('🎯 '+R.title,nav+imgsHtml(it.img)+box('','<b style="font-size:14px">'+E(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqus-ans')).join('')+
   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+(R.reward?' '+E(R.reward):'')+'</p><p style="margin:4px 0 0;font-size:12.5px">'+E(it.ex)+'</p>'+(it.src?'<p style="margin:4px 0 0;font-size:11px;color:#6b7a90">Source: '+E(it.src)+'</p>':'')+
    (it.key?'<div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqus="rkey">'+(R.key?'🙈 Hide the slide':'👉 Show the slide / your notes')+'</button></div>'+(R.key?'<a href="'+E(U(it.key))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+E(U(it.key))+'" alt="Answer slide" style="display:block;width:100%;border-radius:10px;margin-top:6px"></a>':''):''):''),'#f7f1fd','#dacfe8')+
+  (ch!==undefined?'<div class="buttonrow" style="margin:8px 0"><button type="button" data-vpq-qe="edit-us" data-question-id="'+E(it.id)+'" style="font-size:12px;background:#fff7df;border:1px solid #d9bc73;color:#654b27">✏️ Correct / publish this question</button></div>':'')+
   (done?box('🏁 Round finished','<b style="font-size:15px;color:'+(score>=n*.8?'#1d5e36':'#8a4a0c')+'">'+score+' / '+n+'</b><div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqus="home">← Pick another skill</button></div>','#eefaf3','#c7e7d4'):'')+nav)}
 let CS={i:0,step:0,chosen:[],key:false};
 function caseOpen(i){CS={i,step:0,chosen:[],key:false};caseRender()}
