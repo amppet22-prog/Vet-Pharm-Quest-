@@ -71,6 +71,8 @@ function restoreSession(){
   if(saved.settings?.size)settings.size=saved.settings.size;
   const choices=saved.choiceOrders||{};
   session={pool:ids.map(id=>applyChoiceOrder(lookup.get(id),choices[id])),i:Math.max(0,Math.min(Number(saved.i)||0,ids.length)),face:!!saved.face,choice:Number.isInteger(saved.choice)?saved.choice:null,history:Array.isArray(saved.history)?saved.history:[],previewIndex:Number.isInteger(saved.previewIndex)?saved.previewIndex:null,rated:saved.rated||{},choiceOrders:choices};
+  // Older resumable sessions had a cursor but no separate Previous history.
+  if(!session.history.length&&session.i>0)session.history=session.pool.slice(0,session.i).map((x,n)=>({id:x.id,rating:session.rated[n]||data().ratings[x.id]||null}));
   return true;
  }catch(error){console.warn('[Master Study] Session restore failed',error);return false}
 }
