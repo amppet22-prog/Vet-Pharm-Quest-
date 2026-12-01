@@ -69,7 +69,7 @@ function draw(){
  if(!session)return home();
  const s=session;if(s.i>=s.pool.length)return show('🏁 Master Study finished','<h3>Completed '+s.pool.length+' items</h3><p>Ratings and stars are saved in this browser.</p>'+btn('Another round','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
  const x=s.pool[s.i],d=data(),isMC=settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
- const photo=x.photo&&(/^(https:\/\/|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" class="vpq-cpm-photo" alt="Study image">':'';
+ const photo=x.photo&&(/^(https:\/\/|\.\/master-study-photos\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" class="vpq-cpm-photo" alt="Study image">':'';
  show('🧠 Master Study · '+E(x.topic),'<p class="small">'+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
  (isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
