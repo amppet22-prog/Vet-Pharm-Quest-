@@ -19,9 +19,9 @@ style.textContent=[
  // Keep their transparent buttons, pointer access, and E-key action mapping.
  '#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit>span{display:none!important}',
  '#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit{border:1px solid transparent!important;box-shadow:none!important}',
- '#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit:hover,#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit:focus-visible{outline:2px solid #d9b66e!important;outline-offset:-2px!important;background:#fff8bd1b!important}',
+ '#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit:hover,#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit:focus-visible,#stage[data-room="surgery"] #vpqSpecHits .vpqSpecHit.vpqSpecNear{border:1.5px solid rgba(255,255,255,.86)!important;outline:none!important;box-shadow:0 0 0 1px rgba(110,103,144,.15)!important;background:rgba(255,255,255,.045)!important}',
  // Leave the five shared walking / interact controls under the room untouched.
 ].join('');
 document.head.appendChild(style);
-window.VPQ_CLINICAL_ART_PROPORTIONS={version:'20261130-v2',rooms:['surgery','treatment','pharmacy']};
+window.VPQ_CLINICAL_ART_PROPORTIONS={version:'20261130-v3',rooms:['surgery','treatment','pharmacy']};
 })();
