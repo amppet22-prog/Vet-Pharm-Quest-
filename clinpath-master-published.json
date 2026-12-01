@@ -152,6 +152,25 @@
       ],
       "correct": 0,
       "photo": ""
+    },
+    "class5-038": {
+      "id": "class5-038",
+      "topic": "Chemistry: protein",
+      "q": "A dog has low total protein and albumin but normal globulins, plus persistent renal proteinuria. Which mechanism should be considered?",
+      "back": "**Selective albumin loss through the kidneys**\n\nDamage to the glomerular filtration barrier allows albumin to leak into the urine.\nBecause albumin is smaller than many globulins, it can be preferentially lost while globulins remain within circulation.",
+      "why": "Protein-losing nephropathy can cause disproportionately low albumin.\nDamage to the glomerular filtration barrier allows albumin to leak into the urine.\nBecause albumin is smaller than many globulins, it can be preferentially lost while globulins remain within circulation.\nThis explains the low albumin, low total protein, normal globulins, and persistent proteinuria.\n\n**Clinical takeaway:** Low albumin + normal globulins + persistent renal proteinuria → think protein-losing nephropathy (PLN).",
+      "source": "Classmate pooled Exam 5 document · Clinical Pathology",
+      "exams": [
+        "5"
+      ],
+      "options": [
+        "Selective albumin loss through the kidneys",
+        "Excess hepatic albumin production",
+        "Pure dehydration",
+        "Monoclonal gammopathy"
+      ],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
