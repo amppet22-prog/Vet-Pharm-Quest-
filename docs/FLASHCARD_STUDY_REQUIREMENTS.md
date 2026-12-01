@@ -1,0 +1,55 @@
+# Vet Pharm Quest — Flashcard & Master Study Baseline Requirements
+
+**Status:** Owner-approved design and behavior contract. Read alongside the root `AGENTS.md` before changing **any** flashcard, mixed practice, or study-question interface. Preserve educational content and existing save data. This is not a request to rewrite every module at once.
+
+## 1. Study card readability — required
+- Show one readable question at a time, with a clear distinction between prompt, choices (if applicable), answer, and rationale.
+- Answers and explanations must support **paragraph breaks**, single line breaks, **bold**, and *italic* formatting. Authoring syntax: `**bold**`, `*italic*`, and blank lines between paragraphs.
+- Safely escape raw text before applying limited Markdown formatting: do not render arbitrary HTML or allow scripts from owner/student text. Preserve the source's actual wording, including medically important qualifiers.
+- When editing a card, provide obvious **Bold**, *Italic*, and **Paragraph** controls; use sufficiently tall multi-line text fields. The same formatting should render in ordinary review, the previous-card/history view, and explanatory feedback.
+- Make question text, options, and answers comfortably readable on tablet/mobile/desktop. Do not shrink answer text to fit.
+- Study photos should be **large enough to interpret**, with responsive containment and no aspect-ratio stretching; offer **Edit/Replace Image** through the existing owner editor. Preserve existing photographs and image references.
+
+## 2. Card type and practice modes
+- Support **Flashcard**, **Multiple Choice**, and **Mixed Practice**. Flashcards are not deficient questions: a mechanism can be best taught as open recall.
+- A flashcard shows prompt → Flip/Show Answer → formatted answer and explanation.
+- An MCQ displays all actual answer choices, correctness feedback and rationale. **Never silently fabricate distractors or pretend an MCQ has options when it does not.**
+- MC-only practice must exclude cards without viable answer options; Mixed Practice must display each card using the right format.
+- **Desired future editor improvement, not yet guaranteed everywhere:** explicit, owner-editable Card Type selector (Flashcard or Multiple Choice), independent of auto-detecting options. Until implemented, correctly distinguish types using actual saved options. Preserve existing question IDs and authored MCQ correct indices.
+- Review Missed selects cards rated **Redo** or **Almost Got It** without altering their original study format.
+
+## 3. Ratings and auto-advance — required
+- **Redo**: save rating, advance to the next card immediately, and bring the card back soon (approximately 2 intervening questions).
+- **Almost Got It**: save rating, advance immediately, and schedule a later repeat (approximately 6 intervening questions).
+- **Got It**: save rating, advance immediately, retire that card for the **current deck**; it can return only if the learner explicitly resets/starts a new deck.
+- Ratings must update the real queue, not only a badge or label. Clicking a rating must not require another **Next** click.
+- A **Previous** button allows inspecting genuinely previously viewed cards without rescheduling, granting duplicate rewards, or resetting their ratings. Keep history distinct from the future review queue.
+- A separate Next action can remain for skipping, but must not implicitly mark a question Got It.
+
+## 4. Persistence / rewards — required
+- **Resume where I left off** must restore the saved session, remaining question order, current position, choices/reveal state where available, and review repeats.
+- **Continue saved progress** is the fallback when the original session is unavailable but persisted card ratings exist. Skip Got It cards, prioritize Redo and Almost, and disclose that the original shuffle position cannot be reconstructed.
+- New Deck / Reset Deck must be explicit, and must **not** silently wipe ratings, starred items, XP, coins, edited content, or account/cloud state.
+- Save locally where that is the module's existing persistence model. Do **not** claim cross-device cloud sync unless actually implemented and verified.
+- Award XP/coins under the established first-mastery logic; prevent repeated XP exploitation via history, repeat cards, refreshes, or retries.
+
+## 5. Owner editing and publishing
+- Keep visible **Edit** on a card and **Edit & Publish Questions** in the study menu, with search and ability to add a question.
+- Editing must preserve topic, question, correct answer, full explanation, formatted paragraph breaks, source, photos, and existing MC answer choices/indices.
+- Provide a clear distinction between **Save Draft** (private/browser) and **Publish to Site** (owner-authorized shared GitHub update). Never claim a draft edit is globally published.
+- Support replacement via safe photo URL or the existing device-upload constraints. Warn clearly for oversize uploads.
+- Do not invent or rewrite medical content, drop species context, remove questions, or normalize away line breaks during format or performance changes.
+
+## 6. Regression checklist for any flashcard change
+1. Inspect the real active scripts, any CSS overrides, and current in-game question bank before patching. Check root `AGENTS.md`.
+2. On a flashcard with two paragraphs, **bold** and *italic* spans: verify the editor retains those characters, save/reload round-trips them, and display renders readable paragraphs without raw markup.
+3. Verify one true MCQ (options, answer key, explanation), one flashcard without choices, and mixed mode. Ensure MC-only does not show empty-choice questions as flashcards.
+4. Rate one card each **Redo / Almost / Got It** and verify **automatic next** and correct review queue order. Inspect Previous/history navigation and prevent duplicate rewards.
+5. Exit and reopen mid-deck; test Resume. Also test the recovery fallback for ratings with no saved session. Never clear live progress as part of a test.
+6. Confirm Edit/Save Draft/Publish to Site and photo replacement remain reachable; check desktop and mobile readability.
+7. Run syntax checks and relevant tests; label untested live gameplay honestly. Commit small reversible changes and update `index.html` cache query only when relevant.
+
+## Current reference implementation and limitations
+- `clinpath-master-study.js`: has the rich-text answer renderer, formatting buttons, three rating actions with auto-next, previous-card history, session persistence, and browser-level recovery of ratings. Other study modules may not yet match this contract.
+- The explicit MC/flashcard type selector is a **planned** improvement, not a verified existing feature in all editors.
+- These requirements are reusable design defaults **for future flashcards**, not permission to mass-migrate other modules or mutate save schemas without separate audits.
