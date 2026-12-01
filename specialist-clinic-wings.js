@@ -137,11 +137,11 @@ const data={
  surgery:[
   // Restrict click areas to the physical stations in the approved 1672x941 room.
   // The walk values and existing action identifiers remain unchanged for E-key access.
-  {x:9,y:39,w:27,h:34,walk:11,label:'🧽 Sterile Prep',action:'surgPrep'},
-  {x:41,y:34,w:15,h:39,walk:30,label:'💗 Anesthesia',action:'surgMonitor'},
-  {x:57,y:49,w:20,h:27,walk:50,label:'🪡 Spay Simulation',action:'surgSim'},
-  {x:79,y:35,w:10,h:38,walk:69,label:'🛏️ Recovery Ward',action:'surgRecovery'},
-  {x:90,y:35,w:9,h:38,walk:89,label:'🐾 Patient Cases',action:'surgCases'}
+  {x:10,y:52,w:22,h:27,walk:11,label:'🧽 Sterile Prep',action:'surgPrep'},
+  {x:38,y:37,w:13,h:26,walk:30,label:'💗 Anesthesia',action:'surgMonitor'},
+  {x:43,y:51,w:20,h:24,walk:50,label:'🪡 Spay Simulation',action:'surgSim'},
+  {x:91,y:27,w:8,h:34,walk:69,label:'🛏️ Recovery Ward',action:'surgRecovery'},
+  {x:2,y:22,w:9,h:35,walk:89,label:'🐾 Patient Cases',action:'surgCases'}
  ]
 
 };
@@ -549,10 +549,6 @@ style.textContent='.vpqSpecArt{position:absolute;inset:0;width:100%;height:100%;
 '.vpqSpecHit span{position:absolute;bottom:-14%;left:50%;transform:translateX(-50%);font-size:clamp(10px,1.10vw,13px);font-weight:900;background:#fffdfb;color:#5b597b;border:3px solid #b7a8d7;border-radius:13px;padding:5px 7px;white-space:normal;min-width:94%;line-height:1.25;box-shadow:0 4px 10px #60718d40}'+
 '.vpqSpecHit span small{display:block;font-size:10px;color:#66738c;font-weight:700;line-height:1.2;margin-top:3px}.vpqSpecHit[data-vpqspec-kind="practice"] span{border-color:#e0b583;background:#fff9ec}'+
 '.vpqSpecHit.vpqSpecNear span{background:#fff1c9;border-color:#e8b35b}'+
-'.stage[data-room="surgery"] .vpqSpecHit{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}'+
-'.stage[data-room="surgery"] .vpqSpecHit:hover,.stage[data-room="surgery"] .vpqSpecHit:focus-visible,.stage[data-room="surgery"] .vpqSpecHit.vpqSpecNear{border:0!important;outline:0!important;box-shadow:inset 0 -3px 0 #78bca8!important;background:linear-gradient(to top,#c6f2e735,transparent 22%)!important}'+
-'.stage[data-room="surgery"] .vpqSpecHit span{border:2px solid #b8cddc;background:#fffffff1;box-shadow:0 2px 7px #506b8530;font-size:clamp(9px,1vw,12px);padding:4px 5px;min-width:90%;border-radius:10px}'+
-'.stage[data-room="surgery"] .vpqSpecHit.vpqSpecNear span{background:#e9f7f2;border-color:#8cc4b7}'+
 '.vpqSurgToolWall{position:absolute;z-index:8;pointer-events:auto;cursor:pointer;border:1px solid transparent;background:transparent;border-radius:8px;box-shadow:none;color:transparent;font-size:0;padding:0}'+
 '.vpqSurgToolWall:hover,.vpqSurgToolWall:focus-visible{border:2px solid #80b6c6;background:#ebfbff7d;outline:0;box-shadow:0 0 8px #a4d6de70}'+
 '.vpqSurgAirwayWall{position:absolute;z-index:8;pointer-events:auto;cursor:pointer;background:transparent;border:1px solid transparent;box-shadow:none;padding:0}'+
@@ -769,8 +765,8 @@ function refresh(){
  if(old?.dataset.room===room)return;
  old?.remove();const div=document.createElement('div');div.id='vpqSpecHits';div.dataset.room=room;
  div.innerHTML=data[room].map(p=>'<button type="button" class="vpqSpecHit" style="left:'+p.x+'%;top:'+p.y+'%;width:'+p.w+'%;height:'+p.h+'%" data-vpqspecact="'+p.action+'" data-vpqspec-kind="'+(p.kind||'practice')+'" title="'+(p.hint||p.label)+'" aria-label="'+p.label+(p.subtitle?' — '+p.subtitle:'')+'"><span>'+p.label+(p.subtitle?'<small>'+p.subtitle+'</small>':'')+'</span></button>').join('')+
- (room==='surgery'?'<button type="button" class="vpqSurgAirwayWall" style="left:2.6%;top:49%;width:5.8%;height:18%" data-vpqsurgairway="1" title="Airway equipment: ET tubes and safety" aria-label="Open endotracheal tube wall board"> </button>':'')+
- (room==='surgery'?'<button type="button" class="vpqSurgToolWall" style="left:2.2%;top:22%;width:6.5%;height:26%" data-vpqsurgtools="1" title="Surgical instruments: identify each tool and its purpose" aria-label="Open Surgical Tool Quick Guide and practice">?</button>':'')+
+ (room==='surgery'?'<button type="button" class="vpqSurgAirwayWall" style="left:25%;top:28%;width:9%;height:22%" data-vpqsurgairway="1" title="Airway equipment: ET tubes and safety" aria-label="Open endotracheal tube wall board"> </button>':'')+
+ (room==='surgery'?'<button type="button" class="vpqSurgToolWall" style="left:65%;top:24%;width:17%;height:28%" data-vpqsurgtools="1" title="Surgical instruments: identify each tool and its purpose" aria-label="Open Surgical Tool Quick Guide and practice">?</button>':'')+
  (room==='clinpath'?['coag','gas','urine','hybrid','cases','microscopy'].map((key,i)=>'<button type="button" class="vpqBenchGuide" style="left:'+([13.7,30.1,46.5,62.9,79.3,95.2][i])+'%" data-vpqbench-guide="'+key+'" title="What does this lab equipment do?" aria-label="About '+key+' equipment and specimen interpretation">?</button>').join(''):'')+
  (room==='isolation'?
  '<button type="button" class="vpqIsoOverview" data-vpqisooverview="1" title="Temporarily fade the player and following companion to inspect the clinical room" aria-label="Show room overview without character obstruction" aria-pressed="false">👁 Room View</button>'+
