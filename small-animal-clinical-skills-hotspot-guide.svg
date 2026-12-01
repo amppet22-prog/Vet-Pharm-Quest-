@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+<title>Small Animal Clinical Skills hotspot alignment guide (developer QA only)</title>
+<rect id="restraint" x="185" y="165" width="320" height="237" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Restraint & Muzzles</title></rect>
+<rect id="injection" x="55" y="405" width="418" height="209" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Injection & Venipuncture</title></rect>
+<rect id="iv" x="18" y="250" width="155" height="313" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>IV Catheter & Fluid Setup</title></rect>
+<rect id="ocular" x="470" y="314" width="244" height="173" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Ocular & Fundic Exam</title></rect>
+<rect id="physical" x="711" y="273" width="435" height="209" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Physical Exam & Assessment</title></rect>
+<rect id="neuro" x="1147" y="155" width="246" height="310" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Neurological Examination</title></rect>
+<rect id="dental" x="1390" y="200" width="272" height="284" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Dental Care & Oral Exam</title></rect>
+<rect id="suturing" x="1197" y="499" width="461" height="253" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Suturing & Wound Care</title></rect>
+<rect id="treatment" x="0" y="647" width="305" height="273" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Treatment & Bandaging</title></rect>
+<rect id="sample" x="301" y="408" width="178" height="80" fill="none" stroke="#7c5aa6" stroke-width="3" stroke-dasharray="9 6"><title>Sample Handling</title></rect>
+</svg>

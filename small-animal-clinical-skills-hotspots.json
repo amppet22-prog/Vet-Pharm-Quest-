@@ -1,0 +1,138 @@
+{
+  "room_id": "skills",
+  "room_name": "Small Animal Clinical Skills & Procedures",
+  "width": 1672,
+  "height": 941,
+  "background": "small-animal-clinical-skills-approved.png",
+  "foreground": {
+    "file": "small-animal-clinical-skills-optional-table-foreground.png",
+    "enabled_by_default": false,
+    "foreground_object": "central practice table",
+    "full_canvas_aligned": true
+  },
+  "empty_overlay": "small-animal-clinical-skills-empty-overlay.png",
+  "avatar_walk_behind_enabled_by_default": false,
+  "hotspots": [
+    {
+      "id": "restraint",
+      "label": "Restraint & Muzzles",
+      "rect": [
+        185,
+        165,
+        505,
+        402
+      ],
+      "existing_action": null,
+      "planned": "Restraint models, towel wraps, cat bag and muzzle identification"
+    },
+    {
+      "id": "injection",
+      "label": "Injection & Venipuncture",
+      "rect": [
+        55,
+        405,
+        473,
+        614
+      ],
+      "existing_action": "injectionPractice",
+      "planned": "Choose route and anatomical collection site on a training model"
+    },
+    {
+      "id": "iv",
+      "label": "IV Catheter & Fluid Setup",
+      "rect": [
+        18,
+        250,
+        173,
+        563
+      ],
+      "existing_action": null,
+      "planned": "Select catheter supplies, taping and line assembly"
+    },
+    {
+      "id": "ocular",
+      "label": "Ocular & Fundic Exam",
+      "rect": [
+        470,
+        314,
+        714,
+        487
+      ],
+      "existing_action": null,
+      "planned": "Canine-head eye model, ophthalmoscopy and PLR"
+    },
+    {
+      "id": "physical",
+      "label": "Physical Exam & Assessment",
+      "rect": [
+        711,
+        273,
+        1146,
+        482
+      ],
+      "existing_action": null,
+      "planned": "Canine/feline mannequins, TPR and body systems"
+    },
+    {
+      "id": "neuro",
+      "label": "Neurological Examination",
+      "rect": [
+        1147,
+        155,
+        1393,
+        465
+      ],
+      "existing_action": null,
+      "planned": "Cranial nerves, reflexes, gait and neuroanatomy"
+    },
+    {
+      "id": "dental",
+      "label": "Dental Care & Oral Exam",
+      "rect": [
+        1390,
+        200,
+        1662,
+        484
+      ],
+      "existing_action": null,
+      "planned": "Canine/feline dentition and charting"
+    },
+    {
+      "id": "suturing",
+      "label": "Suturing & Wound Care",
+      "rect": [
+        1197,
+        499,
+        1658,
+        752
+      ],
+      "existing_action": null,
+      "planned": "Instrument selection, suturing pads and knots"
+    },
+    {
+      "id": "treatment",
+      "label": "Treatment & Bandaging",
+      "rect": [
+        0,
+        647,
+        305,
+        920
+      ],
+      "existing_action": null,
+      "planned": "Bandaging layers and materials"
+    },
+    {
+      "id": "sample",
+      "label": "Sample Handling",
+      "rect": [
+        301,
+        408,
+        479,
+        488
+      ],
+      "existing_action": "diagnosticSkills",
+      "planned": "Tube selection, labels and artifacts"
+    }
+  ],
+  "notes": "Coordinates are initial art-matched approximations; test clickable areas at game viewport size. No new educational activities are implemented by artwork package."
+}
