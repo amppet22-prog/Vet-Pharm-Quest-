@@ -80,7 +80,7 @@ function drawing(){
  '</g>'+
  '<text x="492" y="32" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#4c7c85">MECHANISM &amp; PHYSIOLOGY LAB</text></svg>';
 }
-art.roomArt=function(k){return k==='mechanism'?drawing()+'<img class="vpqMechanismApprovedBg" alt="" aria-hidden="true" src="assets/mechanism-physiology-lab-approved.png" onerror="this.remove()"/><img class="vpqMechanismFront" alt="" aria-hidden="true" src="assets/mechanism-physiology-lab-foreground.png" onerror="this.remove()"/>':previousArt(k)};
+art.roomArt=function(k){return k==='mechanism'?drawing()+'<img class="vpqMechanismApprovedBg" alt="" aria-hidden="true" src="mechanism-physiology-lab-approved.png" onerror="this.remove()"/><img class="vpqMechanismFront" alt="" aria-hidden="true" src="mechanism-physiology-lab-foreground.png" onerror="this.remove()"/>':previousArt(k)};
 rooms.mechanism={name:'Mechanism & Physiology Lab',color:'#e6f5f4',banner:'MECHANISM LAB',decor:[],props:[
  {x:22,emoji:'🧬',label:'Receptor Board',action:'vpqMechReceptor',bubble:'Signals & drug actions'},
  {x:45,emoji:'🔬',label:'Why Lab',action:'vpqMechMenu',bubble:'Explore atlas'},
