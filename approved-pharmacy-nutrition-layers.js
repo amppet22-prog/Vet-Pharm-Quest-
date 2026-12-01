@@ -140,7 +140,9 @@ function tick(){
   avatar.style.removeProperty('z-index');
   pet?.style.removeProperty('z-index');
  }
- requestAnimationFrame(tick);
+ // Keep depth/occlusion smooth only in its active room; avoid idle 60fps polling.
+ if(stage.dataset.room==='pharmacy')requestAnimationFrame(tick);
+ else setTimeout(tick,120);
 }
 window.VPQ_APPROVED_PHARMACY_LAYERS={
  version:'20261130-pharmacy-top-image-v7',
