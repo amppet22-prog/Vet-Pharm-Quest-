@@ -1171,7 +1171,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="toxicology-practice-bank.js?v=20261108-toxpractice1"></script>
 <script src="toxicology-study-game.js?v=20261108-why2"></script>
 <script src="mechanism-lab-atlas.js?v=20261108-toxlink2"></script>
-<script src="mechanism-lab-phase-a4.js?v=20261128-reference-shelf-v2"></script>
+<script src="mechanism-lab-phase-a4.js?v=20261130-approved-classroom-v4"></script>
 <script src="exam-room-traditional.js?v=20261201-compact-exam-v3"></script>
 <script src="exam-room-live-depth.js?v=20261129-approved-exam-depth-v1"></script>
 <script src="exam-case-library.js?v=20261121-pharm-next-case6"></script>
@@ -1719,9 +1719,24 @@ function renderRoom(){const r=ROOMS[activeRoom];
  const medCaseRoomBtn=$('vpqPharmRoomCaseBtn');if(medCaseRoomBtn)medCaseRoomBtn.hidden=!['exam','treatment'].includes(activeRoom);$('roomTitle').textContent=r.name;$('roomHint').textContent=activeRoom==='isolation'?'Investigate zoonoses, host roles, infection control and reportability.':'Walk with A/D or ←/→, W/S or ↑/↓ for depth; E interacts near a station. Click equipment directly.';$('mission').textContent={reception:'🏥 Begin your shift',exam:'🐾 Choose a patient',pharmacy:'',treatment:'❤️ Clinical care',isolation:'🛡️ One Health response',study:'📚 Master your material',clinpath:'🩸 Read the smear'}[activeRoom];$('stage').style.background=r.color; $('stage').dataset.room=activeRoom;
 let dec=r.decor.map(d=>`<span class="roomdecor" style="left:${d[1]};top:${d[2]}">${d[0]}</span>`).join('');if(activeRoom==='reception'&&state.upgrades.includes('garden')&&!(state.classicRewardHidden||[]).includes('garden'))dec+='<span class="roomdecor" style="left:5%;top:53%">🌷🌼</span>';if(activeRoom==='pharmacy'&&state.upgrades.includes('pharmDeco')&&!(state.classicRewardHidden||[]).includes('pharmDeco'))dec+='<span class="roomdecor" style="left:53%;top:22%">🧸</span>';if(activeRoom==='treatment'&&state.upgrades.includes('wardDeco')&&!(state.classicRewardHidden||[]).includes('wardDeco'))dec+='<span class="roomdecor" style="left:68%;top:25%">🪴</span>';if(activeRoom==='reception'&&state.upgrades.includes('certificate')&&!(state.classicRewardHidden||[]).includes('certificate'))dec+='<span class="roomdecor" style="left:46%;top:12%">🏆</span>';
 $('scene').innerHTML=window.VPQ_SCENERY.roomArt(activeRoom)+
- (activeRoom==='reception'?'<img class="vpqApprovedReceptionDirect" src="approved_furnished_reference.png?v=20261130-live-direct2" alt="Approved Vet Pharm Quest Reception" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2" />':'')+dec+`<div class="roomBanner">${r.name}</div>`+
+ (activeRoom==='mechanism'?'<img class="vpqApprovedMechanismDirect" src="mechanism-physiology-lab-approved.png?v=20261130-approved-classroom-v4" alt="Mechanism and Physiology Lab classroom" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2" />':'')+
+ (activeRoom==='reception'?'<img class="vpqApprovedReceptionDirect" src="approved_furnished_reference.png?v=20261130-live-direct2" alt="Approved Vet Pharm Quest Reception" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2" />':'')+dec+`<div class="roomBanner" style="${activeRoom==='mechanism'?'display:none':''}">${r.name}</div>`+
 (activeRoom==='reception'?'<div class="vpqPatientQueueArt" aria-hidden="true"><span>🐕</span><span>🐈</span><span>🐇</span><small>Next patients</small></div>':'')+
 r.props.map((p,i)=>`<div class="prop" tabindex="0" role="button" aria-label="${p.label}" title="Open ${p.label}" data-prop="${i}" style="left:${p.x}%"><span class="bubble">${p.bubble}</span><div class="emoji">${p.emoji}</div><div class="sign">${p.label}</div></div>`).join('');
+// Mechanism Lab: show the uploaded room art, with explicit fallback diagnostic.
+if(activeRoom==='mechanism'){
+ const labImage=$('scene').querySelector('.vpqApprovedMechanismDirect');
+ if(labImage){
+  labImage.addEventListener('load',()=>{$('stage').dataset.mechanismImage='loaded';});
+  labImage.addEventListener('error',()=>{
+   $('stage').dataset.mechanismImage='failed';labImage.style.display='none';
+   const warning=document.createElement('div');warning.className='vpqMechanismImageWarning';
+   warning.textContent='Mechanism Lab background failed to load; showing the original illustration.';
+   Object.assign(warning.style,{position:'absolute',top:'2%',left:'18%',width:'64%',zIndex:'20',padding:'8px',background:'#fff4e2',color:'#733c38',borderRadius:'9px',fontWeight:'700',textAlign:'center'});
+   $('stage').appendChild(warning);
+  },{once:true});
+ }
+}
 // Direct image loading diagnostics. The legacy scenery remains a fallback if the new asset fails.
 if(activeRoom==='reception'){
  const approvedImage=$('scene').querySelector('.vpqApprovedReceptionDirect');
@@ -1802,7 +1817,7 @@ if(farmTravel){
  }
 }
 updatePosition()}
-function updatePosition(){avatarX=Math.min(93,Math.max(7,avatarX));avatarDepth=activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='yardview'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='reception'&&state.receptionView==='isometric'?Math.min(42,Math.max(-8,avatarDepth)):Math.min(8,Math.max(-8,avatarDepth));if(activeRoom==='reception'&&state.receptionView==='isometric'){
+function updatePosition(){avatarX=Math.min(93,Math.max(7,avatarX));avatarDepth=activeRoom==='mechanism'?Math.min(0,Math.max(-8,avatarDepth)):activeRoom==='farm'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='yardview'?Math.min(53,Math.max(-8,avatarDepth)):activeRoom==='reception'&&state.receptionView==='isometric'?Math.min(42,Math.max(-8,avatarDepth)):Math.min(8,Math.max(-8,avatarDepth));if(activeRoom==='reception'&&state.receptionView==='isometric'){
  // Temporary safe walking lanes: stay in front of furniture that has not yet
  // been split into true foreground/background sprites.
  const maxRearDepth=(avatarX>=39&&avatarX<=71)?19:(avatarX>=65&&avatarX<=94)?3:(avatarX>=9&&avatarX<=34)?11:42;
