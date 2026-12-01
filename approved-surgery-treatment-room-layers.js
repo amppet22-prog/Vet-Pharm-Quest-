@@ -93,7 +93,9 @@ function tick(){
    });
   }
  }
- requestAnimationFrame(tick);
+ // Keep depth/occlusion smooth only in its active room; avoid idle 60fps polling.
+ if(stage.dataset.room==='surgery'||stage.dataset.room==='treatment')requestAnimationFrame(tick);
+ else setTimeout(tick,120);
 }
 window.VPQ_APPROVED_CLINICAL_ROOMS={
  version:'20261130-surgery-treatment-v1',rooms:['surgery','treatment'],
