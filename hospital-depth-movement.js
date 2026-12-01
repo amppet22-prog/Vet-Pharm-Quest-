@@ -40,7 +40,7 @@ function start(){
   // Farther back: smaller character, higher visible foot position; near: retain normal size.
   const yard=currentRoom==='yardview';
   const farm=currentRoom==='farm';
-  const h=yard?Math.round(114+depth*169):farm?Math.round(92+depth*115):currentRoom==='reception'?Math.round((stage.clientHeight||470)*(.19+depth*.27)):currentRoom==='catcorner'?Math.round(228+depth*128):Math.round(181+depth*102);
+  const h=yard?Math.round(114+depth*169):farm?Math.round(92+depth*115):currentRoom==='reception'?Math.round((stage.clientHeight||470)*(.19+depth*.27)):currentRoom==='catcorner'?Math.round(228+depth*128):currentRoom==='exam'?Math.round((181+depth*102)*1.18):Math.round(181+depth*102);
   avatar.style.setProperty('--vpq-depth-height',h+'px');
   avatar.style.setProperty('--vpq-depth-width',Math.round(h*.55)+'px');
   avatar.style.setProperty('--vpq-depth-bottom',(yard?(58-depth*56):farm?(70-depth*61):currentRoom==='reception'?(44-depth*36):(['surgery','treatment','pharmacy','clinpath'].includes(currentRoom)?(46-depth*40):(27-depth*24)))+'%');
@@ -69,7 +69,7 @@ function start(){
   requestAnimationFrame(tick);
  }
  render();requestAnimationFrame(tick);
- window.VPQ_HOSPITAL_DEPTH={version:'2026-11-29-deeper-yard-v8',getDepth:()=>depth,setDepth(value){syncRoom();const n=Number(value);depth=Math.max(depthMin(),Math.min(max,Number.isFinite(n)?n:.72));roomDepths[currentRoom]=depth;render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
+ window.VPQ_HOSPITAL_DEPTH={version:'2026-12-01-exam-only-avatar-v9',getDepth:()=>depth,setDepth(value){syncRoom();const n=Number(value);depth=Math.max(depthMin(),Math.min(max,Number.isFinite(n)?n:.72));roomDepths[currentRoom]=depth;render();},resetRoom(){depth=.72;roomDepths[room()]=depth;render();}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
 else start();
