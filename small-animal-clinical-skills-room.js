@@ -51,6 +51,16 @@ style.textContent=`
 #stage[data-room="skills"] .vpqSmallSkillsHotspot:focus-visible{border-color:rgba(255,255,255,.95);background:rgba(255,255,255,.12);outline:2px solid rgba(101,133,132,.55);box-shadow:none;filter:none}
 #stage[data-room="skills"] .vpqSmallSkillsHotspot span{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:21px;height:21px;border:1.5px solid #a38bc4;border-radius:50%;background:#fffaf4e8;color:#715992;font-size:13px;font-weight:900;pointer-events:none}
 #stage[data-room="skills"] .prop,#stage[data-room="skills"] .roomBanner,#stage[data-room="skills"] .roomdecor{display:none!important}
+/* Legacy specialist overlay still provides walking/E-key behavior, but its three
+   large labels and yellow proximity frame must never cover the approved image. */
+#stage[data-room="skills"] #vpqSpecHits{display:none!important}
+#stage[data-room="skills"] .vpqSpecHit,
+#stage[data-room="skills"] .vpqSpecHit.vpqSpecNear{display:none!important}
+#stage[data-room="skills"] .vpqSpecHit.vpqSpecNear::after{display:none!important}
+#stage[data-room="skills"] .vpqSmallSkillsHotspot{border-color:transparent!important;background:transparent!important}
+#stage[data-room="skills"] .vpqSmallSkillsHotspot:hover,
+#stage[data-room="skills"] .vpqSmallSkillsHotspot:focus-visible{border:1px solid rgba(255,255,255,.8)!important;background:rgba(255,255,255,.07)!important;outline:none!important}
+#stage[data-room="skills"] .vpqSmallSkillsHotspot span{background:rgba(255,250,244,.93);box-shadow:0 1px 4px #51445a33}
 #stage[data-room="skills"] .vpqSmallSkillsScene img{max-width:none}
 @media(max-width:650px){#stage[data-room="skills"] .vpqSmallSkillsHotspot span{width:17px;height:17px;font-size:11px;right:2px;bottom:2px}}
 `;
