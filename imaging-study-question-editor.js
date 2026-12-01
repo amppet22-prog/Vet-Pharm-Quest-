@@ -41,13 +41,9 @@ async function load(){
  return data;
 }
 function modal(title,html){
- const m=document.getElementById('modalBody');body=m;
- if(typeof window.VPQ_IMAGING_PUBLISH?.library==='function' && typeof document.getElementById('modal')==='undefined'){}
- const manager=window.VPQ_IMAGING_STUDY_EDITOR;
- const modalNode=document.getElementById('modal');
- // Existing game's modal rendering remains responsible for focus and close controls.
- if(typeof manager.showModal==='function')manager.showModal('✏️ '+title,html);
- else if(m){m.innerHTML=html;if(modalNode)modalNode.classList.remove('hidden');}
+ body=document.getElementById('modalBody');
+ if(window.VPQ_REFERRAL_MODAL?.show)window.VPQ_REFERRAL_MODAL.show('✏️ '+title,html);
+ else throw Error('Game modal is unavailable.');
 }
 function field(label,id,value,tag='input'){
  const common='id="vpq-qe-'+id+'" style="display:block;box-sizing:border-box;width:100%;font:inherit;padding:9px;border:1px solid #b8c9e4;border-radius:9px;background:#fff;margin-top:4px"';
