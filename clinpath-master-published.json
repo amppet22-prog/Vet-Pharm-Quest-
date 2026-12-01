@@ -133,6 +133,25 @@
       ],
       "correct": 0,
       "photo": ""
+    },
+    "class5-042": {
+      "id": "class5-042",
+      "topic": "Chemistry: renal",
+      "q": "A dog with gastrointestinal hemorrhage has disproportionately high BUN without a similar increase in creatinine. Why is that",
+      "back": "",
+      "why": "Blood entering the GI tract is digested like dietary protein. Its amino acids are absorbed, and the liver converts their nitrogen into urea, increasing BUN.\n\nClinical takeaway: Think of blood in the GI tract as an extra protein meal that generates additional urea.\n\nOne important distinction: This mechanism is particularly relevant to upper GI bleeding, where blood has more opportunity to be digested and absorbed.",
+      "source": "Classmate pooled Exam 5 document · Clinical Pathology",
+      "exams": [
+        "5"
+      ],
+      "options": [
+        "Increased urea formation from absorbed blood proteins",
+        "Increased creatinine production in the liver",
+        "Decreased hemoglobin synthesis",
+        "Increased urinary urea clearance"
+      ],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
