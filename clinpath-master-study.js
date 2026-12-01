@@ -56,15 +56,806 @@ const cards=[
 ].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
 const ruleExplanations={"rule01":"**Loss:** hemorrhage removes RBCs from circulation. **Lysis:** RBCs are destroyed prematurely. **Lack of production:** marrow output is inadequate (e.g., chronic inflammation, renal EPO deficiency or marrow disease).\n\nUse reticulocytes and history to separate these; recent loss or lysis may initially appear nonregenerative.","rule02":"**Normal concentration:** PCV measures the proportion of blood volume occupied by RBCs; TP measures protein concentration. Acute hemorrhage removes RBCs and plasma together, so neither concentration necessarily falls immediately.\n\n**Later:** Interstitial fluid enters vessels or IV fluid is administered, diluting RBCs and proteins. Serial PCV/TP and assessment for internal bleeding are essential.","rule03":"**BUN** depends on hepatic urea production and renal clearance; **creatinine** depends on muscle mass and filtration. USG indicates concentrating ability and hydration provides the context. Interpret all together rather than equating azotemia with renal failure.","rule04":"**Why:** Cystocentesis can introduce blood into urine. RBC-associated proteins and plasma proteins from bleeding may contribute to measured protein; inflammation can also produce postrenal proteinuria.\n\n**Next step:** Reassess an inactive sediment sample and quantify persistent proteinuria with UPC as appropriate before diagnosing PLN.","rule05":"The liver maintains glucose, converts ammonia to urea, synthesizes albumin and contributes to cholesterol metabolism. Simultaneous decreases raise concern for reduced hepatic functional mass or portal bypass, but each analyte has nonhepatic differentials.","rule06":"**Normal:** Hepatocytes extract and recycle bile acids from portal blood. The liver also synthesizes albumin and urea and contributes to cholesterol metabolism.\n\n**Disease:** Reduced functional mass or portal bypass can increase circulating bile acids and reduce some functional analytes. Bile acids do not distinguish a shunt from all other hepatopathies; localization requires further testing.","rule07":"**Normal:** Total calcium includes ionized calcium, protein-bound calcium and calcium complexed to anions. Albumin binds a portion of circulating calcium.\n\n**Hypoalbuminemia:** Less bound calcium may lower total calcium despite adequate biologically active ionized calcium.\n\n**Clinical takeaway:** Measure iCa directly rather than diagnosing physiologic hypocalcemia from total calcium alone.","rule08":"**Mechanism:** Stress hormones increase hepatic glucose release and reduce insulin-mediated glucose uptake. In cats, a brief marked glucose increase can result from handling or illness.\n\nFructosamine reflects glycation over a longer period; a normal result supports a transient increase, with clinical context. Persistent glucose elevation, glucosuria and compatible signs raise concern for diabetes.","rule09":"**Mechanism:** RBCs and leukocytes remain metabolically active after collection and consume glucose through glycolysis. Delayed separation can therefore produce a falsely low result.\n\n**Next step:** Repeat promptly using an appropriately processed sample before attributing hypoglycemia to an endocrine tumor.","rule10":"**Mechanism:** Feline platelets frequently aggregate during or after collection. Automated analyzers may fail to count clumps as individual platelets, giving a falsely low count.\n\n**Clinical takeaway:** Inspect the smear including the feathered edge for clumps and estimate platelet adequacy before diagnosing true thrombocytopenia.","rule11":"**Mechanism:** AST is released from damaged muscle and hepatocytes, whereas CK is primarily associated with muscle injury. Bruising or trauma can therefore increase both AST and CK.\n\n**Clinical connection:** Compare CK, ALT, history and trends; concurrent liver injury remains possible.","rule12":"**Mechanism:** GI protein leakage and hemorrhage remove multiple plasma proteins, so both albumin and globulins can fall. Dilution can cause a similar concentration pattern.\n\n**Contrast:** Many cases of PLN preferentially lose albumin. Use UPC, urine sediment, GI history and evidence of bleeding rather than the protein pattern alone."};
 cards.forEach(x=>{if(ruleExplanations[x.id])x.why=ruleExplanations[x.id]});
+// Cumulative reference cards: course values distinct from clinical guidance. Stable IDs.
+const referenceCards=[
+ {
+  "id": "ref-final-usg-dog",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Adequately concentrated USG in a dog?",
+  "back": "≥1.030",
+  "why": "A dog conserving water should reach this lecture cutoff. Interpret hydration, azotemia and fluid therapy together.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-usg-cat",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Adequately concentrated USG in a cat?",
+  "back": "≥1.035",
+  "why": "Cats normally have substantial concentrating capacity. A dehydrated azotemic cat with lower USG warrants investigation.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-usg-horse",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Adequately concentrated USG in a horse?",
+  "back": "≥1.025",
+  "why": "Compare with hydration and renal markers.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-usg-cattle",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Adequately concentrated USG in cattle?",
+  "back": "≥1.025",
+  "why": "Compare with hydration and renal markers.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-hypo",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "2026 lecture: hyposthenuria USG?",
+  "back": "<1.008",
+  "why": "**Mechanism:** Urine is more dilute than plasma filtrate; active dilution demonstrates some tubular function. Consider water intake, ADH deficiency/resistance and other causes.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-iso",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "2026 lecture: isosthenuria USG?",
+  "back": "1.008–1.013",
+  "why": "**Mechanism:** Little net concentration or dilution. In a dehydrated azotemic patient, this supports impaired renal concentrating ability. A single sample does not prove irreversible disease.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-usg-apply",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "USG 1.030: adequately concentrated in a dog or cat by course cutoffs?",
+  "back": "Dog, not cat.",
+  "why": "Dog cutoff ≥1.030; cat ≥1.035. Inadequate concentration is interpreted in context, not as a diagnosis by itself.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true,
+  "options": [
+   "Both dog and cat",
+   "Dog only",
+   "Cat only",
+   "Neither dog nor cat"
+  ],
+  "correct": 1
+ },
+ {
+  "id": "ref-final-usg-azotemia",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Dehydrated azotemic cat with USG 1.011: what mechanism is concerning?",
+  "back": "Renal azotemia, potentially with a prerenal component.",
+  "why": "**Normal response:** conserve water. **Finding:** isosthenuria despite dehydration suggests impaired concentration; dehydration can additionally reduce GFR.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true,
+  "options": [
+   "Pure prerenal azotemia",
+   "Renal azotemia, possibly mixed with prerenal",
+   "Postrenal azotemia proven",
+   "Physiologically adequate concentration"
+  ],
+  "correct": 1
+ },
+ {
+  "id": "ref-final-gluc-dog",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Canine renal glucose threshold (2026 lecture)?",
+  "back": "180–220 mg/dL",
+  "why": "Above the tubular transport capacity, filtered glucose remains in urine and can cause osmotic diuresis.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-gluc-cat",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Feline renal glucose threshold (2026 lecture)?",
+  "back": "290 mg/dL",
+  "why": "Glucosuria can accompany marked stress hyperglycemia in cats. Pair with glucose and clinical history.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-gluc-la",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Equine and bovine renal glucose threshold?",
+  "back": "150 mg/dL",
+  "why": "Lecture approximation; glucosuria below the threshold suggests considering tubular dysfunction.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ph-sa",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Normal urine pH in dogs and cats?",
+  "back": "6.0–7.5",
+  "why": "Diet, systemic acid-base status, sample age and infection influence pH.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ph-la",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Normal urine pH in horses and cattle?",
+  "back": "7.5–8.5",
+  "why": "Herbivorous diets typically produce more alkaline urine.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-rbc",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "How many urine RBCs per HPF may be physiologic?",
+  "back": "<5/HPF",
+  "why": "Interpret with collection method and urine concentration. Cystocentesis can introduce RBCs.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-wbc",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "How many urine WBCs per HPF may be physiologic?",
+  "back": "<5/HPF",
+  "why": "Consider collection method and USG. Increased leukocytes suggest inflammation, not necessarily bacterial infection.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-casts",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "How many casts per LPF may be physiologic?",
+  "back": "<2/LPF, generally hyaline.",
+  "why": "Casts form in renal tubules. Increased or cellular casts can indicate tubular injury.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-volume",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Minimum urine sample volume taught in lecture?",
+  "back": "5 mL",
+  "why": "Course target for routine urinalysis; smaller samples may still yield useful results.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-time",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Ideal time from urine collection to processing?",
+  "back": "Within 1 hour.",
+  "why": "Cells and casts deteriorate, crystals change and bacteria may proliferate during storage.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-loss",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Approximate tubular loss associated with loss of concentrating ability in lecture?",
+  "back": "Two-thirds (66%).",
+  "why": "Course teaching approximation, not a direct measurement of nephron loss from USG.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-washout",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Lecture sodium cutoff associated with medullary washout?",
+  "back": "≤120 mmol/L",
+  "why": "Low sodium and/or low BUN can impair the medullary osmotic gradient, decreasing water reabsorption.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-gradient",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Lecture contributions to the medullary concentrating gradient?",
+  "back": "50% urea (BUN) and 50% sodium salts.",
+  "why": "These solutes support the medullary osmotic gradient necessary for collecting-duct water reabsorption.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-bil",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "What degree of bilirubinuria may be physiologic in concentrated canine urine?",
+  "back": "1+ may be seen.",
+  "why": "Canine kidneys can conjugate and excrete bilirubin; interpret degree and concentration. In other species investigate bilirubinuria.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-prot",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "What urine protein dipstick results can occur in healthy dogs with adequately concentrated urine?",
+  "back": "Negative, trace or 1+.",
+  "why": "Dipstick primarily detects albumin; interpret against USG and sediment.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-cystatin",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Lecture urinary cystatin B threshold suggesting renal injury?",
+  "back": "≥100 ng/mL",
+  "why": "Assay-specific marker of tubular injury; follow with urinalysis and functional renal markers. Not a CKD stage.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-upc-normal",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "General course UPC range in healthy dogs/cats?",
+  "back": "Usually <0.5; some healthy cats may reach 0.6.",
+  "why": "Course general range, not IRIS substaging. Persistent renal proteinuria needs contextual interpretation.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-upc-equiv",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "General course equivocal UPC range?",
+  "back": "0.5–1.0",
+  "why": "Use the course convention for general review; the 2026 slide specifies this range for non-azotemic patients. IRIS uses separate species-specific thresholds.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-upc-abnormal",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "General course clearly abnormal high UPC threshold? ",
+  "back": ">1.0",
+  "why": "Course general threshold, not a universal minimum for clinically significant renal proteinuria. IRIS has lower cutoffs.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-upc-glom",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "What UPC often indicates marked glomerular proteinuria?",
+  "back": "≥2.0",
+  "why": "Large glomerular protein loss is a concern; exclude active sediment, hemorrhage and other causes before localizing proteinuria.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-pln",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "What chemistry and urine pattern suggests PLN?",
+  "back": "Marked renal proteinuria + hypoalbuminemia, with or without hypercholesterolemia.",
+  "why": "Glomerular injury permits albumin loss. Lipoprotein metabolism may change and cholesterol rise.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-nephrotic",
+  "topic": "Reference · Renal & Urinalysis",
+  "q": "Four components of nephrotic syndrome?",
+  "back": "Proteinuria, hypoalbuminemia, hypercholesterolemia, edema/ascites.",
+  "why": "Loss of albumin lowers oncotic pressure; fluid leaves vessels. Not every PLN patient has nephrotic syndrome.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ph",
+  "topic": "Reference · Acid–Base",
+  "q": "Course normal blood gas pH?",
+  "back": "7.35–7.45",
+  "why": "Below range is acidemia; above is alkalemia. A normal pH does not exclude a mixed disorder.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-pco2",
+  "topic": "Reference · Acid–Base",
+  "q": "Course normal pCO₂ range?",
+  "back": "29–42 mmHg",
+  "why": "CO₂ is the respiratory acid component. Actual intervals vary by species, sample type and analyzer.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-hco3-dog",
+  "topic": "Reference · Acid–Base",
+  "q": "Course canine HCO₃⁻ reference interval?",
+  "back": "16–25 mmol/L",
+  "why": "Bicarbonate is the metabolic base component; assess with pH and pCO₂.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-hco3-cat",
+  "topic": "Reference · Acid–Base",
+  "q": "Course feline HCO₃⁻ reference interval?",
+  "back": "13–22 mmol/L",
+  "why": "Bicarbonate is the metabolic base component; assess with pH and pCO₂.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ma",
+  "topic": "Reference · Acid–Base",
+  "q": "Primary metabolic acidosis: primary change and expected respiratory compensation?",
+  "back": "↓ HCO₃⁻; ↓ pCO₂.",
+  "why": "Hyperventilation removes CO₂, tending to raise pH toward normal. Compensation must be evaluated quantitatively when possible.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-malk",
+  "topic": "Reference · Acid–Base",
+  "q": "Primary metabolic alkalosis: primary change and expected respiratory compensation?",
+  "back": "↑ HCO₃⁻; ↑ pCO₂.",
+  "why": "Reduced ventilation retains CO₂, tending to lower pH. Respiratory compensation is limited by oxygen needs.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ra",
+  "topic": "Reference · Acid–Base",
+  "q": "Primary respiratory acidosis: primary change and expected renal compensation?",
+  "back": "↑ pCO₂; ↑ HCO₃⁻.",
+  "why": "Renal acid excretion and bicarbonate retention increase over time.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ralk",
+  "topic": "Reference · Acid–Base",
+  "q": "Primary respiratory alkalosis: primary change and expected renal compensation?",
+  "back": "↓ pCO₂; ↓ HCO₃⁻.",
+  "why": "Renal bicarbonate retention decreases over time.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ag",
+  "topic": "Reference · Acid–Base",
+  "q": "Anion gap formula excluding potassium?",
+  "back": "Na⁺ − (Cl⁻ + HCO₃⁻)",
+  "why": "Estimates unmeasured anions. A formula including K⁺ uses a different RI. Use the course/case method and interval.",
+  "source": "General acid–base rule; formula convention labeled",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-cl",
+  "topic": "Reference · Acid–Base",
+  "q": "Corrected chloride formula?",
+  "back": "Measured Cl⁻ × (reference midpoint Na⁺ / measured Na⁺)",
+  "why": "Adjusts chloride for water-balance changes inferred from sodium. Compare with appropriate chloride interval.",
+  "source": "General acid–base rule; formula convention labeled",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-titration",
+  "topic": "Reference · Acid–Base",
+  "q": "Titrational versus secretory metabolic acidosis?",
+  "back": "Titrational: acid addition consumes bicarbonate. Secretory: bicarbonate loss or impaired acid excretion.",
+  "why": "Titrational processes often increase anion gap; GI bicarbonate loss often gives relative hyperchloremia. Mixed processes are possible.",
+  "source": "General acid–base rule",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ret-dog",
+  "topic": "Reference · Hematology",
+  "q": "Course canine absolute reticulocyte threshold for regeneration?",
+  "back": "80,000/µL",
+  "why": "Compare magnitude with severity and duration of anemia. Early blood loss can precede reticulocytosis.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ret-cat",
+  "topic": "Reference · Hematology",
+  "q": "Course feline absolute reticulocyte threshold for regeneration?",
+  "back": "60,000 aggregate reticulocytes/µL",
+  "why": "Aggregate reticulocytes reflect recent marrow response. Punctate reticulocytes persist longer and are not equivalent.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ret-time",
+  "topic": "Reference · Hematology",
+  "q": "Approximate delay before regeneration is evident after acute anemia?",
+  "back": "3–4 days.",
+  "why": "Marrow must respond to erythropoietin and release immature RBCs. Timing and species influence response.",
+  "source": "Course review: erythron",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ret-horse",
+  "topic": "Reference · Hematology",
+  "q": "Do horses normally release appreciable reticulocytes into blood in response to anemia?",
+  "back": "No.",
+  "why": "Evaluate marrow erythroid response when indicated and serial CBC changes instead.",
+  "source": "Course review: erythron",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ca70",
+  "topic": "Reference · Chemistry",
+  "q": "Ca × phosphorus product: course metastatic mineralization risk threshold?",
+  "back": ">70 (mg/dL)²",
+  "why": "Multiply total calcium and phosphorus in mg/dL. This is a risk indicator, not proof of mineralization.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ca100",
+  "topic": "Reference · Chemistry",
+  "q": "Ca × phosphorus product: course threshold for concern for active mineralization?",
+  "back": ">100 (mg/dL)²",
+  "why": "Course concern threshold; confirm actual mineralization using appropriate diagnostics.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ca-case",
+  "topic": "Reference · Chemistry",
+  "q": "Ca 11 mg/dL, phosphorus 8 mg/dL: product and interpretation?",
+  "back": "88 (mg/dL)²; above 70 risk threshold, below >100 concern threshold.",
+  "why": "11 × 8 = 88. The product does not independently prove mineralization.",
+  "source": "Owner-confirmed course values",
+  "exams": [],
+  "reference": true,
+  "options": [
+   "19; below risk threshold",
+   "88; above risk threshold",
+   "88; above 100 threshold",
+   "110; above 100 threshold"
+  ],
+  "correct": 1
+ },
+ {
+  "id": "ref-final-guac",
+  "topic": "Reference · Chemistry",
+  "q": "What four decreased analytes form GUAC?",
+  "back": "Glucose, urea (BUN), albumin, cholesterol.",
+  "why": "Reduced hepatic functional mass or portal bypass can lower these analytes; each has nonhepatic differentials.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-liver",
+  "topic": "Reference · Chemistry",
+  "q": "Three categories of liver chemistry interpretation?",
+  "back": "Injury (ALT/AST), flow (ALP/GGT/bilirubin), function (GUAC and bile acid handling).",
+  "why": "Leakage enzymes do not measure synthetic capacity. Normal bilirubin does not exclude cholestasis.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-act-dog",
+  "topic": "Reference · Hemostasis",
+  "q": "2026 lecture normal canine ACT?",
+  "back": "<125 seconds.",
+  "why": "Whole blood test of intrinsic/common pathways; method and temperature matter.",
+  "source": "2026 CP18 Hemostasis",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-act-cat",
+  "topic": "Reference · Hemostasis",
+  "q": "2026 lecture normal feline ACT?",
+  "back": "<165 seconds.",
+  "why": "Whole blood test of intrinsic/common pathways.",
+  "source": "2026 CP18 Hemostasis",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-act-horse",
+  "topic": "Reference · Hemostasis",
+  "q": "2026 lecture normal equine ACT?",
+  "back": "<200 seconds.",
+  "why": "Whole blood test of intrinsic/common pathways.",
+  "source": "2026 CP18 Hemostasis",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-coag",
+  "topic": "Reference · Hemostasis",
+  "q": "Which pathways do PT and aPTT assess?",
+  "back": "PT: extrinsic + common. aPTT: intrinsic + common.",
+  "why": "Both assess secondary hemostasis; normal values do not rule out primary platelet dysfunction.",
+  "source": "2026 CP18 Hemostasis",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-bile-fluid",
+  "topic": "Reference · Cytology & Fluids",
+  "q": "Canine effusion: bilirubin more than twice serum suggests what?",
+  "back": "Bile peritonitis.",
+  "why": "Bile leakage concentrates bilirubin in abdominal fluid. Interpret with imaging and cytology.",
+  "source": "Exam 5 classmate material",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-fluid",
+  "topic": "Reference · Cytology & Fluids",
+  "q": "General protein/cell patterns of transudate vs exudate?",
+  "back": "Transudate: low protein and low cells. Exudate: relatively high protein and high cells.",
+  "why": "Pressure/oncotic imbalance can cause transudation; inflammation increases vascular permeability and cellular migration. Exact thresholds depend on fluid and lecture convention.",
+  "source": "Exam 5 classmate material",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-mchc",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Dog MCHC 46 g/dL: what should you suspect first?",
+  "back": "Artifact or analytical interference.",
+  "why": "Hemolysis, lipemia, Heinz bodies or agglutination can distort calculated MCHC. Check sample and smear; species-specific intervals matter.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true,
+  "options": [
+   "True marked hyperchromasia",
+   "Artifact or analytical interference",
+   "Iron deficiency alone",
+   "Physiologic regeneration alone"
+  ],
+  "correct": 1
+ },
+ {
+  "id": "ref-final-clumps",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Low automated platelets with abundant platelet clumps?",
+  "back": "Pseudothrombocytopenia is possible.",
+  "why": "Clumps may not be counted as individual platelets. Review smear including feathered edge.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-storage",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Old EDTA blood: expected RBC swelling artifact?",
+  "back": "↑ MCV and ↓ MCHC (often ↑ calculated HCT).",
+  "why": "Storage-related swelling changes measured RBC volume and calculated indices. Repeat with fresh sample.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-hyperna",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Marked hypernatremia: possible analyzer-induced RBC size artifact?",
+  "back": "Falsely increased MCV (and decreased calculated MCHC).",
+  "why": "RBCs equilibrated to hyperosmolar plasma can swell in relatively less concentrated analyzer diluent; analyzer dependent.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-hypona",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Marked hyponatremia: possible analyzer-induced RBC size artifact?",
+  "back": "Falsely decreased MCV.",
+  "why": "RBCs may shrink in relatively hyperosmolar analyzer diluent; analyzer dependent.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-nrbc",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Why can numerous nucleated RBCs falsely increase WBC count?",
+  "back": "Some analyzers count nRBCs as leukocytes.",
+  "why": "Review smear; if reported WBC includes nRBCs, corrected WBC = measured nucleated count × 100 / (100 + nRBCs per 100 WBC).",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-glycolysis",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Delayed unseparated blood: what glucose artifact?",
+  "back": "Falsely decreased glucose.",
+  "why": "Cells continue consuming glucose in vitro. Prompt separation/processing helps prevent this.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-usg",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Marked urine glucose or protein: what USG pitfall?",
+  "back": "May overestimate concentrating ability.",
+  "why": "Refractometry responds to dissolved solutes, not solely renal water conservation.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-citrate",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Underfilled citrate tube: what happens to PT/aPTT?",
+  "back": "May be falsely prolonged.",
+  "why": "Excess citrate relative to plasma binds added calcium needed for the assay.",
+  "source": "2026 CP18 Hemostasis",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-cysto",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Bloody urine following cystocentesis: what proteinuria pitfall?",
+  "back": "Collection-related blood can contribute to measured protein.",
+  "why": "Evaluate sediment and repeat when bleeding resolves before attributing protein to glomerular loss.",
+  "source": "2026 Urinalysis L27–28",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-lipemia",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Marked lipemia: which CBC and electrolyte artifacts are possible?",
+  "back": "Falsely increased Hb/MCHC; pseudohyponatremia with indirect ISE.",
+  "why": "Light scatter can affect photometric assays; displacement of aqueous plasma affects indirect ISE, not all analyzers. Check method.",
+  "source": "Course review: artifact recognition",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-young-alp",
+  "topic": "Reference · Neonatal & Pediatric",
+  "q": "Why may ALP be higher in a growing puppy?",
+  "back": "Bone ALP from increased osteoblastic activity.",
+  "why": "Growth-associated ALP does not prove cholestasis. Interpret age and other hepatic findings.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-young-phos",
+  "topic": "Reference · Neonatal & Pediatric",
+  "q": "Why can phosphorus be higher in a growing animal?",
+  "back": "Growth-associated mineral metabolism.",
+  "why": "Use pediatric reference intervals; consider renal function and clinical context rather than assuming renal disease.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-young-ca",
+  "topic": "Reference · Neonatal & Pediatric",
+  "q": "Mildly high calcium and phosphorus in a growing puppy: what physiologic differential?",
+  "back": "Skeletal growth.",
+  "why": "Age-related mineral changes may contribute; persistent or marked increases require other differentials and appropriate calcium assessment.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-young-glob",
+  "topic": "Reference · Neonatal & Pediatric",
+  "q": "Why might a young puppy have relatively low globulins?",
+  "back": "Age-dependent immune development and passive immunity.",
+  "why": "Use age-appropriate reference intervals; consider loss, inflammation, and passive transfer context as appropriate.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-young-hct",
+  "topic": "Reference · Neonatal & Pediatric",
+  "q": "Why should adult HCT reference intervals not automatically be used for young animals?",
+  "back": "Erythron values change with age and development.",
+  "why": "A low HCT relative to adult values may be age-related, but acute bleeding or disease must still be considered.",
+  "source": "Lectures 46–47: comprehensive chemistry cases",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-iris-stage",
+  "topic": "Reference · IRIS",
+  "q": "When should IRIS CKD staging be performed?",
+  "back": "After CKD is established, in a stable adequately hydrated patient.",
+  "why": "Creatinine/SDMA help stage filtration impairment; UPC and blood pressure substage independent risk. Not a staging system for unstable AKI.",
+  "source": "IRIS clinical guidance (separate from course cutoffs)",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-iris-dog-upc",
+  "topic": "Reference · IRIS",
+  "q": "IRIS canine UPC substages?",
+  "back": "<0.2 nonproteinuric; 0.2–0.5 borderline; >0.5 proteinuric.",
+  "why": "Clinical guideline cutoffs are distinct from general lecture UPC ranges; confirm persistent renal origin.",
+  "source": "IRIS clinical guidance (separate from course cutoffs)",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-iris-cat-upc",
+  "topic": "Reference · IRIS",
+  "q": "IRIS feline UPC substages?",
+  "back": "<0.2 nonproteinuric; 0.2–0.4 borderline; >0.4 proteinuric.",
+  "why": "Clinical guideline cutoffs are distinct from general lecture UPC ranges.",
+  "source": "IRIS clinical guidance (separate from course cutoffs)",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-iris-aki",
+  "topic": "Reference · IRIS",
+  "q": "IRIS AKI guidance: what creatinine rise within 48 hours may indicate AKI even within RI?",
+  "back": "≥0.3 mg/dL above known baseline.",
+  "why": "Assess urine output, hydration and serial trends. This is clinical guideline information, not a course RI.",
+  "source": "IRIS AKI summary 2026",
+  "exams": [],
+  "reference": true
+ }
+];
 function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-formatted{white-space:normal;overflow-wrap:anywhere;margin:8px 0;line-height:1.7}\n#modalBody .vpq-cpm .vpq-cpm-formatted strong{font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-formatted em{font-style:italic}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
 let api=null,session=null,pendingPublish=null,editTarget=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
 function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
 function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
-function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
+function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...referenceCards,...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
 function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function shuffleImportedChoices(x){if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
+function shuffleImportedChoices(x){if(!(x.id?.startsWith('class5-')||x.reference)||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
 function saveSession(){
  if(!session)return;
  try{localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],previewIndex:session.previewIndex,rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
@@ -101,7 +892,7 @@ function scheduleReview(id,rating){
  const at=Math.min(s.pool.length,s.i+delay+1);
  s.pool.splice(at,0,card);
 }
-function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
+function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='reference'?x.reference===true:settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
 function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
 function recoveryAvailable(){const ratings=data().ratings;return Object.values(ratings).some(x=>x==='got'||x==='redo'||x==='almost')}
 function remainingReviewCount(){const ratings=data().ratings;return filtered().filter(x=>ratings[x.id]!=='got'&&(settings.mode!=='mc'||x.options?.length>=2)).length}
@@ -110,8 +901,8 @@ function home(){
  const resumable=restoreSession(),recoverable=!resumable&&recoveryAvailable();
  show('🧠 Clinical Pathology · Master Study','<p>General learning only — no referral patient cases. Choose flashcards, multiple choice, or both. The same questions can reinforce multiple exams.</p>'+
  '<div class="infobox"><b>'+items.length+' available study items</b> · '+Object.values(d.stars).filter(Boolean).length+' starred · '+Object.values(d.ratings).filter(v=>v==='redo'||v==='almost').length+' needing review</div>'+
- '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
- '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
+ '<div class="infobox"><b>📋 Overarching Reference Values & Clinical Rules</b><br>Final review · '+items.filter(x=>x.reference).length+' cards · course thresholds and clinical interpretation. Choose the reference pool or a Reference · category below. Use flashcards or mixed mode for all values.</div>'+ '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
+ '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['reference','Overarching Reference Values & Clinical Rules'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
  '<label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+(n==='all'?'All':n)+'</option>').join('')+'</select></label>'+
  '<div class="buttonrow">'+(resumable?btn('▶ Resume where I left off','data-cpm-action','resume'):recoverable?btn('▶ Continue saved progress','data-cpm-action','recover'):'')+btn('▶ New deck / reset deck','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
  (recoverable?'<p class="tiny"><b>Older progress detected:</b> Your card ratings are saved, but the original shuffled position is unavailable. Continue saved progress skips Got It cards and prioritizes Redo and Almost cards within the selected pool.</p>':'')+
@@ -124,7 +915,7 @@ function start(){
  if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));
  const orders={},sorted=order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const prepared=sorted.map(x=>{
-  if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;
+  if(!(x.id?.startsWith('class5-')||x.reference)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:prepared,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
@@ -145,7 +936,7 @@ function recover(){
  const prepared=order(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const orders={};
  const reviewed=prepared.map(x=>{
-  if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;
+  if(!(x.id?.startsWith('class5-')||x.reference)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:reviewed,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
