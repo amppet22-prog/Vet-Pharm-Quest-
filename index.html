@@ -1655,6 +1655,12 @@ if(!state.vpqFirstChoiceMigratedV2){
  if(vpqStarterCompanion)state.vpqCompanionChosen=false;
  state.vpqFirstChoiceMigratedV2=true;
 }
+// Legacy gallery automatically chooses roster-0 and may alter starter styling.
+// Repair only an unchosen starter with an unselected companion.
+const vpqAutoStarterPortrait=state.name===DEFAULT.name&&
+ (!state.portraitId||state.portraitId==='roster-0')&&
+ state.vpqCompanionChosen===false&&state.vpqAvatarExplicitChoice!==true;
+if(vpqAutoStarterPortrait)state.vpqAvatarChosen=false;
 let vpqFirstPickTarget=null;
 
 if(!state.questionHistory||typeof state.questionHistory!=='object')state.questionHistory={};
@@ -2722,9 +2728,9 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id!=='avatarForm')retur
  }
  Object.assign(state,chosen);
  // A player can select either independently. Ordinary combined-form saves choose both.
- if(vpqFirstPickTarget==='avatar')state.vpqAvatarChosen=true;
+ if(vpqFirstPickTarget==='avatar'){state.vpqAvatarChosen=true;state.vpqAvatarExplicitChoice=true;}
  else if(vpqFirstPickTarget==='companion')state.vpqCompanionChosen=true;
- else {state.vpqAvatarChosen=true;state.vpqCompanionChosen=true;}
+ else {state.vpqAvatarChosen=true;state.vpqCompanionChosen=true;state.vpqAvatarExplicitChoice=true;}
  vpqFirstPickTarget=null;
  // Saving the avatar editor also updates the currently selected companion's own name.
  if(state.vpqCompanionId&&state.vpqCompanionNames&&chosen.petName?.trim()){
