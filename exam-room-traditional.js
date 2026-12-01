@@ -130,6 +130,8 @@ const p=rooms.exam.props;
 p[0].x=72;p[0].label='Patient Charts';p[0].action='medicalCharts';
 p[1].x=76;p[1].label='Patient Cases';p[1].action='patients';
 p[2].x=94;p[2].label='Clinical Skills';p[2].action='skillsWing';
+// Remove the obsolete Protocols prop from generic proximity/E-key navigation.
+p.splice(3,1);
 function refresh(){
  stage.querySelector('#vpqExamHotspots')?.remove();
  if(stage.dataset.room!=='exam')return;
