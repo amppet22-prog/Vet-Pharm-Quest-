@@ -257,7 +257,15 @@ function init(context){
     else rewardNotice='Already rewarded for mastering this question';
    }else if(!eligible){rewardNotice=isMC?'Choose the correct answer to earn a mastery reward.':'Flip the card before marking Got It to earn rewards.'}
   }
-  return draw()
+  // Rating is the advance action: save the viewed card in Previous history,
+  // then move forward without requiring a separate Next click.
+  session.history.push({id:item.id,rating});
+  session.i++;
+  session.face=false;
+  session.choice=null;
+  session.previewIndex=null;
+  saveSession();
+  return draw();
  }
  if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);saveSession();return draw()}
  const action=b.dataset.cpmAction;
