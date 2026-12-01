@@ -143,10 +143,18 @@
       lastTarget=null;lastSignature='';lastDepth='';
     }
     lastRoom=stage.dataset.room;
-    // 10 checks/s while active is sufficient for depth changes; no 60fps DOM polling.
-    // When in other rooms, reduce checks further and avoid unnecessary DOM writes.
-    setTimeout(tick,active?100:500);
+    // While the room is open, 10 Hz preserves existing avatar/table depth.
+    // Room changes, rather than a permanent timer, wake the layer when inactive.
+    if(active)timer=setTimeout(tick,100);
+    else timer=null;
   }
+  let timer=null;
+  function wake(){
+    if(timer!==null){clearTimeout(timer);timer=null}
+    tick();
+  }
+  // The dataset observer watches only room changes, never our own child/style writes.
+  new MutationObserver(wake).observe(stage,{attributes:true,attributeFilter:['data-room']});
   window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.3.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
   tick();
 })();
