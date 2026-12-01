@@ -92,14 +92,18 @@ function scheduleReview(id,rating){
 }
 function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
 function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
+function recoveryAvailable(){const ratings=data().ratings;return Object.values(ratings).some(x=>x==='got'||x==='redo'||x==='almost')}
+function remainingReviewCount(){const ratings=data().ratings;return filtered().filter(x=>ratings[x.id]!=='got'&&(settings.mode!=='mc'||x.options?.length>=2)).length}
 function home(){
  const d=data(),items=all();const topics=[...new Set(items.map(x=>x.topic))].sort();
+ const resumable=restoreSession(),recoverable=!resumable&&recoveryAvailable();
  show('🧠 Clinical Pathology · Master Study','<p>General learning only — no referral patient cases. Choose flashcards, multiple choice, or both. The same questions can reinforce multiple exams.</p>'+
  '<div class="infobox"><b>'+items.length+' available study items</b> · '+Object.values(d.stars).filter(Boolean).length+' starred · '+Object.values(d.ratings).filter(v=>v==='redo'||v==='almost').length+' needing review</div>'+
  '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
  '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
  '<label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+(n==='all'?'All':n)+'</option>').join('')+'</select></label>'+
- '<div class="buttonrow">'+(restoreSession()?btn('▶ Resume where I left off','data-cpm-action','resume'):'')+btn('▶ New deck / reset deck','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
+ '<div class="buttonrow">'+(resumable?btn('▶ Resume where I left off','data-cpm-action','resume'):recoverable?btn('▶ Continue saved progress','data-cpm-action','recover'):'')+btn('▶ New deck / reset deck','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
+ (recoverable?'<p class="tiny"><b>Older progress detected:</b> Your card ratings are saved, but the original shuffled position is unavailable. Continue saved progress skips Got It cards and prioritizes Redo and Almost cards within the selected pool.</p>':'')+
  '<p class="tiny">Progress saves automatically on this browser. Got It cards stay retired until you reset the deck. Almost returns after about 6 cards; Redo after about 2. New deck resets the study queue (not saved ratings or earned XP).</p>');
 }
 function start(){
@@ -113,6 +117,27 @@ function start(){
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:prepared,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
+ saveSession();draw();
+}
+function recover(){
+ rewardNotice='';
+ // A valid session always takes priority; never replace a recoverable queue.
+ if(restoreSession())return draw();
+ const root=api?.body;
+ for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[]))settings[el.dataset.cpmSetting]=el.value;
+ const ratings=data().ratings;
+ let pool=filtered().filter(x=>ratings[x.id]!=='got');
+ if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);
+ if(!pool.length)return show('🏁 Review complete','<p>No unmastered cards remain in this pool. Your saved ratings and XP are safe.</p>'+btn('← Study menu','data-cpm-action','menu'));
+ // Known misses appear first; fresh cards are shuffled behind them.
+ const priority=x=>ratings[x.id]==='redo'?0:ratings[x.id]==='almost'?1:2;
+ const prepared=order(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,settings.size==='all'?pool.length:Number(settings.size));
+ const orders={};
+ const reviewed=prepared.map(x=>{
+  if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;
+  const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
+ });
+ session={pool:reviewed,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
  saveSession();draw();
 }
 function drawPrevious(){
@@ -240,6 +265,7 @@ function init(context){
  if(action==='menu'){rewardNotice='';return home()}
  if(action==='start')return start();
  if(action==='resume'){if(restoreSession())return draw();return home()}
+ if(action==='recover')return recover()
  if(action==='manage')return manage();
  if(action==='next'&&session){
   rewardNotice='';
