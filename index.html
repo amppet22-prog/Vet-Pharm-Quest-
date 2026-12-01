@@ -1661,8 +1661,7 @@ if(!state.vpqFirstChoiceMigratedV2){
 // Earlier combined-form saves incorrectly marked it explicitly selected, so that
 // old marker cannot prove a real avatar selection.
 const vpqAutoStarterPortrait=state.name===DEFAULT.name&&
- (!state.portraitId||state.portraitId==='roster-0')&&
- state.skin===DEFAULT.skin&&state.hair===DEFAULT.hair&&state.scrubs===DEFAULT.scrubs;
+ (!state.portraitId||state.portraitId==='roster-0');
 if(vpqAutoStarterPortrait){
  state.portraitId='avatar-placeholder';
  state.vpqAvatarChosen=false;
