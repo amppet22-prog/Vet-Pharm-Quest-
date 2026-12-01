@@ -126,24 +126,23 @@ function drawing(){
 
 art.roomArt=function(k){return k==='exam'?drawing():previous(k)};
 const p=rooms.exam.props;
-p[0].x=43;p[0].label='Patient Charts';
-p[1].x=78;p[1].label='Examine Patient';
-p[2].x=34;p[2].label='Clinical Protocols';
+// Preserve the underlying patient/chart/case actions, without the retired Protocols station.
+p[0].x=72;p[0].label='Patient Charts';p[0].action='medicalCharts';
+p[1].x=76;p[1].label='Patient Cases';p[1].action='patients';
+p[2].x=94;p[2].label='Clinical Skills';p[2].action='skillsWing';
 function refresh(){
  stage.querySelector('#vpqExamHotspots')?.remove();
  if(stage.dataset.room!=='exam')return;
  const el=document.createElement('div');el.id='vpqExamHotspots';
- el.innerHTML='<button type="button" class="vpqExamHot vpqExamCharts" data-vpqexamaction="medicalCharts" aria-label="Open patient medical charts"><span>📋 Patient Charts</span></button>'+
- '<button type="button" class="vpqExamHot vpqExamPatient" data-vpqexamaction="patients" aria-label="Examine patient and start patient cases"><span>🩺 Examine Patient</span></button>'+
- '<button type="button" class="vpqExamHot vpqExamProtocol" data-vpqexamaction="protocols" aria-label="Open clinical protocols"><span>📖 Protocols</span></button>'+
- '<button type="button" class="vpqExamHelp vpqExamHelpCharts" data-examhelp="charts" aria-label="What are patient charts?">?</button>'+
- '<button type="button" class="vpqExamHelp vpqExamHelpProtocol" data-examhelp="protocols" aria-label="What are clinical protocols?">?</button>'+
- '<button type="button" class="vpqExamHelp vpqExamHelpPatient" data-examhelp="patients" aria-label="What happens when I examine a patient?">?</button>'+
- '<button type="button" class="vpqExamHelp vpqExamHelpSkills" data-examhelp="skills" aria-label="What is the clinical skills area?">?</button>'+
- '<button type="button" class="vpqExamHelp vpqExamHelpPicker" data-examhelp="picker" aria-label="How do I select an exam-room patient?">?</button>'+
+ el.innerHTML=
+ '<button type="button" class="vpqExamHot vpqExamPatient" data-vpqexamaction="medicalCharts" aria-label="Open patient medical charts"><span>📋 Patient Charts</span></button>'+
+ '<button type="button" class="vpqExamHelp vpqExamHelpPatient" data-examhelp="patients" aria-label="What can I do at the patient station?">?</button>'+
+ '<button type="button" class="vpqExamHelp vpqExamHelpSkills" data-examhelp="skills" aria-label="Where does clinical skills lead?">?</button>'+
  '<div class="vpqExamHelpPopover" id="vpqExamHelpPopover" hidden role="status" aria-live="polite"></div>'+
- '<label class="vpqExamPatientPicker">🐾 Exam animal <select data-vpqexamanimal="1" aria-label="Choose an uploaded animal for the exam table"><option value=""'+(!examAnimal?' selected':'')+'>Select an animal…</option>'+examPatients().map(p=>'<option value="'+escExam(p.id)+'"'+(p.id===examAnimal?' selected':'')+'>'+escExam(p.label)+'</option>').join('')+'</select></label><div id="vpqExamAnimalPreview" class="vpqExamAnimalPreview" hidden aria-live="polite"></div>'+
- '<button type="button" class="vpqExamSkills" data-vpqexamaction="skillsWing" aria-label="Walk into Clinical Skills for injection and blood draw">💉 🩸 Clinical Skills · Injection / Blood Draw</button>'+ 
+ '<div class="vpqExamPatientControls"><label class="vpqExamPatientPicker">🐾 Exam animal <select data-vpqexamanimal="1" aria-label="Choose an uploaded animal for the exam table"><option value=""'+(!examAnimal?' selected':'')+'>Select an animal…</option>'+examPatients().map(p=>'<option value="'+escExam(p.id)+'"'+(p.id===examAnimal?' selected':'')+'>'+escExam(p.label)+'</option>').join('')+'</select></label>'+
+ '<button type="button" class="vpqExamPatientCases" data-vpqexamaction="patients" aria-label="Start clinical patient cases">🩺 Patient cases</button></div>'+
+ '<div id="vpqExamAnimalPreview" class="vpqExamAnimalPreview" hidden aria-live="polite"></div>'+
+ '<button type="button" class="vpqExamSkills" data-vpqexamaction="skillsWing" aria-label="Enter the Clinical Skills building">💉 Clinical Skills</button>'+
  '<button type="button" class="vpqExamExit" data-vpqexamreturn="1">← Reception</button>';
  el.addEventListener('change',e=>{
   if(!e.target.matches('[data-vpqexamanimal]'))return;
@@ -177,10 +176,9 @@ function refresh(){
  if(b.dataset.examhelp){
   const notes={
    charts:'Patient Charts: open the SOAP notes and medical chart for your practice cases.',
-   protocols:'Clinical Protocols: review clinical checklists, safety steps, and patient workflows.',
-   patients:'Examine Patient: start clinical cases and apply what you learned to the patient.',
+   patients:'Patient Charts opens the patient record. Choose an exam animal below or open Patient cases for clinical practice.',
    skills:'Clinical Skills: practice injections, venipuncture, and sample handling.',
-   picker:'Exam animal: choose from the newly uploaded dogs, cats, pocket pets, birds, and exotics. This changes only the animal displayed on the table, not your equipped companion or clinical cases.'
+   picker:'The exam animal selector changes only the visual patient on the table, not the clinical case or equipped companion.'
   };
   const pop=el.querySelector('#vpqExamHelpPopover');
   const active=pop.dataset.open===b.dataset.examhelp&&!pop.hidden;
@@ -194,26 +192,10 @@ function refresh(){
 });
  stage.appendChild(el);
 }
-const style=document.createElement('style');style.textContent=
-'.vpqExamRoomArt{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}'+
-'.stage[data-room="exam"] #avatarSprite .vpq-game-avatar{width:100%;height:100%}'+
-'.stage[data-room="exam"] #vpqExamHotspots .vpqExamHot.vpqApproachNear{background:transparent!important;outline:none!important;border:2px solid #b8a7ba!important;box-shadow:none!important;filter:none!important}'+
-'.stage[data-room="exam"] #vpqExamHotspots .vpqExamHot.vpqApproachNear:after{content:"E"!important;top:0!important;left:auto!important;right:0!important;transform:translateY(-50%)!important;padding:2px 5px!important;font-size:9px!important;border:1px solid #b7a2bd!important;background:#fff9f5!important;color:#6c5872!important}'+
-'.stage[data-room="exam"] #vpqExamHotspots .vpqExamHot.vpqApproachNear span{background:#fffdf8!important;border:2px solid #9abdc0!important;box-shadow:0 2px 4px #64718a33!important;color:#42697a!important}'+
-'.stage[data-room="exam"] .roomdecor,.stage[data-room="exam"] .prop{display:none!important}'+
-'#vpqExamHotspots{position:absolute;inset:0;z-index:5;pointer-events:none}'+
-'.vpqExamHot,.vpqExamExit{pointer-events:auto;position:absolute;border:2px solid #99bbc2bb;border-radius:12px;background:#ffffff15;box-shadow:none;transform:none!important}'+
-'.vpqExamHot:hover,.vpqExamHot:focus-visible,.vpqExamExit:hover,.vpqExamExit:focus-visible{border:3px solid #f1c66d;outline:2px solid #fff;background:#fff6ba48}'+
-'.vpqExamHot span{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffdf5;color:#355a70;border:2px solid #83acb5;border-radius:14px;padding:5px 9px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #708c962e}.vpqExamCharts span{bottom:-23%}.vpqExamProtocol span{bottom:-30%}'+
-'.vpqExamCharts{left:38%;top:43%;width:10%;height:18%}.vpqExamPatient{left:62%;top:51%;width:31%;height:32%}.vpqExamProtocol{left:28%;top:42%;width:11%;height:13%}'+
-'.vpqExamHelp{position:absolute;pointer-events:auto;z-index:9;width:24px;height:24px;min-height:24px;min-width:24px;padding:0;border:2px solid #a99ac6;border-radius:50%;background:#fffaf4;color:#7a608e;font:900 14px Arial;box-shadow:0 2px 4px #5c507a2d;cursor:pointer}.vpqExamHelp:hover,.vpqExamHelp:focus-visible{background:#f2e6ff;outline:2px solid #fff}.vpqExamHelpCharts{left:45.5%;top:42%}.vpqExamHelpProtocol{left:37.5%;top:40%}.vpqExamHelpPatient{left:88%;top:77%}.vpqExamHelpSkills{left:28%;top:7%}.vpqExamHelpPicker{right:2%;bottom:17%}.vpqExamHelpPopover{pointer-events:auto;position:absolute;z-index:12;right:18%;bottom:8%;width:min(310px,58%);background:#fffdf9;border:2px solid #c3a9cb;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.45;font-weight:700;color:#584c6c;box-shadow:0 5px 16px #55486933}.vpqExamHelpPopover[hidden]{display:none!important}'+
-'.vpqExamSkills{pointer-events:auto;position:absolute;left:3%;top:8%;background:#fff4fadd;border:3px solid #b79bda;border-radius:14px;color:#745588;padding:9px 12px;font-size:13px;font-weight:900;box-shadow:0 5px 0 #bfa8d455;cursor:pointer;z-index:3}.vpqExamSkills:hover,.vpqExamSkills:focus-visible{background:#fff1bd;border-color:#eab65c;outline:2px solid #fff9dd}'+
-'.vpqExamPatientPicker{pointer-events:auto;position:absolute;bottom:3%;right:2%;z-index:8;background:#fffaf8f2;color:#684b6d;border:2px solid #cda7c8;border-radius:13px;padding:7px;font-size:11px;font-weight:900;box-shadow:0 3px 0 #b49ab044}.vpqExamPatientPicker select{font:inherit;max-width:160px;color:#435f68;background:transparent;border:0;cursor:pointer}.vpqExamExit{top:8%;right:2%;background:#fffdf5ed;color:#365e66;font-size:11px;padding:6px 9px}'+
-'@media(max-width:600px){.vpqExamHot span{font-size:10px;padding:3px 5px}.vpqExamPatientPicker{font-size:9px}.vpqExamPatientPicker select{max-width:105px}.vpqExamExit{font-size:10px}}';
-style.textContent+=
- '.vpqExamAnimalPreview{position:absolute;bottom:14%;right:2%;width:min(245px,52%);max-height:67%;overflow-y:auto;background:#fffdf9f5;border:2px solid #b89cc4;border-radius:14px;z-index:15;padding:10px;box-shadow:0 5px 16px #69516c30;display:grid;gap:6px;color:#496173;font-size:12px}'+
- '.vpqExamAnimalPreview[hidden]{display:none!important}.vpqExamAnimalPreview img{width:100%;height:115px;object-fit:contain;background:#f4eef9;border-radius:9px}'+
- '.vpqExamAnimalPreview small{font-size:10px;line-height:1.35}.vpqExamAnimalPreviewActions{display:flex;gap:5px;flex-wrap:wrap}.vpqExamAnimalPreviewActions button{flex:1 1 95px;min-height:34px;font-size:10px;padding:5px;border-radius:9px}';
+const style=document.createElement('style');
+style.id='vpqExamCompactPatientControls';
+style.textContent="\n.vpqExamRoomArt{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.stage[data-room=\"exam\"] #avatarSprite .vpq-game-avatar{width:100%;height:100%}\n.stage[data-room=\"exam\"] .roomdecor,.stage[data-room=\"exam\"] .prop{display:none!important}\n#stage[data-room=\"exam\"] #vpqExamHotspots{position:absolute;inset:0;z-index:16;pointer-events:none}\n#stage[data-room=\"exam\"] .vpqExamHot{pointer-events:auto;position:absolute;left:58%;top:53%;width:28%;height:26%;padding:0;border:1px solid transparent;border-radius:13px;background:transparent;box-shadow:none;cursor:pointer}\n#stage[data-room=\"exam\"] .vpqExamHot:hover,#stage[data-room=\"exam\"] .vpqExamHot:focus-visible,#stage[data-room=\"exam\"] .vpqExamHot.vpqApproachNear{border:2px solid #ebc876!important;background:#fff4b915!important;outline:none!important;box-shadow:0 0 10px #f4d89a72!important;filter:none!important}\n#stage[data-room=\"exam\"] .vpqExamHot.vpqApproachNear:after{content:none!important}\n#stage[data-room=\"exam\"] .vpqExamPatient span{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffaf1ec;color:#365b70;border:1.5px solid #93b6bf;border-radius:12px;padding:4px 9px;font:800 clamp(10px,1.08vw,13px)/1.2 Arial,sans-serif;box-shadow:0 0 7px #ecdfa45a;pointer-events:none}\n#stage[data-room=\"exam\"] .vpqExamHelp{position:absolute;pointer-events:auto;z-index:18;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border:1.5px solid #b5a7ca;border-radius:50%;background:#fffaf1;color:#705788;font:900 13px Arial;box-shadow:0 2px 4px #5c507a2d;cursor:pointer}\n#stage[data-room=\"exam\"] .vpqExamHelp:hover,#stage[data-room=\"exam\"] .vpqExamHelp:focus-visible{background:#fff0c4;outline:2px solid #fff}\n#stage[data-room=\"exam\"] .vpqExamHelpPatient{left:85%;top:55%}\n#stage[data-room=\"exam\"] .vpqExamHelpSkills{right:5%;top:60%}\n#stage[data-room=\"exam\"] .vpqExamHelpPopover{pointer-events:auto;position:absolute;z-index:21;right:15%;bottom:24%;width:min(295px,55%);background:#fffdf9;border:1.5px solid #c3a9cb;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;font-weight:700;color:#584c6c;box-shadow:0 5px 16px #55486933}\n#stage[data-room=\"exam\"] .vpqExamHelpPopover[hidden]{display:none!important}\n#stage[data-room=\"exam\"] .vpqExamSkills{pointer-events:auto;position:absolute;left:88%;top:69%;width:11%;max-width:124px;background:#fff9ebeb;border:1.5px solid #aabec9;border-radius:11px;color:#4f687c;padding:5px 4px;font:800 clamp(9px,.95vw,11px)/1.2 Arial,sans-serif;box-shadow:0 2px 6px #766f7b30;cursor:pointer;z-index:18;white-space:normal}\n#stage[data-room=\"exam\"] .vpqExamSkills:hover,#stage[data-room=\"exam\"] .vpqExamSkills:focus-visible{background:#ffedbd;border-color:#d7ac5d;outline:1px solid #fff7d8}\n#stage[data-room=\"exam\"] .vpqExamPatientControls{pointer-events:auto;position:absolute;right:12%;bottom:4%;z-index:18;display:flex;gap:5px;align-items:center;max-width:43%;padding:4px;background:#fffaf2ec;border:1.5px solid #c9b3d5;border-radius:11px;box-shadow:0 3px 7px #61557720}\n#stage[data-room=\"exam\"] .vpqExamPatientPicker{position:static;display:flex;align-items:center;gap:5px;min-width:0;background:transparent;border:0;box-shadow:none;padding:1px 4px;font:800 clamp(9px,.92vw,11px)/1.15 Arial,sans-serif;color:#5e4c6d;white-space:nowrap}\n#stage[data-room=\"exam\"] .vpqExamPatientPicker select{font:inherit;min-width:65px;max-width:130px;color:#435f68;background:#fff;border:1px solid #c4b5d5;border-radius:7px;padding:4px;cursor:pointer}\n#stage[data-room=\"exam\"] .vpqExamPatientCases{pointer-events:auto;position:static;padding:6px 7px;font:800 clamp(9px,.92vw,11px)/1.15 Arial,sans-serif;border:1px solid #c4b1d1;background:#f3e9fa;border-radius:9px;color:#59436e;cursor:pointer;white-space:nowrap}\n#stage[data-room=\"exam\"] .vpqExamPatientCases:hover{background:#fff0c5}\n#stage[data-room=\"exam\"] .vpqExamExit{pointer-events:auto;position:absolute;top:8%;right:2%;background:#fffdf5ed;color:#365e66;font-size:11px;padding:6px 9px;border:1.5px solid #99bbc2bb;border-radius:12px}\n#stage[data-room=\"exam\"] .vpqExamAnimalPreview{position:absolute;bottom:17%;right:3%;width:min(245px,52%);max-height:67%;overflow-y:auto;background:#fffdf9f5;border:2px solid #b89cc4;border-radius:14px;z-index:21;padding:10px;box-shadow:0 5px 16px #69516c30;display:grid;gap:6px;color:#496173;font-size:12px;pointer-events:auto}\n#stage[data-room=\"exam\"] .vpqExamAnimalPreview[hidden]{display:none!important}\n#stage[data-room=\"exam\"] .vpqExamAnimalPreview img{width:100%;height:115px;object-fit:contain;background:#f4eef9;border-radius:9px}\n#stage[data-room=\"exam\"] .vpqExamAnimalPreview small{font-size:10px;line-height:1.35}\n#stage[data-room=\"exam\"] .vpqExamAnimalPreviewActions{display:flex;gap:5px;flex-wrap:wrap}\n#stage[data-room=\"exam\"] .vpqExamAnimalPreviewActions button{flex:1 1 95px;min-height:34px;font-size:10px;padding:5px;border-radius:9px}\n@media(max-width:640px){\n #stage[data-room=\"exam\"] .vpqExamPatientControls{right:6%;max-width:63%;bottom:2%;gap:3px}\n #stage[data-room=\"exam\"] .vpqExamPatientPicker{font-size:9px}\n #stage[data-room=\"exam\"] .vpqExamPatientPicker select{max-width:85px}\n #stage[data-room=\"exam\"] .vpqExamPatientCases{font-size:9px;white-space:normal}\n #stage[data-room=\"exam\"] .vpqExamSkills{left:87%;width:12%;font-size:9px}\n}\n";
+
 document.head.appendChild(style);
 const observer=new MutationObserver(()=>{if((stage.dataset.room==='exam')!==!!stage.querySelector('#vpqExamHotspots'))refresh()});
 observer.observe(stage,{childList:true,attributes:true,attributeFilter:['data-room']});
