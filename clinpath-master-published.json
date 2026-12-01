@@ -75,6 +75,26 @@
       "options": [],
       "correct": 0,
       "photo": ""
+    },
+    "l46-15": {
+      "id": "l46-15",
+      "topic": "Electrolytes",
+      "q": "Low total calcium occurs with marked hypoalbuminemia. Most informative next measurement?",
+      "back": "",
+      "why": "Ionized calcium represents the biologically active fraction.\nA large amount of Ca is bound to albumin. This assesses how much calcium there actually is in the body.",
+      "source": "Lectures 46–47 case practice",
+      "exams": [
+        "5",
+        "4"
+      ],
+      "options": [
+        "Ionized calcium",
+        "ALP isoenzymes",
+        "Urine fructosamine",
+        "PCV"
+      ],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
