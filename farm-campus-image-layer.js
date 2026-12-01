@@ -13,7 +13,7 @@ const hotspots=[
  ['barn','Main Teaching Barn','farm_clinical',553,145,550,296],
  ['bovine','Bovine Center','farm_bovine',1225,291,221,105],
  ['farrier','Farrier & Hoof Care','equine_farrier',84,490,271,117],
- ['clinical','Clinical Skills & Procedures','farm_clinical',426,481,269,130],
+ ['clinical','Clinical Skills & Procedures','skills',426,481,269,130],
  ['grooming','Grooming & Care','farm_pasture',968,486,266,124],
  ['ruminants','Small Ruminants','farm_ruminants',1338,491,250,124],
  ['swine','Swine Center','farm_swine',111,716,328,109],
