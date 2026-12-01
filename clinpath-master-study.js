@@ -44,9 +44,9 @@ const cards=[
 ['rule11','Liver','Which test can support muscle as a source of increased AST?','Creatine kinase (CK).'],
 ['rule12','Proteins','Which protein pattern suggests generalized loss instead of selective PLN?','Concurrent low albumin and globulins.']
 ].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
-function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:15px}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;max-width:100%;max-height:290px;object-fit:contain;margin:10px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
+function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;max-width:100%;max-height:290px;object-fit:contain;margin:10px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
-let api=null,session=null,settings={mode:'flash',scope:'all',size:25};
+let api=null,session=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
 function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
 function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
@@ -64,7 +64,7 @@ function home(){
  '<div class="buttonrow">'+btn('▶ Start study','data-cpm-action','start')+btn('✏️ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
  '<p class="tiny">Redo, Almost Got It, Got It, stars, photo attachments and edits save on this browser. These study ratings do not change game XP or referral case scores.</p>');
 }
-function start(){const root=api?.body;for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)),i:0,face:false,choice:null};draw()}
+function start(){rewardNotice='';const root=api?.body;for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)),i:0,face:false,choice:null};draw()}
 function draw(){
  if(!session)return home();
  const s=session;if(s.i>=s.pool.length)return show('🏁 Master Study finished','<h3>Completed '+s.pool.length+' items</h3><p>Ratings and stars are saved in this browser.</p>'+btn('Another round','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
@@ -76,6 +76,7 @@ function draw(){
  (revealed?'<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo','data-cpm-rating','redo')+btn('◐ Almost Got It','data-cpm-rating','almost')+btn('✓ Got It','data-cpm-rating','got')+'</div>'+
  '<div class="buttonrow">'+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
+ (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
  '<p class="tiny">Review status: '+E(d.ratings[x.id]||'Not rated')+'. '+(d.stars[x.id]?'Starred.':'')+'</p>');
 }
 function edit(isNew){
@@ -105,13 +106,29 @@ function init(context){
   event.preventDefault();event.stopImmediatePropagation();
   try{
  if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
- if(b.hasAttribute('data-cpm-rating')&&session){const d=data();d.ratings[session.pool[session.i].id]=b.dataset.cpmRating;store(d);return draw()}
+ if(b.hasAttribute('data-cpm-rating')&&session){
+  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();
+  d.ratings[item.id]=rating;store(d);
+  rewardNotice='';
+  if(rating==='got'){
+   const isMC=settings.mode==='mc'||(settings.mode==='mixed'&&item.options?.length);
+   const eligible=isMC?session.choice===item.correct:session.face;
+   if(eligible&&typeof api.awardQuestion==='function'){
+    // Match the existing lab's ledger for questions reused by the master bank.
+    const namespace=item.id.startsWith('clp-')?'clinpath':'clinpath-master';
+    const reward=api.awardQuestion(namespace,item.id,true);
+    if(reward?.reason==='first-mastery')rewardNotice='⭐ +'+reward.xp+' XP'+(reward.coins?' · 🪙 +'+reward.coins+' coins':' · Coin milestones build as you master questions');
+    else rewardNotice='Already rewarded for mastering this question';
+   }else if(!eligible){rewardNotice=isMC?'Choose the correct answer to earn a mastery reward.':'Flip the card before marking Got It to earn rewards.'}
+  }
+  return draw()
+ }
  if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);return draw()}
  const action=b.dataset.cpmAction;
  if(action==='home')return window.VPQ_CLINPATH_REFERENCE_HUB?.open?.();
- if(action==='menu')return home();
+ if(action==='menu'){rewardNotice='';return home()}
  if(action==='start')return start();
- if(action==='next'&&session){session.i++;session.face=false;session.choice=null;return draw()}
+ if(action==='next'&&session){rewardNotice='';session.i++;session.face=false;session.choice=null;return draw()}
  if(action==='flip'&&session){session.face=!session.face;return draw()}
  if(action==='star'&&session){const d=data(),id=session.pool[session.i].id;d.stars[id]=!d.stars[id];store(d);return draw()}
  if(action==='edit')return edit(false);
