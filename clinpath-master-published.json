@@ -20,6 +20,26 @@
       ],
       "correct": 1,
       "photo": ""
+    },
+    "l46-22": {
+      "id": "l46-22",
+      "topic": "Endocrine",
+      "q": "An older, thin tachycardic cat has high total T4 and mildly raised liver enzymes. Most supported?",
+      "back": "",
+      "why": "Clinical signs and clearly elevated total T4 support hyperthyroidism.",
+      "source": "Lectures 46–47 case practice",
+      "exams": [
+        "5",
+        "4"
+      ],
+      "options": [
+        "Hyperthyroidism with possible secondary enzyme changes",
+        "Free T4 mandatory in every case",
+        "Primary biliary obstruction proven",
+        "Hypothyroidism most likely"
+      ],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
