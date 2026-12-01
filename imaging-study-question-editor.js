@@ -119,6 +119,8 @@ function bind(){
  body.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-vpq-qe]');if(!b)return;
   const act=b.dataset.vpqQe;
+  if(act==='edit-us')return editById('ultrasound',b.dataset.questionId);
+  if(act==='edit-rads')return editById('radiology',b.dataset.questionId);
   if(act==='back'){if(editing?.type==='ultrasound')return window.VPQ_ULTRASOUND_UNIT?.home?.();return window.VPQ_IMAGING_SUITE?.home?.()}
   if(act==='publish'){
    if(b.disabled)return;
