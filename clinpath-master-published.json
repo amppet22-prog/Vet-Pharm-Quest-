@@ -1,4 +1,25 @@
 {
   "version": 1,
-  "cards": {}
+  "cards": {
+    "l46-02": {
+      "id": "l46-02",
+      "topic": "Anemia",
+      "q": "A dog has mild nonregenerative anemia one day after possible GI injury. What explains absent reticulocytes?",
+      "back": "",
+      "why": "Reticulocyte response takes time after acute blood loss. 3-5 days",
+      "source": "Lectures 46–47 case practice",
+      "exams": [
+        "5",
+        "4"
+      ],
+      "options": [
+        "Renal EPO deficiency is proven",
+        "Very recent hemorrhage can be pre-regenerative",
+        "Hemolysis is confirmed",
+        "Bleeding must show immediate regeneration"
+      ],
+      "correct": 1,
+      "photo": ""
+    }
+  }
 }
