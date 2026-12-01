@@ -1657,9 +1657,12 @@ if(!state.vpqFirstChoiceMigratedV2){
 }
 // Legacy gallery automatically chooses roster-0 and may alter starter styling.
 // Repair only an unchosen starter with an unselected companion.
+// roster-0 with the untouched starter name is an automatically supplied portrait.
+// Earlier combined-form saves incorrectly marked it explicitly selected, so that
+// old marker cannot prove a real avatar selection.
 const vpqAutoStarterPortrait=state.name===DEFAULT.name&&
  (!state.portraitId||state.portraitId==='roster-0')&&
- state.vpqAvatarExplicitChoice!==true;
+ state.skin===DEFAULT.skin&&state.hair===DEFAULT.hair&&state.scrubs===DEFAULT.scrubs;
 if(vpqAutoStarterPortrait)state.vpqAvatarChosen=false;
 let vpqFirstPickTarget=null;
 let vpqAvatarSelectionPending=false;
