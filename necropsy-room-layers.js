@@ -25,16 +25,16 @@
   table.onerror=()=>{tableReady=false;stage.dataset.necropsyTableStatus='unavailable'};
   const css=document.createElement('style');css.id='vpqNecropsyApprovedCSS';
   css.textContent=[
-    '#stage[data-room="necropsy"]{height:auto!important;max-height:650px!important;min-height:0!important;aspect-ratio:1672/941!important;width:100%!important}',
+    '#stage[data-room="necropsy"]{height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:1672/941!important;width:100%!important}',
     '#stage .vpqNecropsyApprovedBackground,#stage .vpqNecropsyMainTableForeground{position:absolute;pointer-events:none;object-fit:fill!important}',
-    '#stage .vpqNecropsyApprovedBackground{z-index:6!important}',
-    '#stage .vpqNecropsyMainTableForeground{z-index:12!important}',
+    '#stage .vpqNecropsyApprovedBackground{z-index:6!important;max-width:none!important}',
+    '#stage .vpqNecropsyMainTableForeground{z-index:12!important;max-width:none!important}',
     '#stage[data-room="necropsy"].vpqNecropsyApproved #scene .vpqSpecArt,#stage[data-room="necropsy"].vpqNecropsyApproved #scene .clinicArt{opacity:0!important}',
     '#stage[data-room="necropsy"].vpqNecropsyApproved #scene .prop,#stage[data-room="necropsy"].vpqNecropsyApproved #scene .roomBanner,#stage[data-room="necropsy"].vpqNecropsyApproved .roomdecor{display:none!important}',
     '#stage[data-room="necropsy"] #vpqSpecHits{z-index:16!important}',
     '#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit span{display:none!important}',
     '#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important}',
-    '#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit:hover,#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit:focus-visible{border:2px solid #b99dd6!important;background:#e6d6ff33!important;outline:2px solid #fff8ef!important}',
+    '#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit:hover,#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit:focus-visible,#stage[data-room="necropsy"].vpqNecropsyApproved #vpqSpecHits .vpqSpecHit.vpqSpecNear{border:1.5px solid rgba(255,255,255,.88)!important;background:rgba(255,255,255,.05)!important;outline:none!important;box-shadow:0 0 0 1px rgba(107,96,142,.16)!important}',
     '#stage .vpqNecropsySupplementary{position:absolute;z-index:17;cursor:pointer;pointer-events:auto;border:2px solid transparent;border-radius:9px;background:transparent;color:transparent;font-size:0}',
     '#stage .vpqNecropsySupplementary:hover,#stage .vpqNecropsySupplementary:focus-visible{border-color:#d6aaf1;background:#e8dcff36;outline:2px solid white}'
   ].join('');document.head.appendChild(css);
@@ -135,6 +135,6 @@
     // When in other rooms, reduce checks further and avoid unnecessary DOM writes.
     setTimeout(tick,active?100:500);
   }
-  window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.1.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
+  window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.2.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
   tick();
 })();
