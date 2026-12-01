@@ -87,7 +87,9 @@ function tick(){
   avatar.style.removeProperty('z-index');pet?.style.removeProperty('z-index');
   lastHotspots=null;
  }
- requestAnimationFrame(tick);
+ // Keep depth/occlusion smooth only in its active room; avoid idle 60fps polling.
+ if(stage.dataset.room==='clinpath')requestAnimationFrame(tick);
+ else setTimeout(tick,120);
 }
 window.VPQ_APPROVED_CLINPATH_ROOM={version:'20261130-clinpath-layered-v1',audit:()=>({
  room:stage.dataset.room,backgroundReady,foregroundReady,failed,backgroundVisible:bg.isConnected,
