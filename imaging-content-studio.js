@@ -164,7 +164,10 @@ async function publish(){
   }
   const valid=safeUrl(r.to);
   if(!valid)throw Error('Replacement image URL must be HTTPS or same-origin.');
-  await checkImage(valid);
+  // Uploaded files were already confirmed by GitHub's Contents API.
+  // Newly committed raw image URLs can briefly lag behind GitHub's CDN, so
+  // preflight only external URLs; do not reject a successfully uploaded image.
+  if(!r.file)await checkImage(valid);
   target.images[r.id]={from:r.old,to:r.to};changes++;
  }
  if(!changes)throw Error('No changes to publish.');
