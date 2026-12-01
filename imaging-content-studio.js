@@ -11,7 +11,8 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const enc=s=>{const a=new TextEncoder().encode(s);let x='';for(let i=0;i<a.length;i+=8192)x+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(x)};
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),v=>v.charCodeAt(0)));
 const el=id=>document.getElementById(id);
-const safeUrl=s=>{try{const u=new URL(s,document.baseURI);return u.protocol==='https:'||u.origin===location.origin&&u.protocol==='http:'?u.href:''}catch{return ''}};
+const safeUrl=s=>{try{const u=new URL(s,document.baseURI);return (u.protocol==='https:'||u.origin===location.origin&&u.protocol==='http:')?u.href:''}catch{return ''}};
+const checkImage=url=>new Promise((resolve,reject)=>{const test=new Image();const timeout=setTimeout(()=>reject(Error('Image preview timed out: '+url.slice(0,100))),15000);test.onload=()=>{clearTimeout(timeout);resolve(true)};test.onerror=()=>{clearTimeout(timeout);reject(Error('Replacement photo could not load: '+url.slice(0,100)))};test.src=url});
 const key=(kind,str)=>{let h=2166136261;for(const c of kind+'|'+str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 let manifest={version:1,text:{},images:{}},loaded=false,editing=false,restore=null,snapshot=null,renderQueued=false;
 const origin=new WeakMap();
@@ -46,7 +47,16 @@ function apply(){
   const old=im.dataset.vpqOriginalSrc||im.getAttribute('src')||'';
   if(!im.dataset.vpqOriginalSrc)im.dataset.vpqOriginalSrc=old;
   const p=manifest.images[key('img',old)];
-  if(p&&p.from===old&&safeUrl(p.to)&&im.getAttribute('src')!==p.to)im.src=p.to;
+  if(p&&p.from===old&&safeUrl(p.to)){
+   if(im.getAttribute('src')!==p.to)im.src=p.to;
+   // The original fullscreen/zoom link must show the same corrected image.
+   const anchor=im.closest('a[href]');
+   if(anchor){
+    const oldHref=anchor.dataset.vpqOriginalHref||anchor.getAttribute('href')||'';
+    if(!anchor.dataset.vpqOriginalHref)anchor.dataset.vpqOriginalHref=oldHref;
+    if(anchor.getAttribute('href')!==p.to)anchor.setAttribute('href',p.to);
+   }
+  }
  }
  if(!body.querySelector('#vpq-content-edit-entry')){
   const b=document.createElement('button');b.type='button';b.id='vpq-content-edit-entry';b.dataset.vpqContentUi='1';
@@ -89,10 +99,10 @@ function open(){
  snapshot={record,images:uniqueImages};
  editing=true;
  const field=(r,i)=>'<label style="display:block;margin:8px 0;padding:8px;background:#fff;border:1px solid #e1d9ec;border-radius:10px"><small style="display:block;font-weight:700;color:#6b6180;margin-bottom:5px">Text '+(i+1)+' · original: '+E(r.old.slice(0,105))+'</small><textarea data-vpq-content-text="'+E(r.id)+'" rows="'+(r.current.length>180?4:2)+'" style="box-sizing:border-box;width:100%;padding:7px;border:1px solid #b9c9df;border-radius:7px;font:inherit">'+E(r.current)+'</textarea></label>';
- const pic=(im,i)=>'<div style="padding:10px;margin:8px 0;background:#fff;border:1px solid #d8dfed;border-radius:10px"><b>Image '+(i+1)+'</b><img src="'+E(im.current)+'" alt="Image being edited" style="display:block;max-width:210px;max-height:115px;object-fit:contain;margin:5px 0;background:#1c2631"><label>Replacement image URL<input data-vpq-content-image="'+E(im.id)+'" value="'+E(im.current)+'" style="display:block;box-sizing:border-box;width:100%;padding:7px;margin:4px 0"></label><label>Or upload a new image (PNG, JPEG, WebP)<input type="file" accept="image/png,image/jpeg,image/webp" data-vpq-content-file="'+E(im.id)+'" style="display:block;width:100%"></label></div>';
+ const pic=(im,i)=>'<div style="padding:10px;margin:8px 0;background:#fff;border:1px solid #d8dfed;border-radius:10px"><b>Image '+(i+1)+'</b><div style="display:flex;flex-wrap:wrap;gap:10px"><figure style="margin:4px 0"><img src="'+E(im.old)+'" alt="Original photo" style="display:block;max-width:195px;max-height:125px;object-fit:contain;background:#1c2631"><figcaption>Original (preserved)</figcaption></figure><figure style="margin:4px 0"><img data-vpq-photo-preview="'+E(im.id)+'" src="'+E(im.current)+'" alt="Replacement photo preview" style="display:block;max-width:195px;max-height:125px;object-fit:contain;background:#1c2631"><figcaption>New photo preview</figcaption></figure></div><label style="display:block">Replacement image URL<input data-vpq-content-image="'+E(im.id)+'" value="'+E(im.current)+'" style="display:block;box-sizing:border-box;width:100%;padding:7px;margin:4px 0"></label><label style="display:block">Or upload a new image (PNG, JPEG, WebP)<input type="file" accept="image/png,image/jpeg,image/webp" data-vpq-content-file="'+E(im.id)+'" style="display:block;width:100%"></label><button type="button" data-vpq-content-ui="reset-image" data-photo-id="'+E(im.id)+'" style="font-size:12px;margin-top:6px">↺ Restore original photo</button></div>';
  show('Diagnostic Imaging · Edit this screen',
  '<p>Update displayed <b>lesson text, explanations, notes, captions, and images</b>. Existing buttons and game logic remain intact. <b>For changing multiple-choice answers or grading, use the structured Edit question button.</b></p>'+
- '<p style="font-size:12px;color:#66758a">Original course assets are preserved. Published changes will be shared through GitHub after verifying owner access.</p>'+
+ '<p style="font-size:12px;color:#66758a">Photos are never overwritten: replacement uploads get a new filename and original lecture files remain. Review the before/after preview before publishing. Restore Original removes the override for this photo.</p>'+
  '<details open><summary style="font-weight:800;cursor:pointer">Text ('+record.length+')</summary>'+record.map(field).join('')+'</details>'+
  '<details><summary style="font-weight:800;cursor:pointer">Images ('+uniqueImages.length+')</summary>'+uniqueImages.map(pic).join('')+'</details>'+
  '<label style="display:block;margin:8px 0"><input type="checkbox" id="vpq-content-rights"> I have permission to publish any replacement images and have excluded identifying information.</label>'+
@@ -139,7 +149,9 @@ async function publish(){
   return {...r,to:input?.value?.trim()||r.old,file};
  });
  const changedImages=replacements.filter(x=>x.file||x.to!==x.old);
+ const revertedImages=replacements.filter(x=>!x.file&&x.to===x.old&&target.images[x.id]);
  if(changedImages.length&&!el('vpq-content-rights')?.checked)throw Error('Confirm publishing rights for replacement images.');
+ for(const r of revertedImages){delete target.images[r.id];changes++}
  for(const r of changedImages){
   if(r.file){
    if(!/^image\/(png|jpeg|webp)$/.test(r.file.type)||r.file.size>10*1024*1024)throw Error('Use PNG, JPG, or WebP images under 10 MB.');
@@ -150,7 +162,9 @@ async function publish(){
    await call(API+path,token,'PUT',{message:'Owner upload imaging teaching image',content:btoa(content),branch:'main'});
    r.to='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'+path;
   }
-  if(!safeUrl(r.to))throw Error('Replacement image URL must be HTTPS or same-origin.');
+  const valid=safeUrl(r.to);
+  if(!valid)throw Error('Replacement image URL must be HTTPS or same-origin.');
+  await checkImage(valid);
   target.images[r.id]={from:r.old,to:r.to};changes++;
  }
  if(!changes)throw Error('No changes to publish.');
@@ -168,11 +182,35 @@ function bind(){
   const btn=ev.target.closest('[data-vpq-content-ui]');
   if(!btn)return;
   const action=btn.dataset.vpqContentUi;
+  if(action==='reset-image'){
+   ev.preventDefault();
+   const r=snapshot?.images?.find(x=>x.id===btn.dataset.photoId);
+   if(!r)return;
+   const input=[...body.querySelectorAll('[data-vpq-content-image]')].find(x=>x.dataset.vpqContentImage===r.id);
+   const file=[...body.querySelectorAll('[data-vpq-content-file]')].find(x=>x.dataset.vpqContentFile===r.id);
+   if(input){input.value=r.old;input.dispatchEvent(new Event('input',{bubbles:true}))}
+   if(file)file.value='';
+   return;
+  }
   if(action==='back'){ev.preventDefault();back()}
   if(action==='publish'){
    ev.preventDefault();if(btn.disabled)return;btn.disabled=true;
    publish().catch(err=>{const status=el('vpq-content-status');if(status)status.textContent='Could not publish: '+err.message}).finally(()=>{if(btn.isConnected)btn.disabled=false});
   }
+ });
+ body.addEventListener('input',ev=>{
+  const input=ev.target.closest('[data-vpq-content-image]');
+  if(!input)return;
+  const img=[...body.querySelectorAll('[data-vpq-photo-preview]')].find(i=>i.dataset.vpqPhotoPreview===input.dataset.vpqContentImage);
+  if(img&&safeUrl(input.value.trim()))img.src=safeUrl(input.value.trim());
+ });
+ body.addEventListener('change',ev=>{
+  const input=ev.target.closest('[data-vpq-content-file]');
+  if(!input?.files?.[0])return;
+  const file=input.files[0];
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>10*1024*1024){alert('Select a PNG/JPEG/WebP under 10 MB.');input.value='';return}
+  const img=[...body.querySelectorAll('[data-vpq-photo-preview]')].find(i=>i.dataset.vpqPhotoPreview===input.dataset.vpqContentFile);
+  if(img){const uri=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(uri);img.src=uri}
  });
  new MutationObserver(schedule).observe(body,{childList:true,subtree:true});
  const wrap=el('modalWrap');if(wrap)new MutationObserver(schedule).observe(wrap,{attributes:true,attributeFilter:['class']});
