@@ -1200,7 +1200,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="avatar-standing-companions.js?v=20261108-alex-original1"></script>
 <script src="avatar-illustrated-choices.js?v=20261120-matched-gallery-1"></script>
 <script src="avatar-uploaded-manifest.js?v=20261125-transparent-avatars-134"></script>
-<script src="avatar-uploaded-gallery.js?v=20261201-first-choice-native-v2"></script>
+<script src="avatar-uploaded-gallery.js?v=20261201-real-default-v3"></script>
 <script src="toxicology-preview-data.js?v=20261108-expanded1"></script>
 <script src="ngf-toxicology-bridge.js?v=20261108-visual2"></script>
 <script src="pharm-next-lectures.js?v=20261120-explain-mechanisms-audit-2"></script>
@@ -2742,7 +2742,7 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id!=='avatarForm')retur
    state.vpqAvatarExplicitChoice=true;
  }
  // Companion-only saves never silently choose the veterinarian.
- if(vpqFirstPickTarget==='companion'||vpqFirstPickTarget===null)state.vpqCompanionChosen=true;
+ // Only explicitly equipping a gallery pet chooses the companion.
  vpqAvatarSelectionPending=false;
  vpqFirstPickTarget=null;
  // Saving the avatar editor also updates the currently selected companion's own name.
@@ -5565,7 +5565,14 @@ const vpqUploadedGallery=window.VPQ_UPLOADED_AVATAR_GALLERY({
  gallery:vpqStandingGallery,
  getForm:()=>$('avatarForm'),
  getState:()=>state,
- modalBody:()=>$('modalBody')
+ modalBody:()=>$('modalBody'),
+ applyDefaultAvatar:()=>{
+  state.portraitId='avatar-placeholder';
+  state.vpqAvatarChosen=false;
+  state.vpqAvatarExplicitChoice=false;
+  vpqAvatarSelectionPending=false;
+  persist();updateAvatar();updateHUD();
+ }
 });
 const vpqBeforeUploadedGalleryOpen=openAvatar;
 openAvatar=function(...args){
@@ -6638,22 +6645,23 @@ function vpqSaveCompanionName(c,raw){
 }
 // Retire the old Mera starter selection that could resurrect the obsolete sprite
 // on profile reload. This is a targeted ID migration, not a save reset.
+if(state.vpqCompanionChosen===false)state.vpqCompanionId='companion-placeholder';
 if(state.vpqCompanionId==='dog-mera'){
  state.vpqCompanionId='dog-mera-regular';
  state.petBreed='dog-mera-regular';
  persist();
 }
-if(!state.vpqCompanionId || !vpqCompanionById(state.vpqCompanionId)){
+if(state.vpqCompanionChosen!==false&&(!state.vpqCompanionId || !vpqCompanionById(state.vpqCompanionId))){
  const oldDog=vpqCompanionCatalog.find(c=>c.category==='dog'&&c.petBreed===state.petBreed);
  state.vpqCompanionId=oldDog?.id||(state.pet==='🐈'?'cat-tuxedo':'dog-mera-regular');
 }
 // Migrate a pre-existing personalized pet name without replacing other names.
 // Generic starter labels are not treated as intentional custom names.
-if(!state.vpqCompanionNames[state.vpqCompanionId]&&state.petName&&
+if(state.vpqCompanionChosen!==false&&!state.vpqCompanionNames[state.vpqCompanionId]&&state.petName&&
  !['Buddy','Companion','Pet'].includes(state.petName)){
  state.vpqCompanionNames[state.vpqCompanionId]=String(state.petName).replace(/[<>]/g,'').trim().slice(0,28);
 }
-if(typeof state.vpqCompanionNames[state.vpqCompanionId]==='string'&&state.vpqCompanionNames[state.vpqCompanionId].trim()){
+if(state.vpqCompanionChosen!==false&&typeof state.vpqCompanionNames[state.vpqCompanionId]==='string'&&state.vpqCompanionNames[state.vpqCompanionId].trim()){
  state.petName=state.vpqCompanionNames[state.vpqCompanionId].trim();
 }
 // Free starters never need an explicit purchase record.
@@ -6813,6 +6821,8 @@ window.VPQ_MERA_SHARK_IMAGE_READY=false;
 })();
 const vpqCompanionLegacyArt=vpqPetIllustration;
 vpqPetIllustration=function(p){
+ if(state.vpqCompanionChosen===false||p?.vpqCompanionId==='companion-placeholder')
+  return '<img class="vpq-companion-art vpq-pick-companion-art" src="Pick_Your_Companion.png?v=20261201-default-picker-v1" alt="Pick Your Companion!" draggable="false">';
  const c=vpqCompanionById(p?.vpqCompanionId||state.vpqCompanionId);
  if(c)return vpqCompanionAvatar(c);
  return '<span class="vpq-companion-placeholder">🐾<small>Choose a companion</small></span>';
@@ -6827,7 +6837,7 @@ vpqUpdatePetGallery=function(){
  // Mera is hidden until her approved transparent PNG exists; no broken preview or fallback substitution.
  const cards=list.map(c=>{
   const owned=vpqCompanionOwned(c),levelOK=vpqCompanionLv()>=c.level;
-  const selected=state.vpqCompanionId===c.id;
+  const selected=state.vpqCompanionChosen===true&&state.vpqCompanionId===c.id;
   const afford=Number(state.coins)>=c.price;
   const imageState=c.image?(/^dog-b1-[0-9a-f]{12}$/.test(c.id)?vpqBatchDogStatus.get(c.id):vpqUploadedImageStatus.get(c.id)):'ready';
   const status=imageState==='opaque'?'Needs transparent PNG':imageState==='missing'?'Image missing':
@@ -6845,12 +6855,15 @@ vpqUpdatePetGallery=function(){
  }).join('');
  const nextCompanions=vpqCompanionCatalog.filter(c=>c.image&&c.category===vpqCompanionTab&&c.price>0&&!vpqCompanionOwned(c)&&c.level>vpqCompanionLv()).sort((a,b)=>a.level-b.level);
  const nextUnlock=nextCompanions[0];
- holder.innerHTML='<div class="vpq-companion-heading"><h3>🐾 Companion Collection · Shop v4.2</h3><span>Level '+vpqCompanionLv()+' · '+state.coins+' 🪙</span></div>'+
+ holder.innerHTML='<div class="vpq-companion-default-option"><img src="Pick_Your_Companion.png?v=20261201-default-picker-v1" alt="Pick Your Companion!"><div><strong>Pick Your Companion! · No companion selected</strong><p class="tiny">Choose one anytime, or leave this default.</p><button type="button" data-vpqcomp-none="1" '+(state.vpqCompanionChosen===false?'disabled':'')+'>'+(state.vpqCompanionChosen===false?'✓ Current default':'Use as Default · Unequip')+'</button></div></div><div class="vpq-companion-heading"><h3>🐾 Companion Collection · Shop v4.2</h3><span>Level '+vpqCompanionLv()+' · '+state.coins+' 🪙</span></div>'+
   (nextUnlock?'<p class="tiny" style="background:#f5efff;border:1px solid #d6c4ec;border-radius:9px;padding:7px 10px;margin:7px 0">✨ Next '+escapeHtml(vpqCompanionTab)+' companion: <b>Level '+nextUnlock.level+' · '+escapeHtml(nextUnlock.name)+'</b></p>':'')+
   '<p class="tiny">Earn XP in lessons, cases and arcade games to unlock companions; spend the coins you already earn. Purchased companions stay yours.</p>'+
   '<div class="vpq-pet-tabs vpq-companion-tabs">'+tabs+'</div>'+
   '<div class="vpq-companion-grid">'+(cards||'<p class="small">No game-ready art in this group yet. More companions coming soon.</p>')+'</div>';
 };
+const vpqCompanionNoChoiceStyle=document.createElement('style');
+vpqCompanionNoChoiceStyle.textContent='.vpq-companion-default-option{display:flex;align-items:center;gap:14px;border:1px solid #d4bce8;border-radius:14px;background:#faf5ff;padding:12px;margin-bottom:12px}.vpq-companion-default-option img{width:95px;height:105px;object-fit:contain}.vpq-companion-default-option strong{display:block;margin-bottom:4px}.vpq-companion-default-option p{margin:4px 0 8px}.vpq-pick-companion-art{object-fit:contain;width:100%;height:100%}';
+document.head.appendChild(vpqCompanionNoChoiceStyle);
 const vpqCompanionOriginalUpdater=updateAvatar;
 updateAvatar=function(){
  vpqCompanionOriginalUpdater();
@@ -6867,8 +6880,15 @@ $('modalBody').addEventListener('click',function(e){
  const tab=e.target.closest('[data-vpqcomp-tab]');
  const btn=e.target.closest('[data-vpqcomp-act]');
  const rename=e.target.closest('[data-vpqcomp-rename]');
- if(!tab&&!btn&&!rename)return;
+ const none=e.target.closest('[data-vpqcomp-none]');
+ if(!tab&&!btn&&!rename&&!none)return;
  e.preventDefault();e.stopImmediatePropagation();
+ if(none){
+  state.vpqCompanionChosen=false;
+  state.vpqCompanionId='companion-placeholder';
+  persist();updateAvatar();updateHUD();vpqUpdatePetGallery();vpqRenderStoryPreview();
+  return;
+ }
  if(tab){vpqCompanionTab=tab.dataset.vpqcompTab;vpqUpdatePetGallery();return;}
  if(rename){
   const chosen=vpqCompanionById(rename.dataset.vpqcompRename);
