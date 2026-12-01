@@ -15,7 +15,7 @@ function apply(type,item){
  if(!item||!item.id)return item;
  const patch=get(type,item.id);
  if(!patch)return item;
- if(type==='ultrasound'){
+ if(type.startsWith('ultrasound')){
   for(const k of ['q','a','ex','src'])if(typeof patch[k]==='string')item[k]=patch[k];
   if(Array.isArray(patch.o)&&patch.o.length>=2)item.o=patch.o.slice();
  }else{
@@ -53,18 +53,18 @@ function edit(type,item){
  if(!item||!item.id)return;
  editing={type,id:item.id,original:item};
  const old=apply(type,Object.assign({},item));
- const options=type==='ultrasound'?(old.o||[]).slice():(old.choices||[]).slice();
+ const options=type.startsWith('ultrasound')?(old.o||[]).slice():(old.choices||[]).slice();
  if(!options.length)return;
  draft={...old,options};
- const answer=type==='ultrasound'?old.a:options[old.answer];
+ const answer=type.startsWith('ultrasound')?old.a:options[old.answer];
  const status='Changes are saved to GitHub for everyone after owner verification. This does not overwrite the original lecture image.';
- modal((type==='ultrasound'?'Ultrasound':'Radiology')+' · Edit question',
+ modal((type.startsWith('ultrasound')?'Ultrasound':'Radiology')+' · Edit question',
   '<p style="font-size:12px;color:#53667e">'+esc(status)+'</p>'+
   '<small>Question ID: '+esc(item.id)+'</small>'+
   field('Question','question',old.q,'textarea')+
   options.map((v,i)=>field('Option '+(i+1),'option'+i,v)).join('')+
   '<label style="display:block;margin:8px 0;font-size:12px;font-weight:700">Correct answer<select id="vpq-qe-correct" style="display:block;width:100%;padding:9px;border:1px solid #b8c9e4;border-radius:9px">'+options.map((v,i)=>'<option value="'+i+'"'+(v===answer?' selected':'')+'>'+String.fromCharCode(65+i)+'. '+esc(v)+'</option>').join('')+'</select></label>'+
-  field('Explanation / rationale','why',type==='ultrasound'?old.ex:old.why,'textarea')+
+  field('Explanation / rationale','why',type.startsWith('ultrasound')?old.ex:old.why,'textarea')+
   (type==='ultrasound'?field('Source / lecture label','source',old.src||''):'')+
   '<hr><p style="font-size:12px">Enter your existing owner publishing password. GitHub verifies the repository account before saving.</p>'+
   field('Owner publishing password','password','')+
@@ -89,7 +89,7 @@ async function apiRequest(url,token,method='GET',payload=null){
 async function publish(){
  if(!editing||!body)return;
  const value=id=>String(body.querySelector('#vpq-qe-'+id)?.value||'').trim();
- const opts=editing.type==='ultrasound'?(editing.original.o||[]):(editing.original.choices||[]);
+ const opts=editing.type.startsWith('ultrasound')?(editing.original.o||[]):(editing.original.choices||[]);
  const choices=opts.map((_,i)=>value('option'+i));
  const question=value('question'),why=value('why'),correct=Number(body.querySelector('#vpq-qe-correct')?.value);
  if(!question||!why||choices.some(x=>!x)||new Set(choices).size!==choices.length||!Number.isInteger(correct)||correct<0||correct>=choices.length)throw Error('Enter a question, unique answer options, correct answer and explanation.');
@@ -102,7 +102,8 @@ async function publish(){
  const remote=await apiRequest(API+'?ref=main',token);
  const manifest=JSON.parse(decode(remote.content));
  if(!manifest.ultrasound||!manifest.radiology)throw Error('Question manifest is invalid.');
- const patch=editing.type==='ultrasound'?{q:question,o:choices,a:choices[correct],ex:why,src:value('source')}:{q:question,choices,answer:correct,why};
+ const patch=editing.type.startsWith('ultrasound')?{q:question,o:choices,a:choices[correct],ex:why,...(editing.type==='ultrasound'?{src:value('source')}:{})}:{q:question,choices,answer:correct,why};
+ manifest[editing.type]=manifest[editing.type]||{};
  manifest[editing.type][editing.id]=patch;
  manifest.updated=new Date().toISOString();
  const commit=await apiRequest(API,token,'PUT',{message:'Owner correct '+editing.type+' study question '+editing.id,content:encode(JSON.stringify(manifest,null,2)+'\n'),sha:remote.sha,branch:'main'});
@@ -121,7 +122,12 @@ function bind(){
   const act=b.dataset.vpqQe;
   if(act==='edit-us')return editById('ultrasound',b.dataset.questionId);
   if(act==='edit-rads')return editById('radiology',b.dataset.questionId);
-  if(act==='back'){if(editing?.type==='ultrasound')return window.VPQ_ULTRASOUND_UNIT?.home?.();return window.VPQ_IMAGING_SUITE?.home?.()}
+  if(act==='edit-us-check'||act==='edit-us-case'){
+    const type=act==='edit-us-check'?'ultrasoundCheck':'ultrasoundCase';
+    const q=window.VPQ_ULTRASOUND_UNIT?.findQuestion?.(type,b.dataset.questionId);
+    if(q)return edit(type,q);
+  }
+  if(act==='back'){if(editing?.type?.startsWith('ultrasound'))return window.VPQ_ULTRASOUND_UNIT?.home?.();return window.VPQ_IMAGING_SUITE?.home?.()}
   if(act==='publish'){
    if(b.disabled)return;
    b.disabled=true;
