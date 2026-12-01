@@ -6,7 +6,8 @@ window.VPQ_IMAGE_BACKGROUNDS=function(api){
 'use strict';
 const original=window.VPQ_SCENERY.roomArt.bind(window.VPQ_SCENERY);
 const assets={
- skills:'assets/rooms/clinical-skills.svg',
+ // Clinical Skills uses the approved full-canvas PNG and hotspot overlay in small-animal-clinical-skills-room.js.
+ // Do not override the room with the legacy clinical-skills.svg.
  hallway:'assets/rooms/clinical-hallway.svg',
  // Surgery now uses the richer interactive SVG drawn by VPQ_SPECIALIST_ROOMS; do not override it with the old flat asset.
  // Necropsy is rendered by VPQ_NECROPSY_ROOM_ART via specialist-clinic-wings.js.
