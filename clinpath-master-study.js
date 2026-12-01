@@ -64,7 +64,7 @@ function home(){
  '<div class="buttonrow">'+btn('▶ Start study','data-cpm-action','start')+btn('✏️ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
  '<p class="tiny">Redo, Almost Got It, Got It, stars, photo attachments and edits save on this browser. These study ratings do not change game XP or referral case scores.</p>');
 }
-function start(){let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)),i:0,face:false,choice:null};draw()}
+function start(){const root=api?.body;for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)),i:0,face:false,choice:null};draw()}
 function draw(){
  if(!session)return home();
  const s=session;if(s.i>=s.pool.length)return show('🏁 Master Study finished','<h3>Completed '+s.pool.length+' items</h3><p>Ratings and stars are saved in this browser.</p>'+btn('Another round','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
@@ -99,8 +99,11 @@ function save(id){
 }
 function init(context){
  if(api)return;api=context;installStyles();
- context.body.addEventListener('click',event=>{
+ document.addEventListener('click',event=>{
+  const inside=event.target.closest?.('#modalBody .vpq-cpm');if(!inside)return;
  const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save]');if(!b)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  try{
  if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
  if(b.hasAttribute('data-cpm-rating')&&session){const d=data();d.ratings[session.pool[session.i].id]=b.dataset.cpmRating;store(d);return draw()}
  if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);return draw()}
@@ -114,7 +117,8 @@ function init(context){
  if(action==='edit')return edit(false);
  if(action==='add')return edit(true);
  if(action==='draw')return draw();
- });
+  }catch(error){console.error('[Master Study] interaction failed',error);show('Master Study · Error','<p>Unable to open this item: '+E(error?.message||error)+'</p>'+btn('← Study menu','data-cpm-action','menu'))}
+ },true);
  context.body.addEventListener('change',event=>{
  const el=event.target;
  if(el.matches('[data-cpm-setting]')){settings[el.dataset.cpmSetting]=el.value;return}
