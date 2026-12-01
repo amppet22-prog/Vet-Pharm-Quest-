@@ -4,6 +4,15 @@ window.VPQ_CLINPATH_MASTER=(function(){
 const KEY='vpq-clinpath-master-v1';
 const SESSION_KEY='vpq-clinpath-master-session-v2';
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Owner-authored teaching text: escaped Markdown, including blank-line spacing. */
+function formatStudyText(value){
+ let html=E(value).replace(/\r\n?/g,'\n');
+ html=html.replace(/\*\*([^\n*]+)\*\*/g,'<strong>$1</strong>');
+ html=html.replace(/(^|[^*])\*([^\n*]+)\*/g,'$1<em>$2</em>');
+ html=html.replace(/(^|\n)[ \t]*[-•][ \t]+([^\n]+)/g,'$1• $2');
+ return html.replace(/\n/g,'<br>');
+}
+
 const bank=[
 ['46-01','Young patient','A bright 10-week-old puppy has mildly low HCT/globulins, higher phosphorus and ALP. Best interpretation?',['Age-related values are plausible; recent hemorrhage is still possible','Congenital liver failure is certain','Renal failure and cholestasis are proven','Marrow failure is established'],0,'Use age-appropriate reference intervals; consider timing of blood loss.'],
 ['46-02','Anemia','A dog has mild nonregenerative anemia one day after possible GI injury. What explains absent reticulocytes?',['Renal EPO deficiency is proven','Very recent hemorrhage can be pre-regenerative','Hemolysis is confirmed','Bleeding must show immediate regeneration'],1,'Reticulocyte response takes time after acute blood loss.'],
@@ -45,7 +54,7 @@ const cards=[
 ['rule11','Liver','Which test can support muscle as a source of increased AST?','Creatine kinase (CK).'],
 ['rule12','Proteins','Which protein pattern suggests generalized loss instead of selective PLN?','Concurrent low albumin and globulins.']
 ].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
-function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
+function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-formatted{white-space:normal;overflow-wrap:anywhere;margin:8px 0;line-height:1.7}\n#modalBody .vpq-cpm .vpq-cpm-formatted strong{font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-formatted em{font-style:italic}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
 let api=null,session=null,pendingPublish=null,editTarget=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
@@ -149,7 +158,7 @@ function drawPrevious(){
  show('Master Study · Previous card',
   '<p>Previously viewed card '+(s.previewIndex+1)+' / '+s.history.length+'</p>'+image+
   '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
-  '<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>'+
+  '<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+'</div>'+
   '<p class="tiny">Earlier rating: '+E(old.rating||'Not rated')+'. Reviewing history does not alter the repeat queue.</p>'+
   '<div class="buttonrow">'+(s.previewIndex>0?btn('← Previous','data-cpm-action','prev'):'')+
   btn('Next viewed →','data-cpm-action','next')+btn('Return to current','data-cpm-action','current')+'</div>');
@@ -168,7 +177,7 @@ function draw(){
  show('🧠 Master Study · '+E(x.topic),'<p class="small">Card '+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
  (isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
- (revealed?'<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
+ (revealed?'<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
  '<div class="buttonrow">'+(s.history.length?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
  (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
@@ -186,8 +195,14 @@ function manage(query=''){
 function edit(isNew){
  const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:all().find(x=>x.id===editTarget)||session?.pool[session.i];if(!x)return home();editTarget=x.id;
  const values=[['topic','Topic'],['q','Question / flashcard front'],['back','Flashcard answer (optional)'],['why','Explanation'],['photo','Photo URL (optional)'],['options','Multiple-choice options (one per line)'],['correct','Correct MC option number (1-4)']];
- const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b><textarea rows="'+(key==='q'||key==='options'?3:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%">'+E(key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
+ const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b>'+
+ (key==='back'||key==='why'?'<span class="vpq-cpm-format-tools" style="display:flex;gap:6px;flex-wrap:wrap;margin:7px 0">'+
+ '<button type="button" data-cpm-format="bold" data-cpm-format-field="'+key+'"><b>B</b> Bold</button>'+
+ '<button type="button" data-cpm-format="italic" data-cpm-format-field="'+key+'"><i>I</i> Italic</button>'+
+ '<button type="button" data-cpm-format="paragraph" data-cpm-format-field="'+key+'">¶ Paragraph</button></span>':'')+
+ '<textarea rows="'+(key==='q'||key==='options'||key==='back'||key==='why'?5:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%;white-space:pre-wrap">'+E(key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
  show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Save Draft changes only this browser. Publish to Site updates the shared question bank after GitHub Pages deploys.</p>'+'<div class="buttonrow" style="position:sticky;top:0;z-index:5;padding:10px;background:#f1f7ff;border:2px solid #bdd2e8;border-radius:12px;margin:8px 0">'+btn('💾 Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+'</div>'+ values.map(([k,l])=>field(k,l)).join('')+
+ '<p class="tiny">Answer formatting: <b>Bold</b> adds **double asterisks**, <i>Italic</i> adds *single asterisks*. Press Enter twice for a new paragraph. Preview is shown when studying.</p>'+
  '<label><b>Replace image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Paste a new photo URL above or upload an image. Clear the Photo URL field and save to remove one. Images above 350 KB require a hosted URL.</p><div class="buttonrow">'+btn('Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
 }
 function save(id){
@@ -233,9 +248,17 @@ function init(context){
  if(api)return;api=context;installStyles();restoreSession();window.VPQ_MASTER_PUBLISHER?.load?.().then(()=>{if(api.body?.querySelector?.('.vpq-cpm [data-cpm-setting]'))home()}).catch(()=>{});
  document.addEventListener('click',event=>{
   const inside=event.target.closest?.('#modalBody .vpq-cpm');if(!inside)return;
- const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save],[data-cpm-publish-open],[data-cpm-publish-confirm],[data-cpm-edit-id]');if(!b)return;
+ const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-format],[data-cpm-save],[data-cpm-publish-open],[data-cpm-publish-confirm],[data-cpm-edit-id]');if(!b)return;
   event.preventDefault();event.stopImmediatePropagation();
   try{
+ if(b.hasAttribute('data-cpm-format')){
+  const target=api.body.querySelector('[data-cpm-field="'+b.dataset.cpmFormatField+'"]');
+  if(!target)return;
+  const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end);
+  const mode=b.dataset.cpmFormat;
+  const insert=mode==='paragraph'?'\n\n':mode==='bold'?'**'+(selected||'text')+'**':'*'+(selected||'text')+'*';
+  target.setRangeText(insert,start,end,'select');target.focus();return;
+ }
  if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
  if(b.hasAttribute('data-cpm-edit-id')){editTarget=b.dataset.cpmEditId;return edit(false)}
  if(b.hasAttribute('data-cpm-publish-open'))return publishForm(b.dataset.cpmPublishOpen);
