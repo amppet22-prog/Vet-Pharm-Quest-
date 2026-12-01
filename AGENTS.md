@@ -43,6 +43,10 @@ Vet Pharm Quest is a veterinary learning game with illustrated hospital/barn roo
 - Verify swap assets fit approved art without cutting off objects, breaking perspective, covering avatar/stations, or changing the room's aspect ratio. Keep room UI readable on mobile and desktop.
 - When customization is proposed but not implemented, say so; do not present static scenery as editable.
 
+## Flashcard / question-bank baseline
+
+Before creating or modifying any flashcard, multiple-choice practice deck, Master Study review queue, or study-card editor, read **[Flashcard & Master Study Baseline Requirements](docs/FLASHCARD_STUDY_REQUIREMENTS.md)**. It documents the owner's approved answer formatting (paragraph breaks, bold/italics), readable images, mixed-vs-MCQ handling, automatic rating-and-next behavior, Previous navigation, session recovery, rewards and owner edit/publish workflow. Apply this as the default for **new** study modules; audit existing module dependencies before retrofitting them. Keep current saves and content intact.
+
 ## Art and content constraints
 
 - Follow owner-approved pastel, readable, chibi/cartoon style. Base room artwork should contain no embedded avatar or debug markers. Transparent PNG overlays: one isolated complete subject/object, consistent scale, no unnecessary grids/collages. Check approved crops and dimensions before uploading.
