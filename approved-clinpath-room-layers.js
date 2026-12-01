@@ -87,13 +87,19 @@ function tick(){
   avatar.style.removeProperty('z-index');pet?.style.removeProperty('z-index');
   lastHotspots=null;
  }
- // Keep depth/occlusion smooth only in its active room; avoid idle 60fps polling.
- if(stage.dataset.room==='clinpath')requestAnimationFrame(tick);
- else setTimeout(tick,120);
+ // No idle polling outside the Clinical Pathology room.
+ if(isActive())requestAnimationFrame(tick);
+ else running=false;
 }
+function isActive(){return stage.dataset.room==='clinpath'}
+let running=false;
+function wake(){if(running||!isActive())return;running=true;requestAnimationFrame(tick)}
 window.VPQ_APPROVED_CLINPATH_ROOM={version:'20261130-clinpath-layered-v1',audit:()=>({
  room:stage.dataset.room,backgroundReady,foregroundReady,failed,backgroundVisible:bg.isConnected,
  referenceMapReady:typeof window.VPQ_CLINPATH_REFERENCE_HUB?.open==='function'
 })};
-tick();
+// Room transitions are signaled by the stage attribute; scene rebuilds are also handled.
+const roomWatch=new MutationObserver(wake);
+roomWatch.observe(stage,{attributes:true,attributeFilter:['data-room'],childList:true});
+if(isActive())wake();
 })();
