@@ -38,7 +38,7 @@ function apply(){
  }
  applied=true;return n;
 }
-function add(lec,cards){pending[lec]=Object.assign(pending[lec]||{},cards);if(applied)apply()}
+function add(lec,cards){pending[lec]=Object.assign(pending[lec]||{},cards);if(applied&&!window.VPQ_ATLAS_BUNDLE_LOADING)apply()}
 window.VPQ_ATLAS_LAYER={add,apply,pending:()=>pending};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else setTimeout(apply,0);
 window.addEventListener('load',apply);
