@@ -135,11 +135,13 @@ const data={
   {x:70,y:39,w:24,h:41,walk:82,label:'🧪 Sample Handling',action:'diagnosticSkills'}
  ],
  surgery:[
-  {x:2,y:40,w:19,h:39,walk:11,label:'🧽 Sterile Prep',action:'surgPrep'},
-  {x:21,y:40,w:19,h:39,walk:30,label:'💗 Anesthesia',action:'surgMonitor'},
-  {x:40,y:40,w:20,h:39,walk:50,label:'🪡 Spay Simulation',action:'surgSim'},
-  {x:60,y:40,w:19,h:39,walk:69,label:'🛏️ Recovery Ward',action:'surgRecovery'},
-  {x:79,y:40,w:19,h:39,walk:89,label:'🐾 Patient Cases',action:'surgCases'}
+  // Restrict click areas to the physical stations in the approved 1672x941 room.
+  // The walk values and existing action identifiers remain unchanged for E-key access.
+  {x:9,y:39,w:27,h:34,walk:11,label:'🧽 Sterile Prep',action:'surgPrep'},
+  {x:41,y:34,w:15,h:39,walk:30,label:'💗 Anesthesia',action:'surgMonitor'},
+  {x:57,y:49,w:20,h:27,walk:50,label:'🪡 Spay Simulation',action:'surgSim'},
+  {x:79,y:35,w:10,h:38,walk:69,label:'🛏️ Recovery Ward',action:'surgRecovery'},
+  {x:90,y:35,w:9,h:38,walk:89,label:'🐾 Patient Cases',action:'surgCases'}
  ]
 
 };
