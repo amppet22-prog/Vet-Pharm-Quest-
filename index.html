@@ -1659,9 +1659,10 @@ if(!state.vpqFirstChoiceMigratedV2){
 // Repair only an unchosen starter with an unselected companion.
 const vpqAutoStarterPortrait=state.name===DEFAULT.name&&
  (!state.portraitId||state.portraitId==='roster-0')&&
- state.vpqCompanionChosen===false&&state.vpqAvatarExplicitChoice!==true;
+ state.vpqAvatarExplicitChoice!==true;
 if(vpqAutoStarterPortrait)state.vpqAvatarChosen=false;
 let vpqFirstPickTarget=null;
+let vpqAvatarSelectionPending=false;
 
 if(!state.questionHistory||typeof state.questionHistory!=='object')state.questionHistory={};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(EDITS_KEY,JSON.stringify(edits))}catch{}}
@@ -2728,9 +2729,13 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id!=='avatarForm')retur
  }
  Object.assign(state,chosen);
  // A player can select either independently. Ordinary combined-form saves choose both.
- if(vpqFirstPickTarget==='avatar'){state.vpqAvatarChosen=true;state.vpqAvatarExplicitChoice=true;}
- else if(vpqFirstPickTarget==='companion')state.vpqCompanionChosen=true;
- else {state.vpqAvatarChosen=true;state.vpqCompanionChosen=true;state.vpqAvatarExplicitChoice=true;}
+ if(vpqFirstPickTarget==='avatar'||vpqAvatarSelectionPending){
+   state.vpqAvatarChosen=true;
+   state.vpqAvatarExplicitChoice=true;
+ }
+ // Companion-only saves never silently choose the veterinarian.
+ if(vpqFirstPickTarget==='companion'||vpqFirstPickTarget===null)state.vpqCompanionChosen=true;
+ vpqAvatarSelectionPending=false;
  vpqFirstPickTarget=null;
  // Saving the avatar editor also updates the currently selected companion's own name.
  if(state.vpqCompanionId&&state.vpqCompanionNames&&chosen.petName?.trim()){
@@ -7020,7 +7025,20 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
    el.addEventListener('keydown',e=>{if(!el.classList.contains('vpqPickNeeded')||!['Enter',' '].includes(e.key))return;e.preventDefault();pick(kind)});
  }
  $('modalBody').addEventListener('click',e=>{
-   if(e.target.closest('#vpqStoryCancel,#vpqCancelAvatar'))vpqFirstPickTarget=null;
+   if(e.target.closest('#vpqStoryCancel,#vpqCancelAvatar')){vpqFirstPickTarget=null;vpqAvatarSelectionPending=false;}
+ });
+ // Deliberate veterinarian choices unlock the avatar; editing pets does not.
+ $('modalBody').addEventListener('click',e=>{
+   if(!e.target.closest('#avatarForm'))return;
+   if(e.target.closest('[data-vpqportrait],[data-avatarbase],[data-vpqpreset],[data-vpqstandpreset]')){
+     vpqAvatarSelectionPending=true;
+     vpqRenderStoryPreview();
+   }
+ });
+ const vetFields=['name','skin','hair','scrubs','hairStyle','avatarBase','avatarPreset','portraitId','expression','eyeColor','bodyShape','outerwear','glasses','freckles','beard','cap','scrubStyle'];
+ for(const eventName of ['input','change'])$('modalBody').addEventListener(eventName,e=>{
+   if(e.target.closest('#avatarForm')&&vetFields.includes(e.target.name))
+     vpqAvatarSelectionPending=true;
  });
  refresh();
  // The avatar creator and profile viewer render independently from walking sprites.
@@ -7031,7 +7049,7 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
  const syncCharacterPanel=(viewer=false)=>{
    const root=viewer?document.querySelector('.vpq-avatar-showcase'):$('vpqPreviewStage');
    if(!root)return;
-   const unchosenAvatar=state.vpqAvatarChosen===false;
+   const unchosenAvatar=state.vpqAvatarChosen===false&&!vpqAvatarSelectionPending;
    const unchosenPet=state.vpqCompanionChosen===false;
    if(!unchosenAvatar&&!unchosenPet)return;
    if(unchosenAvatar){
