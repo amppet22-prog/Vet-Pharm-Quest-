@@ -1638,19 +1638,23 @@ const vpqExistingProfileBeforePlaceholders=(()=>{try{return JSON.parse(localStor
 // A routine auto-save is NOT proof of avatar or companion selection.
 // Keep older customized profiles; recognize untouched built-in starter appearances.
 const vpqStarterAvatar=state.name===DEFAULT.name&&
+ (!state.portraitId||state.portraitId==='roster-0'||state.portraitId==='classic')&&
  state.skin===DEFAULT.skin&&state.hair===DEFAULT.hair&&state.scrubs===DEFAULT.scrubs&&
- !state.avatarArtStyle&&(!state.avatarBase||state.avatarBase==='androgynous')&&
- (!state.hairStyle||state.hairStyle==='classic')&&!state.avatarImage;
+ (!state.avatarBase||state.avatarBase==='androgynous')&&
+ (!state.hairStyle||state.hairStyle==='classic')&&
+ (!state.avatarPreset||state.avatarPreset==='custom')&&!state.avatarImage;
 const vpqStarterCompanion=state.pet===DEFAULT.pet&&state.petName===DEFAULT.petName&&
  (!state.petBreed||state.petBreed==='husky-shepherd'||state.petBreed==='dog-mera-regular'||state.petBreed==='dog-mera')&&
  (!state.vpqCompanionId||state.vpqCompanionId==='dog-mera-regular'||state.vpqCompanionId==='dog-mera')&&
  (!state.petCoat||state.petCoat===DEFAULT.petCoat);
 if(typeof state.vpqAvatarChosen!=='boolean')state.vpqAvatarChosen=!!vpqExistingProfileBeforePlaceholders&&!vpqStarterAvatar;
 if(typeof state.vpqCompanionChosen!=='boolean')state.vpqCompanionChosen=!!vpqExistingProfileBeforePlaceholders&&!vpqStarterCompanion;
-// Repair the initial placeholder rollout which grandfathered even untouched auto-saves.
-// Never erase character values, purchases, XP or other player progress.
-if(vpqStarterAvatar)state.vpqAvatarChosen=false;
-if(vpqStarterCompanion)state.vpqCompanionChosen=false;
+// One-time repair of auto-saves misclassified as chosen in the earlier rollout.
+if(!state.vpqFirstChoiceMigratedV2){
+ if(vpqStarterAvatar)state.vpqAvatarChosen=false;
+ if(vpqStarterCompanion)state.vpqCompanionChosen=false;
+ state.vpqFirstChoiceMigratedV2=true;
+}
 let vpqFirstPickTarget=null;
 
 if(!state.questionHistory||typeof state.questionHistory!=='object')state.questionHistory={};
@@ -7013,6 +7017,46 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
    if(e.target.closest('#vpqStoryCancel,#vpqCancelAvatar'))vpqFirstPickTarget=null;
  });
  refresh();
+ // The avatar creator and profile viewer render independently from walking sprites.
+ // Keep their first-choice placeholders consistent without replacing selected artwork.
+ const placeholder=(kind,cls='')=>'<img class="vpq-first-choice-art '+cls+'" src="'+
+   (kind==='avatar'?avatarArt:companionArt)+'" alt="'+
+   (kind==='avatar'?'Pick Your Avatar!':'Pick Your Companion!')+'">';
+ const syncCharacterPanel=(viewer=false)=>{
+   const root=viewer?document.querySelector('.vpq-avatar-showcase'):$('vpqPreviewStage');
+   if(!root)return;
+   const unchosenAvatar=state.vpqAvatarChosen===false;
+   const unchosenPet=state.vpqCompanionChosen===false;
+   if(!unchosenAvatar&&!unchosenPet)return;
+   if(unchosenAvatar){
+     const previousPet=root.querySelector('.vpq-matched-pet,.vpq-preview-pet');
+     const selectedPet=previousPet?.outerHTML||'<div class="vpq-preview-pet">'+vpqPetIllustration(state)+'</div>';
+     root.innerHTML='<div class="vpq-first-choice-pair">'+
+       '<div class="vpq-first-choice-avatar">'+placeholder('avatar')+'</div>'+
+       '<div class="vpq-first-choice-companion">'+(unchosenPet?placeholder('companion'):selectedPet)+'</div></div>';
+   }else if(unchosenPet){
+     const pet=root.querySelector('.vpq-matched-pet,.vpq-preview-pet');
+     if(pet)pet.innerHTML=placeholder('companion');
+     else root.insertAdjacentHTML('beforeend','<div class="vpq-first-choice-companion">'+placeholder('companion')+'</div>');
+   }
+   if(!viewer){
+     const caption=$('vpqPreviewCaption');
+     if(caption)caption.textContent=unchosenAvatar?(unchosenPet?'Pick Your Avatar & Companion':'Pick Your Avatar'):'Pick Your Companion';
+   }
+ };
+ const previousCreator=vpqStandingGallery.creator;
+ vpqStandingGallery.creator=function(...args){const result=previousCreator(...args);syncCharacterPanel(false);return result};
+ const previousViewer=vpqStandingGallery.viewer;
+ vpqStandingGallery.viewer=function(...args){const result=previousViewer(...args);syncCharacterPanel(true);return result};
+ css.textContent+=
+  '.vpq-first-choice-pair{display:flex;align-items:flex-end;justify-content:center;gap:12px;width:100%;min-height:225px}'+
+  '.vpq-first-choice-avatar{flex:0 1 46%;min-width:0;display:flex;align-items:flex-end;justify-content:center}'+
+  '.vpq-first-choice-companion{flex:0 1 46%;min-width:0;display:flex;align-items:flex-end;justify-content:center}'+
+  '.vpq-first-choice-art{display:block;width:100%;max-width:165px;height:195px;object-fit:contain;object-position:center bottom}'+
+  '.vpq-first-choice-companion>.vpq-first-choice-art{height:145px;max-width:165px}'+
+  '.vpq-avatar-showcase .vpq-first-choice-pair{min-height:245px}'+
+  '.vpq-avatar-showcase .vpq-first-choice-art{height:235px}'+
+  '.vpq-avatar-showcase .vpq-first-choice-companion>.vpq-first-choice-art{height:185px}';
  window.VPQ_FIRST_CHOICE_STATUS=()=>({avatarChosen:state.vpqAvatarChosen===true,companionChosen:state.vpqCompanionChosen===true});
 })();
 
