@@ -60,6 +60,21 @@
       ],
       "correct": 2,
       "photo": ""
+    },
+    "rule12": {
+      "id": "rule12",
+      "topic": "Proteins",
+      "q": "Which protein pattern suggests generalized loss instead of selective PLN?",
+      "back": "Concurrent low albumin and globulins.\nSelective loss in PLN would be low albumin with normal or elevated globulins. You would also see elevated cholesterol and a markedly elevated UPC with an inactive sediment.",
+      "why": "",
+      "source": "Lecture 46 comprehensive interpretation rules",
+      "exams": [
+        "5",
+        "4"
+      ],
+      "options": [],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
