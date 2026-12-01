@@ -1632,6 +1632,13 @@ const LEVEL_THRESH=130;const DEFAULT={name:'Student Vet',skin:'#b77957',hair:'#5
 const KEY='vpq-v2-clinic-state',EDITS_KEY='vpq-v2-content-edits';
 function safeRead(k,fallback){try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}}
 let state={...DEFAULT,...safeRead(KEY,{})}, edits=safeRead(EDITS_KEY,{cases:{},drugs:{},study:{}});
+/* Explicit first-time selection flags. Existing saved players are grandfathered.
+ * Do not confuse the auto-filled Buddy/Mera starter values with a user's choice. */
+const vpqExistingProfileBeforePlaceholders=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}})();
+if(typeof state.vpqAvatarChosen!=='boolean')state.vpqAvatarChosen=!!vpqExistingProfileBeforePlaceholders;
+if(typeof state.vpqCompanionChosen!=='boolean')state.vpqCompanionChosen=!!vpqExistingProfileBeforePlaceholders;
+let vpqFirstPickTarget=null;
+
 if(!state.questionHistory||typeof state.questionHistory!=='object')state.questionHistory={};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(EDITS_KEY,JSON.stringify(edits))}catch{}}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2696,6 +2703,11 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id!=='avatarForm')retur
   form.appendChild(message);return;
  }
  Object.assign(state,chosen);
+ // A player can select either independently. Ordinary combined-form saves choose both.
+ if(vpqFirstPickTarget==='avatar')state.vpqAvatarChosen=true;
+ else if(vpqFirstPickTarget==='companion')state.vpqCompanionChosen=true;
+ else {state.vpqAvatarChosen=true;state.vpqCompanionChosen=true;}
+ vpqFirstPickTarget=null;
  // Saving the avatar editor also updates the currently selected companion's own name.
  if(state.vpqCompanionId&&state.vpqCompanionNames&&chosen.petName?.trim()){
   state.vpqCompanionNames[state.vpqCompanionId]=chosen.petName.replace(/[<>]/g,'').trim().slice(0,28);
@@ -6731,6 +6743,7 @@ function vpqCompanionAvatar(c){
 }
 function vpqCompanionApply(c,form){
  if(!c)return;
+ state.vpqCompanionChosen=true;
  state.vpqCompanionId=c.id;
  state.pet=c.pet;
  state.petName=vpqCustomCompanionName(c);
@@ -6940,6 +6953,54 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
   ready:vpqUploadedCompanionManifest.filter(d=>vpqUploadedImageStatus.get(d[0])==='ready').length};
 };
 
+
+
+/* FIRST-CHOICE PLACEHOLDERS — owner-approved image, no forced companion.
+ * The same paired PNG is cropped with CSS for two independent interactive slots.
+ * The two selections never gate study, navigation, XP, or saving.
+ * Existing saves continue displaying chosen avatars/companions.
+ */
+(function vpqFirstChoicePlaceholderSetup(){
+ const stage=$('stage'),avatar=$('avatarSprite'),companion=$('petSprite');
+ if(!stage||!avatar||!companion)return;
+ const art='Pick%20Your%20Avatar%20and%20Companion.png?v=20261201-first-choice-v1';
+ const css=document.createElement('style');css.id='vpqFirstChoicePlaceholderCSS';
+ css.textContent=
+ '#stage>#avatarSprite.vpqPickNeeded{width:84px!important;height:144px!important;min-width:84px!important;min-height:144px!important;background-image:url("'+art+'")!important;background-size:210% 100%!important;background-position:left center!important;background-repeat:no-repeat!important;background-color:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;pointer-events:auto!important;cursor:pointer!important;z-index:10!important}'+
+ '#stage>#petSprite.vpqPickNeeded{--vpq-pet-w:96px;--vpq-pet-h:108px;width:96px!important;height:108px!important;min-width:96px!important;min-height:108px!important;background-image:url("'+art+'")!important;background-size:210% 100%!important;background-position:right center!important;background-repeat:no-repeat!important;background-color:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;pointer-events:auto!important;cursor:pointer!important;z-index:10!important;font-size:0!important}'+
+ '#stage>#avatarSprite.vpqPickNeeded>* ,#stage>#petSprite.vpqPickNeeded>*{visibility:hidden!important;pointer-events:none!important}'+
+ '#stage>.vpqPickNeeded:focus-visible{outline:2px solid #7755ad!important;outline-offset:3px}';
+ document.head.appendChild(css);
+ const refresh=()=>{
+   const needAvatar=state.vpqAvatarChosen===false,needCompanion=state.vpqCompanionChosen===false;
+   avatar.classList.toggle('vpqPickNeeded',needAvatar);
+   companion.classList.toggle('vpqPickNeeded',needCompanion);
+   avatar.setAttribute('aria-label',needAvatar?'Pick Your Avatar':'Your veterinarian avatar');
+   companion.setAttribute('aria-label',needCompanion?'Pick Your Companion':'Your companion');
+   for(const [el,needed] of [[avatar,needAvatar],[companion,needCompanion]]){
+     if(needed){el.setAttribute('role','button');el.tabIndex=0;el.title=el===avatar?'Pick Your Avatar':'Pick Your Companion'}
+     else {el.removeAttribute('role');el.removeAttribute('tabindex');el.removeAttribute('title')}
+   }
+ };
+ const originalUpdate=updateAvatar;
+ updateAvatar=function(...args){const result=originalUpdate(...args);refresh();return result};
+ const pick=kind=>{
+   if((kind==='avatar'&&state.vpqAvatarChosen!==false)||(kind==='companion'&&state.vpqCompanionChosen!==false))return;
+   vpqFirstPickTarget=kind;
+   openAvatar();
+   vpqActivateStoryTab(kind==='avatar'?'vet':'pet');
+   if(kind==='companion')vpqUpdatePetGallery();
+ };
+ for(const [el,kind] of [[avatar,'avatar'],[companion,'companion']]){
+   el.addEventListener('click',e=>{if(!el.classList.contains('vpqPickNeeded'))return;e.stopPropagation();pick(kind)});
+   el.addEventListener('keydown',e=>{if(!el.classList.contains('vpqPickNeeded')||!['Enter',' '].includes(e.key))return;e.preventDefault();pick(kind)});
+ }
+ $('modalBody').addEventListener('click',e=>{
+   if(e.target.closest('#vpqStoryCancel,#vpqCancelAvatar'))vpqFirstPickTarget=null;
+ });
+ refresh();
+ window.VPQ_FIRST_CHOICE_STATUS=()=>({avatarChosen:state.vpqAvatarChosen===true,companionChosen:state.vpqCompanionChosen===true});
+})();
 
 // Controlled bridge: independently loaded optional room decorators cannot access
 // the clinic's private IIFE state or modal functions by bare identifier.
