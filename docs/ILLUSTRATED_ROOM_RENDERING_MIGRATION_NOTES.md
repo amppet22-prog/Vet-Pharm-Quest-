@@ -40,3 +40,22 @@ Apply this audit-first approach to Treatment Ward, Necropsy Lab, Reception, Adva
 ## Anti-pattern to avoid
 
 Do **not** respond to a visible regression by repeatedly adding narrower CSS selectors or `!important` rules without finding the earlier layout declaration. That produced the blank Surgery button row and unnecessary revisions. Remove the obsolete rule and keep the corrected structure simple.
+
+## 2026-11-30 conservative legacy cleanup — first staged pass
+
+Branch: `maintenance/illustrated-room-legacy-cleanup-20261130`.
+
+- `walkable-clinic-rooms-treatment-v7.js` now owns its Treatment Ward hotspot styles, including hidden oversized labels, transparent resting state, white interaction outlines, and the informational marker styling.
+- `clinical-room-art-proportions.js` no longer duplicates Treatment hotspot styling. Its remaining purpose is background aspect ratios and fit rules for the illustrated Surgery and Treatment rooms.
+- Existing click actions, near/E-key matching, approved art assets, room sizes, reward logic, state, and navigation were not intentionally changed.
+- `scripts/verify-illustrated-room-layout.cjs` is a static and mocked-DOM regression check. Run it from the repository root using `node scripts/verify-illustrated-room-layout.cjs`.
+- A mock initialization check also validates the dynamically constructed Treatment stylesheet in full, since successful JavaScript parsing alone did not catch the earlier string-join mistake.
+
+**Do not treat this as a full migration.** No room code was deleted simply because its name or artwork looked old. The remaining layered backgrounds and occluders still have visual responsibilities. Future removal requires explicit proof that it has no interactive, movement, save, or accessibility dependency, plus in-browser inspection.
+
+### Next high-value audits
+
+1. Treatment: verify approved background, six activity zones, eight small help markers, keyboard nearest-station interaction, and avatar occlusion.
+2. Necropsy: verify native ratio, separate central-table foreground, companion depth, matching gross/histology/case buttons and their help markers.
+3. Surgery: keep the successful overlay solution and confirm on desktop and mobile widths, including tool board/airway board.
+4. Other redesigned hospital and barn rooms: inventory legacy art fallbacks and CSS specificity in isolation; remove only after confirming each replacement.
