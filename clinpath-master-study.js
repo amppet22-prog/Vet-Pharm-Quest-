@@ -1,0 +1,126 @@
+/* Additive Clinical Pathology Master Study. No referral-case or XP mutations. */
+window.VPQ_CLINPATH_MASTER=(function(){
+'use strict';
+const KEY='vpq-clinpath-master-v1';
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bank=[
+['46-01','Young patient','A bright 10-week-old puppy has mildly low HCT/globulins, higher phosphorus and ALP. Best interpretation?',['Age-related values are plausible; recent hemorrhage is still possible','Congenital liver failure is certain','Renal failure and cholestasis are proven','Marrow failure is established'],0,'Use age-appropriate reference intervals; consider timing of blood loss.'],
+['46-02','Anemia','A dog has mild nonregenerative anemia one day after possible GI injury. What explains absent reticulocytes?',['Renal EPO deficiency is proven','Very recent hemorrhage can be pre-regenerative','Hemolysis is confirmed','Bleeding must show immediate regeneration'],1,'Reticulocyte response takes time after acute blood loss.'],
+['46-03','Anemia','Immediately after major trauma, PCV and total protein are normal. What follows?',['Internal bleeding is excluded','The spleen doubles RBC mass','Whole-blood loss may initially preserve PCV/TP until fluid shifts','Only hemolysis can lower PCV'],2,'Initial PCV/TP can remain normal with acute hemorrhage.'],
+['46-04','Liver','A traumatized dog has raised ALT/AST and muscle bruising. Which test helps assess muscle contribution to AST?',['Fructosamine','CK','Bile acids','USG'],1,'CK supports a muscle source of AST, which is not liver-specific.'],
+['46-05','Liver','A growing young dog has isolated increased ALP. Most likely source?',['Bone-associated ALP','Obstructive biliary ALP is proven','Placental ALP','Cushing syndrome is proven'],0,'Active skeletal growth increases bone ALP.'],
+['46-06','Liver','An older dog on phenobarbital has increased ALP but minimally changed ALT and normal bilirubin. Best initial interpretation?',['Irreversible necrosis is proven','Drug-induced enzyme activity is plausible','Bone cancer is certain','All cholestasis is excluded'],1,'Medication-associated ALP induction is plausible; examine the full pattern.'],
+['46-07','Renal','A cachectic hyperthyroid cat has high-normal creatinine. What is the key limitation?',['Normal creatinine rules out renal disease','Low muscle mass and increased GFR can mask renal dysfunction','High USG guarantees healthy kidneys','Thyroid disease directly increases creatinine'],1,'Creatinine generation depends on muscle mass; hyperthyroidism can raise GFR.'],
+['46-08','Proteins','A dehydrated cat has HCT 26% and normal albumin. After rehydration, what may happen?',['Both must increase','HCT stays constant','HCT and albumin may decrease as hemoconcentration resolves','Albumin becomes independent of plasma volume'],2,'Dehydration can mask anemia and low proteins.'],
+['46-09','Renal','A dehydrated azotemic cat has high phosphorus and USG 1.011. Most likely?',['Pure prerenal azotemia','Renal azotemia with possible prerenal component','Postrenal disease proven','No azotemia'],1,'Inappropriately dilute urine during dehydration supports renal dysfunction.'],
+['46-10','Renal','An azotemic dog has USG 1.045 before fluids and no obstructive signs. First favored mechanism?',['Prerenal hypoperfusion with maintained concentration','Advanced concentrating failure','Bladder rupture','Urea overproduction alone'],0,'Substantial urine concentration supports prerenal contribution in context.'],
+['46-11','Urinalysis','A traumatic cystocentesis sample shows RBCs and 1+ protein. Before diagnosing PLN?',['Assume glomerular disease','Consider sediment/collection method and repeat when blood resolves','Ignore RBCs','Use bilirubin to confirm PLN'],1,'Active sediment/iatrogenic bleeding can confound proteinuria.'],
+['46-12','Proteins','Persistent inactive-sediment proteinuria plus low albumin and high cholesterol suggests?',['Glomerular albumin loss','Exclusive globulin deficiency','Sample-related hematuria','Generalized hemorrhage alone'],0,'PLN can selectively reduce albumin and accompany hypercholesterolemia.'],
+['46-13','Proteins','Albumin and globulins are both decreased. Which mechanism fits better than classic selective PLN?',['Glomerular albumin loss only','Generalized loss through GI tract or hemorrhage','Steroid ALP induction','Renal glucosuria'],1,'PLE, hemorrhage and dilution can lower both protein fractions.'],
+['46-14','Liver','A cat has low BUN, albumin, cholesterol and increased bile acids. What is supported?',['Portal shunt is confirmed','Mild ALT excludes severe liver dysfunction','Abnormal liver function/portal handling; localization requires more tests','Pancreatitis is proven'],2,'Bile acids support impaired function or abnormal circulation but do not localize a shunt.'],
+['46-15','Electrolytes','Low total calcium occurs with marked hypoalbuminemia. Most informative next measurement?',['Ionized calcium','ALP isoenzymes','Urine fructosamine','PCV'],0,'Ionized calcium represents the biologically active fraction.'],
+['46-16','Endocrine','A stressed cat has glucose 205 mg/dL, no glucosuria and normal fructosamine. Favored explanation?',['Sustained uncontrolled diabetes','Transient stress hyperglycemia','Insulinoma','Severe synthetic liver failure'],1,'Normal fructosamine and absent glucosuria favor transient elevation.'],
+['46-17','Endocrine','A ferret has repeated collapse, seizures and documented hypoglycemia. High priority differential?',['Hyperthyroidism','Insulinoma','Primary hypoparathyroidism','Isolated cholestasis'],1,'Insulinoma is an important cause of clinically significant ferret hypoglycemia.'],
+['46-18','Artifacts','A healthy ferret sample sat unseparated for hours and shows low glucose. Best next step?',['Immediate fresh, promptly processed repeat glucose','Diagnose insulinoma','Order bile acids first','Order UPC'],0,'Ongoing glycolysis in delayed samples can produce falsely low glucose.'],
+['46-19','Renal','A thin cat after IV fluids has low BUN, creatinine and albumin. Which interpretation fits?',['Both must indicate CKD','Low BUN may reflect less urea production/dilution; low creatinine low muscle mass/dilution','BUN only indicates GI hemorrhage','Creatinine proves obstruction'],1,'BUN and creatinine reflect different production mechanisms and hydration.'],
+['46-20','Pancreas','An azotemic cat has mildly raised amylase without other evidence of pancreatitis. Best assessment?',['Pancreatitis proven','Amylase may rise from reduced renal clearance','Amylase is pancreas-specific in cats','Hyperthyroidism proven'],1,'Reduced clearance can raise amylase; interpret pancreatic tests in clinical context.'],
+['46-21','CBC','A cat has a low automated platelet count but many platelet clumps on smear. Best interpretation?',['DIC is established','Possible pseudothrombocytopenia; assess smear adequacy','Definite true thrombocytopenia','Lymphopenia proves marrow failure'],1,'Feline platelet clumps can artifactually lower automated counts.'],
+['46-22','Endocrine','A thin tachycardic cat has high total T4 and mildly raised liver enzymes. Most supported?',['Hyperthyroidism with possible secondary enzyme changes','Free T4 mandatory in every case','Primary biliary obstruction proven','Hypothyroidism most likely'],0,'Clinical signs and clearly elevated total T4 support hyperthyroidism.'],
+['46-23','CBC','A chronically ill dog has mild nonregenerative anemia and lymphopenia. Best mechanisms?',['Inflammation suppresses erythropoiesis; cortisol redistributes lymphocytes','Acute hemolysis and marrow cancer proven','Iron deficiency causes immediate macrocytosis','Two values prove liver failure'],0,'Inflammation and stress leukogram can coexist.'],
+['46-24','Liver','Severe liver functional impairment occurs with only slightly high ALT. Why?',['ALT measures albumin secretion','Reduced functional hepatocyte mass may yield little enzyme leakage','ALP suppresses ALT','Normal bile acids are assured'],1,'Leakage enzymes do not directly measure synthetic or metabolic function.'],
+['46-25','Endocrine','A dog with clinical hypoglycemia is labeled insulinoma from one glucose value. What is missing?',['Low glucose never causes signs','Insulinoma is impossible in dogs','Consider sepsis, liver disease, hypoadrenocorticism, toxins, poor intake and artifact','Normal CBC excludes sepsis'],2,'Confirm true hypoglycemia and rank alternative mechanisms.']
+].map(([id,topic,q,options,correct,why])=>({id:'l'+id,topic,q,options,correct,why,source:'Lectures 46–47 case practice',exams:['5','4']}));
+const cards=[
+['rule01','CBC','What are the three major mechanisms of anemia?','Loss, lysis, and lack of production.'],
+['rule02','CBC','Why can PCV be normal immediately after acute hemorrhage?','Whole blood is lost; concentration may not change until fluid shifts.'],
+['rule03','Renal','What must be evaluated alongside BUN and creatinine?','Hydration, urine specific gravity, muscle mass and urinary history.'],
+['rule04','Urinalysis','What must be checked before interpreting proteinuria?','Urine concentration, collection method and active sediment.'],
+['rule05','Liver','What is GUAC used to remember?','Low glucose, urea, albumin and cholesterol may suggest reduced hepatic function.'],
+['rule06','Liver','Does increased bile acids alone diagnose a portosystemic shunt?','No; it supports impaired handling or altered portal circulation.'],
+['rule07','Electrolytes','Which calcium test best assesses true hypocalcemia with low albumin?','Ionized calcium.'],
+['rule08','Endocrine','How is stress hyperglycemia distinguished from persistent diabetes in cats?','Clinical signs, repeat glucose, urinalysis and fructosamine.'],
+['rule09','Artifacts','Why may glucose fall in a delayed unseparated sample?','Cells continue consuming glucose after collection.'],
+['rule10','CBC','How should unexpectedly low feline platelet counts be confirmed?','Review the blood smear, especially for platelet clumps.'],
+['rule11','Liver','Which test can support muscle as a source of increased AST?','Creatine kinase (CK).'],
+['rule12','Proteins','Which protein pattern suggests generalized loss instead of selective PLN?','Concurrent low albumin and globulins.']
+].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
+let api=null,session=null,settings={mode:'flash',scope:'all',size:25};
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
+function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
+function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
+function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));return [...bank,...cards,...existing,...d.added].map(x=>({...x,...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
+function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
+function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
+function home(){
+ const d=data(),items=all();const topics=[...new Set(items.map(x=>x.topic))].sort();
+ api.showModal('🧠 Clinical Pathology · Master Study','<p>General learning only — no referral patient cases. Choose flashcards, multiple choice, or both. The same questions can reinforce multiple exams.</p>'+
+ '<div class="infobox"><b>'+items.length+' available study items</b> · '+Object.values(d.stars).filter(Boolean).length+' starred · '+Object.values(d.ratings).filter(v=>v==='redo'||v==='almost').length+' needing review</div>'+
+ '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
+ '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
+ '<label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+(n==='all'?'All':n)+'</option>').join('')+'</select></label>'+
+ '<div class="buttonrow">'+btn('▶ Start study','data-cpm-action','start')+btn('✏️ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
+ '<p class="tiny">Redo, Almost Got It, Got It, stars, photo attachments and edits save on this browser. These study ratings do not change game XP or referral case scores.</p>');
+}
+function start(){let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return api.showModal('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)),i:0,face:false,choice:null};draw()}
+function draw(){
+ if(!session)return home();
+ const s=session;if(s.i>=s.pool.length)return api.showModal('🏁 Master Study finished','<h3>Completed '+s.pool.length+' items</h3><p>Ratings and stars are saved in this browser.</p>'+btn('Another round','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
+ const x=s.pool[s.i],d=data(),isMC=settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',show=s.face||s.choice!==null;
+ const photo=x.photo&&(/^(https:\/\/|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" alt="Study image" style="display:block;max-width:100%;max-height:290px;object-fit:contain;margin:10px auto;border-radius:12px">':'';
+ api.showModal('🧠 Master Study · '+E(x.topic),'<p class="small">'+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
+ '<div class="infobox"><h3>'+E(x.q)+'</h3></div>'+
+ (isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(show?'Hide answer':'Flip card','data-cpm-action','flip'))+
+ (show?'<div class="response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
+ '<div class="buttonrow">'+btn('↻ Redo','data-cpm-rating','redo')+btn('◐ Almost Got It','data-cpm-rating','almost')+btn('✓ Got It','data-cpm-rating','got')+'</div>'+
+ '<div class="buttonrow">'+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
+ '<p class="tiny">Review status: '+E(d.ratings[x.id]||'Not rated')+'. '+(d.stars[x.id]?'Starred.':'')+'</p>');
+}
+function edit(isNew){
+ const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:session?.pool[session.i];if(!x)return home();
+ const values=[['topic','Topic'],['q','Question / flashcard front'],['back','Flashcard answer (optional)'],['why','Explanation'],['photo','Photo URL (optional)'],['options','Multiple-choice options (one per line)'],['correct','Correct MC option number (1-4)']];
+ const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b><textarea rows="'+(key==='q'||key==='options'?3:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%">'+E(key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
+ api.showModal('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Study-only editing: changes are saved locally on this browser, not automatically published to every player.</p>'+values.map(([k,l])=>field(k,l)).join('')+
+ '<label><b>Optional image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Images larger than 350 KB are not saved as local attachments; use an image URL for larger images.</p><div class="buttonrow">'+btn('Save study item','data-cpm-save',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
+}
+function save(id){
+ const q=k=>api.body.querySelector('[data-cpm-field="'+k+'"]')?.value?.trim()||'';
+ if(!q('q'))return api.showModal('Question required','<p>Enter a study question before saving.</p>'+btn('Back','data-cpm-action','menu'));
+ let options=q('options').split('\n').map(x=>x.trim()).filter(Boolean);
+ if(options.length && options.length<2)return api.showModal('Check MC options','<p>Provide at least two choices, or leave the options empty for a flashcard.</p>'+btn('Back','data-cpm-action','menu'));
+ const correct=Math.max(0,Math.min(options.length-1,(Number(q('correct'))||1)-1));
+ const item={topic:q('topic')||'General',q:q('q'),back:q('back'),why:q('why'),photo:q('photo'),options,correct};
+ const d=data(),original=all().find(x=>x.id===id);
+ if(!original){d.added.push({id,...item,source:'Custom study item',exams:['5']})}else d.edits[id]=item;
+ if(!store(d))return api.showModal('Save failed','<p>Browser storage may be full, particularly with photos.</p>'+btn('Back','data-cpm-action','menu'));
+ if(session&&original){session.pool[session.i]={...original,...item};return draw()}home();
+}
+function init(context){
+ if(api)return;api=context;
+ context.body.addEventListener('click',event=>{
+ const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save]');if(!b)return;
+ if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
+ if(b.hasAttribute('data-cpm-rating')&&session){const d=data();d.ratings[session.pool[session.i].id]=b.dataset.cpmRating;store(d);return draw()}
+ if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);return draw()}
+ const action=b.dataset.cpmAction;
+ if(action==='home')return window.VPQ_CLINPATH_REFERENCE_HUB?.open?.();
+ if(action==='menu')return home();
+ if(action==='start')return start();
+ if(action==='next'&&session){session.i++;session.face=false;session.choice=null;return draw()}
+ if(action==='flip'&&session){session.face=!session.face;return draw()}
+ if(action==='star'&&session){const d=data(),id=session.pool[session.i].id;d.stars[id]=!d.stars[id];store(d);return draw()}
+ if(action==='edit')return edit(false);
+ if(action==='add')return edit(true);
+ if(action==='draw')return draw();
+ });
+ context.body.addEventListener('change',event=>{
+ const el=event.target;
+ if(el.matches('[data-cpm-setting]')){settings[el.dataset.cpmSetting]=el.value;return}
+ if(el.matches('[data-cpm-photo]')&&el.files?.[0]){
+ const file=el.files[0];if(file.size>350000){alert('Image exceeds the 350 KB browser-save limit. Use the image URL field instead.');return}
+ const reader=new FileReader();reader.onload=()=>{const box=context.body.querySelector('[data-cpm-field="photo"]');if(box)box.value=String(reader.result||'')};reader.readAsDataURL(file);
+ }
+ });
+}
+return Object.freeze({init,home,all});
+})();
