@@ -1663,7 +1663,12 @@ if(!state.vpqFirstChoiceMigratedV2){
 const vpqAutoStarterPortrait=state.name===DEFAULT.name&&
  (!state.portraitId||state.portraitId==='roster-0')&&
  state.skin===DEFAULT.skin&&state.hair===DEFAULT.hair&&state.scrubs===DEFAULT.scrubs;
-if(vpqAutoStarterPortrait)state.vpqAvatarChosen=false;
+if(vpqAutoStarterPortrait){
+ state.portraitId='avatar-placeholder';
+ state.vpqAvatarChosen=false;
+}
+if(!state.portraitId)state.portraitId='avatar-placeholder';
+if(state.portraitId==='avatar-placeholder')state.vpqAvatarChosen=false;
 let vpqFirstPickTarget=null;
 let vpqAvatarSelectionPending=false;
 
@@ -2731,8 +2736,9 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id!=='avatarForm')retur
   form.appendChild(message);return;
  }
  Object.assign(state,chosen);
+ if(state.portraitId==='avatar-placeholder')state.vpqAvatarChosen=false;
  // A player can select either independently. Ordinary combined-form saves choose both.
- if(vpqFirstPickTarget==='avatar'||vpqAvatarSelectionPending){
+ if((vpqFirstPickTarget==='avatar'||vpqAvatarSelectionPending)&&state.portraitId!=='avatar-placeholder'){
    state.vpqAvatarChosen=true;
    state.vpqAvatarExplicitChoice=true;
  }
@@ -3236,11 +3242,11 @@ const vpqPortraitNames35=[
  'Veterinarian 21','Veterinarian 22','Veterinarian 23','Veterinarian 24','Veterinarian 25','Veterinarian 26','Veterinarian 27','Veterinarian 28',
  'Alexandria · special','Gary · special','Illustrated special'
 ];
-state.portraitId=state.portraitId||'roster-0';
+state.portraitId=state.portraitId||'avatar-placeholder';
 const vpqOldEditorValues35=vpqEditorValues;
 vpqEditorValues=function(form){
  const o=vpqOldEditorValues35(form);
- o.portraitId=String(new FormData(form).get('portraitId')||state.portraitId||'roster-0').slice(0,30);
+ o.portraitId=String(new FormData(form).get('portraitId')||state.portraitId||'avatar-placeholder').slice(0,30);
  return o;
 };
 const vpqOldVectorVet35=vpqVectorVet;
@@ -3275,7 +3281,7 @@ openAvatar=function(){
   const id='roster-'+i,col=i%8,row=Math.floor(i/8);
   return '<button type="button" class="vpq-roster-option" data-vpqportrait="'+id+'"><span class="vpq-roster-art" role="img" aria-label="'+escapeHtml(name)+'" style="background-position:'+(col*100/7).toFixed(4)+'% '+(row*100/3).toFixed(4)+'%"></span><strong>'+escapeHtml(name)+'</strong></button>';
  }).join('')+'</div><p class="vpq-roster-note">Illustrated portraits use fixed artwork for clarity. For freely adjustable skin tone, hairstyle, clothing and body shape, choose Classic customizable avatar. All animal companions and name/pronoun options work with either type.</p>';
- const hidden=document.createElement('input');hidden.type='hidden';hidden.name='portraitId';hidden.value=state.portraitId||'roster-0';f.appendChild(hidden);
+ const hidden=document.createElement('input');hidden.type='hidden';hidden.name='portraitId';hidden.value=state.portraitId||'avatar-placeholder';f.appendChild(hidden);
  const tabs=f.querySelector('.vpq-tab-bar');const button=document.createElement('button');button.type='button';button.dataset.vpqtab='portraits';button.textContent='🎨 Characters';tabs.insertBefore(button,tabs.firstChild);
  const original=f.querySelector('[data-vpqsection="pet"]');original.parentElement.insertBefore(section,original);
  vpqActivateStoryTab('portraits');
@@ -7004,7 +7010,7 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
  '#stage>.vpqPickNeeded:focus-visible{outline:2px solid #7755ad!important;outline-offset:3px}';
  document.head.appendChild(css);
  const refresh=()=>{
-   const needAvatar=state.vpqAvatarChosen===false,needCompanion=state.vpqCompanionChosen===false;
+   const needAvatar=state.portraitId==='avatar-placeholder'||state.vpqAvatarChosen===false,needCompanion=state.vpqCompanionChosen===false;
    avatar.classList.toggle('vpqPickNeeded',needAvatar);
    companion.classList.toggle('vpqPickNeeded',needCompanion);
    avatar.setAttribute('aria-label',needAvatar?'Pick Your Avatar':'Your veterinarian avatar');
@@ -7052,7 +7058,7 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
  const syncCharacterPanel=(viewer=false)=>{
    const root=viewer?document.querySelector('.vpq-avatar-showcase'):$('vpqPreviewStage');
    if(!root)return;
-   const unchosenAvatar=state.vpqAvatarChosen===false&&!vpqAvatarSelectionPending;
+   const unchosenAvatar=(state.portraitId==='avatar-placeholder'||state.vpqAvatarChosen===false)&&!vpqAvatarSelectionPending;
    const unchosenPet=state.vpqCompanionChosen===false;
    if(!unchosenAvatar&&!unchosenPet)return;
    if(unchosenAvatar){
@@ -7084,7 +7090,7 @@ window.VPQ_COMPANION_LIBRARY_STATUS=function(){
   '.vpq-avatar-showcase .vpq-first-choice-pair{min-height:245px}'+
   '.vpq-avatar-showcase .vpq-first-choice-art{height:235px}'+
   '.vpq-avatar-showcase .vpq-first-choice-companion>.vpq-first-choice-art{height:185px}';
- window.VPQ_FIRST_CHOICE_STATUS=()=>({avatarChosen:state.vpqAvatarChosen===true,companionChosen:state.vpqCompanionChosen===true});
+ window.VPQ_FIRST_CHOICE_STATUS=()=>({avatarChosen:state.portraitId!=='avatar-placeholder'&&state.vpqAvatarChosen===true,companionChosen:state.vpqCompanionChosen===true,portraitId:state.portraitId});
 })();
 
 // Controlled bridge: independently loaded optional room decorators cannot access
