@@ -95,6 +95,25 @@
       ],
       "correct": 0,
       "photo": ""
+    },
+    "class5-037": {
+      "id": "class5-037",
+      "topic": "Chemistry: protein",
+      "q": "Which laboratory pattern most strongly suggests hemoconcentration from dehydration?",
+      "back": "",
+      "why": "Both protein fractions may increase proportionally with dehydration.\n\nAlso the patient's history- is there evidence of dehydration?",
+      "source": "Classmate pooled Exam 5 document · Clinical Pathology",
+      "exams": [
+        "5"
+      ],
+      "options": [
+        "Increased total protein, albumin, and globulins",
+        "Decreased albumin and globulins",
+        "High globulins with normal albumin exclusively",
+        "Decreased total protein with normal albumin"
+      ],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
