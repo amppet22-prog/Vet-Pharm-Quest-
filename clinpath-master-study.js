@@ -45,7 +45,7 @@ const cards=[
 ['rule11','Liver','Which test can support muscle as a source of increased AST?','Creatine kinase (CK).'],
 ['rule12','Proteins','Which protein pattern suggests generalized loss instead of selective PLN?','Concurrent low albumin and globulins.']
 ].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
-function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;max-width:100%;max-height:290px;object-fit:contain;margin:10px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
+function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
 let api=null,session=null,pendingPublish=null,editTarget=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
@@ -56,7 +56,7 @@ function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(
 function shuffleImportedChoices(x){if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
 function saveSession(){
  if(!session)return;
- try{localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
+ try{localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],previewIndex:session.previewIndex,rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
 }
 function clearSession(){session=null;try{localStorage.removeItem(SESSION_KEY)}catch{}}
 function restoreSession(){
@@ -70,7 +70,7 @@ function restoreSession(){
   if(saved.settings?.scope)settings.scope=saved.settings.scope;
   if(saved.settings?.size)settings.size=saved.settings.size;
   const choices=saved.choiceOrders||{};
-  session={pool:ids.map(id=>applyChoiceOrder(lookup.get(id),choices[id])),i:Math.max(0,Math.min(Number(saved.i)||0,ids.length)),face:!!saved.face,choice:Number.isInteger(saved.choice)?saved.choice:null,history:Array.isArray(saved.history)?saved.history:[],rated:saved.rated||{},choiceOrders:choices};
+  session={pool:ids.map(id=>applyChoiceOrder(lookup.get(id),choices[id])),i:Math.max(0,Math.min(Number(saved.i)||0,ids.length)),face:!!saved.face,choice:Number.isInteger(saved.choice)?saved.choice:null,history:Array.isArray(saved.history)?saved.history:[],previewIndex:Number.isInteger(saved.previewIndex)?saved.previewIndex:null,rated:saved.rated||{},choiceOrders:choices};
   return true;
  }catch(error){console.warn('[Master Study] Session restore failed',error);return false}
 }
@@ -110,8 +110,22 @@ function start(){
   if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
- session={pool:prepared,i:0,face:false,choice:null,history:[],rated:{},choiceOrders:orders};
+ session={pool:prepared,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
  saveSession();draw();
+}
+function drawPrevious(){
+ const s=session,old=s.history[s.previewIndex];if(!old){s.previewIndex=null;return draw()}
+ const x=all().find(v=>v.id===old.id)||s.pool.find(v=>v.id===old.id);
+ if(!x){s.previewIndex=null;return draw()}
+ const image=x.photo?'<img class="vpq-cpm-photo" src="'+E(x.photo)+'" alt="Study image">':'';
+ const answer=x.options?.[x.correct]||x.back||'';
+ show('Master Study · Previous card',
+  '<p>Previously viewed card '+(s.previewIndex+1)+' / '+s.history.length+'</p>'+image+
+  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
+  '<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>'+
+  '<p class="tiny">Earlier rating: '+E(old.rating||'Not rated')+'. Reviewing history does not alter the repeat queue.</p>'+
+  '<div class="buttonrow">'+(s.previewIndex>0?btn('← Previous','data-cpm-action','prev'):'')+
+  btn('Next viewed →','data-cpm-action','next')+btn('Return to current','data-cpm-action','current')+'</div>');
 }
 function draw(){
  if(!session)return home();
@@ -123,12 +137,13 @@ function draw(){
  const x=s.pool[s.i],d=data(),isMC=settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
  const photo=x.photo&&(/^(https:\/\/|\.\/master-study-photos\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" class="vpq-cpm-photo" alt="Study image">':'';
  const rated=s.rated[s.i]||null;
+ if(s.previewIndex!=null)return drawPrevious();
  show('🧠 Master Study · '+E(x.topic),'<p class="small">Card '+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
  (isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
  (revealed?'<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
- '<div class="buttonrow">'+(s.i>0?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
+ '<div class="buttonrow">'+(s.history.length?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
  (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
  '<p class="tiny">Review status: '+E(rated||d.ratings[x.id]||'Not rated')+'. Progress is saved automatically. Previous lets you inspect an earlier card without bringing it back into the review queue.</p>');
  saveSession();
@@ -146,7 +161,7 @@ function edit(isNew){
  const values=[['topic','Topic'],['q','Question / flashcard front'],['back','Flashcard answer (optional)'],['why','Explanation'],['photo','Photo URL (optional)'],['options','Multiple-choice options (one per line)'],['correct','Correct MC option number (1-4)']];
  const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b><textarea rows="'+(key==='q'||key==='options'?3:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%">'+E(key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
  show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Save Draft changes only this browser. Publish to Site updates the shared question bank after GitHub Pages deploys.</p>'+'<div class="buttonrow" style="position:sticky;top:0;z-index:5;padding:10px;background:#f1f7ff;border:2px solid #bdd2e8;border-radius:12px;margin:8px 0">'+btn('💾 Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+'</div>'+ values.map(([k,l])=>field(k,l)).join('')+
- '<label><b>Optional image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Images larger than 350 KB are not saved as local attachments; use an image URL for larger images.</p><div class="buttonrow">'+btn('Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
+ '<label><b>Replace image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Paste a new photo URL above or upload an image. Clear the Photo URL field and save to remove one. Images above 350 KB require a hosted URL.</p><div class="buttonrow">'+btn('Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
 }
 function save(id){
  const q=k=>api.body.querySelector('[data-cpm-field="'+k+'"]')?.value?.trim()||'';
@@ -158,7 +173,7 @@ function save(id){
  const d=data(),original=all().find(x=>x.id===id);
  if(!original){d.added.push({id,...item,source:'Custom study item',exams:['5']})}else d.edits[id]=item;
  if(!store(d))return show('Save failed','<p>Browser storage may be full, particularly with photos.</p>'+btn('Back','data-cpm-action','menu'));
- if(session&&original){const n=session.pool.findIndex(x=>x.id===id);if(n>=0)session.pool[n]={...original,...item}}manage();return {...original,id,...item,source:original?.source||'Custom study item',exams:original?.exams||['5']};
+ if(session&&original){session.pool=session.pool.map(x=>x.id===id?{...x,...item}:x);saveSession()}manage();return {...original,id,...item,source:original?.source||'Custom study item',exams:original?.exams||['5']};
 }
 function publishForm(id){
  const item=save(id);if(!item)return;pendingPublish=item;
@@ -224,8 +239,22 @@ function init(context){
  if(action==='start')return start();
  if(action==='resume'){if(restoreSession())return draw();return home()}
  if(action==='manage')return manage();
- if(action==='next'&&session){rewardNotice='';session.i++;session.face=false;session.choice=null;saveSession();return draw()}
- if(action==='prev'&&session&&session.i>0){rewardNotice='';session.i--;session.face=false;session.choice=null;saveSession();return draw()}
+ if(action==='next'&&session){
+  rewardNotice='';
+  if(session.previewIndex!=null){
+   session.previewIndex++;
+   if(session.previewIndex>=session.history.length)session.previewIndex=null;
+   saveSession();return draw();
+  }
+  const current=session.pool[session.i];
+  if(current)session.history.push({id:current.id,rating:session.rated[session.i]||null});
+  session.i++;session.face=false;session.choice=null;saveSession();return draw();
+ }
+ if(action==='prev'&&session&&session.history.length){
+  session.previewIndex=session.previewIndex==null?session.history.length-1:Math.max(0,session.previewIndex-1);
+  saveSession();return draw();
+ }
+ if(action==='current'&&session){session.previewIndex=null;saveSession();return draw()}
  if(action==='flip'&&session){session.face=!session.face;saveSession();return draw()}
  if(action==='star'&&session){const d=data(),id=session.pool[session.i].id;d.stars[id]=!d.stars[id];store(d);return draw()}
  if(action==='edit'){editTarget=session?.pool[session.i]?.id||null;return edit(false)}
