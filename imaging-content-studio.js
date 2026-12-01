@@ -15,7 +15,7 @@ const safeUrl=s=>{try{const u=new URL(s,document.baseURI);return u.protocol==='h
 const key=(kind,str)=>{let h=2166136261;for(const c of kind+'|'+str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 let manifest={version:1,text:{},images:{}},loaded=false,editing=false,restore=null,snapshot=null,renderQueued=false;
 const origin=new WeakMap();
-const allowed=()=>el('stage')?.dataset.room==='imaging'||!!el('modalBody')?.querySelector('[data-vpqus],[data-vpqimage],[data-vpqradslearn],[data-vpqimg-answer],[data-vpq-quality-answer],[data-vpq-qe]');
+const allowed=()=>el('stage')?.dataset.room==='imaging'||!!el('modalBody')?.querySelector('[data-vpqus],[data-vpqust],[data-vpqimage],[data-vpqradslearn],[data-vpqimg-answer],[data-vpq-quality-answer],[data-vpq-qe],[data-vpqrnd],[data-vpqexam2],[data-vpqvisual],[data-vpqplay],[data-vpqspot2],[data-vpqrad]');
 const ctx=()=>el('modalTitle')?.textContent||'';
 function textNodes(root){
  const result=[],walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
