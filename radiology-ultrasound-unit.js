@@ -544,12 +544,13 @@ let L={i:0,qi:-1,ans:{},ok:{}};
 function lesson(i){L={i,qi:-1,ans:{},ok:{}};const l=LESSONS[i];
  shell(l.icon+' Lesson '+(i+1)+' · '+l.title,navBtns((i>0?'<button type="button" data-vpqus="lesson-'+(i-1)+'">‹ Lesson '+i+'</button>':'')+(i<LESSONS.length-1?'<button type="button" data-vpqus="lesson-'+(i+1)+'">Lesson '+(i+2)+' ›</button>':''))+l.body()+
   '<div style="text-align:center;margin:14px 0"><button type="button" data-vpqus="check" style="background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800;padding:10px 16px">✅ Quick check · 5 questions</button></div>')}
-function check(){const l=LESSONS[L.i],k=L.qi,it=l.check[k];
+function check(){const l=LESSONS[L.i],k=L.qi,it=l.check[k];if(it)window.VPQ_IMAGING_STUDY_EDITOR?.apply?.('ultrasoundCheck',it);
  if(k>=l.check.length){const score=Object.values(L.ok).filter(Boolean).length;save(s=>{s.lessons=s.lessons||{};const old=s.lessons[l.id]?.score||0;s.lessons[l.id]={score:Math.max(old,score)}});
   return shell('✅ Quick check · '+l.title,navBtns()+box('',(score>=4?'<b style="color:#1d5e36;font-size:16px">🎉 '+score+' / 5</b><p>Nice — you\'ve got this lesson.</p>':'<b style="color:#8a4a0c;font-size:16px">'+score+' / 5</b><p>Worth a second look before moving on.</p>')+'<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" data-vpqus="lesson-'+L.i+'">↺ Review the lesson</button>'+(L.i<LESSONS.length-1?'<button type="button" data-vpqus="lesson-'+(L.i+1)+'" style="background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800">Next: '+E(LESSONS[L.i+1].title)+' ›</button>':'<button type="button" data-vpqus="run-mixed-10" style="background:#3b4b71;color:#fff;border-color:#3b4b71;font-weight:800">🔀 Try mixed practice</button>')+'</div>','#fff'))}
  const o=order(l.id+k,it.o),ch=L.ans['c'+k];
  shell('✅ Quick check · '+l.title,navBtns('<button type="button" data-vpqus="lesson-'+L.i+'">↺ Back to the lesson</button>')+'<small style="color:#5d6d84">Question '+(k+1)+' of 5</small>'+
   box('','<b style="font-size:14px">'+E(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqus-qc')).join('')+
+ '<div style="margin:8px 0"><button type="button" data-vpq-qe="edit-us-check" data-question-id="'+E(it.id)+'" style="background:#fff7df;border:1px solid #d9bc73;color:#654b27;font-size:12px">✏️ Correct / publish this question</button></div>'+
   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+'</p><p style="margin:4px 0 0;font-size:12.5px">'+E(it.ex)+'</p><div style="text-align:right"><button type="button" data-vpqus="qnext" style="font-weight:800">'+(k<4?'Next question ›':'See my score ›')+'</button></div>':''),'#f7f1fd','#dacfe8'))}
 let R={list:[],at:0,chosen:{},key:false,title:'',reward:''};
 function run(list,title,at=0){R={list,at,chosen:{},key:false,title,reward:''};runRender()}
@@ -563,10 +564,11 @@ function runRender(){const it=R.list[R.at],n=R.list.length,o=opts(it),ch=R.chose
   (done?box('🏁 Round finished','<b style="font-size:15px;color:'+(score>=n*.8?'#1d5e36':'#8a4a0c')+'">'+score+' / '+n+'</b><div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqus="home">← Pick another skill</button></div>','#eefaf3','#c7e7d4'):'')+nav)}
 let CS={i:0,step:0,chosen:[],key:false};
 function caseOpen(i){CS={i,step:0,chosen:[],key:false};caseRender()}
-function caseRender(){const c=CASES[CS.i];
+function caseRender(){const c=CASES[CS.i];c.steps.forEach(step=>window.VPQ_IMAGING_STUDY_EDITOR?.apply?.('ultrasoundCase',step));
  const stepHtml=c.steps.map((s,k)=>{if(k>CS.step)return '<div style="border:1px dashed #d8dfea;border-radius:12px;padding:8px 11px;margin:0 0 8px;color:#9aa5b8"><b>Step '+(k+1)+'</b> · locked</div>';
   const o=order(c.id+k,s.o),ch=CS.chosen[k];
   return '<div '+(k===CS.chosen.length-1?'data-us-active="1" ':'')+'style="background:'+(ch===undefined?'#f7f1fd':'#fff')+';border:'+(ch===undefined?'2px solid #3b4b71':'1px solid #dacfe8')+';border-radius:12px;padding:10px 12px;margin:0 0 8px"><b>Step '+(k+1)+' · '+E(s.q)+'</b>'+(s.img?imgsHtml([s.img]):'')+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===s.a?'g':i===ch?'o':'dim','data-vpqus-step')).join('')+
+ '<button type="button" data-vpq-qe="edit-us-case" data-question-id="'+E(s.id)+'" style="display:block;margin:8px 0;background:#fff7df;border:1px solid #d9bc73;color:#654b27;font-size:12px">✏️ Correct / publish this case question</button>'+
    (ch!==undefined?'<p style="margin:4px 0 0;font-size:12.5px"><b style="color:'+(o[ch]===s.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===s.a?'✓ Correct.':'Not quite.')+'</b> '+E(s.ex)+'</p>':'')+'</div>'}).join('');
  const finished=CS.chosen.length===c.steps.length&&CS.chosen.every(x=>x!==undefined);
  const score=c.steps.filter((s,k)=>CS.chosen[k]!==undefined&&order(c.id+k,s.o)[CS.chosen[k]]===s.a).length;
@@ -580,7 +582,11 @@ function caseRender(){const c=CASES[CS.i];
 
 function open(o){back=o||back;home()}
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function init(ctx){api=ctx;if(!api?.body)return;
+function findQuestion(type,id){if(type==='ultrasoundCheck'){for(const l of LESSONS){const x=l.check.find(q=>q.id===id);if(x)return x}}if(type==='ultrasoundCase'){for(const c of CASES){const x=c.steps.find(q=>q.id===id);if(x)return x}}return null}
+function init(ctx){api=ctx;
+ LESSONS.forEach(l=>l.check.forEach((q,i)=>{q.id='us:check:'+l.id+':'+i}));
+ CASES.forEach(c=>c.steps.forEach((q,i)=>{q.id='us:case:'+c.id+':'+i}));
+ if(!api?.body)return;
  api.body.addEventListener('click',ev=>{const b=ev.target.closest('[data-vpqus],[data-vpqus-qc],[data-vpqus-ans],[data-vpqus-step]');if(!b||!api.body.contains(b))return;
   if(b.hasAttribute('data-vpqus-qc')){const k=L.qi;if(L.ans['c'+k]!==undefined)return;const l=LESSONS[L.i],it=l.check[k],o=order(l.id+k,it.o),i=+b.getAttribute('data-vpqus-qc');L.ans['c'+k]=i;L.ok[k]=o[i]===it.a;award(l.id+'-q'+k,o[i]===it.a);return check()}
   if(b.hasAttribute('data-vpqus-ans')){if(R.chosen[R.at]!==undefined)return;const it=R.list[R.at],i=+b.getAttribute('data-vpqus-ans'),ok=opts(it)[i]===it.a;R.chosen[R.at]=i;R.key=false;R.reward=award(it.id,ok);if(ok)save(s=>{s.items=s.items||{};s.items[it.id]=1});return runRender()}
@@ -606,5 +612,5 @@ function init(ctx){api=ctx;if(!api?.body)return;
   if(a==='ckey'){CS.key=!CS.key;return caseRender()}
  });
 }
-window.VPQ_ULTRASOUND_UNIT=Object.freeze({init,open,home:open,lessons:LESSONS.length,cases:CASES.length,audit:()=>({lessons:LESSONS.map(l=>({id:l.id,title:l.title,check:l.check})),skills:skills(),cases:CASES})});
+window.VPQ_ULTRASOUND_UNIT=Object.freeze({init,open,home:open,findQuestion,lessons:LESSONS.length,cases:CASES.length,audit:()=>({lessons:LESSONS.map(l=>({id:l.id,title:l.title,check:l.check})),skills:skills(),cases:CASES})});
 })();
