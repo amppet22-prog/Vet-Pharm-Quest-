@@ -845,6 +845,676 @@ const referenceCards=[
   "source": "IRIS AKI summary 2026",
   "exams": [],
   "reference": true
+ },
+ {
+  "id": "ref-final-ri-glucose-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Glucose reference interval in the Exam 4 summary?",
+  "back": "65–120 mg/dL",
+  "why": "Persistent hyperglycemia with glucosuria and compatible signs supports diabetes; stress hyperglycemia is common in cats.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-glucose-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Glucose reference interval in the Exam 4 summary?",
+  "back": "70–135 mg/dL",
+  "why": "Persistent hyperglycemia with glucosuria and compatible signs supports diabetes; stress hyperglycemia is common in cats.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-bun-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine BUN reference interval in the Exam 4 summary?",
+  "back": "8–33 mg/dL",
+  "why": "BUN reflects hepatic urea production, protein metabolism, renal filtration and tubular reabsorption.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-bun-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline BUN reference interval in the Exam 4 summary?",
+  "back": "8–29 mg/dL",
+  "why": "BUN reflects hepatic urea production, protein metabolism, renal filtration and tubular reabsorption.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-creatinine-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Creatinine reference interval in the Exam 4 summary?",
+  "back": "0.5–1.5 mg/dL",
+  "why": "Interpret with muscle mass, hydration, USG and trends; low muscle mass can mask reduced GFR.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-creatinine-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Creatinine reference interval in the Exam 4 summary?",
+  "back": "0.9–2.0 mg/dL",
+  "why": "Interpret with muscle mass, hydration, USG and trends; low muscle mass can mask reduced GFR.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-phosphorus-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Phosphorus reference interval in the Exam 4 summary?",
+  "back": "3.0–6.0 mg/dL",
+  "why": "Reduced renal clearance, cellular injury and vitamin D effects can increase phosphorus. PTH promotes phosphaturia.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-phosphorus-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Phosphorus reference interval in the Exam 4 summary?",
+  "back": "~3.0–7.2 mg/dL",
+  "why": "Reduced renal clearance, cellular injury and vitamin D effects can increase phosphorus. PTH promotes phosphaturia.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-total-ca-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Total calcium reference interval in the Exam 4 summary?",
+  "back": "~8.8–11.0 mg/dL",
+  "why": "Total calcium includes protein-bound, complexed and ionized calcium; measure iCa when true calcium status is uncertain.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-total-ca-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Total calcium reference interval in the Exam 4 summary?",
+  "back": "~8.9–11.6 mg/dL",
+  "why": "Total calcium includes protein-bound, complexed and ionized calcium; measure iCa when true calcium status is uncertain.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-mg-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Magnesium reference interval in the Exam 4 summary?",
+  "back": "1.4–2.7 mEq/L",
+  "why": "Reduced renal clearance can increase Mg; deficiency may impair neuromuscular function and PTH physiology.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-mg-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Magnesium reference interval in the Exam 4 summary?",
+  "back": "1.9–2.6 mEq/L",
+  "why": "Reduced renal clearance can increase Mg; deficiency may impair neuromuscular function and PTH physiology.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-na-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Sodium reference interval in the Exam 4 summary?",
+  "back": "140–151 mEq/L",
+  "why": "Sodium concentration reflects relative water and sodium balance, not total body sodium alone.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-na-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Sodium reference interval in the Exam 4 summary?",
+  "back": "149–164 mEq/L",
+  "why": "Sodium concentration reflects relative water and sodium balance, not total body sodium alone.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-k-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Potassium reference interval in the Exam 4 summary?",
+  "back": "3.8–5.4 mEq/L",
+  "why": "High potassium can impair cardiac conduction; assess renal/postrenal disease, Addison's and sample artifact.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-k-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Potassium reference interval in the Exam 4 summary?",
+  "back": "3.6–5.4 mEq/L",
+  "why": "High potassium can impair cardiac conduction; assess renal/postrenal disease, Addison's and sample artifact.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-cl-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Chloride reference interval in the Exam 4 summary?",
+  "back": "105–120 mEq/L",
+  "why": "Compare chloride with sodium to separate water balance from disproportionate chloride changes.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-cl-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Chloride reference interval in the Exam 4 summary?",
+  "back": "119–134 mEq/L",
+  "why": "Compare chloride with sodium to separate water balance from disproportionate chloride changes.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ag-dog",
+  "topic": "Reference · Acid–Base",
+  "q": "Typical canine Anion gap reference interval in the Exam 4 summary?",
+  "back": "15–25 mEq/L",
+  "why": "Use the course formula (Na + K) − (Cl + HCO₃). Increased AG can indicate unmeasured anions. Different methods have different intervals.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ag-cat",
+  "topic": "Reference · Acid–Base",
+  "q": "Typical feline Anion gap reference interval in the Exam 4 summary?",
+  "back": "~13–27 mEq/L",
+  "why": "Use the course formula (Na + K) − (Cl + HCO₃). Increased AG can indicate unmeasured anions. Different methods have different intervals.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-chol-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine Cholesterol reference interval in the Exam 4 summary?",
+  "back": "110–314 mg/dL",
+  "why": "Increased with some endocrine diseases, cholestasis and PLN; decreased with PLE or impaired liver function in context.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-chol-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline Cholesterol reference interval in the Exam 4 summary?",
+  "back": "77–258 mg/dL",
+  "why": "Increased with some endocrine diseases, cholestasis and PLN; decreased with PLE or impaired liver function in context.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-alt-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine ALT reference interval in the Exam 4 summary?",
+  "back": "10–95 IU/L",
+  "why": "Hepatocellular leakage, not a direct measure of hepatic function.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-alt-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline ALT reference interval in the Exam 4 summary?",
+  "back": "29–145 IU/L",
+  "why": "Hepatocellular leakage, not a direct measure of hepatic function.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ast-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine AST reference interval in the Exam 4 summary?",
+  "back": "15–52 IU/L",
+  "why": "AST can originate from liver or muscle; compare CK and other hepatic analytes.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ast-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline AST reference interval in the Exam 4 summary?",
+  "back": "12–42 IU/L",
+  "why": "AST can originate from liver or muscle; compare CK and other hepatic analytes.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-alp-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine ALP reference interval in the Exam 4 summary?",
+  "back": "20–320 IU/L",
+  "why": "Interpret cholestasis, bone growth and canine steroid/drug induction; feline elevations can be meaningful.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-alp-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline ALP reference interval in the Exam 4 summary?",
+  "back": "10–72 IU/L",
+  "why": "Interpret cholestasis, bone growth and canine steroid/drug induction; feline elevations can be meaningful.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ggt-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine GGT reference interval in the Exam 4 summary?",
+  "back": "~1–10 IU/L",
+  "why": "Biliary-associated enzyme; compare with ALP and bilirubin.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ggt-cat",
+  "topic": "Reference · Chemistry",
+  "q": "Typical feline GGT reference interval in the Exam 4 summary?",
+  "back": "~0–5 IU/L",
+  "why": "Biliary-associated enzyme; compare with ALP and bilirubin.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ri-ck-dog",
+  "topic": "Reference · Chemistry",
+  "q": "Typical canine CK reference interval in the Exam 4 summary?",
+  "back": "55–309 IU/L",
+  "why": "A muscle-associated leakage enzyme that rises and falls relatively quickly; cat RI is lab dependent in this source.\n\n**Reference caveat:** Use the interval supplied with the actual case or analyzer first.",
+  "source": "Exam 4 CP Master Summary, p. 2 · typical course/manual RI",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ag-course",
+  "topic": "Reference · Acid–Base",
+  "q": "Which anion gap formula is used in the Exam 4 course summary?",
+  "back": "(Na⁺ + K⁺) − (Cl⁻ + HCO₃⁻)",
+  "why": "**Course convention:** Includes potassium. Do not apply its reference interval to the potassium-free formula. Increased AG can reflect accumulated unmeasured acids.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ag-example",
+  "topic": "Reference · Acid–Base",
+  "q": "Using the course formula, calculate AG: Na 145, K 4, Cl 110, HCO₃ 15 (mEq/L).",
+  "back": "24 mEq/L",
+  "why": "(145 + 4) − (110 + 15) = 24. Compare with the species- and method-specific reference interval. This is an invented calculation exercise using the course formula.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-nak",
+  "topic": "Reference · Acid–Base",
+  "q": "How do you calculate Na:K and interpret a low ratio?",
+  "back": "Na ÷ K. A low ratio supports Addison's as a differential but is not diagnostic.",
+  "why": "Other renal, GI and urinary disorders can alter both electrolytes. Interpret with history and adrenal testing.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-osmgap",
+  "topic": "Reference · Acid–Base",
+  "q": "What is the osmolal gap formula?",
+  "back": "Measured osmolality − calculated osmolality.",
+  "why": "A discrepancy suggests unmeasured osmoles or method differences. Use the applicable calculation and interval; the handwritten course note does not establish a universal cutoff.",
+  "source": "Exam 4 CP Master Summary, p. 1 handwritten note",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-comp",
+  "topic": "Reference · Acid–Base",
+  "q": "Can simple physiologic compensation overcorrect the primary acid–base disturbance?",
+  "back": "No.",
+  "why": "If pH crosses to the opposite side or compensation is inappropriate, consider a mixed disturbance. Lungs change CO₂ quickly; renal compensation takes longer.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-airgas",
+  "topic": "Reference · Suspect Artifact",
+  "q": "What happens to a typical blood gas exposed to room air?",
+  "back": "pCO₂ ↓, pH ↑, pO₂ usually ↑; HCO₃⁻ may ↓.",
+  "why": "Gases equilibrate toward ambient air. Oxygen may decrease instead if initial pO₂ is above ambient equilibrium. CO₂ loss reduces H⁺ and increases pH. Keep the sample anaerobic.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-sealedgas",
+  "topic": "Reference · Suspect Artifact",
+  "q": "What changes occur in a sealed blood gas sample with delayed analysis?",
+  "back": "pO₂ ↓ and pH ↓; pCO₂ generally ↑.",
+  "why": "Cells remain metabolically active, consuming oxygen and producing carbon dioxide and acids. Analyze promptly. The guide explicitly lists falling pO₂ and pH; CO₂ rise is the physiological explanation.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-heparin",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Why can excess liquid heparin distort blood gas results?",
+  "back": "Dilution and binding/interference can alter electrolytes, iCa and gas values.",
+  "why": "Use the appropriate balanced heparinized collection device and correct fill volume. Blood gas results are time-sensitive and cannot be treated as routine add-ons.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-edta",
+  "topic": "Reference · Suspect Artifact",
+  "q": "Marked hyperkalemia with profound hypocalcemia and possibly low Mg: suspect which collection artifact?",
+  "back": "Potassium-EDTA contamination.",
+  "why": "Potassium-containing EDTA introduces K and chelates divalent cations. Recollect in the correct tube; do not assume all such abnormalities are artifacts.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ica-fraction",
+  "topic": "Reference · Chemistry",
+  "q": "Approximately what fraction of circulating calcium is ionized?",
+  "back": "~50%.",
+  "why": "Ionized calcium is the biologically active fraction. Albumin affects protein-bound calcium; low total Ca can coexist with normal iCa.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ca-pth",
+  "topic": "Reference · Chemistry",
+  "q": "Increased iCa with decreased phosphorus suggests what hormonal mechanism?",
+  "back": "PTH or PTHrP effect.",
+  "why": "PTH raises Ca while decreasing proximal tubular phosphate reabsorption. Distinguish primary hyperparathyroidism from malignancy using PTH and PTHrP; the pattern is not diagnostic.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ca-vitd",
+  "topic": "Reference · Chemistry",
+  "q": "Increased calcium AND phosphorus: what mechanism links vitamin D excess and granulomatous inflammation?",
+  "back": "Increased active vitamin D effect.",
+  "why": "Activated macrophages can produce calcitriol, increasing intestinal absorption of both minerals. Granulomatous disease may cause hypercalcemia; phosphorus is variable. Consider vitamin D exposure and other causes.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-ca-hypopth",
+  "topic": "Reference · Chemistry",
+  "q": "Low iCa and increased phosphorus: what hormonal deficiency should be considered?",
+  "back": "Hypoparathyroidism.",
+  "why": "Reduced PTH decreases calcium support and renal phosphate excretion. Confirm iCa and interpret PTH relative to calcium.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-phos-nonrenal",
+  "topic": "Reference · Chemistry",
+  "q": "List nonrenal mechanisms of hyperphosphatemia from the remediation guide.",
+  "back": "Vitamin D effect, decreased PTH action, intracellular release, increased tubular reabsorption and possible artifact.",
+  "why": "Check calcium, CK, potassium, renal markers and sample quality. Acromegaly can increase tubular phosphate reabsorption; muscle injury releases intracellular phosphate.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-phos-ck",
+  "topic": "Reference · Chemistry",
+  "q": "Increased phosphorus and markedly increased CK with relatively normal renal values suggests what mechanism?",
+  "back": "Intracellular phosphate release from muscle/tissue injury.",
+  "why": "Cell injury releases phosphate and can also release potassium. CK supports skeletal muscle injury. Check GFR and sample interference too.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-equine-min",
+  "topic": "Reference · Chemistry",
+  "q": "What calcium/phosphorus pattern may occur in equine chronic renal disease compared with acute renal injury?",
+  "back": "Chronic disease: hypercalcemia ± hypophosphatemia. Acute injury: often hypocalcemia + hyperphosphatemia.",
+  "why": "These are course patterns, not universal rules. Interpret renal markers and individual reference intervals.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-milk",
+  "topic": "Reference · Chemistry",
+  "q": "Periparturient cow with flaccid weakness and recumbency: expected mineral pattern?",
+  "back": "Hypocalcemia, often hypophosphatemia.",
+  "why": "Milk fever occurs when calcium demand exceeds the ability to maintain circulating calcium.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-grass",
+  "topic": "Reference · Chemistry",
+  "q": "Hyperexcitable or seizuring grazing ruminant: what mineral pattern suggests grass tetany?",
+  "back": "Marked hypomagnesemia, often with hypocalcemia.",
+  "why": "Mg is essential for normal neuromuscular function and PTH physiology.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-rest-cort",
+  "topic": "Reference · Endocrine",
+  "q": "Course resting cortisol cutoff that essentially rules out canine Addison's?",
+  "back": ">2 µg/dL.",
+  "why": "**Rule-out, not rule-in:** A low resting cortisol does not diagnose Addison's; ACTH stimulation is needed if suspicion remains. Interpret assay and glucocorticoid exposure.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-acth-flat",
+  "topic": "Reference · Endocrine",
+  "q": "Low baseline cortisol with little/no rise after ACTH: two major interpretations?",
+  "back": "Hypoadrenocorticism or iatrogenic adrenal suppression.",
+  "why": "ACTH tests adrenal cortisol reserve. Chronic exogenous steroids can suppress ACTH and cause cortical atrophy, yielding a flat response. Obtain medication history.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-acth-normal",
+  "topic": "Reference · Endocrine",
+  "q": "Does a normal ACTH stimulation response exclude spontaneous hyperadrenocorticism?",
+  "back": "No.",
+  "why": "Some dogs with HAC have an apparently normal response. Interpret the test with clinical context and other screening tests.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-acth-exag",
+  "topic": "Reference · Endocrine",
+  "q": "Exaggerated cortisol rise after ACTH suggests what, and what is its limitation?",
+  "back": "May support HAC in context; not all HAC cases have an exaggerated response.",
+  "why": "A response pattern is not sufficient by itself to diagnose or localize HAC.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-add-typical",
+  "topic": "Reference · Endocrine",
+  "q": "Typical primary Addison's: hormone loss and electrolyte pattern?",
+  "back": "Cortisol and aldosterone ↓; Na/Cl ↓, K ↑, low Na:K.",
+  "why": "Loss of aldosterone impairs Na retention and K excretion, causing hypovolemia and possible metabolic acidosis; cortisol deficiency impairs stress response.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-add-atyp",
+  "topic": "Reference · Endocrine",
+  "q": "Can primary atypical Addison's have normal Na and K?",
+  "back": "Yes.",
+  "why": "Glucocorticoid deficiency may occur without overt mineralocorticoid deficiency. Normal electrolytes do not exclude Addison's.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-add-sec",
+  "topic": "Reference · Endocrine",
+  "q": "Secondary Addison's: which hormone axis is impaired and why may Na/K remain normal?",
+  "back": "ACTH deficiency causes low cortisol; aldosterone often remains preserved.",
+  "why": "Aldosterone is primarily controlled by RAAS and potassium, unlike cortisol. Steroid withdrawal can suppress the HPA axis.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-iatro",
+  "topic": "Reference · Endocrine",
+  "q": "How do iatrogenic HAC and iatrogenic hypoadrenocorticism differ?",
+  "back": "Chronic exogenous steroids cause Cushingoid excess; abrupt withdrawal can cause cortisol deficiency.",
+  "why": "Both can involve suppressed endogenous ACTH and adrenal atrophy. Medication history is essential for interpreting a flat ACTH test.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-acth-sample",
+  "topic": "Reference · Endocrine",
+  "q": "What specimen is required for endogenous ACTH according to the remediation guide?",
+  "back": "Carefully handled frozen EDTA plasma.",
+  "why": "ACTH is unstable; check the submitting laboratory's protocol. Not a casual add-on to an unsuitable specimen.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-acth-local",
+  "topic": "Reference · Endocrine",
+  "q": "Endogenous ACTH patterns in pituitary-dependent vs functional adrenal neoplasia HAC?",
+  "back": "PDH: within RI to increased. Functional adrenal neoplasia: decreased.",
+  "why": "Autonomous adrenal cortisol suppresses pituitary ACTH. Endogenous ACTH helps differentiate established HAC, not diagnose HAC alone.",
+  "source": "Exam 4 Remediation Guide, p. 4 embedded lecture slide",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-uccr",
+  "topic": "Reference · Endocrine",
+  "q": "What is the main use of urine cortisol-to-creatinine ratio in canine HAC testing?",
+  "back": "Screening to help rule out HAC; elevation does not establish diagnosis.",
+  "why": "Stress and nonadrenal illness can elevate cortisol. Confirm suspected HAC with appropriate diagnostic testing.",
+  "source": "Exam 4 Remediation Guide, p. 4 embedded lecture slide",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-dex",
+  "topic": "Reference · Endocrine",
+  "q": "What should dexamethasone do to ACTH/cortisol in a healthy patient?",
+  "back": "Suppress pituitary ACTH and endogenous cortisol.",
+  "why": "Interpret baseline and later concentrations, suppression and escape, with the test protocol; a pattern alone is not definitive.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-fructo",
+  "topic": "Reference · Endocrine",
+  "q": "Approximate period reflected by fructosamine in the remediation guide?",
+  "back": "~2–3 weeks.",
+  "why": "Glycation of serum proteins reflects recent glycemic exposure. Protein turnover and concentration influence results.",
+  "source": "Exam 4 Remediation Guide, p. 1–3",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-thyroid-dog",
+  "topic": "Reference · Endocrine",
+  "q": "What thyroid panel pattern supports primary canine hypothyroidism?",
+  "back": "TT4 ↓, free T4 ↓, cTSH ↑.",
+  "why": "Loss of thyroid hormone feedback can increase TSH. Nonthyroidal illness and medications can lower T4; no single test establishes every case.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-thyroid-cat",
+  "topic": "Reference · Endocrine",
+  "q": "Why can treatment of feline hyperthyroidism unmask CKD?",
+  "back": "Treatment reduces thyroid-associated hyperfiltration; muscle wasting can also mask creatinine elevation.",
+  "why": "Reassess creatinine, urine concentration and renal status before and after thyroid control.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-dka-k",
+  "topic": "Reference · Endocrine",
+  "q": "Why can DKA have normal/high serum potassium despite total-body potassium depletion?",
+  "back": "Insulin deficiency and other shifts move K out of cells while urinary/GI losses deplete total-body stores.",
+  "why": "Osmotic diuresis and dehydration contribute; serum potassium is not a direct measure of total stores.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-dka-ag",
+  "topic": "Reference · Endocrine",
+  "q": "What acid–base pattern is typical of DKA?",
+  "back": "High anion gap metabolic acidosis.",
+  "why": "Ketoacids consume bicarbonate and increase unmeasured anions. Interpret ketones, glucose and blood gas together.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
+ },
+ {
+  "id": "ref-final-lipidosis",
+  "topic": "Reference · Chemistry",
+  "q": "Feline hepatic lipidosis: characteristic ALP/GGT relationship?",
+  "back": "ALP markedly increased with normal or relatively less increased GGT.",
+  "why": "Compare with anorexia/weight loss, bilirubin and imaging; this pattern supports but does not prove lipidosis.",
+  "source": "Exam 4 CP Master Summary, p. 1–2",
+  "exams": [],
+  "reference": true
  }
 ];
 function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-formatted{white-space:normal;overflow-wrap:anywhere;margin:8px 0;line-height:1.7}\n#modalBody .vpq-cpm .vpq-cpm-formatted strong{font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-formatted em{font-style:italic}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
