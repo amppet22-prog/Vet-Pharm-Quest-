@@ -36,11 +36,21 @@ style.textContent=[
  '#stage[data-room="imaging"] #scene .vpqApprovedImagingArt{visibility:hidden!important}',
  '#stage[data-room="imaging"] #scene>.prop{opacity:0!important;pointer-events:none!important}',
  '#stage[data-room="imaging"] #scene .vpqApprovedImagingArt{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;z-index:1}',
- '#stage[data-room="imaging"] .vpqImagingHotspotLayer{position:absolute;inset:0;z-index:5;pointer-events:none}',
+ '#stage[data-room="imaging"] #vpq25Hotspots{opacity:0!important;pointer-events:none!important}',
+ '#stage[data-room="imaging"] #vpq25Hotspots .vpq25Hit{pointer-events:none!important}',
+ '#stage[data-room="imaging"] .vpqImagingHotspotLayer{position:absolute;inset:0;z-index:12;pointer-events:none}',
  '#stage[data-room="imaging"] .vpqImagingHotspot{position:absolute;display:block;pointer-events:auto;cursor:pointer;background:transparent;border:2px solid transparent;border-radius:10px;padding:0;color:transparent;font-size:0;outline-offset:0}',
- '#stage[data-room="imaging"] .vpqImagingHotspot:hover{border-color:#b19ad6;background:#ece3ff1a}',
- '#stage[data-room="imaging"] .vpqImagingHotspot:focus-visible{outline:3px solid #794ca7;border-color:white;background:#ffffff25}',
+ '#stage[data-room="imaging"] .vpqImagingHotspot:hover{border-color:#f3d184aa;background:#ffe9aa18;box-shadow:inset 0 0 20px #ffefa62d}',
+ '#stage[data-room="imaging"] .vpqImagingHotspot:focus-visible{outline:2px solid #e7b648;border-color:#fff6cc;background:#ffe8a82e}',
+ '#stage[data-room="imaging"] .vpqImgLabel{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);padding:4px 9px;background:#fff5d9e8;border:1.5px solid #e8c16c;border-radius:13px;color:#6d5229;font:800 clamp(10px,1.15vw,13px)/1.15 Arial,sans-serif;white-space:nowrap;box-shadow:0 0 8px #ffe3a878,0 1px 4px #80613230;pointer-events:none;max-width:95%;overflow:hidden;text-overflow:ellipsis}',
+ '#stage[data-room="imaging"] .vpqImagingHotspot:hover .vpqImgLabel,#stage[data-room="imaging"] .vpqImagingHotspot:focus-visible .vpqImgLabel{background:#fff0be;box-shadow:0 0 14px #ffd36bcc}',
+ '#stage[data-room="imaging"] .vpqImagingHelp{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;min-width:23px;min-height:23px;width:clamp(22px,2.5vw,29px);height:clamp(22px,2.5vw,29px);border-radius:50%;padding:0;border:1.5px solid #e5bd65;background:#fff6dc;color:#72542c;font:bold 14px Arial,sans-serif;box-shadow:0 0 8px #ffe19ca8;cursor:pointer;z-index:3}',
+ '#stage[data-room="imaging"] .vpqImagingHelp:hover,#stage[data-room="imaging"] .vpqImagingHelp:focus-visible{background:#ffe8ae;outline:2px solid #f9d787}',
+ '#stage[data-room="imaging"] .vpqImgHelpNote{position:absolute;right:0;bottom:calc(100% + 5px);width:max-content;max-width:min(240px,60vw);padding:7px 9px;border-radius:9px;background:#fffaf0;color:#584323;border:1px solid #d9b66e;font:600 12px/1.3 Arial,sans-serif;box-shadow:0 3px 12px #55442a36;text-align:left;white-space:normal;pointer-events:none}',
  '#stage[data-room="imaging"] .vpqImagingHotspot[data-id^="mod-"]{border-radius:9px}',
+ '#stage[data-room="imaging"] .vpqImagingHotspot[data-id^="mod-"] .vpqImgLabel{display:none}',
+ '#stage[data-room="imaging"] .vpqImagingHotspot[data-id="control"] .vpqImgLabel{display:none}',
+ '#stage[data-room="imaging"] .vpqImagingHotspot[data-id="position"] .vpqImgLabel{bottom:2px}',
  '@media(prefers-reduced-motion:reduce){#stage[data-room="imaging"] .vpqImagingHotspot{transition:none}}'
 ].join('');
 document.head.appendChild(style);
@@ -61,13 +71,51 @@ const trigger=(kind,idx)=>{
   if(idx===4)return suite?.readingHome?.();
  }
 };
+// Small labels align with the equipment rather than floating over characters.
+const displayNames={xray:'X-ray',position:'Positioning aids',ultrasound:'Ultrasound',ct:'CT',reading:'Reading desk',alara:'ALARA'};
+const helpData=[
+ ['xray',345,659,'X-ray table: open radiography lessons and practice.'],
+ ['position',706,492,'Positioning aids: wedges, troughs and safe acquisition technique.'],
+ ['ultrasound',943,632,'Ultrasound: probe orientation, artifacts and sonography practice.'],
+ ['ct',1215,600,'CT scanner: cross-sectional imaging, planes and windows.'],
+ ['reading',1652,600,'Reading desk: describe findings, interpret images and report.'],
+ ['alara',119,256,'ALARA: radiation safety and appropriate positioning.'],
+ ['modality',566,120,'Choose Rads, Ultrasound, CT or MRI from the modality icons.']
+];
 for(const [id,label,x,y,w,h,kind,idx] of hotspots){
  const button=document.createElement('button');
  button.type='button';button.className='vpqImagingHotspot';button.dataset.id=id;
  button.setAttribute('aria-label',label);button.title=label;
  Object.assign(button.style,{left:(100*x/W)+'%',top:(100*y/H)+'%',width:(100*w/W)+'%',height:(100*h/H)+'%'});
+ if(displayNames[id]){
+   const caption=document.createElement('span');
+   caption.className='vpqImgLabel';caption.textContent=displayNames[id];
+   button.appendChild(caption);
+ }
  button.addEventListener('click',()=>trigger(kind,idx));
  layer.appendChild(button);
+}
+for(const [id,x,y,description] of helpData){
+ const help=document.createElement('button');
+ help.type='button';help.className='vpqImagingHelp';
+ help.dataset.station=id;
+ help.setAttribute('aria-label','Help: '+description);help.setAttribute('aria-expanded','false');
+ help.title=description;help.textContent='?';
+ Object.assign(help.style,{left:(100*x/W)+'%',top:(100*y/H)+'%'});
+ const note=document.createElement('span');note.className='vpqImgHelpNote';note.textContent=description;
+ note.hidden=true;help.appendChild(note);
+ const setOpen=(value)=>{note.hidden=!value;help.setAttribute('aria-expanded',String(value));};
+ help.addEventListener('click',event=>{
+   event.stopPropagation();
+   const opened=help.getAttribute('aria-expanded')==='true';
+   layer.querySelectorAll('.vpqImagingHelp[aria-expanded="true"]').forEach(el=>{
+      el.setAttribute('aria-expanded','false');
+      const n=el.querySelector('.vpqImgHelpNote');if(n)n.hidden=true;
+   });
+   setOpen(!opened);
+ });
+ help.addEventListener('blur',()=>setOpen(false));
+ layer.appendChild(help);
 }
 function sync(){
  const active=stage.dataset.room==='imaging';
@@ -83,6 +131,6 @@ function sync(){
 const watcher=new MutationObserver(()=>sync());
 watcher.observe(stage,{attributes:true,attributeFilter:['data-room']});
 watcher.observe(scene,{childList:true});
-window.VPQ_IMAGING_APPROVED_ROOM=Object.freeze({version:'1.1',hotspots:hotspots.map(x=>x[0]),audit:()=>({room:stage.dataset.room,artReady:background.complete&&background.naturalWidth>0,buttons:layer.children.length})});
+window.VPQ_IMAGING_APPROVED_ROOM=Object.freeze({version:'1.2',hotspots:hotspots.map(x=>x[0]),audit:()=>({room:stage.dataset.room,artReady:background.complete&&background.naturalWidth>0,buttons:layer.children.length})});
 sync();
 })();
