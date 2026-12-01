@@ -115,7 +115,19 @@
         }
         const behind=(p)=>p&&p.x>tabletop.x0&&p.x<tabletop.x1&&p.y<tabletop.depth;
         if(tableReady){
-          const depth=(behind(foot(avatar,g))?'11':'13')+':' +(pet?(behind(foot(pet,g))?'11':'13'):'');
+          const avatarBehind=!!behind(foot(avatar,g));
+          const petBehind=!!behind(foot(pet,g));
+          // The base illustration already contains the complete central table.
+          // Foreground cutout is needed ONLY to cover a character walking behind it.
+          // It must never cover the head/torso of a character standing in front.
+          // Hide the cutout entirely if either character is standing in front within
+          // the table lane; this is safer than cutting that character in half.
+          const aFoot=foot(avatar,g),pFoot=foot(pet,g);
+          const inLane=p=>p&&p.x>tabletop.x0&&p.x<tabletop.x1;
+          const frontOccupant=(inLane(aFoot)&&!avatarBehind)||(inLane(pFoot)&&!petBehind);
+          const showCutout=(avatarBehind||petBehind)&&!frontOccupant;
+          table.style.display=showCutout?'block':'none';
+          const depth=(avatarBehind?'11':'13')+':' +(pet?(petBehind?'11':'13'):'');
           if(depth!==lastDepth){
             const [avatarZ,petZ]=depth.split(':');
             avatar.style.setProperty('z-index',avatarZ,'important');
@@ -135,6 +147,6 @@
     // When in other rooms, reduce checks further and avoid unnecessary DOM writes.
     setTimeout(tick,active?100:500);
   }
-  window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.2.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
+  window.VPQ_APPROVED_NECROPSY_ROOM={version:'1.3.0',audit:()=>({room:stage.dataset.room,backgroundReady:ready,tableReady,visible:base.isConnected,hotspots:stage.querySelectorAll('#vpqSpecHits .vpqSpecHit').length})};
   tick();
 })();
