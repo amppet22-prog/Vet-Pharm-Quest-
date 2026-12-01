@@ -1,0 +1,56 @@
+# Vet Pharm Quest — Coding Agent Rules
+
+These instructions apply across the repository. Read them **before** changing code, art assets, scene layouts, gameplay, or save data. The default branch is the source of truth. For redesign history and specific pitfalls also read [Illustrated Room Rendering — Migration and Debugging Notes](docs/ILLUSTRATED_ROOM_RENDERING_MIGRATION_NOTES.md).
+
+## Mission and non-negotiables
+
+Vet Pharm Quest is a veterinary learning game with illustrated hospital/barn rooms, activities, clickable stations, movement, pet companions, fixed-place customization, progression, and cloud saves. Changes should make the game more coherent **without** sacrificing existing functionality or the owner's ability to customize it.
+
+- Preserve working activities, educational content, buttons and action IDs, clickable destinations, E-key interactions, room navigation, rewards/coins/XP, purchases/unlocks, accounts, Supabase/cloud saves, and existing player progress. Do not silently change or gate learning content.
+- Stay inside the requested scope. A change to Exam Room avatar scale must never resize other rooms. Never reintroduce the removed Learning Journey bar or debug/test controls.
+- Source first: inspect the existing repository code, uploaded approved assets/ZIPs, and project notes **before** regenerating artwork, copying a feature, or searching externally. Avoid needless duplicate files and repeated work.
+- Do not claim a visual fix is confirmed just because code committed or passed syntax checks. Clearly differentiate source checks, mocked DOM checks, and actual in-game verification.
+
+## Required workflow for every edit
+
+1. **Inventory:** Find the active renderer/entry point, CSS owner, DOM elements, data/action handlers, scripts loaded by `index.html`, cache keys, any old fallbacks, and current assets. Read code actually in use, not only similarly named files.
+2. **Trace the layout cascade:** Check all files setting positions, sizes, z-index, opacity, transforms, display, and `!important`. Find the root cause before editing. If a legacy layout overrides a new design, remove the obsolete declaration rather than stacking more overrides.
+3. **Plan the smallest change:** State affected room(s), files, risks and behaviors to preserve. Avoid mixing unrelated fixes or quietly broadening scope.
+4. **Implement with a single owner:** One clear source owns each room's hotspot geometry and visual styles. Reuse existing action IDs and data bindings. Prefer deleting superseded presentation rules to creating another `*-v8.js` patch, unless a separate module is actually justified.
+5. **Keep edits reversible:** For nontrivial changes, work on a branch and review the diff. No mass deletion of old files until their usage and fallback dependencies are proven. Do not modify approved images or unrelated assets without being asked.
+6. **Verify:** At minimum parse changed JS, verify constructed stylesheet strings (runtime/mock check where needed), check scripts/asset paths and action IDs, and run relevant existing tests. Use `node scripts/verify-illustrated-room-layout.cjs` for illustrated hospital room work. When available, check rendered desktop + narrow screens, click actions, E-key access, movement/occlusion, navigation, and saves. Report untested items honestly.
+7. **Record:** Note the root cause and authoritative file(s) when a layout architecture issue is solved; add a regression check where valuable. Refresh script query versions if files are cached.
+
+## Illustrated room architecture
+
+- New approved illustrated backgrounds replace the original side-view UI. They use transparent, absolutely positioned equipment-aligned hotspots. **Never force them back into footer flex rows.**
+- Preserve each background's native aspect ratio and a stable coordinate mapping from image to hit targets. For images and furniture masks, do not mix incompatible scales.
+- Keep distinct layers for background, behind-furniture avatar/companion, foreground occluders, station hotspots, and separate information `?` markers. Character occlusion should depend on the character's actual foot position/depth; do not slice through an avatar standing in front of a table.
+- Use restrained white or transparent interaction outlines and compact help markers. Avoid large labels, yellow glow overlays, floating station captions, or UI text baked into room backgrounds.
+- Keep accessible button titles/aria labels, keyboard focus and E-key routes even if visible hotspot labels are hidden.
+- Surgery's former five blank bottom buttons were caused by old `game-experience-polish.css` `!important` flex/relative rules, *not* missing actions. The confirmed fix retained `specialist-clinic-wings.js` actions and restored absolute hotspots. Do not restore that layout.
+- Useful files: `game-experience-polish.css`, `specialist-clinic-wings.js`, `walkable-clinic-rooms-treatment-v7.js`, `clinical-room-art-proportions.js`, `approved-surgery-treatment-room-layers.js`, `necropsy-room-layers.js`, `index.html`. Verify their current responsibilities each time; names may outlive their original purpose.
+
+## Owner editability and customization
+
+**A new visual feature is not finished if the owner cannot manage its intended customization within the game.**
+
+- Separate permanent room backgrounds from optional decorations and editable furniture. Provide individual transparent overlay assets for customizable objects; never flatten purchased/swappable objects into the base background.
+- Use fixed placement slots for companions and decor unless an explicitly different system is requested. Keep anchor coordinates, relative scales, overlap/occlusion rules and permitted room/species constraints in one discoverable data definition.
+- Every user-editable feature must define: what can change, available options, unlock/level rules if appropriate, a clear in-game control, preview/selection behavior, save/load path, and a reversible/reset path when relevant.
+- New options should reuse existing inventory, unlock, room customization, companion naming/placement and save conventions rather than inventing parallel state stores or controls.
+- Existing selections and purchases must survive additions or migration. Treat save schema changes as high-risk: provide backward compatibility and test reload on another device/browser if possible.
+- Verify swap assets fit approved art without cutting off objects, breaking perspective, covering avatar/stations, or changing the room's aspect ratio. Keep room UI readable on mobile and desktop.
+- When customization is proposed but not implemented, say so; do not present static scenery as editable.
+
+## Art and content constraints
+
+- Follow owner-approved pastel, readable, chibi/cartoon style. Base room artwork should contain no embedded avatar or debug markers. Transparent PNG overlays: one isolated complete subject/object, consistent scale, no unnecessary grids/collages. Check approved crops and dimensions before uploading.
+- Educational questions should retain NAVLE-style plausible distractors and rationales, correct answer feedback (green correct, orange incorrect), existing curriculum selectors, and clinically accurate species context.
+- Never delete lecture materials, reference images, exercises, case workflows, or species-specific content while changing a room's presentation.
+
+## Boundaries
+
+Do **not** touch Supabase configuration, authentication, save structure, reward economics, or shared global movement during a visual fix without a specific need and an explicit dependency audit. Do not simplify a room by disabling its click zones. Keep legacy fallback code until you have demonstrated it is truly unused.
+
+When in doubt, **audit first, change less, preserve editability, test what players actually experience, and document the verified result**.
