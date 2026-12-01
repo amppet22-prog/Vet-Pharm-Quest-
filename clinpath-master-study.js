@@ -46,11 +46,11 @@ const cards=[
 ].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
 function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;max-width:100%;max-height:290px;object-fit:contain;margin:10px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
-let api=null,session=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
+let api=null,session=null,pendingPublish=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
 function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
 function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
-function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));return [...bank,...cards,...existing,...d.added].map(x=>({...x,...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
+function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const base=[...bank,...cards,...existing,...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
 function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
 function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
@@ -83,8 +83,8 @@ function edit(isNew){
  const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:session?.pool[session.i];if(!x)return home();
  const values=[['topic','Topic'],['q','Question / flashcard front'],['back','Flashcard answer (optional)'],['why','Explanation'],['photo','Photo URL (optional)'],['options','Multiple-choice options (one per line)'],['correct','Correct MC option number (1-4)']];
  const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b><textarea rows="'+(key==='q'||key==='options'?3:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%">'+E(key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
- show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Study-only editing: changes are saved locally on this browser, not automatically published to every player.</p>'+values.map(([k,l])=>field(k,l)).join('')+
- '<label><b>Optional image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Images larger than 350 KB are not saved as local attachments; use an image URL for larger images.</p><div class="buttonrow">'+btn('Save study item','data-cpm-save',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
+ show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Save Draft changes only this browser. Publish to Site updates the shared question bank after GitHub Pages deploys.</p>'+values.map(([k,l])=>field(k,l)).join('')+
+ '<label><b>Optional image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Images larger than 350 KB are not saved as local attachments; use an image URL for larger images.</p><div class="buttonrow">'+btn('Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
 }
 function save(id){
  const q=k=>api.body.querySelector('[data-cpm-field="'+k+'"]')?.value?.trim()||'';
@@ -96,16 +96,45 @@ function save(id){
  const d=data(),original=all().find(x=>x.id===id);
  if(!original){d.added.push({id,...item,source:'Custom study item',exams:['5']})}else d.edits[id]=item;
  if(!store(d))return show('Save failed','<p>Browser storage may be full, particularly with photos.</p>'+btn('Back','data-cpm-action','menu'));
- if(session&&original){session.pool[session.i]={...original,...item};return draw()}home();
+ if(session&&original){session.pool[session.i]={...original,...item};draw()}else home();return {...original,id,...item,source:original?.source||'Custom study item',exams:original?.exams||['5']};
+}
+function publishForm(id){
+ const item=save(id);if(!item)return;pendingPublish=item;
+ const vault=window.VPQ_OWNER_KEY_VAULT;
+ show("🚀 Publish Master Study card",
+ "<p><b>"+E(item.q)+"</b></p><p>Publish these corrections for everyone after GitHub Pages deploys. Your draft remains private until confirmed.</p>"+
+ "<p class=\"tiny\">Requires repository owner access. "+(vault?.exists?.()?"Encrypted owner key available.":"Enter a GitHub token with Contents: read/write permission.")+"</p>"+
+ "<label>Owner key password <input data-cpm-pass type=\"password\" autocomplete=\"off\" style=\"display:block;width:100%\"></label>"+
+ "<label>GitHub token (alternative) <input data-cpm-token type=\"password\" autocomplete=\"off\" style=\"display:block;width:100%\"></label>"+
+ "<p data-cpm-publish-status role=\"status\"></p>"+
+ btn("🚀 Confirm Publish to Site","data-cpm-publish-confirm",item.id)+btn("Cancel","data-cpm-action","menu"));
+}
+async function publishNow(button){
+ if(!pendingPublish)throw Error("Save a draft before publishing.");
+ const vault=window.VPQ_OWNER_KEY_VAULT,tokenInput=api.body.querySelector("[data-cpm-token]"),passInput=api.body.querySelector("[data-cpm-pass]");
+ const raw=tokenInput?.value.trim()||"",password=passInput?.value||"";
+ if(tokenInput)tokenInput.value="";if(passInput)passInput.value="";
+ const status=message=>{const el=api.body.querySelector("[data-cpm-publish-status]");if(el)el.textContent=message};
+ button.disabled=true;
+ try{
+  const token=raw||await vault?.unlock?.(password);if(!token)throw Error("Enter a GitHub token or unlock the owner key.");
+  const item=await window.VPQ_MASTER_PUBLISHER.publish(token,pendingPublish,status);
+  const d=data();delete d.edits[item.id];d.added=d.added.filter(x=>x.id!==item.id);store(d);
+  if(session){const i=session.pool.findIndex(x=>x.id===item.id);if(i>=0)session.pool[i]={...session.pool[i],...item}}
+  pendingPublish=null;
+  show("✅ Master Study published","<p>Changes committed to GitHub. They will be visible to all users after deployment.</p>"+btn("Study menu","data-cpm-action","menu"));
+ }catch(error){status("Publish failed: "+String(error?.message||error));button.disabled=false}
 }
 function init(context){
- if(api)return;api=context;installStyles();
+ if(api)return;api=context;installStyles();window.VPQ_MASTER_PUBLISHER?.load?.().then(()=>{if(api.body?.querySelector?.('.vpq-cpm [data-cpm-setting]'))home()}).catch(()=>{});
  document.addEventListener('click',event=>{
   const inside=event.target.closest?.('#modalBody .vpq-cpm');if(!inside)return;
- const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save]');if(!b)return;
+ const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save],[data-cpm-publish-open],[data-cpm-publish-confirm]');if(!b)return;
   event.preventDefault();event.stopImmediatePropagation();
   try{
  if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
+ if(b.hasAttribute('data-cpm-publish-open'))return publishForm(b.dataset.cpmPublishOpen);
+ if(b.hasAttribute('data-cpm-publish-confirm')){publishNow(b);return}
  if(b.hasAttribute('data-cpm-rating')&&session){
   const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();
   d.ratings[item.id]=rating;store(d);
