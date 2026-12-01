@@ -54,7 +54,8 @@ function edit(type,item){
  editing={type,id:item.id,original:item};
  const old=apply(type,Object.assign({},item));
  const options=type.startsWith('ultrasound')?(old.o||[]).slice():(old.choices||[]).slice();
- if(!options.length)return;
+ const recall=type.startsWith('ultrasound')&&!options.length;
+ if(!options.length&&!recall)return;
  draft={...old,options};
  const answer=type.startsWith('ultrasound')?old.a:options[old.answer];
  const status='Changes are saved to GitHub for everyone after owner verification. This does not overwrite the original lecture image.';
@@ -62,8 +63,8 @@ function edit(type,item){
   '<p style="font-size:12px;color:#53667e">'+esc(status)+'</p>'+
   '<small>Question ID: '+esc(item.id)+'</small>'+
   field('Question','question',old.q,'textarea')+
-  options.map((v,i)=>field('Option '+(i+1),'option'+i,v)).join('')+
-  '<label style="display:block;margin:8px 0;font-size:12px;font-weight:700">Correct answer<select id="vpq-qe-correct" style="display:block;width:100%;padding:9px;border:1px solid #b8c9e4;border-radius:9px">'+options.map((v,i)=>'<option value="'+i+'"'+(v===answer?' selected':'')+'>'+String.fromCharCode(65+i)+'. '+esc(v)+'</option>').join('')+'</select></label>'+
+  (recall?field('Recall answer','recall-answer',old.a,'textarea'):options.map((v,i)=>field('Option '+(i+1),'option'+i,v)).join('')+
+  '<label style="display:block;margin:8px 0;font-size:12px;font-weight:700">Correct answer<select id="vpq-qe-correct" style="display:block;width:100%;padding:9px;border:1px solid #b8c9e4;border-radius:9px">'+options.map((v,i)=>'<option value="'+i+'"'+(v===answer?' selected':'')+'>'+String.fromCharCode(65+i)+'. '+esc(v)+'</option>') .join('')+'</select></label>')+
   field('Explanation / rationale','why',type.startsWith('ultrasound')?old.ex:old.why,'textarea')+
   (type==='ultrasound'?field('Source / lecture label','source',old.src||''):'')+
   '<hr><p style="font-size:12px">Enter your existing owner publishing password. GitHub verifies the repository account before saving.</p>'+
@@ -91,8 +92,8 @@ async function publish(){
  const value=id=>String(body.querySelector('#vpq-qe-'+id)?.value||'').trim();
  const opts=editing.type.startsWith('ultrasound')?(editing.original.o||[]):(editing.original.choices||[]);
  const choices=opts.map((_,i)=>value('option'+i));
- const question=value('question'),why=value('why'),correct=Number(body.querySelector('#vpq-qe-correct')?.value);
- if(!question||!why||choices.some(x=>!x)||new Set(choices).size!==choices.length||!Number.isInteger(correct)||correct<0||correct>=choices.length)throw Error('Enter a question, unique answer options, correct answer and explanation.');
+ const question=value('question'),why=value('why'),correct=Number(body.querySelector('#vpq-qe-correct')?.value),recall=editing.type.startsWith('ultrasound')&&!opts.length,recallAnswer=value('recall-answer');
+ if(!question||(recall?!recallAnswer:(!why||choices.some(x=>!x)||new Set(choices).size!==choices.length||!Number.isInteger(correct)||correct<0||correct>=choices.length)))throw Error('Enter a question, unique answer options, correct answer and explanation.');
  const password=value('password'),rawToken=value('token');
  let token=rawToken;
  const vault=window.VPQ_OWNER_KEY_VAULT;
@@ -102,7 +103,7 @@ async function publish(){
  const remote=await apiRequest(API+'?ref=main',token);
  const manifest=JSON.parse(decode(remote.content));
  if(!manifest.ultrasound||!manifest.radiology)throw Error('Question manifest is invalid.');
- const patch=editing.type.startsWith('ultrasound')?{q:question,o:choices,a:choices[correct],ex:why,...(editing.type==='ultrasound'?{src:value('source')}:{})}:{q:question,choices,answer:correct,why};
+ const patch=editing.type.startsWith('ultrasound')?{q:question,o:choices,a:recall?recallAnswer:choices[correct],ex:why,...(editing.type==='ultrasound'?{src:value('source')}:{})}:{q:question,choices,answer:correct,why};
  manifest[editing.type]=manifest[editing.type]||{};
  manifest[editing.type][editing.id]=patch;
  manifest.updated=new Date().toISOString();
