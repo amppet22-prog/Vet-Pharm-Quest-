@@ -449,7 +449,8 @@ function skills(){
   T('t15','Which intestinal layer is thickened in many cats with small-cell lymphoma?','Muscularis',['Muscularis','Serosa','Submucosa','Mucosal surface'],'Mattoon Ch. 12.',[],null,'Mattoon Ch. 12'),
   T('t16','Both adrenals tiny and hard to find in a collapsed, hyperkalemic dog:','Supports hypoadrenocorticism — confirm with ACTH stim',['Supports hypoadrenocorticism — confirm with ACTH stim','Diagnoses Cushing\'s','Pheochromocytoma','Normal — ignore'],'Mattoon Ch. 15.',[],null,'Mattoon Ch. 15'),
   T('t17','Kidney margin looks stepped where it lies deep to fat:','Propagation speed error',['Propagation speed error','Mirror image','Renal infarct','Edge shadowing'],'Sound is slower in fat — Mattoon Fig. 1.44.',[],null,'Mattoon Ch. 1')];
- return {art:{title:'Name the artifact',icon:'🪞',items:art},organ:{title:'Name the organ / plane',icon:'🫘',items:organ},words:{title:'Probes, knobs & words',icon:'🎛️',items:words},dx:{title:'Normal or abnormal? Name it',icon:'🩺',items:dx},eq:{title:'Equine ultrasound',icon:'🐎',items:eq},tb:{title:'📘 Textbook extras (beyond the slides)',icon:'📘',items:tbq}};
+ const imported=(window.VPQ_US_EXAM6_DOCX||[]).map(x=>T(x.id,x.q,x.a,[],x.ex,x.img,null,x.src));
+ return {docx:{title:'Exam 6 · Classmate recall',icon:'📖',items:imported},art:{title:'Name the artifact',icon:'🪞',items:art},organ:{title:'Name the organ / plane',icon:'🫘',items:organ},words:{title:'Probes, knobs & words',icon:'🎛️',items:words},dx:{title:'Normal or abnormal? Name it',icon:'🩺',items:dx},eq:{title:'Equine ultrasound',icon:'🐎',items:eq},tb:{title:'📘 Textbook extras (beyond the slides)',icon:'📘',items:tbq}};
 }
 
 /* ================================================================== step-by-step cases */
@@ -516,7 +517,7 @@ const CASES=[
 function shell(title,html){api.showModal(title,'<div style="font-size:13px;color:#354967;line-height:1.55">'+html+'</div>');try{api.body.scrollTop=0}catch(e){}}
 function navBtns(extra){return '<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"><button type="button" data-vpqus="home">← Ultrasound unit</button>'+(extra||'')+'</div>'}
 function order(seed,arr){return arr.slice().sort((a,b)=>hash(seed+a)-hash(seed+b))}
-function opts(it){if(it.o.length<=4)return order(it.id,it.o);const others=order(it.id,it.o.filter(x=>x!==it.a)).slice(0,3);return order(it.id+'x',[it.a,...others])}
+function opts(it){if(!it.o?.length)return [];if(it.o.length<=4)return order(it.id,it.o);const others=order(it.id,it.o.filter(x=>x!==it.a)).slice(0,3);return order(it.id+'x',[it.a,...others])}
 const optBtn=(i,x,state,attr)=>{let st='background:#fff;border:1px solid #d8dfea;color:#344f78';if(state==='g')st='background:#e3f6e8;border:2px solid #2e9a57;color:#1d5e36';else if(state==='o')st='background:#fff0e0;border:2px solid #e07b1a;color:#8a4a0c';else if(state==='dim')st='background:#fafafa;border:1px solid #e3e6ee;color:#8a95a8';
  return '<button type="button" '+attr+'="'+i+'" aria-disabled="'+(state!=='')+'" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;font-weight:700;opacity:1;'+st+'">'+'ABCDEF'[i]+'. '+E(x)+(state==='g'?' ✓':'')+'</button>'};
 const imgsHtml=list=>list.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:8px 0">'+list.map((u,i)=>'<figure style="margin:0;background:#202a3b;border-radius:10px;overflow:hidden"><a href="'+E(U(u))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+E(U(u))+'" alt="Image '+(i+1)+'" style="display:block;width:100%;max-height:400px;object-fit:contain"></a><figcaption style="background:#eef2f8;color:#344f78;font-size:11.5px;padding:5px 8px">Tap to enlarge</figcaption></figure>').join('')+'</div>':'';
@@ -553,15 +554,26 @@ function check(){const l=LESSONS[L.i],k=L.qi,it=l.check[k];if(it)window.VPQ_IMAG
  '<div style="margin:8px 0"><button type="button" data-vpq-qe="edit-us-check" data-question-id="'+E(it.id)+'" style="background:#fff7df;border:1px solid #d9bc73;color:#654b27;font-size:12px">✏️ Correct / publish this question</button></div>'+
   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+'</p><p style="margin:4px 0 0;font-size:12.5px">'+E(it.ex)+'</p><div style="text-align:right"><button type="button" data-vpqus="qnext" style="font-weight:800">'+(k<4?'Next question ›':'See my score ›')+'</button></div>':''),'#f7f1fd','#dacfe8'))}
 let R={list:[],at:0,chosen:{},key:false,title:'',reward:''};
-function run(list,title,at=0){R={list,at,chosen:{},key:false,title,reward:''};runRender()}
-function runRender(){const it=R.list[R.at],n=R.list.length,o=opts(it),ch=R.chosen[R.at];
+function run(list,title,at=0){R={list,at,chosen:{},revealed:{},key:false,title,reward:''};runRender()}
+function runRender(){const it=R.list[R.at],n=R.list.length;if(!it)return home();const o=opts(it),ch=R.chosen[R.at];
  const nav='<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button type="button" data-vpqus="home">← Ultrasound unit</button><button type="button" data-vpqus="rprev" '+(R.at===0?'disabled':'')+'>‹ Previous</button><button type="button" data-vpqus="rnext" '+(R.at>=n-1?'disabled':'')+'>Next ›</button><small style="color:#5d6d84;margin-left:auto">'+(R.at+1)+' of '+n+'</small></div>';
- const done=Object.keys(R.chosen).length===n,score=R.list.filter((x,i)=>R.chosen[i]!==undefined&&opts(x)[R.chosen[i]]===x.a).length;
+ if(!o.length){
+ const shown=!!R.revealed[R.at],rating=R.chosen[R.at];
+ const rich=x=>E(x).replace(/\*\*([^\n*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^\n*]+)\*/g,'$1<em>$2</em>').replace(/\n/g,'<br>');
+ return shell('🎯 '+R.title,nav+imgsHtml(it.img)+box('Recall card','<b style="font-size:18px;line-height:1.5">'+E(it.q)+'</b>'+
+ (shown?'<div style="font-size:17px;line-height:1.65;margin:14px 0"><b>Answer</b><div>'+rich(it.a)+'</div>'+(it.ex?'<p>'+rich(it.ex)+'</p>':'')+'</div>'+
+ (rating===undefined?'<div class="buttonrow"><button data-vpqus="recall-redo">↻ Redo</button><button data-vpqus="recall-almost">◐ Almost</button><button data-vpqus="recall-got">✓ Got It</button></div>':'<p>Rating saved: '+E(rating)+'</p>'):
+ '<div class="buttonrow"><button data-vpqus="recall-show">Show answer</button></div>')+
+ '<p style="font-size:12px;color:#6b7a90">Source: '+E(it.src)+'</p>'+
+ '<button type="button" data-vpq-qe="edit-us" data-question-id="'+E(it.id)+'">✏️ Correct / publish this question</button>','#f7f1fd','#dacfe8')+nav);
+ }
+ const mcTotal=R.list.filter(x=>x.o?.length).length;
+ const done=Object.keys(R.chosen).length===n,score=R.list.filter((x,i)=>x.o?.length&&R.chosen[i]!==undefined&&opts(x)[R.chosen[i]]===x.a).length;
  shell('🎯 '+R.title,nav+imgsHtml(it.img)+box('','<b style="font-size:14px">'+E(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqus-ans')).join('')+
   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+(R.reward?' '+E(R.reward):'')+'</p><p style="margin:4px 0 0;font-size:12.5px">'+E(it.ex)+'</p>'+(it.src?'<p style="margin:4px 0 0;font-size:11px;color:#6b7a90">Source: '+E(it.src)+'</p>':'')+
    (it.key?'<div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqus="rkey">'+(R.key?'🙈 Hide the slide':'👉 Show the slide / your notes')+'</button></div>'+(R.key?'<a href="'+E(U(it.key))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+E(U(it.key))+'" alt="Answer slide" style="display:block;width:100%;border-radius:10px;margin-top:6px"></a>':''):''):''),'#f7f1fd','#dacfe8')+
   (ch!==undefined?'<div class="buttonrow" style="margin:8px 0"><button type="button" data-vpq-qe="edit-us" data-question-id="'+E(it.id)+'" style="font-size:12px;background:#fff7df;border:1px solid #d9bc73;color:#654b27">✏️ Correct / publish this question</button></div>':'')+
-  (done?box('🏁 Round finished','<b style="font-size:15px;color:'+(score>=n*.8?'#1d5e36':'#8a4a0c')+'">'+score+' / '+n+'</b><div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqus="home">← Pick another skill</button></div>','#eefaf3','#c7e7d4'):'')+nav)}
+  (done?box('🏁 Round finished','<b style="font-size:15px;color:'+(score>=mcTotal*.8?'#1d5e36':'#8a4a0c')+'">'+score+' / '+mcTotal+'</b><div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqus="home">← Pick another skill</button></div>','#eefaf3','#c7e7d4'):'')+nav)}
 let CS={i:0,step:0,chosen:[],key:false};
 function caseOpen(i){CS={i,step:0,chosen:[],key:false};caseRender()}
 function caseRender(){const c=CASES[CS.i];c.steps.forEach(step=>window.VPQ_IMAGING_STUDY_EDITOR?.apply?.('ultrasoundCase',step));
@@ -603,6 +615,8 @@ function init(ctx){api=ctx;
    if(k==='mixed'){list=shuffle(Object.values(sk).flatMap(s=>s.items)).slice(0,+c);title='Mixed practice'}else{list=+c?shuffle(sk[k].items).slice(0,+c):sk[k].items.slice();title=sk[k].title}
    return run(list,title)}
   if(a.startsWith('pick-')){const [,k,i]=a.split('-'),sk=skills();return run(sk[k].items.slice(),sk[k].title,+i)}
+  if(a==='recall-show'){R.revealed[R.at]=true;return runRender()}
+  if(a.startsWith('recall-')&&R.revealed[R.at]&&R.chosen[R.at]===undefined){const it=R.list[R.at],rating=a.slice(7);if(!['got','almost','redo'].includes(rating))return;R.chosen[R.at]=rating;if(rating==='got'){award(it.id,true);save(s=>{s.items=s.items||{};s.items[it.id]=1})}else{const pos=Math.min(R.list.length,R.at+(rating==='redo'?3:7));R.list.splice(pos,0,it);for(const table of [R.chosen,R.revealed])for(let k=R.list.length-2;k>=pos;k--){if(Object.prototype.hasOwnProperty.call(table,k)){table[k+1]=table[k];delete table[k]}}}if(R.at<R.list.length-1)R.at++;R.key=false;return runRender()}
   if(a==='rprev'){R.at=Math.max(0,R.at-1);R.key=false;return runRender()}
   if(a==='rnext'){R.at=Math.min(R.list.length-1,R.at+1);R.key=false;return runRender()}
   if(a==='rkey'){R.key=!R.key;return runRender()}
