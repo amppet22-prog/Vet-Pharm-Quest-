@@ -2,6 +2,7 @@
 window.VPQ_CLINPATH_MASTER=(function(){
 'use strict';
 const KEY='vpq-clinpath-master-v1';
+const SESSION_KEY='vpq-clinpath-master-session-v2';
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bank=[
 ['46-01','Young patient','A bright 10-week-old puppy has mildly low HCT/globulins, higher phosphorus and ALP. Best interpretation?',['Age-related values are plausible; recent hemorrhage is still possible','Congenital liver failure is certain','Renal failure and cholestasis are proven','Marrow failure is established'],0,'Use age-appropriate reference intervals; consider timing of blood loss.'],
@@ -53,6 +54,40 @@ function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},e
 function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
 function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function shuffleImportedChoices(x){if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
+function saveSession(){
+ if(!session)return;
+ try{localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
+}
+function clearSession(){session=null;try{localStorage.removeItem(SESSION_KEY)}catch{}}
+function restoreSession(){
+ if(session)return true;
+ try{
+  const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+  if(!saved||saved.version!==2||!Array.isArray(saved.ids)||!saved.ids.length)return false;
+  const lookup=new Map(all().map(x=>[x.id,x]));
+  const ids=saved.ids.filter(id=>lookup.has(id));if(!ids.length){clearSession();return false}
+  const modes=['flash','mc','mixed'];if(modes.includes(saved.settings?.mode))settings.mode=saved.settings.mode;
+  if(saved.settings?.scope)settings.scope=saved.settings.scope;
+  if(saved.settings?.size)settings.size=saved.settings.size;
+  const choices=saved.choiceOrders||{};
+  session={pool:ids.map(id=>applyChoiceOrder(lookup.get(id),choices[id])),i:Math.max(0,Math.min(Number(saved.i)||0,ids.length)),face:!!saved.face,choice:Number.isInteger(saved.choice)?saved.choice:null,history:Array.isArray(saved.history)?saved.history:[],rated:saved.rated||{},choiceOrders:choices};
+  return true;
+ }catch(error){console.warn('[Master Study] Session restore failed',error);return false}
+}
+function applyChoiceOrder(item,orderIndices){
+ if(!Array.isArray(orderIndices)||!Array.isArray(item.options)||orderIndices.length!==item.options.length)return item;
+ return {...item,options:orderIndices.map(n=>item.options[n]),correct:orderIndices.indexOf(item.correct)};
+}
+function scheduleReview(id,rating){
+ const s=session;if(!s)return;
+ // Remove any future copy before rescheduling; mastered cards leave the active queue.
+ s.pool=s.pool.filter((item,index)=>index<=s.i||item.id!==id);
+ if(rating==='got')return;
+ const card=s.pool[s.i];
+ const delay=rating==='redo'?2:6;
+ const at=Math.min(s.pool.length,s.i+delay+1);
+ s.pool.splice(at,0,card);
+}
 function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
 function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
 function home(){
@@ -62,23 +97,41 @@ function home(){
  '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
  '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
  '<label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+(n==='all'?'All':n)+'</option>').join('')+'</select></label>'+
- '<div class="buttonrow">'+btn('▶ Start study','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
- '<p class="tiny">Redo, Almost Got It, Got It, stars, photo attachments and edits save on this browser. These study ratings do not change game XP or referral case scores.</p>');
+ '<div class="buttonrow">'+(restoreSession()?btn('▶ Resume where I left off','data-cpm-action','resume'):'')+btn('▶ New deck / reset deck','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
+ '<p class="tiny">Progress saves automatically on this browser. Got It cards stay retired until you reset the deck. Almost returns after about 6 cards; Redo after about 2. New deck resets the study queue (not saved ratings or earned XP).</p>');
 }
-function start(){rewardNotice='';const root=api?.body;for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)).map(shuffleImportedChoices),i:0,face:false,choice:null};draw()}
+function start(){
+ rewardNotice='';const root=api?.body;
+ for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}
+ let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);
+ if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));
+ const orders={},sorted=order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size));
+ const prepared=sorted.map(x=>{
+  if(!x.id?.startsWith('class5-')||!Array.isArray(x.options)||x.options.length<2)return x;
+  const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
+ });
+ session={pool:prepared,i:0,face:false,choice:null,history:[],rated:{},choiceOrders:orders};
+ saveSession();draw();
+}
 function draw(){
  if(!session)return home();
- const s=session;if(s.i>=s.pool.length)return show('🏁 Master Study finished','<h3>Completed '+s.pool.length+' items</h3><p>Ratings and stars are saved in this browser.</p>'+btn('Another round','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
+ const s=session;
+ if(s.i>=s.pool.length){
+  clearSession();
+  return show('🏁 Master Study finished','<h3>Deck complete!</h3><p>Saved ratings and stars remain available. Start a new deck to review mastered cards again.</p>'+btn('New deck','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
+ }
  const x=s.pool[s.i],d=data(),isMC=settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
  const photo=x.photo&&(/^(https:\/\/|\.\/master-study-photos\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" class="vpq-cpm-photo" alt="Study image">':'';
- show('🧠 Master Study · '+E(x.topic),'<p class="small">'+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
+ const rated=s.rated[s.i]||null;
+ show('🧠 Master Study · '+E(x.topic),'<p class="small">Card '+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
  (isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
  (revealed?'<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
- '<div class="vpq-cpm-rating">'+btn('↻ Redo','data-cpm-rating','redo')+btn('◐ Almost Got It','data-cpm-rating','almost')+btn('✓ Got It','data-cpm-rating','got')+'</div>'+
- '<div class="buttonrow">'+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
+ '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
+ '<div class="buttonrow">'+(s.i>0?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
  (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
- '<p class="tiny">Review status: '+E(d.ratings[x.id]||'Not rated')+'. '+(d.stars[x.id]?'Starred.':'')+'</p>');
+ '<p class="tiny">Review status: '+E(rated||d.ratings[x.id]||'Not rated')+'. Progress is saved automatically. Previous lets you inspect an earlier card without bringing it back into the review queue.</p>');
+ saveSession();
 }
 function manage(query=''){
  const items=all(),term=String(query||'').toLowerCase().trim(),results=items.filter(x=>!term||[x.q,x.topic,x.source].join(' ').toLowerCase().includes(term)).slice(0,80);
@@ -135,7 +188,7 @@ async function publishNow(button){
  }catch(error){status("Publish failed: "+String(error?.message||error));button.disabled=false}
 }
 function init(context){
- if(api)return;api=context;installStyles();window.VPQ_MASTER_PUBLISHER?.load?.().then(()=>{if(api.body?.querySelector?.('.vpq-cpm [data-cpm-setting]'))home()}).catch(()=>{});
+ if(api)return;api=context;installStyles();restoreSession();window.VPQ_MASTER_PUBLISHER?.load?.().then(()=>{if(api.body?.querySelector?.('.vpq-cpm [data-cpm-setting]'))home()}).catch(()=>{});
  document.addEventListener('click',event=>{
   const inside=event.target.closest?.('#modalBody .vpq-cpm');if(!inside)return;
  const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save],[data-cpm-publish-open],[data-cpm-publish-confirm],[data-cpm-edit-id]');if(!b)return;
@@ -148,6 +201,8 @@ function init(context){
  if(b.hasAttribute('data-cpm-rating')&&session){
   const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();
   d.ratings[item.id]=rating;store(d);
+  session.rated[session.i]=rating;
+  scheduleReview(item.id,rating);saveSession();
   rewardNotice='';
   if(rating==='got'){
    const isMC=settings.mode==='mc'||(settings.mode==='mixed'&&item.options?.length);
@@ -162,14 +217,16 @@ function init(context){
   }
   return draw()
  }
- if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);return draw()}
+ if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);saveSession();return draw()}
  const action=b.dataset.cpmAction;
  if(action==='home')return window.VPQ_CLINPATH_REFERENCE_HUB?.open?.();
  if(action==='menu'){rewardNotice='';return home()}
  if(action==='start')return start();
+ if(action==='resume'){if(restoreSession())return draw();return home()}
  if(action==='manage')return manage();
- if(action==='next'&&session){rewardNotice='';session.i++;session.face=false;session.choice=null;return draw()}
- if(action==='flip'&&session){session.face=!session.face;return draw()}
+ if(action==='next'&&session){rewardNotice='';session.i++;session.face=false;session.choice=null;saveSession();return draw()}
+ if(action==='prev'&&session&&session.i>0){rewardNotice='';session.i--;session.face=false;session.choice=null;saveSession();return draw()}
+ if(action==='flip'&&session){session.face=!session.face;saveSession();return draw()}
  if(action==='star'&&session){const d=data(),id=session.pool[session.i].id;d.stars[id]=!d.stars[id];store(d);return draw()}
  if(action==='edit'){editTarget=session?.pool[session.i]?.id||null;return edit(false)}
  if(action==='add'){editTarget=null;return edit(true)}
