@@ -46,7 +46,7 @@ const cards=[
 ].map(([id,topic,q,back])=>({id,topic,q,back,source:'Lecture 46 comprehensive interpretation rules',exams:['5','4']}));
 function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;max-width:100%;max-height:290px;object-fit:contain;margin:10px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
-let api=null,session=null,pendingPublish=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
+let api=null,session=null,pendingPublish=null,editTarget=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
 function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
 function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
@@ -61,7 +61,7 @@ function home(){
  '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
  '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
  '<label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+(n==='all'?'All':n)+'</option>').join('')+'</select></label>'+
- '<div class="buttonrow">'+btn('▶ Start study','data-cpm-action','start')+btn('✏️ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
+ '<div class="buttonrow">'+btn('▶ Start study','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
  '<p class="tiny">Redo, Almost Got It, Got It, stars, photo attachments and edits save on this browser. These study ratings do not change game XP or referral case scores.</p>');
 }
 function start(){rewardNotice='';const root=api?.body;for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));session={pool:order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size)),i:0,face:false,choice:null};draw()}
@@ -79,11 +79,20 @@ function draw(){
  (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
  '<p class="tiny">Review status: '+E(d.ratings[x.id]||'Not rated')+'. '+(d.stars[x.id]?'Starred.':'')+'</p>');
 }
+function manage(query=''){
+ const items=all(),term=String(query||'').toLowerCase().trim(),results=items.filter(x=>!term||[x.q,x.topic,x.source].join(' ').toLowerCase().includes(term)).slice(0,80);
+ show('✏️ Edit & Publish Master Study','<p>Search for a question to correct its wording, answers, explanations or photo. <b>Save Draft</b> keeps it on this browser; <b>Publish to Site</b> commits the change for everyone.</p>'+
+ '<label style="display:block;font-weight:900">Find a question <input type="search" data-cpm-search placeholder="Search question, topic or source" value="'+E(query)+'" style="display:block;width:100%;padding:10px;border:2px solid #bdd2e8;border-radius:10px"></label>'+
+ '<p class="tiny">Showing '+results.length+' of '+items.length+' items'+(term?' matching your search':'')+'.</p>'+
+ '<div style="max-height:52vh;overflow:auto;display:grid;gap:7px">'+results.map(x=>'<button type="button" data-cpm-edit-id="'+E(x.id)+'" style="text-align:left;white-space:normal;background:#f0f6ff;border:2px solid #c4d8eb;border-radius:12px"><b>✏️ '+E(x.topic)+'</b><span style="display:block;font-size:13px;font-weight:600">'+E(x.q)+'</span></button>').join('')+'</div>'+
+ '<div class="buttonrow">'+btn('➕ Add new question','data-cpm-action','add')+btn('← Master Study menu','data-cpm-action','menu')+'</div>');
+}
 function edit(isNew){
- const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:session?.pool[session.i];if(!x)return home();
+ const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:all().find(x=>x.id===editTarget)||session?.pool[session.i];if(!x)return home();editTarget=x.id;
  const values=[['topic','Topic'],['q','Question / flashcard front'],['back','Flashcard answer (optional)'],['why','Explanation'],['photo','Photo URL (optional)'],['options','Multiple-choice options (one per line)'],['correct','Correct MC option number (1-4)']];
  const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b><textarea rows="'+(key==='q'||key==='options'?3:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%">'+E(key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
  show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Save Draft changes only this browser. Publish to Site updates the shared question bank after GitHub Pages deploys.</p>'+values.map(([k,l])=>field(k,l)).join('')+
+ '<div class="buttonrow" style="position:sticky;top:0;z-index:5;padding:10px;background:#f1f7ff;border:2px solid #bdd2e8;border-radius:12px;margin:8px 0">'+btn('💾 Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+'</div>'+ 
  '<label><b>Optional image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Images larger than 350 KB are not saved as local attachments; use an image URL for larger images.</p><div class="buttonrow">'+btn('Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
 }
 function save(id){
@@ -96,7 +105,7 @@ function save(id){
  const d=data(),original=all().find(x=>x.id===id);
  if(!original){d.added.push({id,...item,source:'Custom study item',exams:['5']})}else d.edits[id]=item;
  if(!store(d))return show('Save failed','<p>Browser storage may be full, particularly with photos.</p>'+btn('Back','data-cpm-action','menu'));
- if(session&&original){session.pool[session.i]={...original,...item};draw()}else home();return {...original,id,...item,source:original?.source||'Custom study item',exams:original?.exams||['5']};
+ if(session&&original){const n=session.pool.findIndex(x=>x.id===id);if(n>=0)session.pool[n]={...original,...item}}manage();return {...original,id,...item,source:original?.source||'Custom study item',exams:original?.exams||['5']};
 }
 function publishForm(id){
  const item=save(id);if(!item)return;pendingPublish=item;
@@ -129,10 +138,11 @@ function init(context){
  if(api)return;api=context;installStyles();window.VPQ_MASTER_PUBLISHER?.load?.().then(()=>{if(api.body?.querySelector?.('.vpq-cpm [data-cpm-setting]'))home()}).catch(()=>{});
  document.addEventListener('click',event=>{
   const inside=event.target.closest?.('#modalBody .vpq-cpm');if(!inside)return;
- const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save],[data-cpm-publish-open],[data-cpm-publish-confirm]');if(!b)return;
+ const b=event.target.closest('[data-cpm-action],[data-cpm-choice],[data-cpm-rating],[data-cpm-save],[data-cpm-publish-open],[data-cpm-publish-confirm],[data-cpm-edit-id]');if(!b)return;
   event.preventDefault();event.stopImmediatePropagation();
   try{
  if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
+ if(b.hasAttribute('data-cpm-edit-id')){editTarget=b.dataset.cpmEditId;return edit(false)}
  if(b.hasAttribute('data-cpm-publish-open'))return publishForm(b.dataset.cpmPublishOpen);
  if(b.hasAttribute('data-cpm-publish-confirm')){publishNow(b);return}
  if(b.hasAttribute('data-cpm-rating')&&session){
@@ -157,15 +167,17 @@ function init(context){
  if(action==='home')return window.VPQ_CLINPATH_REFERENCE_HUB?.open?.();
  if(action==='menu'){rewardNotice='';return home()}
  if(action==='start')return start();
+ if(action==='manage')return manage();
  if(action==='next'&&session){rewardNotice='';session.i++;session.face=false;session.choice=null;return draw()}
  if(action==='flip'&&session){session.face=!session.face;return draw()}
  if(action==='star'&&session){const d=data(),id=session.pool[session.i].id;d.stars[id]=!d.stars[id];store(d);return draw()}
- if(action==='edit')return edit(false);
- if(action==='add')return edit(true);
- if(action==='draw')return draw();
+ if(action==='edit'){editTarget=session?.pool[session.i]?.id||null;return edit(false)}
+ if(action==='add'){editTarget=null;return edit(true)}
+ if(action==='draw')return session?draw():manage();
   }catch(error){console.error('[Master Study] interaction failed',error);show('Master Study · Error','<p>Unable to open this item: '+E(error?.message||error)+'</p>'+btn('← Study menu','data-cpm-action','menu'))}
  },true);
  context.body.addEventListener('change',event=>{
+ if(event.target.matches('[data-cpm-search]'))return manage(event.target.value);
  const el=event.target;
  if(el.matches('[data-cpm-setting]')){settings[el.dataset.cpmSetting]=el.value;return}
  if(el.matches('[data-cpm-photo]')&&el.files?.[0]){
