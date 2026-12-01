@@ -93,13 +93,19 @@ function tick(){
    });
   }
  }
- // Keep depth/occlusion smooth only in its active room; avoid idle 60fps polling.
- if(stage.dataset.room==='surgery'||stage.dataset.room==='treatment')requestAnimationFrame(tick);
- else setTimeout(tick,120);
+ // Animate only while the relevant room is open; room changes restart it.
+ if(isActive())requestAnimationFrame(tick);
+ else running=false;
 }
+function isActive(){return stage.dataset.room==='surgery'||stage.dataset.room==='treatment'}
+let running=false;
+function wake(){if(running||!isActive())return;running=true;requestAnimationFrame(tick)}
 window.VPQ_APPROVED_CLINICAL_ROOMS={
  version:'20261130-surgery-treatment-v1',rooms:['surgery','treatment'],
  refresh:setup,audit:()=>({room:stage.dataset.room,art:stage.dataset.clinicalArtStatus,overlays:layers.map(x=>({id:x.dataset.layer,visible:x.style.visibility}))})
 };
-tick();
+// Room transitions are signaled by the stage attribute; scene rebuilds are also handled.
+const roomWatch=new MutationObserver(wake);
+roomWatch.observe(stage,{attributes:true,attributeFilter:['data-room'],childList:true});
+if(isActive())wake();
 })();
