@@ -41,6 +41,28 @@ for (const [name, source] of [
 ]) {
   new vm.Script(source, {filename: name});
 }
+// CSS is constructed as concatenated JS strings. Parsing alone won't catch a
+// comma-operator typo that silently truncates the generated stylesheet.
+const capturedStyles = [];
+const mockStage = {dataset: {room: 'other'}, querySelector: () => null};
+const mockDocument = {
+  getElementById: () => mockStage,
+  createElement: () => ({textContent: ''}),
+  head: {appendChild: (node) => capturedStyles.push(node)}
+};
+const mockWindow = {VPQ_SCENERY: {roomArt: () => ''}};
+const SandboxObserver = class {observe() {}};
+vm.runInNewContext(treatment, {
+  window: mockWindow, document: mockDocument, MutationObserver: SandboxObserver
+});
+mockWindow.VPQ_WALKABLE_CLINIC_ART({rooms: {}});
+const css = capturedStyles[0]?.textContent || '';
+assert(css.includes('#stage[data-room="treatment"] #vpq25Hotspots .vpq25Hit>span{display:none!important}'),
+  'Treatment CSS rule omitted at runtime');
+assert(css.includes('.vpq25Hotspots{position:absolute') && css.includes('@media(max-width:620px)'),
+  'Concatenated Treatment stylesheet truncated');
+assert(!css.includes('NaN'), 'Treatment stylesheet expression contains a numeric coercion error');
+
 assert(html.includes('20261201-single-owner-ward-v7'), 'Treatment renderer cache tag stale');
 assert(html.includes('20261201-ratios-only-v6'), 'Proportions cache tag stale');
 console.log('Illustrated room source-regression checks passed. Browser verification still required.');
