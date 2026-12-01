@@ -539,7 +539,7 @@ function scene(key){
  }
  return s+'</svg>';
 }
-window.VPQ_SCENERY.roomArt=k=>data[k]?scene(k):previous(k);
+window.VPQ_SCENERY.roomArt=k=>k==='skills'?previous(k):(data[k]?scene(k):previous(k));
 const style=document.createElement('style');
 style.textContent='.vpqSpecArt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}'+
 '.stage[data-room="surgery"] .prop,.stage[data-room="surgery"] .roomdecor,.stage[data-room="surgery"] .roomBanner,.stage[data-room="skills"] .prop,.stage[data-room="skills"] .roomdecor,.stage[data-room="skills"] .roomBanner,.stage[data-room="clinpath"] .prop,.stage[data-room="isolation"] .prop,.stage[data-room="necropsy"] .prop,.stage[data-room="clinpath"] .roomdecor,.stage[data-room="isolation"] .roomdecor,.stage[data-room="necropsy"] .roomdecor,.stage[data-room="clinpath"] .roomBanner,.stage[data-room="isolation"] .roomBanner,.stage[data-room="necropsy"] .roomBanner{display:none!important}'+
