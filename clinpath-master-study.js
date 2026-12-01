@@ -73,7 +73,7 @@ function draw(){
  show('🧠 Master Study · '+E(x.topic),'<p class="small">'+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
  (isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
- (show?'<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
+ (revealed?'<div class="vpq-cpm-response"><b>Answer:</b> '+E(answer)+(x.why?'<p>'+E(x.why)+'</p>':'')+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo','data-cpm-rating','redo')+btn('◐ Almost Got It','data-cpm-rating','almost')+btn('✓ Got It','data-cpm-rating','got')+'</div>'+
  '<div class="buttonrow">'+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
  '<p class="tiny">Review status: '+E(d.ratings[x.id]||'Not rated')+'. '+(d.stars[x.id]?'Starred.':'')+'</p>');
