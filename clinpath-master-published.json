@@ -40,6 +40,26 @@
       ],
       "correct": 0,
       "photo": ""
+    },
+    "l46-03": {
+      "id": "l46-03",
+      "topic": "Anemia",
+      "q": "Immediately after major trauma, PCV and total protein are normal. What follows?",
+      "back": "",
+      "why": "Initial PCV/TP can remain normal with acute hemorrhage. As this is a percentage measurement and there has not been enough time to create a fluid shift. \nDogs may have splenic contractoin that can dump extra RBCs into circulation, which can make it look normal as well.",
+      "source": "Lectures 46–47 case practice",
+      "exams": [
+        "5",
+        "4"
+      ],
+      "options": [
+        "Internal bleeding is excluded",
+        "The spleen doubles RBC mass",
+        "Whole-blood loss may initially preserve PCV/TP until fluid shifts",
+        "Only hemolysis can lower PCV"
+      ],
+      "correct": 2,
+      "photo": ""
     }
   }
 }
