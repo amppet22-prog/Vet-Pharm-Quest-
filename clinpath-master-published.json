@@ -114,6 +114,25 @@
       ],
       "correct": 0,
       "photo": ""
+    },
+    "class5-061": {
+      "id": "class5-061",
+      "topic": "Neoplasia",
+      "q": "An FNA from a young dog's solitary, erythematous skin mass contains round cells consistent with a benign neoplasm common in young dogs. What is an important differential?",
+      "back": "",
+      "why": "Cutaneous histiocytoma is an important round-cell tumor differential in young dogs.",
+      "source": "Classmate pooled Exam 5 document · Clinical Pathology",
+      "exams": [
+        "5"
+      ],
+      "options": [
+        "Histiocytoma",
+        "Chondrosarcoma",
+        "Pulmonary adenocarcinoma",
+        "Thyroid carcinoma"
+      ],
+      "correct": 0,
+      "photo": ""
     }
   }
 }
