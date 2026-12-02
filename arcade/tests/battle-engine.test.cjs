@@ -17,3 +17,6 @@ test('corrupt snapshots and changed revisions rejected',()=>{const s=answer(star
 test('invalid content and empty pools rejected',()=>{assert.throws(()=>E.validate({...cfg,questions:[]}));assert.throws(()=>E.validate({...cfg,questions:[q('q1'),q('q1')]}));assert.throws(()=>E.validate({...cfg,questions:[{...q('q1'),choices:q('q1').choices.filter(c=>c.grade!=='best')}]}))});
 test('all three pilot mode identities supported',()=>{for(const mode of ['bug-battles','pathology-pursuit','pharma-fighters'])assert.equal(E.start({...cfg,mode},{sessionId:'test'}).mode,mode)});
 test('results snapshot restores and cannot accept another answer',()=>{const s=next(answer(next(answer(start(),'a')),'a'));assert.deepEqual(E.restore(s,cfg),s);assert.equal(answer(s,'a'),s)});
+
+test('unwinnable HP and all-best alternatives rejected',()=>{assert.throws(()=>E.validate({...cfg,hp:41}));assert.throws(()=>E.validate({...cfg,questions:[{...q('q1'),choices:q('q1').choices.filter(c=>c.grade==='best')},q('q2')]}))});
+test('all-choice explanations only available after answer',()=>{const s=start();assert.equal(E.view(s,cfg).feedback,null);const f=E.view(answer(s,'b'),cfg).feedback;assert.equal(f.alternatives.length,4);assert.ok(f.alternatives.every(c=>c.rationale&&c.grade));assert.equal(f.damage,8)});
