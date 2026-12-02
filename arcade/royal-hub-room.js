@@ -138,11 +138,12 @@ function install(api){
  #modalBody .vpqMechanismCard button{margin-right:6px}
  #modalBody .vpqEffectHint{border-left:3px solid #91a7d3;padding:6px 10px}
  `;document.head.appendChild(css);
+ function launchMechanism(id){dispose();const scenario=window.VPQMechanismBattles?.scenarios.find(s=>s.id===id);if(!scenario||!window.VPQMechanismMode)return;practice=window.VPQMechanismMode.create({scenario,showModal:api.showModal,closeModal:api.closeModal,body});practice.start();}
  function open(id){
   dispose();
   if(['bug','path','pharma','training'].includes(id)){
-   const modes={bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'};const ids=Object.keys(window.VPQArcadePilots||{}).filter(k=>id==='training'||window.VPQArcadePilots[k].mode===modes[id]);
-   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed practice. Earn XP for new independently correct answers; coins follow the hospital study reward system.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
+   const modes={bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'};const ids=Object.keys(window.VPQArcadePilots||{}).filter(k=>id==='training'||window.VPQArcadePilots[k].mode===modes[id]);const mechanisms=(window.VPQMechanismBattles?.scenarios||[]).filter(s=>id==='training'||(id==='bug'&&s.boss.startsWith('BB'))||(id==='pharma'&&s.boss.startsWith('PF')));
+   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed practice. Earn XP for new independently correct answers; coins follow the hospital study reward system.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+(mechanisms.length?'<h3>Mechanism Battles • drug + target</h3>'+mechanisms.map(s=>'<button type="button" data-royal-mechanism="'+s.id+'">'+s.title+'</button>').join(''):'')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
   }
   if(id==='exit'){api.closeModal();api.changeRoom('study');return;}
   const s=stations.find(x=>x[0]===id);if(!s)return;
@@ -153,7 +154,7 @@ function install(api){
   scene.classList.remove('vpqRoyalMissingArt');const img=scene.querySelector('.vpqRoyalArt');if(img&&!img.dataset.bound){img.dataset.bound='1';const failed=()=>{const f=scene.querySelector('.vpqRoyalFallback');if(f)f.hidden=false;scene.classList.add('vpqRoyalMissingArt');scene.querySelectorAll('.vpqRoyalHot').forEach(b=>{b.style.borderColor='#8ba1d9';b.textContent=b.getAttribute('aria-label');b.style.color='white';b.style.background='#23213e';b.style.fontSize='10px';})};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();}
  }
  scene.addEventListener('click',e=>{const b=e.target.closest('[data-royal-station]');if(b&&stage.dataset.room==='royalArcade'){e.stopPropagation();open(b.dataset.royalStation)}});
- body.addEventListener('click',e=>{const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){dispose();api.closeModal();}});
+ body.addEventListener('click',e=>{const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){dispose();api.closeModal();}});
  new MutationObserver(()=>{if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
  new MutationObserver(()=>{if(practice&&!body.querySelector('.vpqBattle'))dispose();}).observe(body,{childList:true});
  new MutationObserver(()=>{if(stage.dataset.room!=='royalArcade')dispose();}).observe(stage,{attributes:true,attributeFilter:['data-room']});
