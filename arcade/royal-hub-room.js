@@ -1,0 +1,51 @@
+/* Royal Arcade: one room definition, one hotspot map. No reward/save writes. */
+(function(){
+'use strict';
+const stations=[
+ ['bug','Bug Battles',6,36,4,32,11,33],
+ ['path','Pathology Pursuit',15,36,11,35,7,32],
+ ['pharma','Pharma Fighters',22,37,18,37,7,30],
+ ['match','Drug Match',29,40,25,39,6,28],
+ ['imaging','Imaging Investigator',69,40,65,40,6,27],
+ ['anatomy','Anatomy Arena',75,39,71,39,7,28],
+ ['outbreak','Outbreak Commander',81,38,78,37,6,30],
+ ['surprise','State Surprise',86,37,84,35,5,32],
+ ['gallery','Defeated Boss Gallery',91,10,83,7,13,8],
+ ['training','Training Grounds',91,19,83,16,13,7],
+ ['studio','Master Content Studio',91,28,83,24,13,9],
+ ['exit','Return to Student Lounge',94,53,90,36,10,34]
+];
+const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Future diagnostic imaging challenges.',anatomy:'Future anatomy challenges.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
+const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',decor:[],props:stations.filter(s=>!['gallery','training','studio'].includes(s[0])).map(s=>({x:s[2],emoji:'🎮',label:s[1],action:'royalArcade:'+s[0],bubble:'Interact'}))};
+const art=()=>'<img class="vpqRoyalArt" src="assets/royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
+function install(api){
+ const stage=document.getElementById('stage'),scene=document.getElementById('scene');
+ const css=document.createElement('style');css.id='vpqRoyalArcadeStyles';css.textContent=`
+ #stage[data-room="royalArcade"]{aspect-ratio:1645/928!important;height:auto!important;min-height:0!important;max-height:none!important;background:#101022!important}
+ #stage[data-room="royalArcade"] :is(.walls,.floor,.roomBanner,.roomdecor,.prop){display:none!important}
+ #stage[data-room="royalArcade"] #scene{position:absolute;inset:0;z-index:2}
+ .vpqRoyalArt{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+ .vpqRoyalHot{position:absolute;z-index:3;min-width:0!important;min-height:0!important;padding:0!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:6px;cursor:pointer;pointer-events:auto}
+ .vpqRoyalHot span{position:absolute;right:1px;top:1px;display:none;background:#15132c;color:white;border:1px solid #c7e5ff;border-radius:50%;width:20px;height:20px;line-height:18px;font-size:12px}
+ .vpqRoyalHot:is(:hover,:focus-visible){border-color:#fff!important;outline:2px solid #a4efff;outline-offset:-2px}.vpqRoyalHot:is(:hover,:focus-visible) span{display:block}
+ .vpqRoyalFallback{position:absolute;top:1%;left:25%;width:50%;padding:8px;background:#32284e;color:white;z-index:4;text-align:center}
+ #stage[data-room="royalArcade"] #avatarSprite{height:clamp(42px,12vw,145px)!important;width:clamp(24px,7vw,85px)!important}
+ #stage[data-room="royalArcade"] #petSprite{transform:translateX(-80%) scale(.55)!important}
+ .vpqRoyalPanel{background:#17162c;color:#f5efff;padding:18px;border:1px solid #6b65a0;border-radius:14px}.vpqRoyalPanel h3{color:#a5eaff}.vpqRoyalPanel button{min-height:44px}
+ `;document.head.appendChild(css);
+ function open(id){
+  if(id==='exit'){api.changeRoom('study');return;}
+  const s=stations.find(x=>x[0]===id);if(!s)return;
+  api.showModal(s[1],'<section class="vpqRoyalPanel"><h3>'+s[1]+'</h3><p>'+descriptions[id]+'</p><p><strong>In development.</strong> This station is reserved for the new native arcade. No legacy game or rewards are launched.</p><button type="button" data-royal-close>Return to arcade</button></section>');
+ }
+ function refresh(){
+  if(stage.dataset.room!=='royalArcade')return;
+  const img=scene.querySelector('.vpqRoyalArt');if(img&&!img.dataset.bound){img.dataset.bound='1';const failed=()=>{const f=scene.querySelector('.vpqRoyalFallback');if(f)f.hidden=false;scene.querySelectorAll('.vpqRoyalHot').forEach(b=>{b.style.borderColor='#8ba1d9';b.textContent=b.getAttribute('aria-label');b.style.color='white';b.style.background='#23213e';b.style.fontSize='10px';})};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();}
+ }
+ scene.addEventListener('click',e=>{const b=e.target.closest('[data-royal-station]');if(b&&stage.dataset.room==='royalArcade'){e.stopPropagation();open(b.dataset.royalStation)}});
+ document.getElementById('modalBody').addEventListener('click',e=>{if(e.target.closest('[data-royal-close]'))api.closeModal()});
+ new MutationObserver(refresh).observe(scene,{childList:true});refresh();
+ return {open,enter:()=>{api.closeModal();api.changeRoom('royalArcade')}};
+}
+window.VPQ_ROYAL_ARCADE={room,art,install,stations};
+})();
