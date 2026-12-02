@@ -1,5 +1,21 @@
 {
   "version": 1,
-  "ultrasound": {},
-  "radiology": {}
+  "ultrasound": {
+    "us:a3": {
+      "q": "Name the artifact",
+      "o": [
+        "Acoustic enhancement",
+        "Mirror image",
+        "Edge shadowing",
+        "Comet tail / reverberation",
+        "Acoustic shadowing",
+        "Slice thickness"
+      ],
+      "a": "Edge shadowing",
+      "ex": "Black streaks from the curved lateral margins.",
+      "src": "Principles I"
+    }
+  },
+  "radiology": {},
+  "updated": "2026-12-02T11:26:13.869Z"
 }
