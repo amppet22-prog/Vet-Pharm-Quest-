@@ -1515,6 +1515,976 @@ const referenceCards=[
   "source": "Exam 4 CP Master Summary, p. 1–2",
   "exams": [],
   "reference": true
+ },
+ {
+  "id": "ref-final-nak27",
+  "topic": "Reference · Endocrine",
+  "q": "Course Na:K ratio raising suspicion for Addison's?",
+  "back": "<27; <19 is highly associated.",
+  "why": "Not diagnostic. Other electrolyte disorders can lower the ratio. Confirm suspected hypoadrenocorticism with ACTH stimulation.",
+  "source": "Exam 4 updated master guide · course synthesis",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-dex-time",
+  "topic": "Reference · Endocrine",
+  "q": "Course dexamethasone suppression test sampling times?",
+  "back": "Baseline, 4 h, 8 h.",
+  "why": "Assess cortisol suppression at each time; 8 h is particularly important for screening interpretation.",
+  "source": "Exam 4 adrenal lecture transcript + remediation guide",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-dex-cut",
+  "topic": "Reference · Endocrine",
+  "q": "Typical course cortisol suppression cutoff after dexamethasone?",
+  "back": "<1.4 µg/dL (lab dependent).",
+  "why": "The transcript contains a unit transcription error; the surrounding cortisol discussion uses µg/dL. Use assay-specific decision limits.",
+  "source": "Exam 4 adrenal lecture transcript + remediation guide",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-dex-cat",
+  "topic": "Reference · Endocrine",
+  "q": "Why does the course use a higher dexamethasone dose in cats than dogs?",
+  "back": "Cats are relatively resistant to suppression at the canine low dose.",
+  "why": "The lecture describes roughly 10-fold higher feline dose and 15–20% of cats failing to suppress with the canine low dose. Follow species-specific protocol.",
+  "source": "Exam 4 adrenal lecture transcript + remediation guide",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-hhs-glu",
+  "topic": "Reference · Endocrine",
+  "q": "Course HHS glucose threshold?",
+  "back": ">600 mg/dL.",
+  "why": "Interpret with marked hyperosmolality, dehydration, little ketosis and acid-base status.",
+  "source": "Exam 4 updated master guide · course synthesis",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-hhs-osm",
+  "topic": "Reference · Endocrine",
+  "q": "Course HHS osmolality threshold?",
+  "back": ">350 mOsm/kg.",
+  "why": "Severe hyperosmolality causes cellular water loss and neurologic dysfunction. These are course criteria, not universal diagnostic requirements.",
+  "source": "Exam 4 updated master guide · course synthesis",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-hhs-ph",
+  "topic": "Reference · Endocrine",
+  "q": "Course HHS pH and bicarbonate pattern?",
+  "back": "pH >7.3; HCO₃⁻ >15 mmol/L.",
+  "why": "Minimal ketosis/acidosis distinguishes classic HHS from DKA; overlap exists.",
+  "source": "Exam 4 updated master guide · course synthesis",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-hypoglycemia",
+  "topic": "Reference · Endocrine",
+  "q": "Course glucose level below which hypoglycemic signs become increasingly likely?",
+  "back": "<60 mg/dL.",
+  "why": "Signs depend on severity and rate of fall. Confirm true hypoglycemia and check sample handling.",
+  "source": "Exam 4 updated master guide · course synthesis",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-be",
+  "topic": "Reference · Acid–Base",
+  "q": "What does base excess help assess on a blood gas?",
+  "back": "Metabolic contribution to acid–base status.",
+  "why": "Negative BE suggests a metabolic acidifying contribution; positive BE a metabolic alkalinizing contribution. Interpret with pH, pCO₂ and bicarbonate.",
+  "source": "Exam 4 blood gas lecture, slides 13–19",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-arterial",
+  "topic": "Reference · Acid–Base",
+  "q": "Which sample is needed to assess pulmonary oxygenation with pO₂?",
+  "back": "Arterial blood.",
+  "why": "Venous pO₂ reflects tissue extraction and cannot substitute for arterial oxygenation. Venous pCO₂ also has a different RI.",
+  "source": "Exam 4 blood gas lecture, slides 13–19",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-emia",
+  "topic": "Reference · Acid–Base",
+  "q": "Acidemia versus acidosis?",
+  "back": "Acidemia = measured low blood pH; acidosis = acidifying process.",
+  "why": "A mixed disorder can contain acidosis even with normal or elevated net pH.",
+  "source": "Exam 4 blood gas lecture, slides 13–19",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-tco2",
+  "topic": "Reference · Acid–Base",
+  "q": "Is chemistry TCO₂ the same as blood gas pCO₂?",
+  "back": "No; TCO₂ approximates bicarbonate, pCO₂ is gas partial pressure.",
+  "why": "TCO₂ helps assess metabolic acid-base status; pCO₂ assesses ventilation.",
+  "source": "Exam 4 blood gas lecture, slides 13–19",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-osm-formula",
+  "topic": "Reference · Acid–Base",
+  "q": "Common calculated total osmolality formula with glucose and BUN in mg/dL?",
+  "back": "2 × Na + glucose/18 + BUN/2.8 (approximate).",
+  "why": "**Supplemental formula, not a verified course convention.** Some veterinary formulas include K; use the formula specified in your case. Effective osmolality excludes urea.",
+  "source": "Supplemental physiology; formula convention labeled",
+  "reference": true,
+  "exams": []
+ },
+ {
+  "id": "ref-final-ketones",
+  "topic": "Reference · Endocrine",
+  "q": "Which ketone is missed by standard urine nitroprusside testing?",
+  "back": "β-hydroxybutyrate.",
+  "why": "The course UA lecture lists acetoacetate/acetone detection. β-hydroxybutyrate may predominate in DKA, so urine ketones can underestimate severity.",
+  "source": "2026 Urinalysis L27–28",
+  "reference": true,
+  "exams": []
+ }
+];
+const exam4MasteryCards=[
+ {
+  "id": "exam4-mastery-ab-01",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Dog with profuse diarrhea: HCO₃ 12 (16–25), corrected Cl 128 (105–120), AG 20 (15–25). Which mechanism best explains the metabolic disturbance?",
+  "options": [
+   "Loss of bicarbonate with relative chloride retention",
+   "Accumulation of unmeasured ketoacids",
+   "Loss of gastric hydrochloric acid",
+   "Primary CO₂ retention"
+  ],
+  "correct": 0,
+  "why": "**Normal physiology:** Chloride and bicarbonate help balance extracellular charge.\n\n**Disease:** Diarrheal bicarbonate loss lowers HCO₃, and chloride becomes relatively increased without a large rise in unmeasured anions. This is secretional (normal-gap, hyperchloremic) metabolic acidosis. A blood gas is required to describe net pH.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-02",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Dog in shock: Na 145, K 4, Cl 108, HCO₃ 10 (all mEq/L); course AG RI 15–25. Which result and mechanism fit?",
+  "options": [
+   "31; gastric acid loss",
+   "31; bicarbonate loss alone",
+   "20; unmeasured anion accumulation",
+   "31; accumulation of unmeasured acids"
+  ],
+  "correct": 3,
+  "why": "**Calculation:** (145 + 4) − (108 + 10) = 31. This exceeds the supplied RI.\n\n**Mechanism:** Lactate and other unmeasured anions accumulate as bicarbonate buffers added acid. Shock makes lactic acidosis plausible; measure lactate rather than assuming it is the only cause.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-03",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Vomiting dog: Na 130, Cl 98, HCO₃ 31; normal Na midpoint 145, Cl RI 105–120. Corrected chloride is closest to what?",
+  "options": [
+   "88 mEq/L; relatively low",
+   "109 mEq/L; within RI",
+   "130 mEq/L; relatively high",
+   "145 mEq/L; within RI"
+  ],
+  "correct": 1,
+  "why": "**Calculation:** 98 × (145/130) = 109.3.\n\nRaw chloride is low, but corrected chloride is normal. Sodium-associated water balance may explain the low measured Cl. Elevated bicarbonate still needs interpretation; do not label chloride depletion solely from raw Cl.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-04",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Dog with gastric outflow obstruction: Na 145, Cl 82, HCO₃ 36 (16–25). What is the expected primary chemistry process?",
+  "options": [
+   "Secretional metabolic acidosis",
+   "Titrational metabolic acidosis",
+   "Metabolic alkalosis from acid loss",
+   "Primary respiratory alkalosis"
+  ],
+  "correct": 2,
+  "why": "**Mechanism:** Loss or sequestration of gastric HCl reduces extracellular chloride and acid, leaving relative bicarbonate excess. Volume depletion and potassium loss can maintain the alkalosis.\n\n**Clinical connection:** Corrected Cl, hydration and blood gas help confirm the pattern.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-05",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Blood gas: pH 7.25 (7.35–7.45), pCO₂ 25 (29–42), HCO₃ 11 (16–25). Which broad interpretation fits?",
+  "options": [
+   "Primary respiratory alkalosis without compensation",
+   "Primary metabolic acidosis with a respiratory alkalinizing response",
+   "Primary metabolic alkalosis with respiratory compensation",
+   "Mixed respiratory and metabolic acidosis"
+  ],
+  "correct": 1,
+  "why": "Low pH identifies acidemia. Low HCO₃ explains it; low CO₂ opposes it through hyperventilation. This direction is consistent with respiratory compensation. Quantitative adequacy requires the relevant species/sample compensation convention.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-06",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Blood gas: pH 7.13, pCO₂ 60, HCO₃ 19; for this case RI pH 7.35–7.45, pCO₂ 29–42, HCO₃ 22–26. Which pattern is most concerning?",
+  "options": [
+   "Simple respiratory alkalosis",
+   "Compensated metabolic alkalosis",
+   "Mixed respiratory and metabolic acidosis",
+   "Simple metabolic acidosis with appropriate hyperventilation"
+  ],
+  "correct": 2,
+  "why": "CO₂ is high and bicarbonate is low: both changes acidify blood. The expected compensatory response to metabolic acidosis would LOWER CO₂; the response to respiratory acidosis would raise bicarbonate. Both primary processes may coexist.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-07",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Blood gas: pH 7.41, pCO₂ 20, HCO₃ 12 (dog RI pCO₂ 29–42, HCO₃ 16–25). What should you conclude?",
+  "options": [
+   "Normal pH excludes any acid–base process",
+   "Pure metabolic alkalosis",
+   "Pure respiratory acidosis",
+   "Opposing processes; evaluate for mixed disease"
+  ],
+  "correct": 3,
+  "why": "Low CO₂ is alkalinizing and low bicarbonate acidifying. A nearly normal pH can conceal major opposing abnormalities. Evaluate expected compensation using the case's species and sample type before labeling the final disorder.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-08",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "A chronically coughing dog has pH 7.29, pCO₂ 65, HCO₃ 30 (case RI 16–25). Which direction best fits?",
+  "options": [
+   "Respiratory acidosis with metabolic alkalinizing compensation",
+   "Metabolic acidosis with respiratory compensation",
+   "Respiratory alkalosis with bicarbonate retention",
+   "Metabolic alkalosis with normal ventilation"
+  ],
+  "correct": 0,
+  "why": "Elevated CO₂ explains acidemia. Increased bicarbonate opposes the respiratory acid burden and can reflect renal compensation during chronic hypoventilation. Assess chronology and expected magnitude.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-09",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "A Holstein has pH 7.61, pCO₂ 61, HCO₃ >60, Cl 63, lactate 8.1 and acidic urine. Which broad pattern is most important?",
+  "options": [
+   "Lactic acidosis alone",
+   "Primary respiratory acidosis alone",
+   "Severe metabolic alkalosis with possible concurrent acidifying process",
+   "Normal compensation with no primary disturbance"
+  ],
+  "correct": 2,
+  "why": "**Course case:** Severe alkalemia with markedly increased HCO₃ indicates metabolic alkalosis, commonly associated with GI chloride sequestration. Increased pCO₂ is alkalosis-opposing. High lactate suggests a concurrent acidifying mechanism despite alkalemia. Volume/chloride depletion can produce paradoxical aciduria. Use the case-specific bovine intervals.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-10",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "Two samples from the same dog differ: the one left exposed to air has lower CO₂ and higher pH. Best explanation?",
+  "options": [
+   "CO₂ diffused out of the sample",
+   "Ongoing cellular oxygen consumption alone",
+   "Excess potassium-EDTA increased CO₂",
+   "Renal bicarbonate retention occurred in the syringe"
+  ],
+  "correct": 0,
+  "why": "CO₂ equilibrates toward ambient air, lowering carbonic acid and raising pH. Sample pO₂ tends toward ambient equilibrium. Repeat an anaerobically collected, promptly analyzed sample if results are suspect.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-11",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "A sealed blood gas syringe is left unprocessed. Which change best supports ongoing cellular metabolism?",
+  "options": [
+   "pO₂ rises and pH rises",
+   "pO₂ falls and pH falls",
+   "pCO₂ falls and pH rises",
+   "pH remains unchanged as cells stop metabolism"
+  ],
+  "correct": 1,
+  "why": "Cells remain alive after collection and consume oxygen while generating CO₂ and acids. This can mimic or exaggerate hypoxemia/acidemia. The remediation guide emphasizes immediate analysis.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-ab-12",
+  "topic": "Exam 4 Mastery · Acid–Base",
+  "q": "An acidemic patient has decreased bicarbonate and increased pCO₂. What is the error in calling the high pCO₂ compensation?",
+  "options": [
+   "CO₂ is the metabolic base",
+   "Compensation always raises pH above normal",
+   "Bicarbonate cannot decrease in acidemia",
+   "High CO₂ worsens, rather than opposes, metabolic acidosis"
+  ],
+  "correct": 3,
+  "why": "Respiratory compensation for metabolic acidosis requires CO₂ removal. Retaining CO₂ adds a respiratory acidifying process. Opposite-system change must oppose the primary disturbance, not worsen it.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-01",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Dog with PU/PD and compatible HAC findings: dexamethasone cortisol baseline 4.0, 4 h 0.5, 8 h 3.4 µg/dL; suppression cutoff <1.4. Interpret.",
+  "options": [
+   "Sustained normal suppression",
+   "Escape pattern supporting PDH in context",
+   "Flat ACTH stimulation response",
+   "Definitive functional adrenal neoplasia"
+  ],
+  "correct": 1,
+  "why": "**Graph in numbers:** 4.0 → 0.5 → 3.4. Cortisol initially suppresses, then escapes. This can support pituitary-dependent HAC in a compatible patient. Nonadrenal disease can confound testing; interpret the full clinical picture.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-02",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Dog with compatible HAC signs: dex cortisol 4.2 → 4.0 → 4.1 µg/dL at baseline/4/8 h (suppression <1.4). What can you infer?",
+  "options": [
+   "Failure to suppress proves PDH",
+   "Failure to suppress proves adrenal neoplasia",
+   "Normal suppression excludes HAC",
+   "Failure to suppress supports HAC but does not localize cause"
+  ],
+  "correct": 3,
+  "why": "Persistent cortisol despite dexamethasone supports abnormal feedback suppression in context. This pattern does not distinguish pituitary-dependent from functional adrenal neoplasia; endogenous ACTH and imaging can help localize.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-03",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "A dog has baseline cortisol 3.5, 4 h 0.4, 8 h 0.5 µg/dL after dexamethasone. Which pattern is demonstrated?",
+  "options": [
+   "Sustained suppression",
+   "Escape at 8 hours",
+   "Failure to suppress",
+   "Exaggerated ACTH response"
+  ],
+  "correct": 0,
+  "why": "Both post-dexamethasone values are below the course typical threshold of 1.4. This is the expected suppression pattern. Interpret test performance and clinical context rather than claiming absolute exclusion.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-04",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "A vomiting dog with Na 138, K 4.8 and basal cortisol 1.1 µg/dL has no obvious electrolyte pattern. Next interpretation?",
+  "options": [
+   "Addison's confirmed without further tests",
+   "Normal potassium rules out Addison's",
+   "ACTH stimulation is indicated if suspicion persists",
+   "Low cortisol establishes secondary Addison's"
+  ],
+  "correct": 2,
+  "why": "A resting cortisol below 2 is a screening result, not diagnostic. Atypical primary or secondary hypoadrenocorticism may lack classic electrolyte changes. ACTH stimulation assesses cortisol reserve.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-05",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "A dog with chronic glucocorticoid exposure has a pot belly and thin skin but a flat ACTH response. Mechanism?",
+  "options": [
+   "Autonomous cortisol-producing adrenal tumor proven",
+   "Exogenous steroid excess with suppressed endogenous adrenal function",
+   "Primary mineralocorticoid excess",
+   "Normal adrenal response to chronic stress"
+  ],
+  "correct": 1,
+  "why": "Exogenous glucocorticoids produce Cushingoid effects while suppressing CRH/ACTH, causing adrenal cortical atrophy. The adrenal may not respond to ACTH even though the animal has glucocorticoid-excess signs.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-06",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "A dog with established spontaneous HAC has low endogenous ACTH. Which mechanism is favored?",
+  "options": [
+   "Pituitary ACTH hypersecretion",
+   "Nonthyroidal illness alone",
+   "Primary hypoadrenocorticism",
+   "Autonomous adrenal cortisol secretion suppressing pituitary ACTH"
+  ],
+  "correct": 3,
+  "why": "Autonomous adrenal cortisol produces negative feedback at the pituitary. PDH more often has normal-to-increased ACTH. Endogenous ACTH localizes established HAC and needs correctly handled frozen EDTA plasma.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-07",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Dog with shock, bradycardia, Na 123, K 7.8. Na:K is approximately 15.8. Best conclusion?",
+  "options": [
+   "Typical primary Addison's is a major differential; confirm with ACTH stimulation",
+   "Ratio alone definitively proves Addison's",
+   "Secondary Addison's invariably causes severe hyperkalemia",
+   "Hyperkalemia rules out hypoadrenocorticism"
+  ],
+  "correct": 0,
+  "why": "Low aldosterone impairs sodium retention and potassium excretion. Severe hypovolemia and hyperkalemia explain shock and possible bradycardia. Ratio <19 is strongly associated in the course framework but not diagnostic; renal/postrenal disease can mimic it.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-08",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "A clinician requests an add-on endogenous ACTH from routine stored serum. Which concern is most important?",
+  "options": [
+   "ACTH is stable in all samples",
+   "Serum is required and freezing destroys ACTH",
+   "The correct carefully handled frozen EDTA plasma is required",
+   "Endogenous ACTH should be measured only after dexamethasone"
+  ],
+  "correct": 2,
+  "why": "ACTH is unstable and requires an appropriate sample/handling protocol. It helps differentiate causes of established HAC, not screen indiscriminately. Verify the reference laboratory's requirements.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-09",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Obese diabetic cat: glucose 780 mg/dL, osmolality 370 mOsm/kg, pH 7.36, HCO₃ 19, minimal ketones, severe dehydration. Best course pattern?",
+  "options": [
+   "Classic DKA with severe ketotic acidosis",
+   "Hyperosmolar hyperglycemic state",
+   "Insulinoma",
+   "Transient stress hyperglycemia alone"
+  ],
+  "correct": 1,
+  "why": "**Course HHS:** glucose >600, osmolality >350, pH >7.3, HCO₃ >15, little ketosis and profound dehydration. Hyperosmolality and volume depletion explain altered mentation. HHS and DKA can overlap; emergency evaluation is required.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-10",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Diabetic dog: glucose 480, positive ketones, low bicarbonate and increased AG. Which mechanism distinguishes this from classic HHS?",
+  "options": [
+   "Marked ketone production consuming bicarbonate",
+   "Suppression of glucagon by excess insulin",
+   "Isolated respiratory CO₂ retention",
+   "Hyperosmolality without metabolic acid accumulation"
+  ],
+  "correct": 0,
+  "why": "Insulin deficiency promotes lipolysis and hepatic ketogenesis. Ketoacids consume bicarbonate and increase AG, creating titrational acidosis. HHS has disproportionate hyperosmolality with little ketosis in the classic course pattern.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-11",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Dog with DKA has serum K 5.2 (RI 3.8–5.4) despite osmotic diuresis. Why can total-body K still be low?",
+  "options": [
+   "Serum K measures total-body stores directly",
+   "Insulin deficiency drives all potassium into cells",
+   "K is retained because glomerular filtration always increases",
+   "Extracellular shifts mask losses through urine and GI tract"
+  ],
+  "correct": 3,
+  "why": "Insulin normally promotes cellular K uptake. Insulin deficiency and metabolic derangements can increase extracellular K while osmotic diuresis and vomiting deplete whole-body stores. Normal serum concentration does not establish adequate stores.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-12",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Frightened cat has glucose 240 mg/dL, no glucosuria, normal fructosamine and no persistent PU/PD. Most likely interpretation?",
+  "options": [
+   "Established DKA",
+   "Transient stress hyperglycemia",
+   "Confirmed chronic diabetes mellitus",
+   "Hyperosmolar hyperglycemic state"
+  ],
+  "correct": 1,
+  "why": "Catecholamines/cortisol can transiently raise glucose. Fructosamine reflects roughly 2–3 weeks of exposure, so normal fructosamine supports a short-lived increase in context. Repeat glucose and assess compatible signs.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-13",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Dog with severe systemic illness has low TT4 but no characteristic hypothyroid phenotype. Most appropriate next interpretation?",
+  "options": [
+   "Primary hypothyroidism confirmed",
+   "Secondary hypothyroidism confirmed",
+   "Consider nonthyroidal illness or drug effects before diagnosis",
+   "Low TT4 proves thyroid gland destruction"
+  ],
+  "correct": 2,
+  "why": "Systemic illness and drugs alter thyroid hormone concentrations without primary thyroid failure. Use clinical history, fT4/cTSH as appropriate and reassessment. Low TT4 alone is not diagnostic.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-en-14",
+  "topic": "Exam 4 Mastery · Endocrine",
+  "q": "Thin hyperthyroid cat has high-normal creatinine before treatment. Why reassess kidneys after thyroid control?",
+  "options": [
+   "Reduced GFR after treatment may reveal previously masked renal dysfunction",
+   "Thyroid hormone directly destroys all renal tubules",
+   "Treatment always produces postrenal obstruction",
+   "High-normal creatinine excludes CKD"
+  ],
+  "correct": 0,
+  "why": "Hyperthyroidism can raise renal blood flow/GFR while muscle wasting reduces creatinine production. Treatment can reduce hyperfiltration, revealing underlying kidney dysfunction.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-01",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Dog with elevated iCa, low phosphorus, PTH inappropriately normal and negative PTHrP. Best mechanism?",
+  "options": [
+   "Hypoparathyroidism",
+   "Vitamin D deficiency",
+   "Primary hyperparathyroidism",
+   "Protein-bound calcium increase only"
+  ],
+  "correct": 2,
+  "why": "PTH should be suppressed in true hypercalcemia. An inappropriately normal or high value supports autonomous PTH activity. PTH increases Ca and promotes phosphate excretion; assess assay and imaging.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-02",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Dog with lymphoma, increased iCa, low phosphorus, suppressed PTH and increased PTHrP. Best mechanism?",
+  "options": [
+   "Humoral hypercalcemia of malignancy",
+   "Primary hypoparathyroidism",
+   "Renal phosphate retention alone",
+   "Physiologic skeletal growth"
+  ],
+  "correct": 0,
+  "why": "Tumor-derived PTHrP mimics PTH effects, increasing Ca and promoting phosphaturia. Elevated Ca suppresses endogenous PTH. The pattern supports HHM in context.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-03",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Dog with granulomatous fungal disease has increased iCa and phosphorus. Which mechanism explains both increases?",
+  "options": [
+   "PTH-driven renal phosphate wasting",
+   "Loss of albumin binding sites",
+   "Suppression of intestinal mineral absorption",
+   "Macrophage-associated active vitamin D production"
+  ],
+  "correct": 3,
+  "why": "Activated macrophages may produce calcitriol, increasing intestinal absorption of Ca and P. Phosphorus is variable clinically; the paired increase is a course clue, not an obligatory finding.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-04",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Dog with tetany has decreased iCa, increased phosphorus and low PTH. Which physiological change explains phosphorus?",
+  "options": [
+   "Increased PTH-mediated phosphaturia",
+   "Reduced PTH-mediated phosphate excretion",
+   "Loss of all dietary phosphorus absorption",
+   "Increased bone ALP activity alone"
+  ],
+  "correct": 1,
+  "why": "PTH normally decreases proximal tubular phosphate reabsorption. With deficient PTH, phosphate excretion decreases while calcium support is impaired.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-05",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Dog with muscle necrosis has very high CK and high P, but creatinine is within RI. Which mechanism deserves priority?",
+  "options": [
+   "Cellular phosphate release",
+   "Confirmed chronic renal failure",
+   "PTH excess causing phosphate retention",
+   "Physiologic hypophosphatemia"
+  ],
+  "correct": 0,
+  "why": "Phosphate is largely intracellular, and severe muscle injury releases it. CK supports myocyte injury. Normal creatinine does not absolutely exclude renal dysfunction; evaluate the complete panel and sample quality.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-06",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Sample shows K 9, very low Ca and Mg in a clinically stable dog; repeat collection history reveals possible tube contamination. Best initial concern?",
+  "options": [
+   "Primary hyperparathyroidism",
+   "Isolated vitamin D excess",
+   "Potassium-EDTA contamination",
+   "Pure stress leukogram"
+  ],
+  "correct": 2,
+  "why": "Potassium EDTA adds potassium and chelates Ca and Mg, creating a characteristic discordant pattern. Confirm promptly with a correctly collected specimen; dangerous true hyperkalemia must not be dismissed.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-07",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Dog with multiple myeloma has high total Ca, high globulins and normal iCa. What explains the discrepancy?",
+  "options": [
+   "Definite true ionized hypercalcemia",
+   "PTH deficiency raises calcium binding",
+   "All calcium is ionized",
+   "Increased protein-associated calcium or assay interference"
+  ],
+  "correct": 3,
+  "why": "Total Ca includes protein-associated calcium. Hyperproteinemia can alter total Ca without increasing biologically active iCa. Interpret the measured iCa rather than diagnosing true hypercalcemia from total Ca alone.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-min-08",
+  "topic": "Exam 4 Mastery · Minerals",
+  "q": "Cow soon after calving is weak and recumbent; another grazing cow has tremors and seizures. Which mineral patterns best distinguish milk fever and grass tetany?",
+  "options": [
+   "Milk fever: Mg high; grass tetany: Ca high",
+   "Milk fever: Ca low; grass tetany: Mg low",
+   "Milk fever: phosphorus high only; grass tetany: Na high",
+   "Both invariably have high iCa"
+  ],
+  "correct": 1,
+  "why": "Milk fever reflects increased calcium demand around lactation. Grass tetany reflects magnesium depletion and can also lower calcium. Clinical signs and measured minerals help separate them.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-01",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dog with chronic diarrhea, albumin and globulins low, cholesterol low, UPC 0.2. Which process fits best?",
+  "options": [
+   "Selective glomerular loss",
+   "Dehydration",
+   "Protein-losing enteropathy",
+   "Monoclonal gammopathy"
+  ],
+  "correct": 2,
+  "why": "GI protein loss can reduce both protein fractions and may reduce cholesterol. Low UPC argues against marked renal protein loss in this case. Evaluate GI disease, hemorrhage and other causes.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-02",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dog with marked persistent UPC 4.5, inactive sediment, albumin low, cholesterol high and ascites. Which syndrome fits?",
+  "options": [
+   "Nephrotic syndrome",
+   "Pure dehydration",
+   "Isolated steroid enzyme induction",
+   "Simple hepatocellular leakage"
+  ],
+  "correct": 0,
+  "why": "Glomerular protein loss lowers albumin and oncotic pressure; edema/ascites develops. Altered lipoprotein metabolism contributes to hypercholesterolemia. The four classic features are present.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-03",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Cat with anorexia and weight loss has ALP markedly increased but GGT relatively normal. Which pattern should you consider?",
+  "options": [
+   "Isolated skeletal muscle injury",
+   "Primary renal azotemia proven",
+   "Steroid ALP induction as in dogs",
+   "Feline hepatic lipidosis"
+  ],
+  "correct": 3,
+  "why": "Feline hepatic lipidosis often produces disproportionate ALP elevation relative to GGT. Interpret with history, imaging and other tests; the pattern is suggestive, not pathognomonic.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-04",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Traumatized dog has AST 600 (15–52), CK 10,000 (55–309), mild ALT increase. What is the best interpretation?",
+  "options": [
+   "AST proves liver failure",
+   "Muscle injury contributes substantially to AST elevation",
+   "ALP induction explains CK",
+   "Normal liver function is proven"
+  ],
+  "correct": 1,
+  "why": "AST is found in muscle and liver. Large CK elevation after trauma supports muscle injury. Concurrent hepatic injury is still possible; assess ALT and hepatic functional markers.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-05",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dog with low glucose, BUN, albumin and cholesterol but mildly increased ALT. What concern should not be missed?",
+  "options": [
+   "Reduced hepatic functional capacity or portal bypass",
+   "Normal hepatic function because ALT is only mild",
+   "Pure muscle necrosis",
+   "Isolated dehydration"
+  ],
+  "correct": 0,
+  "why": "GUAC reflects metabolic and synthetic roles of the liver. ALT measures leakage from injured cells, not functional capacity. Reduced hepatocyte mass or portal bypass can impair function with little leakage enzyme elevation.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-06",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dehydrated azotemic dog has USG 1.045 before fluids, no obstruction and renal values improve after rehydration. Best mechanism?",
+  "options": [
+   "Postrenal obstruction proven",
+   "Irreversible renal failure proven",
+   "Prerenal hypoperfusion is strongly supported",
+   "Isosthenuric renal azotemia"
+  ],
+  "correct": 2,
+  "why": "Reduced perfusion lowers GFR, increasing urea/creatinine. Appropriately concentrated urine and response to fluids support a prerenal component. Concurrent renal disease is still possible.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-07",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Cat has severe azotemia, hyperkalemia and metabolic acidosis with stranguria and a distended bladder. Which cause is most urgent to consider?",
+  "options": [
+   "Primary hypothyroidism",
+   "Postrenal obstruction",
+   "Pure hepatic synthetic failure",
+   "Isolated glomerular albumin loss"
+  ],
+  "correct": 1,
+  "why": "Obstruction impairs urine outflow and solute excretion. Retained potassium and acids can produce dangerous systemic abnormalities. Physical exam and imaging are essential to distinguish postrenal disease.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-08",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "A dog with HAC-compatible signs has neutrophilia, lymphopenia and marked toxic neutrophil change. What should you avoid?",
+  "options": [
+   "Evaluating the liver pattern",
+   "Assessing urine concentration",
+   "Considering concurrent disease",
+   "Attributing all leukogram findings to a pure steroid response"
+  ],
+  "correct": 3,
+  "why": "A classic stress leukogram generally lacks toxic change. Toxic neutrophil change raises concern for inflammation and accelerated marrow production. HAC and infection/inflammation can coexist.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-09",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dog with heme-positive dark urine, few RBCs on sediment, red-brown supernatant after centrifugation and very high CK. Which pigment is favored?",
+  "options": [
+   "Myoglobin",
+   "Intact RBCs only",
+   "Conjugated bilirubin",
+   "Urochrome alone"
+  ],
+  "correct": 0,
+  "why": "Myoglobin released from damaged muscle remains in the urine supernatant. Heme pad reacts with myoglobin and hemoglobin; marked CK supports muscle origin. Hemolysis remains a differential depending on plasma and CBC.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-10",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dog with mild high total Ca and marked hypoalbuminemia? What measurement best resolves the true biologically active calcium status?",
+  "options": [
+   "Corrected chloride",
+   "Serum CK",
+   "Ionized calcium",
+   "Urine specific gravity"
+  ],
+  "correct": 2,
+  "why": "Protein binding influences total Ca. Direct iCa measurement assesses the biologically active fraction. Avoid applying unreliable albumin-correction equations to veterinary calcium results.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-11",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "Dog with low Na and low Cl in proportion, normal corrected Cl, and normal bicarbonate. Which primary clue is most appropriate?",
+  "options": [
+   "Selective HCl loss proven",
+   "Water/sodium balance disturbance rather than demonstrated relative chloride loss",
+   "High anion gap acidosis proven",
+   "Primary respiratory acidosis proven"
+  ],
+  "correct": 1,
+  "why": "Na and Cl often move together with water balance. Corrected chloride helps identify disproportionate chloride changes. The available chemistry does not establish a specific primary acid-base disorder.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
+ },
+ {
+  "id": "exam4-mastery-chem-12",
+  "topic": "Exam 4 Mastery · Integrated Chemistry",
+  "q": "A patient has high phosphorus plus azotemia, but the sample is hemolyzed and CK is markedly increased. What is the strongest reasoning?",
+  "options": [
+   "Only renal retention is possible",
+   "Only hemolysis can explain phosphorus",
+   "Creatinine proves chronicity",
+   "Consider multiple mechanisms including reduced clearance and cellular release"
+  ],
+  "correct": 3,
+  "why": "Renal clearance and intracellular release may contribute simultaneously. Review sample quality, CK, hydration, renal values and repeat testing. Hyperphosphatemia is not synonymous with renal failure.",
+  "source": "Original application question based on Exam 4 summary, remediation guide and lecture review",
+  "exams": [
+   "4"
+  ],
+  "mastery4": true
  }
 ];
 function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-formatted{white-space:normal;overflow-wrap:anywhere;margin:8px 0;line-height:1.7}\n#modalBody .vpq-cpm .vpq-cpm-formatted strong{font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-formatted em{font-style:italic}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
@@ -1523,9 +2493,9 @@ let api=null,session=null,pendingPublish=null,editTarget=null,rewardNotice='',se
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
 function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
 function data(){const d=read();return {ratings:d.ratings||{},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
-function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...referenceCards,...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
+function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...referenceCards,...exam4MasteryCards,...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
 function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function shuffleImportedChoices(x){if(!(x.id?.startsWith('class5-')||x.reference)||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
+function shuffleImportedChoices(x){if(!(x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
 function saveSession(){
  if(!session)return;
  try{localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],previewIndex:session.previewIndex,rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
@@ -1562,7 +2532,7 @@ function scheduleReview(id,rating){
  const at=Math.min(s.pool.length,s.i+delay+1);
  s.pool.splice(at,0,card);
 }
-function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='reference'?x.reference===true:settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
+function filtered(){const d=data();return all().filter(x=>settings.scope==='all'||(settings.scope==='mastery4'?x.mastery4===true:settings.scope==='reference'?x.reference===true:settings.scope==='5'?(x.exams||[]).includes('5'):settings.scope==='star'?d.stars[x.id]:settings.scope==='redo'?['redo','almost'].includes(d.ratings[x.id]):x.topic===settings.scope))}
 function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
 function recoveryAvailable(){const ratings=data().ratings;return Object.values(ratings).some(x=>x==='got'||x==='redo'||x==='almost')}
 function remainingReviewCount(){const ratings=data().ratings;return filtered().filter(x=>ratings[x.id]!=='got'&&(settings.mode!=='mc'||x.options?.length>=2)).length}
@@ -1572,7 +2542,7 @@ function home(){
  show('🧠 Clinical Pathology · Master Study','<p>General learning only — no referral patient cases. Choose flashcards, multiple choice, or both. The same questions can reinforce multiple exams.</p>'+
  '<div class="infobox"><b>'+items.length+' available study items</b> · '+Object.values(d.stars).filter(Boolean).length+' starred · '+Object.values(d.ratings).filter(v=>v==='redo'||v==='almost').length+' needing review</div>'+
  '<div class="infobox"><b>📋 Overarching Reference Values & Clinical Rules</b><br>Final review · '+items.filter(x=>x.reference).length+' cards · course thresholds and clinical interpretation. Choose the reference pool or a Reference · category below. Use flashcards or mixed mode for all values.</div>'+ '<label>Mode <select data-cpm-setting="mode"><option value="flash" '+(settings.mode==='flash'?'selected':'')+'>Flashcards</option><option value="mc" '+(settings.mode==='mc'?'selected':'')+'>Multiple choice</option><option value="mixed" '+(settings.mode==='mixed'?'selected':'')+'>Flashcards + multiple choice</option></select></label> '+
- '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['reference','Overarching Reference Values & Clinical Rules'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
+ '<div class="infobox"><b>Exam 4 Remediation & Mastery</b><br>'+items.filter(x=>x.mastery4).length+' application questions · endocrine patterns, blood gases, minerals and integrated chemistry. Select this pool and Multiple choice or Mixed mode.</div>'+ '<label>Pool <select data-cpm-setting="scope">'+[['all','All Clinical Pathology'],['5','Exam 5 review'],['mastery4','Exam 4 Remediation & Mastery'],['reference','Overarching Reference Values & Clinical Rules'],['star','Starred only'],['redo','Redo + Almost Got It'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label> '+
  '<label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+(n==='all'?'All':n)+'</option>').join('')+'</select></label>'+
  '<div class="buttonrow">'+(resumable?btn('▶ Resume where I left off','data-cpm-action','resume'):recoverable?btn('▶ Continue saved progress','data-cpm-action','recover'):'')+btn('▶ New deck / reset deck','data-cpm-action','start')+btn('✏️ Edit & Publish Questions','data-cpm-action','manage')+btn('➕ Add study card','data-cpm-action','add')+btn('← Reference Map','data-cpm-action','home')+'</div>'+
  (recoverable?'<p class="tiny"><b>Older progress detected:</b> Your card ratings are saved, but the original shuffled position is unavailable. Continue saved progress skips Got It cards and prioritizes Redo and Almost cards within the selected pool.</p>':'')+
@@ -1585,7 +2555,7 @@ function start(){
  if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));
  const orders={},sorted=order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const prepared=sorted.map(x=>{
-  if(!(x.id?.startsWith('class5-')||x.reference)||!Array.isArray(x.options)||x.options.length<2)return x;
+  if(!(x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:prepared,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
@@ -1606,7 +2576,7 @@ function recover(){
  const prepared=order(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const orders={};
  const reviewed=prepared.map(x=>{
-  if(!(x.id?.startsWith('class5-')||x.reference)||!Array.isArray(x.options)||x.options.length<2)return x;
+  if(!(x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:reviewed,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
