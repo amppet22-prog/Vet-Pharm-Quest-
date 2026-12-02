@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "cards": {
+    "oh3-advanced-echinococcus": {
+      "id": "oh3-advanced-echinococcus",
+      "topic": "Advanced · Parasitic life cycles",
+      "q": "Dogs on a sheep farm have access to raw offal (undercooked internal organs). A person develops a hepatic hydatid cyst. Which sequence best explains the maintenance cycle and human exposure?",
+      "back": "",
+      "why": "Dogs acquire adult Echinococcus after eating tissues containing viable larval stages. Eggs shed in canid feces infect sheep and can accidentally infect humans, producing hydatid cysts.",
+      "source": "Supplemental synthesis of existing OH3 review concepts; not a faculty-authored question",
+      "exams": [
+        "OH3"
+      ],
+      "options": [
+        "Dogs ingest eggs, sheep shed adult tapeworm eggs, and people ingest sheep feces",
+        "Dogs ingest infected offal, shed eggs, and sheep or humans ingest eggs",
+        "Sheep ingest cysts, shed eggs, and dogs become accidental intermediate hosts",
+        "Humans shed adult worms that infect dogs through mosquito bites"
+      ],
+      "correct": 1,
+      "photo": "",
+      "recallPrompt": "Describe the dog–sheep Echinococcus life cycle and explain how humans acquire hydatid disease.",
+      "clinicalRelevance": "Prevent dogs from accessing infected offal and reduce fecal contamination to interrupt the cycle.",
+      "difficulty": 4,
+      "includePhoto": true,
+      "disease": "",
+      "objective": "Integrated clinical reasoning",
+      "lecture": "OH3 Final",
+      "type": "mc",
+      "answer": 1
+    }
+  }
+}
