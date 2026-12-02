@@ -1176,14 +1176,14 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="reception-shadowbox-phase-a.js?v=20261202-fallback-only-v4"></script>
 <script src="reception-pastel-room.js?v=20261202-synchronous-ready-v7"></script>
 <!-- Experimental Reception color pilot disabled until better aligned assets are available. -->
-<script src="arcade/core/battle-engine.js?v=20261202-pilot1"></script>
+<script src="arcade/core/battle-engine.js?v=20261202-difficulty14"></script>
 <script src="arcade/content/boss-registry.js?v=20261202-roster6"></script>
-<script src="arcade/content/pilot-encounters.js?v=20261202-roster6"></script>
+<script src="arcade/content/pilot-encounters.js?v=20261202-difficulty14"></script>
 <script src="arcade/ui/mechanism-effects.js?v=20261202-compact10"></script>
 <script src="arcade/content/mechanism-battles.js?v=20261202-mech11"></script>
 <script src="arcade/ui/mechanism-mode.js?v=20261202-help13"></script>
 <script src="arcade/ui/side-games.js?v=20261202-help13"></script>
-<script src="arcade/ui/practice-shell.js?v=20261202-help13"></script>
+<script src="arcade/ui/practice-shell.js?v=20261202-difficulty14"></script>
 <script src="arcade/royal-hub-room.js?v=20261202-help13"></script>
 <script src="study-lounge-phase-a3.js?v=20261202-portal1"></script>
 <script src="collection-v2.js?v=20261129-placement-slots-v11"></script>
@@ -1759,19 +1759,20 @@ function award(xp,coins){state.xp+=xp;state.coins+=coins;persist();updateHUD()}
 // All fresh first-correct study questions award 10 XP; bank converts every 100 study XP to 10 coins.
 // Existing case completion rewards remain separate and unchanged.
 const STUDY_XP_PER_NEW_MASTERED=10,STUDY_XP_PER_COIN_MILESTONE=100,STUDY_MILESTONE_COINS=10;
-function masterQuestion(namespace,id,correct){
+function masterQuestion(namespace,id,correct,arcadeXP){
+ const rewardXP=namespace==='arcade'&&[5,10,20].includes(arcadeXP)?arcadeXP:STUDY_XP_PER_NEW_MASTERED;
  if(!correct||typeof namespace!=='string'||typeof id!=='string'||!namespace||!id)return {xp:0,coins:0,reason:'incorrect'};
  if(!state.rewardLedger||typeof state.rewardLedger!=='object'||Array.isArray(state.rewardLedger))state.rewardLedger={};
  const key=namespace+':'+id;
  if(state.rewardLedger[key])return {xp:0,coins:0,reason:'already-mastered'};
- const prev=Math.max(0,Number(state.studyRewardXP)||0),next=prev+STUDY_XP_PER_NEW_MASTERED;
+ const prev=Math.max(0,Number(state.studyRewardXP)||0),next=prev+rewardXP;
  const milestones=Math.floor(next/STUDY_XP_PER_COIN_MILESTONE)-Math.floor(prev/STUDY_XP_PER_COIN_MILESTONE);
  const coins=milestones*STUDY_MILESTONE_COINS;
  state.rewardLedger[key]=true;state.studyRewardXP=next;
- state.xp=(Number(state.xp)||0)+STUDY_XP_PER_NEW_MASTERED;
+ state.xp=(Number(state.xp)||0)+rewardXP;
  state.coins=(Number(state.coins)||0)+coins;
  persist();updateHUD();
- return {xp:STUDY_XP_PER_NEW_MASTERED,coins,reason:'first-mastery'};
+ return {xp:rewardXP,coins,reason:'first-mastery'};
 }
 function studyRewardInfo(){
  const earned=Math.max(0,Number(state.studyRewardXP)||0);
@@ -7261,7 +7262,7 @@ window.VPQ_ROOM_STAFF_BRIDGE=Object.freeze({
    const canonical=Object.values(window.VPQArcadePilots||{}).find(c=>c.id===config.id&&c.revision===config.revision);
    const q=canonical?.questions.find(q=>q.id===attempt.questionId);
    if(!q||attempt.assisted||attempt.grade!=='best'||!q.choices.some(c=>c.id===attempt.choiceId&&c.grade==='best'))return {xp:0,coins:0,reason:'not-independent'};
-   return masterQuestion('arcade',q.id,true);
+   return masterQuestion('arcade',q.id,true,window.VPQArcadeEngine.TIERS[q.difficulty||'Applied'].xp);
   },
   totals:()=>({xp:Number(state.xp)||0,coins:Number(state.coins)||0,progress:studyRewardInfo().progress})
  };
