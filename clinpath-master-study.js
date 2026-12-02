@@ -2632,25 +2632,27 @@ function manage(query=''){
 function markCytology(id,rating){const d=data();d.ratings[id]=rating;store(d)}
 function edit(isNew){
  const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:all().find(x=>x.id===editTarget)||session?.pool[session.i];if(!x)return home();if(x.cytology)return window.VPQ_CYTOLOGY_UNIT?.editQuestion?.(x.id);editTarget=x.id;
- const values=[['exams','Exam membership (1–5, comma separated)'],['topic','Topic'],['q','Question / flashcard front'],['back','Flashcard answer (optional)'],['why','Explanation'],['photo','Photo URL (optional)'],['options','Multiple-choice options (one per line)'],['correct','Correct MC option number (1-4)']];
+ const mc=!!x.options?.length;
+ const values=[['exams','Exam membership (1–5, comma separated)'],['topic','Topic'],['q','Question / flashcard front']];
  const field=(key,label)=>'<label style="display:block;margin:9px 0"><b>'+label+'</b>'+
  (key==='back'||key==='why'?'<span class="vpq-cpm-format-tools" style="display:flex;gap:6px;flex-wrap:wrap;margin:7px 0">'+
  '<button type="button" data-cpm-format="bold" data-cpm-format-field="'+key+'"><b>B</b> Bold</button>'+
  '<button type="button" data-cpm-format="italic" data-cpm-format-field="'+key+'"><i>I</i> Italic</button>'+
  '<button type="button" data-cpm-format="paragraph" data-cpm-format-field="'+key+'">¶ Paragraph</button></span>':'')+
  '<textarea rows="'+(key==='q'||key==='options'||key==='back'||key==='why'?5:2)+'" data-cpm-field="'+key+'" style="display:block;width:100%;white-space:pre-wrap">'+E(key==='exams'?(x.exams||[]).join(', '):key==='options'?(x.options||[]).join('\n'):key==='correct'?String((x.correct??0)+1):(x[key]||''))+'</textarea></label>';
- show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Save Draft changes only this browser. Publish to Site updates the shared question bank after GitHub Pages deploys.</p>'+'<div class="buttonrow" style="position:sticky;top:0;z-index:5;padding:10px;background:#f1f7ff;border:2px solid #bdd2e8;border-radius:12px;margin:8px 0">'+btn('💾 Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+'</div>'+ values.map(([k,l])=>field(k,l)).join('')+
+ show('✏️ '+(isNew?'Add':'Edit')+' Master Study item','<p class="small">Save Draft changes only this browser. Publish to Site updates the shared question bank after GitHub Pages deploys.</p>'+'<div class="buttonrow" style="position:sticky;top:0;z-index:5;padding:10px;background:#f1f7ff;border:2px solid #bdd2e8;border-radius:12px;margin:8px 0">'+btn('💾 Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+'</div>'+ '<label style="display:block;margin:12px 0;font-weight:900">Question type<select data-cpm-field="type" style="display:block;width:100%"><option value="mc" '+(mc?'selected':'')+'>Multiple choice</option><option value="flash" '+(!mc?'selected':'')+'>Flashcard / open recall</option></select></label>'+values.map(([k,l])=>field(k,l)).join('')+'<div data-cpm-mc style="display:'+(mc?'block':'none')+'">'+field('options','Multiple-choice options (one per line)')+field('correct','Correct answer number')+'</div><div data-cpm-flash style="display:'+(mc?'none':'block')+'">'+field('back','Flashcard answer')+'</div>'+field('why','Explanation')+field('photo','Photo URL (optional)')+
  '<p class="tiny">Answer formatting: <b>Bold</b> adds **double asterisks**, <i>Italic</i> adds *single asterisks*. Press Enter twice for a new paragraph. Preview is shown when studying.</p>'+
  '<label><b>Replace image from device</b> <input type="file" accept="image/png,image/jpeg,image/webp" data-cpm-photo></label><p class="tiny">Paste a new photo URL above or upload an image. Clear the Photo URL field and save to remove one. Images above 350 KB require a hosted URL.</p><div class="buttonrow">'+btn('Save Draft','data-cpm-save',x.id)+btn('🚀 Publish to Site','data-cpm-publish-open',x.id)+btn('Cancel','data-cpm-action',isNew?'menu':'draw')+'</div>');
 }
 function save(id){
  const q=k=>api.body.querySelector('[data-cpm-field="'+k+'"]')?.value?.trim()||'';
  if(!q('q'))return show('Question required','<p>Enter a study question before saving.</p>'+btn('Back','data-cpm-action','menu'));
- let options=q('options').split('\n').map(x=>x.trim()).filter(Boolean);
- if(options.length && options.length<2)return show('Check MC options','<p>Provide at least two choices, or leave the options empty for a flashcard.</p>'+btn('Back','data-cpm-action','menu'));
+ const mc=q('type')==='mc';let options=mc?q('options').split('\n').map(x=>x.trim()).filter(Boolean):[];
+ if(!mc&&!q('back'))return show('Answer required','<p>Enter a flashcard answer.</p>'+btn('Back','data-cpm-action','menu'));
+ if(mc && (options.length<2||options.length>6||new Set(options).size!==options.length||!Number.isInteger(Number(q('correct')))||Number(q('correct'))<1||Number(q('correct'))>options.length))return show('Check MC options','<p>Provide at least two choices, or leave the options empty for a flashcard.</p>'+btn('Back','data-cpm-action','menu'));
  const correct=Math.max(0,Math.min(options.length-1,(Number(q('correct'))||1)-1));
  const exams=[...new Set(q('exams').split(/[\s,]+/).filter(v=>/^[1-5]$/.test(v)))];if(!exams.length)return show('Exam membership required','<p>Choose at least one exam number from 1 to 5.</p>'+btn('Back','data-cpm-action','menu'));
- const item={exams,topic:q('topic')||'General',q:q('q'),back:q('back'),why:q('why'),photo:q('photo'),options,correct};
+ const item={exams,topic:q('topic')||'General',q:q('q'),back:mc?'':q('back'),why:q('why'),photo:q('photo'),options,correct};
  const d=data(),original=all().find(x=>x.id===id);
  if(!original){d.added.push({id,...item,source:'Custom study item',exams})}else d.edits[id]=item;
  if(!store(d))return show('Save failed','<p>Browser storage may be full, particularly with photos.</p>'+btn('Back','data-cpm-action','menu'));
@@ -2787,6 +2789,7 @@ function init(context){
  if(event.target.matches('[data-cpm-glossary]'))return glossary(event.target.value);
  if(event.target.matches('[data-cpm-search]'))return manage(event.target.value);
  const el=event.target;
+ if(el.matches('[data-cpm-field="type"]')){api.body.querySelector('[data-cpm-mc]').style.display=el.value==='mc'?'block':'none';api.body.querySelector('[data-cpm-flash]').style.display=el.value==='flash'?'block':'none';return}
  if(el.matches('[data-cpm-setting]')){settings[el.dataset.cpmSetting]=el.value;return}
  if(el.matches('[data-cpm-photo]')&&el.files?.[0]){
  const file=el.files[0];if(file.size>350000){alert('Image exceeds the 350 KB browser-save limit. Use the image URL field instead.');return}
