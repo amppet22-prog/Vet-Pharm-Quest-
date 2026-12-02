@@ -522,6 +522,22 @@
           "credit": "(Courtesy Dr. W. Crowell, College of Veterinary Medicine, The University of Georgia and Noah’s Archive, College of Veterinary Medicine, The University of Georgia. In Zachary JF, McGavin M. Pathologic Basis of Veterinary Disease, 5 ed. St. Louis, MO: Mosby; 2012.)",
           "caption": "Pathology study reference",
           "comparisonLabel": "",
+          "type": "histology",
+          "external": false,
+          "lectures": [
+            "38"
+          ],
+          "systems": [
+            "Liver / Hepatobiliary"
+          ],
+          "conditionId": "n38-cav1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n38-cav1-1796253822777-0.jpg",
+          "source": "",
+          "credit": "(Courtesy Dr. M.D. McGavin, College of Veterinary Medicine, University of Tennessee. In Zachary JF, McGavin MD. Pathologic Basis of Veterinary Disease, 5 ed. St. Louis, MO: Mosby; 2012.)",
+          "caption": "Liver, canine",
+          "comparisonLabel": "",
           "type": "gross",
           "external": false,
           "lectures": [
@@ -537,12 +553,14 @@
         "credit": "(Courtesy Dr. W. Crowell, College of Veterinary Medicine, The University of Georgia and Noah’s Archive, College of Veterinary Medicine, The University of Georgia. In Zachary JF, McGavin M. Pathologic Basis of Veterinary Disease, 5 ed. St. Louis, MO: Mosby; 2012.)",
         "caption": "Pathology study reference",
         "comparisonLabel": "",
-        "type": "gross",
+        "type": "histology",
         "external": false,
         "lectures": [
           "38"
         ],
-        "systems": [],
+        "systems": [
+          "Liver / Hepatobiliary"
+        ],
         "conditionId": "n38-cav1"
       },
       "text": {
@@ -584,7 +602,7 @@
         ],
         "best": "Infectious canine hepatitis (canine adenovirus 1)"
       },
-      "updated": "2026-12-02T23:22:27.564Z",
+      "updated": "2026-12-02T23:23:44.262Z",
       "approvedBy": "amppet22-prog"
     }
   },
