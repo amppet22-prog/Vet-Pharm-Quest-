@@ -26,7 +26,7 @@ function install(api){
   dispose();
   const config=window.VPQArcadePilots?.[id];
   try{if(!config||!window.VPQArcadeEngine||!window.VPQArcadePractice)throw Error('Practice resources unavailable');
-   practice=window.VPQArcadePractice.create({engine:window.VPQArcadeEngine,config,showModal:api.showModal,closeModal:api.closeModal,body});practice.start();
+   practice=window.VPQArcadePractice.create({engine:window.VPQArcadeEngine,config,showModal:api.showModal,closeModal:api.closeModal,body,rewards:api.rewards});practice.start();
   }catch(e){dispose();api.showModal('Practice unavailable','<p>The practice encounter could not initialize. Please refresh and retry.</p>');}
  }
 
@@ -106,12 +106,21 @@ function install(api){
  @keyframes vpqMechanismReveal{0%,20%{opacity:0;transform:scale(.75)}45%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
  @keyframes vpqMechanismDraw{0%{opacity:.15;stroke-width:1}60%{opacity:1;stroke-width:5}100%{opacity:1;stroke-width:4}}
  @media(prefers-reduced-motion:reduce){.vpqMechanismOverlay,.vpqMechanismDiagram *{animation:none!important}}
+ 
+ #modalBody .vpqRoyalPanel :is(strong,b){color:#f1f6ff!important;font-weight:800}
+ #modalBody .vpqRoyalPanel [data-grade="best"]{color:#98f5b4!important}
+ #modalBody .vpqRoyalPanel :is([data-grade="partial"],[data-grade="incorrect"],[data-grade="harmful"]){color:#ffd0a0!important}
+ #modalBody .vpqRoyalPanel .vpqBattleInstructions{color:#e8edff!important;background:#252741;border:1px solid #718bb3;border-radius:10px;padding:12px}
+ #modalBody .vpqRoyalPanel .vpqBattleInstructions strong{color:#b9f2ff!important;text-shadow:0 0 7px #6bdcff44}
+ #modalBody .vpqRoyalPanel .vpqRewardBar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ #modalBody .vpqRoyalPanel .vpqRewardBar span{color:#fff!important;background:#292743;border:1px solid #8479b2;border-radius:9px;padding:8px 12px;font-weight:750}
+ #modalBody .vpqRoyalPanel .vpqRewardNotice{color:#aff5c3!important;font-weight:750}
  `;document.head.appendChild(css);
  function open(id){
   dispose();
   if(['bug','path','pharma','training'].includes(id)){
    const modes={bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'};const ids=Object.keys(window.VPQArcadePilots||{}).filter(k=>id==='training'||window.VPQArcadePilots[k].mode===modes[id]);
-   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed draft practice. No permanent rewards or saved mastery.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
+   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed practice. Earn XP for new independently correct answers; coins follow the hospital study reward system.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
   }
   if(id==='exit'){api.closeModal();api.changeRoom('study');return;}
   const s=stations.find(x=>x[0]===id);if(!s)return;
