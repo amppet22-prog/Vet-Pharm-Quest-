@@ -5,17 +5,21 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const btn=(action,label,extra='')=>'<button type="button" data-arcade-event="'+action+'" '+extra+'>'+esc(label)+'</button>';
 function create({engine,config,showModal,closeModal,body}){
  engine.validate(config);
- let state=null,disposed=false,attack='precision',impact=false;
+ let state=null,disposed=false,attack='precision',impact=false,targetChoice=null,targetOrder=[];
+ const targetBank={"BB01":["A susceptible growing bacterium is exposed to penicillin. Select the direct drug target.","Penicillin-binding proteins","Beta-lactams inhibit PBPs involved in peptidoglycan cross-linking.","30S ribosomal subunit","DNA gyrase","Dihydrofolate reductase"],"BB02":["A viral attachment inhibitor would interfere most directly with which stage?","Receptor binding and entry","Attachment inhibitors disrupt the initial interaction between a virus and its susceptible host cell; activity depends on the specific virus and agent.","Bacterial cell-wall assembly","Host erythrocyte maturation","Bacterial folate metabolism"],"BB05":["Identify the direct binding target of amphotericin B.","Ergosterol","Amphotericin B binds fungal membrane ergosterol; susceptibility and clinical suitability still matter.","Chitin synthase","Bacterial 50S ribosome","Viral RNA polymerase"],"PP01":["Identify the compartment responsible for the regenerative response to blood loss.","Bone marrow erythroid precursors","Erythroid precursors increase production under erythropoietic stimulation; circulating reticulocytes reflect the response.","Mature circulating erythrocytes","Platelet granules","Bile canaliculi"],"PP04":["Identify the structure primarily involved in albumin leakage in glomerular proteinuria.","Glomerular filtration barrier","Endothelium, basement membrane and podocyte slit diaphragms contribute to selective filtration.","Renal pelvis","Distal urethra","Bladder detrusor"],"PF01":["Identify the target of local anesthetics used to interrupt nociceptive conduction.","Voltage-gated sodium channels","Local anesthetics inhibit voltage-gated sodium channels, preventing action potential propagation.","Cyclooxygenase only","Insulin receptors","Fungal ergosterol"],"PF03":["Identify the receptor through which insulin promotes glucose uptake in responsive tissues.","Insulin receptor","Insulin receptor signaling promotes GLUT4 translocation in skeletal muscle and adipose tissue.","Glucagon receptor","Muscarinic receptor","Beta-1 adrenergic receptor"]};
+ const target=targetBank[config.bossId];
  const styles={precision:'Precision strike',burst:'Energy burst',wave:'Pulse wave'};
  const sprite={BB01:'bb01-bacillus-baron.png',PP01:'pp01-crimson-chaos.png',PF01:'pf01-pain-phantom.png',BB02:'bb02-viral-villain.png',BB05:'bb05-fungal-fiend.png',PP04:'pp04-renal-rogue.png',PF03:'pf03-glucose-goblin.png'}[config.bossId];
  function arena(v){const hit=impact&&v.phase==='feedback'&&v.feedback;const effect=hit?(hit.damage?'hit':'block'):v.phase==='results'&&v.outcome.defeated?'victory':'idle';return '<div class="vpqCombatArena" data-effect="'+effect+'" data-style="'+attack+'"><div class="vpqCombatTarget">'+(sprite?'<img class="vpqCombatSprite" src="'+sprite+'" alt="'+esc(config.bossName||config.bossId)+'">':'<span>Boss</span>')+'<span class="vpqCombatReticle" aria-hidden="true"></span></div>'+(hit?'<span class="vpqCombatProjectile" aria-hidden="true"></span><strong class="vpqCombatDamage">'+(hit.damage?'−'+hit.damage+' HP':'Blocked')+'</strong>':'')+'</div>';}
 
  const format=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+ function targetExercise(){if(!target)return '';const [prompt,correct,why]=target;return '<section class="vpqTargetExercise"><h3>Mechanism targeting • optional practice</h3><p>'+esc(prompt)+'</p><p>Choose the biological target. This exercise does not alter battle HP or mastery.</p><div class="vpqAttackChoices">'+targetOrder.map((label,i)=>btn('target',label,'data-target="'+i+'" aria-pressed="'+(targetChoice===label)+'"')).join('')+'</div>'+(targetChoice===null?'':'<p role="status" style="color:'+(targetChoice===correct?'#8be4a6':'#ffb575')+'">'+(targetChoice===correct?'Target identified. ':'Not this target. ')+esc(why)+'</p>')+'</section>'}
  function render(){
   const v=engine.view(state,config);
   let html='<section class="vpqRoyalPanel vpqBattle"><h3>'+esc(config.bossName||config.bossId)+'</h3><p>Draft practice preview • no XP, coins or saved mastery</p>';
   html+=arena(v);
   if(v.phase==='results'){
+   html+=targetExercise();
    html+='<h3>'+(v.outcome.defeated?'Boss defeated!':'Round complete — try again')+'</h3><p>Independent correct: '+v.outcome.independentCorrect+' / '+v.outcome.total+'</p><p>'+(v.outcome.mastered?'All objectives answered independently.':'Review the explanations and retry.')+'</p>'+btn('restart','Play again')+btn('exit','Return to arcade');
   }else if(v.phase==='paused'){
    html+='<h3>Paused</h3>'+btn('resume','Resume')+btn('exit','End practice');
@@ -36,12 +40,13 @@ function create({engine,config,showModal,closeModal,body}){
   }
   showModal((config.title||config.mode)+' • Training',html+'</section>');
  }
- function start(){if(disposed)return;impact=false;state=engine.start(config,{sessionId:'practice-'+Date.now(),practice:true});render()}
+ function start(){if(disposed)return;impact=false;targetChoice=null;targetOrder=target?[target[1],...target.slice(3)]:[];for(let i=targetOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[targetOrder[i],targetOrder[j]]=[targetOrder[j],targetOrder[i]]}state=engine.start(config,{sessionId:'practice-'+Date.now(),practice:true});render()}
  function click(e){
   const b=e.target.closest?.('[data-arcade-event]');if(!b||!body.contains(b)||!state)return;
   const type=b.dataset.arcadeEvent;
   if(type==='exit'){dispose();closeModal();return}
   if(type==='restart'){start();return}
+  if(type==='target'&&state.phase==='results'){const idx=Number(b.dataset.target);if(Number.isInteger(idx)&&targetOrder[idx]!==undefined){targetChoice=targetOrder[idx];render()}return}
   if(type==='style'&&state.phase==='question'&&Object.hasOwn(styles,b.dataset.style)){attack=b.dataset.style;impact=false;render();return}
   const next=engine.transition(state,{type,choiceId:b.dataset.choice,questionId:b.dataset.question},config);
   if(next!==state){impact=type==='answer';state=next;render()}
