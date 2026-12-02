@@ -15,6 +15,9 @@ const route={
   rounds:()=>window.VPQ_CLINPATH_DIAGNOSTIC_ROUNDS?.home?.(),
   learn:()=>window.VPQ_CLINPATH_GUIDED?.home?.(),
   cases:()=>api?.openCases?.('Clinical Pathology'),
+  referral:()=>window.VPQ_CLINPATH_REFERRAL_LIBRARY?.home?.(),
+  interactive:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.menu?.(),
+  workups:()=>window.VPQ_CLINPATH_MULTISTAGE?.home?.(),
   editor:()=>window.VPQ_ATLAS_EDITOR?.editor?.('plateletclump','visual'),
   newcell:()=>window.VPQ_CONTENT_STUDIO?.addNew?.()
 };
@@ -32,8 +35,12 @@ function open(){
  tile('cytology','🔬','Exam 5 · Cytology (Lectures 41–45)','Dr. Andersson: cell basics, inflammation, neoplasia, fluids & artifacts, and her 21 case presentations')+
  tile('smear','📸','Blood Smear Lab','Image-identification quizzes, artifacts and smear-based patient decisions')+
  tile('advanced','🧪','Advanced Diagnostics','Coagulation, blood gas, urine sediment and complex diagnostic questions')+
- tile('rounds','🏥','Full Diagnostic Rounds','Five stages per patient: specimen, instrument, artifact, interpretation and next action')+
- tile('cases','🐾','Patient Cases','Apply multiple tests to patients and explain why values change')+
+ '</div><h3 style="margin:18px 0 8px;color:#234672">🐾 Patient Cases & Clinical Reasoning</h3><p style="font-size:13px">Choose the type of case practice you want.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+
+ tile('referral','🩺','Referral Case Files · Differential Diagnosis',((window.VPQ_CLINPATH_REFERRAL_LIBRARY?.cases?.length||0)||'Multiple')+' library cases plus the referral pilot; interpret panels, rank differentials and choose further tests')+
+ tile('interactive','📋','Interactive Lecture Cases','Progressive clinical reasoning using lecture-based patients')+
+ tile('workups','🧪','Multistage CBC & Chemistry','Classify laboratory abnormalities, prioritize mechanisms and choose confirmatory tests')+
+ tile('rounds','🏥','Full Diagnostic Rounds','Simulated laboratory workflow: specimen, instrument, artifact, interpretation and next action')+
+ tile('cases','🐾','General Patient Cases','Apply multiple tests to patients and explain why values change')+
  '</div><p style="font-size:12px;margin-top:12px"><b>Content editing:</b> <button type="button" data-cph-nav="editor">✏️ Edit Microscope Atlas</button> <button type="button" data-cph-nav="cells">🩸 Edit Cell Recognition</button> <button type="button" data-cph-nav="newcell">➕ Add New Cell</button>. Drafts save privately; owner publishing needs approved GitHub repository write access.</p>');
 }
 function init(context){if(api)return;api=context;context.body.addEventListener('click',event=>{
