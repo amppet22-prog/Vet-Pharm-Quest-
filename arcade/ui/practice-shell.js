@@ -29,9 +29,9 @@ function create({engine,config,showModal,closeModal,body,rewards,onMenu,onNext,o
   }else if(v.phase==='paused'){
    html+='<h3>Paused</h3>'+btn('resume','Resume')+btn('exit','End practice');
   }else{
-   html+='<p><strong>Question '+(v.cursor+1)+' of '+v.total+'</strong> · '+esc(v.difficulty)+' · '+v.potentialDamage+' HP / '+v.potentialXP+' XP possible</p><h3>'+format(v.prompt)+'</h3>';
+   html+='<p><strong>Question '+(v.cursor+1)+' of '+v.total+'</strong> · '+esc(v.difficulty)+' · '+v.potentialDamage+' HP / '+v.potentialXP+' XP possible</p><h3 class="vpqQuestionPrompt">'+format(v.prompt)+'</h3>';
    if(v.phase==='question'){
-    html+='<p><strong>Choose your attack style</strong> — animation only; answer accuracy determines damage.</p><div class="vpqAttackChoices">'+Object.entries(styles).map(([id,label])=>'<button type="button" data-arcade-event="style" data-style="'+id+'" aria-pressed="'+(attack===id)+'">'+esc(label)+'<span class="vpqAttackDescription">'+esc(descriptions[id])+'</span></button>').join('')+'</div><p class="vpqAttackSelected"><strong>Selected: '+esc(styles[attack])+'</strong> — '+esc(descriptions[attack])+'</p>';
+    html+='<details class="vpqAttackPicker"><summary>Attack style: '+esc(styles[attack])+' (optional)</summary><p>Animation only; answer accuracy determines damage.</p><div class="vpqAttackChoices">'+Object.entries(styles).map(([id,label])=>'<button type="button" data-arcade-event="style" data-style="'+id+'" aria-pressed="'+(attack===id)+'">'+esc(label)+'<span class="vpqAttackDescription">'+esc(descriptions[id])+'</span></button>').join('')+'</div><p class="vpqAttackSelected"><strong>Selected: '+esc(styles[attack])+'</strong> — '+esc(descriptions[attack])+'</p></details>';
     html+=v.choices.map((c,i)=>btn('answer',String.fromCharCode(65+i)+'. '+c.text,'data-choice="'+esc(c.id)+'" data-question="'+esc(v.questionId)+'"')).join('');
     const q=config.questions.find(q=>q.id===v.questionId);
     if(state.hinted)html+='<p>Hint: '+esc(q.hint||'Consider the mechanism, not only the name.')+'</p>';
