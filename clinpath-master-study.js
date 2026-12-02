@@ -625,7 +625,7 @@ const referenceCards=[
   "q": "Canine effusion: bilirubin more than twice serum suggests what?",
   "back": "Bile peritonitis.",
   "why": "Bile leakage concentrates bilirubin in abdominal fluid. Interpret with imaging and cytology.",
-  "source": "Exam 5 classmate material",
+  "source": "Exam 5 additional uploaded questions",
   "exams": [],
   "reference": true
  },
@@ -635,7 +635,7 @@ const referenceCards=[
   "q": "General protein/cell patterns of transudate vs exudate?",
   "back": "Transudate: low protein and low cells. Exudate: relatively high protein and high cells.",
   "why": "Pressure/oncotic imbalance can cause transudation; inflammation increases vascular permeability and cellular migration. Exact thresholds depend on fluid and lecture convention.",
-  "source": "Exam 5 classmate material",
+  "source": "Exam 5 additional uploaded questions",
   "exams": [],
   "reference": true
  },
