@@ -45,7 +45,7 @@ Vet Pharm Quest is a veterinary learning game with illustrated hospital/barn roo
 
 ## Flashcard / question-bank baseline
 
-Before creating or modifying any flashcard, multiple-choice practice deck, Master Study review queue, or study-card editor, read **[Flashcard & Master Study Baseline Requirements](docs/FLASHCARD_STUDY_REQUIREMENTS.md)**. It documents the owner's approved answer formatting (paragraph breaks, bold/italics), readable images, mixed-vs-MCQ handling, automatic rating-and-next behavior, Previous navigation, session recovery, rewards and owner edit/publish workflow. Apply this as the default for **new** study modules; audit existing module dependencies before retrofitting them. Keep current saves and content intact.
+Before creating or modifying any flashcard, multiple-choice practice deck, Master Study review queue, or study-card editor, read **[Flashcard & Master Study Baseline Requirements](docs/FLASHCARD_STUDY_REQUIREMENTS.md)**. It documents the owner's approved answer formatting (paragraph breaks, bold/italics), readable images, mixed-vs-MCQ handling, automatic rating-and-next behavior, Previous navigation, session recovery, rewards and owner edit/publish workflow. Apply this as the default for **new** study modules; audit existing module dependencies before retrofitting them. Keep current saves and content intact. **Section questions must automatically feed their exam and final mastery pools from one canonical record, with shared progress and reward identity.** See section 7 of the baseline; apply to all subjects and future modules.
 
 ## Art and content constraints
 
