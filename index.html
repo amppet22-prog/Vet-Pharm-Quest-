@@ -4792,10 +4792,16 @@ function compare(){
 }
 let deck=null;
 const flashLookup=new Map(bank.map(q=>[q.id,q]));
+const starId=q=>'oh3-final-'+q.id;
+const isStarred=q=>!!window.VPQ_STARRED?.has?.(starId(q));
+function starCard(q){return {id:starId(q),front:q.recallPrompt||q.q,back:[isMC(q)?q.options[q.answer]:q.back,q.why,q.clinicalRelevance].filter(Boolean).join('\n\n'),subject:'One Health',origin:'OH3 Final · '+(q.topic||'Review')}}
+function starButton(q,view){return btn(isStarred(q)?'★ Starred · remove':'☆ Star for review',view+'star-'+q.id)}
+function toggleStar(q){const api=window.VPQ_STARRED;if(!q||!api)return false;if(isStarred(q))return api.remove?.(starId(q));return api.save(starCard(q))}
+
 function saveFlash(){saved.flashDeck=deck;persist()}
 function loadFlash(){const d=saved.flashDeck;if(!d||!Array.isArray(d.queue)||!Array.isArray(d.history))return false;if(d.queue.some(id=>!flashLookup.has(id))||d.history.some(h=>!flashLookup.has(h.id)))return false;deck=d;deck.preview=null;return true}
-function newFlash(recover=false,kind='mixed'){const ids=bank.filter(q=>kind==='mc'?isMC(q):kind==='recall'?canRecall(q):true).map(q=>q.id),priority=id=>ratings()[id]==='redo'||saved.missed.includes(id)?0:ratings()[id]==='almost'?1:2;deck={kind,choice:null,queue:recover?shuffled(ids.filter(id=>ratings()[id]!=='got')).sort((a,b)=>priority(a)-priority(b)):shuffled(ids),history:[],face:false,preview:null,notice:''};saveFlash();flashcards()}
-function flashHome(){const canResume=loadFlash()&&deck.queue.length>0;showModal('🗂️ OH3 Final · Master Study','<p>Quick Review · '+bank.length+' cards. Redo returns after about 2 cards; Almost after about 6; Got It retires the card for this deck.</p><div class="infobox">'+Object.values(ratings()).filter(v=>v==='got').length+' mastered · '+saved.missed.length+' needing review</div><div class="buttonrow">'+(canResume?btn('▶ Resume where I left off','flashresume'):'')+btn('Continue unmastered','flashrecover')+btn('New mixed deck','flashnew')+btn('Flashcards only','flashrecall')+btn('Multiple choice only','flashmc')+btn('Edit & Publish Questions','manage')+btn('Add Question','add')+btn('← Final center','home')+'</div>')}
+function newFlash(recover=false,kind='mixed'){const ids=bank.filter(q=>kind==='star'?isStarred(q):kind==='mc'?isMC(q):kind==='recall'?canRecall(q):true).map(q=>q.id),priority=id=>ratings()[id]==='redo'||saved.missed.includes(id)?0:ratings()[id]==='almost'?1:2;deck={kind,choice:null,queue:recover?shuffled(ids.filter(id=>ratings()[id]!=='got')).sort((a,b)=>priority(a)-priority(b)):shuffled(ids),history:[],face:false,preview:null,notice:''};saveFlash();flashcards()}
+function flashHome(){const canResume=loadFlash()&&deck.queue.length>0;showModal('🗂️ OH3 Final · Master Study','<p>Quick Review · '+bank.length+' cards. Redo returns after about 2 cards; Almost after about 6; Got It retires the card for this deck.</p><div class="infobox">'+Object.values(ratings()).filter(v=>v==='got').length+' mastered · '+saved.missed.length+' needing review</div><div class="buttonrow">'+(canResume?btn('▶ Resume where I left off','flashresume'):'')+btn('Continue unmastered','flashrecover')+btn('New mixed deck','flashnew')+btn('Flashcards only','flashrecall')+btn('Multiple choice only','flashmc')+btn('★ Starred review ('+bank.filter(isStarred).length+')','flashstar')+btn('Edit & Publish Questions','manage')+btn('Add Question','add')+btn('← Final center','home')+'</div>')}
 function flashcards(){
  if(!deck)return flashHome();
  const preview=deck.preview!==null&&deck.preview!==undefined;
@@ -4807,7 +4813,7 @@ function flashcards(){
  const answer='<div style="background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:20px!important;line-height:1.7"><b style="font-size:21px!important">Answer</b><div style="margin:8px 0;font-size:23px!important;font-weight:700;line-height:1.45">'+format(isMC(q)?q.options[q.answer]:q.back)+'</div>'+(q.why?'<div style="margin-top:12px;padding:12px;background:#f0eafa;color:#4e4168;border-radius:10px;font-size:19px!important;line-height:1.7"><b>Explanation</b><br>'+format(q.why)+'</div>':'')+(q.clinicalRelevance?'<div style="background:#fff3df;color:#69491f;padding:12px;border-radius:10px;font-size:19px"><b>Clinical Relevance</b><br>'+format(q.clinicalRelevance)+'</div>':'')+'<p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>';
  showModal('🧠 OH3 Final · Master Study','<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">'+(preview?'Previously viewed card '+(deck.preview+1)+' / '+deck.history.length:deck.queue.length+' remaining · '+deck.history.length+' viewed')+'</p><h3 style="font-size:clamp(20px,2.7vw,27px);line-height:1.35">'+format(mc?q.q:q.recallPrompt||q.q)+'</h3>'+photo(q)+(mc?q.options.map((v,i)=>'<button class="choice '+(revealed?(i===q.answer?'right':i===selected?'wrong':''):'')+'" data-ohfinal="fchoice-'+i+'" '+(revealed?'disabled':'')+'>'+format(v)+'</button>').join(''):'')+(revealed?answer:mc?'<p>Choose one best answer.</p>':'<p>Recall the answer before revealing it.</p>'+btn('Show answer','flip'))+
  (!preview&&revealed?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0"><button data-ohfinal="flashredo" style="background:#fff1e9;color:#814522;white-space:normal">↻ Redo</button><button data-ohfinal="flashalmost" style="background:#fff9e7;color:#735718;white-space:normal">◐ Almost Got It</button><button data-ohfinal="flashgot" style="background:#edf8f1;color:#285e43;white-space:normal">✓ Got It</button></div>':'')+
- '<div class="buttonrow">'+((preview?deck.preview>0:deck.history.length>0)?btn('← Previous','prevflash'):'')+(preview?btn('Next viewed →','nextflash')+btn('Return to current','flashcurrent'):btn('Next →','nextflash'))+btn('Save & Exit','flashsave')+btn('Edit Card','fedit-'+q.id)+'</div>'+
+ '<div class="buttonrow">'+((preview?deck.preview>0:deck.history.length>0)?btn('← Previous','prevflash'):'')+(preview?btn('Next viewed →','nextflash')+btn('Return to current','flashcurrent'):btn('Next →','nextflash'))+btn('Save progress','flashkeep')+btn('Save & Exit','flashsave')+btn('Edit Card','fedit-'+q.id)+starButton(q,'f')+'</div>'+
  (preview?'<p class="tiny">Earlier rating: '+E(item.rating||'Skipped')+' · History does not change progress.</p>':'<p class="tiny">Review status: '+E(rating)+' · Progress saves automatically.</p>')+
  (!preview&&deck.notice?'<p role="status" style="color:#285e43;font-weight:800">'+E(deck.notice)+'</p>':'')+'</div>');
 }
@@ -4860,7 +4866,7 @@ function question(){
   '<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">Question '+(idx+1)+' / '+active.length+'</p><h3>'+E(q.q)+'</h3>'+
   q.options.map((v,i)=>'<button class="choice vpq-oh3-option '+(done?(i===q.answer?'right':i===answered?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+E(v)+'</button>').join('')+
   (done?'<div class="infobox"><b style="font-size:21px!important">'+(answered===q.answer?'✅ Correct':'💡 Review')+'</b><div style="font-size:23px!important;line-height:1.45;font-weight:700;margin:8px 0">'+format(q.options[q.answer])+'</div><div style="font-size:19px!important;line-height:1.7;margin:10px 0">'+format(q.why)+'</div><p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>':'<p class="tiny">Choose one best answer. The rationale appears after selection.</p>')+
-  '<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save & Exit','saveexit')+btn('← Final center','home')+btn('Edit Card','qedit-'+q.id)+'</div></div>');
+  '<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save progress','roundkeep')+btn('Save & Exit','saveexit')+btn('← Final center','home')+btn('Edit Card','qedit-'+q.id)+starButton(q,'q')+'</div></div>');
 }
 const previousHub=openOHHub;
 openOHHub=function(...args){previousHub(...args);const body=document.getElementById('modalBody');if(body&&!body.querySelector('[data-ohfinal="home"]'))body.insertAdjacentHTML('afterbegin','<div class="infobox"><b>🌎 OH3 Final — Official Faculty Scope</b><p>8 lectures, 20 confirmed diseases, study cards and mock finals.</p>'+btn('Open OH3 Final Study','home')+'</div>');};
@@ -4879,6 +4885,8 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  }
  if(a==='home')return loadOwner().then(home);
  if(a==='resume')return resume();
+ if(a==='roundkeep'){saveRound();return question()}
+ if(a==='flashkeep'){saveFlash();return flashcards()}
  if(a==='saveexit'){saveRound();return home()}
  if(a==='prev')return move(-1);
  if(a==='lectures')return lectures();
@@ -4890,8 +4898,9 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  if(a==='compare')return compare();
  if(a==='flash')return loadOwner().then(flashHome);
  if(a==='flashresume'){if(loadFlash())return flashcards();return flashHome()}
- if(['flashnew','flashrecover','flashmc','flashrecall'].includes(a))return newFlash(a==='flashrecover',a==='flashmc'?'mc':a==='flashrecall'?'recall':'mixed');
+ if(['flashnew','flashrecover','flashmc','flashrecall','flashstar'].includes(a))return newFlash(a==='flashrecover',a==='flashstar'?'star':a==='flashmc'?'mc':a==='flashrecall'?'recall':'mixed');
  if(a.startsWith('fchoice-')&&deck&&deck.preview==null&&!deck.face){deck.choice=Number(a.slice(8));deck.face=true;saveFlash();return flashcards()}
+ if(a.startsWith('fstar-')||a.startsWith('qstar-')){toggleStar(flashLookup.get(a.slice(6)));return a.startsWith('fstar-')?flashcards():question()}
  if(a==='manage')return manage();
  if(a==='search-edit')return manage(document.getElementById('ohEditSearch')?.value||'');
  if(a==='add')return editor(null,manage);
@@ -7701,7 +7710,7 @@ window.VPQ_CLINPATH_REFERRAL_PILOT={home,open:render};
 })();
 </script>
 
-<script src="starred-flashcards.js?v=20261125-flashcards-only-v3"></script>
+<script src="starred-flashcards.js?v=20261201-oh3-stars"></script>
 <script src="owner-flashcard-audit.js?v=20261122-owner-audit1"></script>
 <script src="surgery-spay-simulation.js?v=20261126-guided-spay-v1"></script>
 <script src="room-staff-avatars.js?v=20261129-single-staff-entry-v9"></script>
