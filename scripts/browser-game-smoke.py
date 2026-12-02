@@ -44,11 +44,11 @@ try:
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#roomnav button[data-room=study]')"))
     shot("reception")
     assert driver.execute_script("return !!document.querySelector('#interactBtn')"), "Interact (E) control missing"
-    driver.execute_script("doAction('queue')")
+    driver.execute_script("window.VPQ_CLINIC_ACTION('queue')")
     wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
     shot("reception-start-activity")
     driver.execute_script("document.querySelector('#closeModal').click()")
-    go("study")
+    travel("study")
     wait.until(lambda _: room() == "study")
     shot("student-lounge")
     start = driver.execute_script("return document.querySelector('#avatarSprite').getBoundingClientRect().left")
@@ -87,18 +87,33 @@ try:
     driver.execute_script("document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=masterDiseaseLibrary]').click()")
     wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
     driver.execute_script("document.querySelector('#closeModal').click()")
-    # Phase 9: the Arcade cabinet must open the actual games, not the general study menu.
+    # Native Royal Arcade replaces the retired iframe launcher.
     assert driver.execute_script("return !!document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=pharmArcade]')"), "Arcade cabinet has incorrect route"
     driver.execute_script("document.querySelector('#vpqLoungeHotspots [data-vpqstudyaction=pharmArcade]').click()")
-    wait.until(lambda _: 'Arcade' in driver.find_element(By.ID, "modalTitle").text)
-    assert driver.execute_script("return !!document.querySelector('#modalBody [data-vpqsharedgame=battle]') && !!document.querySelector('#modalBody [data-vpqsharedgame=match]')"), "Arcade games missing from cabinet menu"
-    driver.execute_script("document.querySelector('#modalBody [data-vpqsharedgame=match]').click()")
-    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#modalBody iframe[src*=\"pharm-arcade.html\"]')"))
-    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#modalBody iframe')?.contentDocument?.querySelector('#tabs [data-tab=match]')"))
-    shot("lounge-arcade-drug-match")
+    wait.until(lambda _: room() == "royalArcade")
+    wait.until(lambda _: driver.execute_script("return document.querySelector('.vpqRoyalArt')?.naturalWidth > 0"))
+    shot("royal-arcade")
+    driver.execute_script("document.querySelector('[data-royal-station=training]').click()")
+    wait.until(lambda _: driver.execute_script("return document.querySelectorAll('[data-royal-launch]').length >= 7"))
+    for key in ("bug", "viral", "fungal", "path", "renal", "pharma", "glucose"):
+        driver.execute_script("document.querySelector('[data-royal-launch='+arguments[0]+']').click()", key)
+        wait.until(lambda _: driver.execute_script("return document.querySelector('.vpqCombatSprite')?.naturalWidth > 0"))
+        driver.execute_script("document.querySelector('[data-arcade-event=style][data-style=wave]').click()")
+        assert driver.execute_script("return document.querySelector('.vpqCombatArena').dataset.style === 'wave'")
+        for step in range(3):
+            driver.execute_script("document.querySelector('[data-arcade-event=answer]').click()")
+            wait.until(lambda _: driver.execute_script("return !!document.querySelector('.vpqCombatDamage')"))
+            if key == "bug" and step == 0:
+                shot("lounge-arcade-drug-match")
+            driver.execute_script("document.querySelector('[data-arcade-event=next]').click()")
+        wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-arcade-event=target]')"))
+        driver.execute_script("document.querySelector('[data-arcade-event=target]').click()")
+        assert driver.execute_script("return !!document.querySelector('.vpqTargetExercise [role=status]')")
+        driver.execute_script("document.querySelector('[data-arcade-event=exit]').click()")
+        driver.execute_script("document.querySelector('[data-royal-station=training]').click()")
     driver.execute_script("document.querySelector('#closeModal').click()")
-    assert room() == 'study', "Closing the Arcade did not return to the Student Lounge"
-
+    driver.execute_script("document.querySelector('[data-royal-station=exit]').click()")
+    wait.until(lambda _: room() == "study")
 
     travel("treatment")
     shot("treatment-ward")
