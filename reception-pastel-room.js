@@ -3,7 +3,7 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
  const stage=document.getElementById('stage'),scene=document.getElementById('scene');
  if(!stage||!scene)return null;
  const asset='pastel-reception-approved.png?v=20261130-clean-upload-v2';
- let ready=false,host=null,imageSource=asset;
+ let ready=false,failed=false,host=null,imageSource=asset,decodedArt=null;
  // The PNG already contains complete signage. Create invisible, accessible
  // hotspot buttons rather than painting any additional letters on the image.
  const destinations=[
@@ -26,7 +26,7 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
  document.head.appendChild(style);
  function build(){
   const root=document.createElement('div');root.id='vpqPastelRoom';
-  const art=document.createElement('img');art.src=imageSource;art.alt='Vet Pharm Quest pastel Reception';art.draggable=false;root.appendChild(art);
+  const art=decodedArt||document.createElement('img');if(!decodedArt)art.src=imageSource;art.alt='Vet Pharm Quest pastel Reception';art.draggable=false;root.appendChild(art);
   const dir=document.createElement('div');dir.className='vpqPastelDirectory';
   dir.setAttribute('role','group');dir.setAttribute('aria-label','Hospital directory');
   const title=document.createElement('div');title.className='vpqPastelDirTitle';title.textContent='🐾 Hospital Directory';dir.appendChild(title);
@@ -45,16 +45,17 @@ window.VPQ_PASTEL_RECEPTION=function({state,changeRoom}){
  function refresh(){
   const active=ready&&stage.dataset.room==='reception'&&state.receptionView==='isometric';
   stage.dataset.pastelReady=active?'yes':'no';
+  stage.dataset.pastelLoading=stage.dataset.room==='reception'&&state.receptionView==='isometric'&&!ready&&!failed?'yes':'no';
   if(!active){host?.remove();host=null;return}
   if(!host||!scene.contains(host)){host=build();scene.appendChild(host)}
  }
  const sources=[asset,'assets/reception/pastel-reception-approved.png'];
  function loadCandidate(i){
-  if(i>=sources.length){ready=false;refresh();return}
+  if(i>=sources.length){ready=false;failed=true;refresh();return}
   const probe=new Image();
-  probe.onload=()=>{imageSource=sources[i];ready=true;refresh()};
+  probe.onload=async()=>{try{await probe.decode?.()}catch{}imageSource=sources[i];decodedArt=probe;ready=true;refresh()};
   probe.onerror=()=>loadCandidate(i+1);
-  probe.src=sources[i];
+  probe.fetchPriority='high';probe.src=sources[i];
  }
  loadCandidate(0);
  let queued=false;const obs=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});
