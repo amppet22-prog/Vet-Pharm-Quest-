@@ -4246,7 +4246,7 @@ const vpqGstyle=document.createElement('style');vpqGstyle.textContent='.vpqGlist
    showModal('📚 Pharmacology Exam 1 · Professor Guide',
      '<p><b>Exam 1 · 186 instructor-guide prompts</b> · Lectures 1–9. Your existing study history and personal cards are preserved. This is a study resource in the Learning Center, not an Arcade game.</p>'+
      '<div class="buttonrow"><button data-vpqlfhome="1">← Pharmacology Learning Center</button><button data-vpqlfroute="clinical" data-vpqlflecture="'+escapeHtml(chosen)+'">🩺 Exam 1 MCQs</button></div>'+
-     '<div class="vpq-sharedframe"><iframe src="pharm-arcade.html?embedded=1&amp;study=1&amp;v=20261122-guide-relocation#guide" title="Exam 1 Professor Guide · 186 prompts" loading="eager"></iframe></div>');
+     '<div class="vpq-sharedframe"><iframe src="pharm-exam1-guide.html?v=20261202-independent-guide" title="Exam 1 Professor Guide · 186 prompts" loading="eager"></iframe></div>');
  }
  function vpqOpenArcadeGamesHub(){
    showModal('🎮 Pharmacology Arcade · Games Only',
@@ -4390,7 +4390,7 @@ const pharmFlowStyle=document.createElement('style');
 // Only receive navigation from the same-origin Arcade iframe currently opened in this modal.
  window.addEventListener('message',event=>{
   if(event.origin!==location.origin||!event.data||!['vpq-pharm-bridge','vpq-pharm-match-focus'].includes(event.data.type))return;
-  const frame=$('modalBody')?.querySelector('iframe[src*="pharm-arcade.html"]');
+  const frame=$('modalBody')?.querySelector('iframe[src*="pharm-exam1-guide.html"]');
   if(!frame||event.source!==frame.contentWindow)return;
   if(event.data.type==='vpq-pharm-match-focus'){
    const lecture=event.data.lecture;
