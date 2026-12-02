@@ -1132,7 +1132,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <button type="button" class="full" data-vpq-study-room="skills">💉 Clinical Skills · Injection &amp; blood draw</button></details>
 <details class="vpq-shift-options"><summary>🕹️ Arcade &amp; minigames</summary>
 <p class="tiny">The arcade is being rebuilt. Study resources remain available.</p>
-<div class="vpqArcadeSpotlight"><button class="full accent" id="pharmArcadeBtn">🕹️ Open Pharm Arcade</button></div></details>
+<div class="vpqArcadeSpotlight"><button class="full accent" id="pharmArcadeBtn">🕹️ Enter Arcade Portal</button></div></details>
 <details class="vpq-shift-options"><summary>🌎 One Health &amp; reference</summary>
 <button class="full" id="goIsol">🛡️ One Health cases</button>
 <button class="full" id="ohLibraryBtn">📚 One Health encyclopedia</button></details>
@@ -1176,6 +1176,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="reception-shadowbox-phase-a.js?v=20261202-fallback-only-v4"></script>
 <script src="reception-pastel-room.js?v=20261202-synchronous-ready-v7"></script>
 <!-- Experimental Reception color pilot disabled until better aligned assets are available. -->
+<script src="arcade/royal-hub-room.js?v=20261202-hub1"></script>
 <script src="study-lounge-phase-a3.js?v=20261129-phase9-arcade-v22"></script>
 <script src="collection-v2.js?v=20261129-placement-slots-v11"></script>
 <script src="owner-collection-qa.js?v=20261128-slot-review-v3"></script>
@@ -1611,6 +1612,7 @@ const ROOMS={
  isolation:{name:'One Health & Isolation',color:'#e6f8f1',banner:'ONE HEALTH • PROTECT THE COMMUNITY',decor:[['🧤','11%','17%'],['☣️','83%','16%'],['🧴','90%','57%']],props:[{x:23,emoji:'🐮',label:'Isolation Patient',action:'onehealth',bubble:'Zoonosis case'},{x:52,emoji:'📚',label:'Disease Library',action:'ohLibrary',bubble:'38 disease cards'},{x:81,emoji:'🛡️',label:'Public Health Desk',action:'ohHub',bubble:'Roles & reporting'}]},
  study:{name:'Student Study Lounge',color:'#f4edff',banner:'STUDY LOUNGE • PRACTICE & REVIEW',decor:[['📚','9%','15%'],['🪴','80%','17%']],props:[{x:22,emoji:'📖',label:'Guided Learning',action:'learningHub',bubble:'Select & start'},{x:44,emoji:'🏆',label:'Mastery Tracker',action:'masteryTracker',bubble:'Test yourself'},{x:65,emoji:'📚',label:'Master Disease Library',action:'masterDiseaseLibrary',bubble:'NAVLE disease index'},{x:86,emoji:'🎮',label:'Learning Games',action:'learningHub',bubble:'Short practice'}]}
 };
+if(window.VPQ_ROYAL_ARCADE)ROOMS.royalArcade=window.VPQ_ROYAL_ARCADE.room;
 ROOMS.clinpath={name:'Advanced Clinical Pathology · Referral Lab',color:'#e8f4fc',banner:'ADVANCED DIAGNOSTICS & MICROSCOPY',decor:[],props:[{x:9,emoji:'🩸',label:'Coagulation Analyzer',action:'advancedCoag',bubble:'PT / aPTT / DIC'},{x:25,emoji:'🫧',label:'Blood Gas Analyzer',action:'advancedGas',bubble:'Acid–base'},{x:41,emoji:'🧫',label:'Urinalysis Workbench',action:'advancedUrine',bubble:'Sediment & renal'},{x:58,emoji:'🧬',label:'CBC + Chemistry / PCV-TS',action:'advancedHybrid',bubble:'CBC · Chem · PCV/TS · rapid tests'},{x:74,emoji:'🐾',label:'Advanced Case Board',action:'advancedCases',bubble:'Referral patients'},{x:90,emoji:'🔬',label:'Microscopy & Classic Lab',action:'classicLabHub',bubble:'Smears, cytology, sample handling'}]};
 // Register reception annex room keys before restoring the saved active room.
 for(const [key,name] of [['hallway','Clinical Hallway · East Wing'],['catcorner','Reception Cat Corner'],['yardview','Dog Kennel & Play Yard Window']]){
@@ -1649,7 +1651,7 @@ for(const [key,scene] of Object.entries(window.VPQ_BOVINE?.defs||{})){
   props:scene.hotspots.map(h=>({x:Math.round((h.rect[0]+h.rect[2])/2/scene.width*100),emoji:'✦',label:h.name,action:h.action,bubble:'Interact'}))};
 }
 const vpqFarmPriorArt=window.VPQ_SCENERY.roomArt.bind(window.VPQ_SCENERY);
-window.VPQ_SCENERY.roomArt=k=>window.VPQ_BOVINE?.roomArt(k)||window.VPQ_TEACHING_BARN?.roomArt(k)||window.VPQ_SMALL_BARNS?.roomArt(k)||window.VPQ_RUMINANTS?.roomArt(k)||window.VPQ_EQUINE?.roomArt(k)||window.VPQ_FARM_CAMPUS?.roomArt(k)||vpqFarmPriorArt(k);
+window.VPQ_SCENERY.roomArt=k=>(k==='royalArcade'?window.VPQ_ROYAL_ARCADE?.art():null)||window.VPQ_BOVINE?.roomArt(k)||window.VPQ_TEACHING_BARN?.roomArt(k)||window.VPQ_SMALL_BARNS?.roomArt(k)||window.VPQ_RUMINANTS?.roomArt(k)||window.VPQ_EQUINE?.roomArt(k)||window.VPQ_FARM_CAMPUS?.roomArt(k)||vpqFarmPriorArt(k);
 const LEVEL_THRESH=130;const DEFAULT={name:'Student Vet',skin:'#b77957',hair:'#5b3e38',scrubs:'#67a5d9',pet:'🐕',petName:'Buddy',petCoat:'#f5d59a',petAccessory:'🎀',xp:0,coins:0,attempts:0,correct:0,completed:[],studyCorrect:0,upgrades:[],room:'reception',focus:'All lectures',questionHistory:{},studySession:null};
 const KEY='vpq-v2-clinic-state',EDITS_KEY='vpq-v2-content-edits';
 function safeRead(k,fallback){try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}}
@@ -1816,7 +1818,7 @@ if(activeRoom==='reception'){
 // not appear as separate bottom room buttons (or show undefined icons).
 const preferredRoomOrder=['reception','exam','treatment','study','pharmacy','clinpath','imaging','necropsy','surgery','skills','isolation','hallway','catcorner','yardview','farm'];
 const equineInteriorRooms=new Set(Object.keys(window.VPQ_EQUINE?.defs||{}));
-const orderedRooms=[...preferredRoomOrder.filter(k=>ROOMS[k]),...Object.keys(ROOMS).filter(k=>!preferredRoomOrder.includes(k)&&!k.startsWith('farm_')&&!k.startsWith('bovine_')&&!equineInteriorRooms.has(k))];
+const orderedRooms=[...preferredRoomOrder.filter(k=>ROOMS[k]),...Object.keys(ROOMS).filter(k=>!preferredRoomOrder.includes(k)&&k!=='royalArcade'&&!k.startsWith('farm_')&&!k.startsWith('bovine_')&&!equineInteriorRooms.has(k))];
 const roomIcons={reception:'🏠',exam:'🩺',treatment:'❤️',study:'📚',pharmacy:'💊',clinpath:'🔬',imaging:'🩻',necropsy:'🔬',surgery:'🩺',skills:'💉',isolation:'🛡️',hallway:'🚪',catcorner:'🐈',yardview:'🐕',farm:'🌾'};
 $('roomnav').innerHTML=
  (roomBackStack.length?'<button type="button" data-room-back="1">↩ Previous room</button>':'<button type="button" disabled>↩ Previous room</button>')+
@@ -7295,39 +7297,25 @@ window.VPQ_ROOM_STAFF_BRIDGE=Object.freeze({
  var saved='normal';try{saved=localStorage.getItem('vpq-reading-size-v1')||'normal'}catch(e){}
  apply(saved==='large'?'large':'normal');
 })();
-</script><script src="hospital-depth-movement.js?v=20261201-exam-avatar-v9"></script><script id="vpq-arcade-launcher-fix-20261122">
+</script><script src="hospital-depth-movement.js?v=20261201-exam-avatar-v9"></script><script id="vpq-royal-arcade-launcher">
 (function(){
- "use strict";
- /* Single, self-contained Arcade launcher. No dependency on legacy
-    Learning Center routes or earlier reassigned functions. */
- function openGamesMenu(){
-  const wrap=document.getElementById("modalWrap");
-  const title=document.getElementById("modalTitle");
-  const body=document.getElementById("modalBody");
-  if(!wrap||!title||!body)return;
-  title.textContent="🎮 Vet Pharm Quest Arcade";
-  body.innerHTML=
-    '<p>The original arcade games have been retired. A new native arcade is in development. Your study resources and existing progress are unchanged.</p>'+
-    '<div class="vpq-gamegrid"><p><strong>🦠 Bug Battles</strong> — rebuilding</p><p><strong>🧩 Drug Match</strong> — rebuilding</p></div>'+
-    '</div><div class="buttonrow"><button type="button" data-vpqlfhome="1">← Pharmacology Learning Center</button></div>';
-  wrap.classList.remove("hidden");
-  if(typeof modalVisible!=="undefined")modalVisible=true;
-  body.focus({preventScroll:true});
- }
- window.VPQ_ARCADE_GAMES_MENU=openGamesMenu;
- window.VPQ_OPEN_GAMES_ONLY=openGamesMenu;
- if(typeof vpqOpenPharmArcade==='function')vpqOpenPharmArcade=openGamesMenu;
- if(typeof doAction==='function'){const previous=doAction;doAction=function(action,...args){if(action==='pharmArcade')return openGamesMenu();return previous.call(this,action,...args);};}
- window.VPQ_LAUNCH_PHARM_DRUG_MATCH=openGamesMenu;
- /* Window capture runs before document click delegates, even if older
-    handlers were registered first at document-level capture. */
- window.addEventListener("click",function(event){
-  const target=event.target instanceof Element&&event.target.closest("#pharmArcadeBtn,#vpqArcadeTopBtn,[data-vpqopenarcade],[data-vpqsharedgame=\"battle\"],[data-vpqsharedgame=\"match\"],[data-vpqlfroute=\"battle\"],[data-vpqlfroute=\"match\"],[data-vpqstudyaction=\"pharmArcade\"]");
-  if(!target)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  openGamesMenu();
+ const hub=window.VPQ_ROYAL_ARCADE?.install({changeRoom,showModal,closeModal});
+ if(!hub)return;
+ window.VPQ_OPEN_GAMES_ONLY=hub.enter;
+ window.VPQ_ARCADE_GAMES_MENU=hub.enter;
+ vpqOpenPharmArcade=hub.enter;
+ const previous=doAction;
+ doAction=function(action,...args){
+  if(action==='pharmArcade')return hub.enter();
+  if(typeof action==='string'&&action.startsWith('royalArcade:'))return hub.open(action.slice(12));
+  return previous.call(this,action,...args);
+ };
+ window.VPQ_LAUNCH_PHARM_DRUG_MATCH=hub.enter;
+ window.addEventListener('click',function(event){
+  const target=event.target instanceof Element&&event.target.closest('#pharmArcadeBtn,#vpqArcadeTopBtn,[data-vpqopenarcade],[data-vpqsharedgame="battle"],[data-vpqsharedgame="match"],[data-vpqlfroute="battle"],[data-vpqlfroute="match"],[data-vpqstudyaction="pharmArcade"]');
+  if(!target)return;event.preventDefault();event.stopImmediatePropagation();hub.enter();
  },true);
+ if(activeRoom==='royalArcade')renderRoom();
 })();
 </script><!-- Referral Patient 001 prototype is embedded so launch cannot depend on a secondary network fetch. -->
 <script src="clinpath-referral-case-library.js?v=20261202-cytology-referral-v1"></script>
