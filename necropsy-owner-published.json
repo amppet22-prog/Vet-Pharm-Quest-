@@ -340,6 +340,20 @@
           ],
           "systems": [],
           "conditionId": "exam7-navle-s7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/exam7-navle-s7-1796253186399-0.jpg",
+          "source": "",
+          "credit": "Todays veterinary practice",
+          "caption": "Skin scrape",
+          "comparisonLabel": "",
+          "type": "histology",
+          "external": false,
+          "lectures": [
+            "73"
+          ],
+          "systems": [],
+          "conditionId": "exam7-navle-s7"
         }
       ],
       "photo": {
@@ -402,7 +416,7 @@
         ],
         "best": "Juvenile localized demodicosis (Demodex canis)"
       },
-      "updated": "2026-12-02T23:11:52.567Z",
+      "updated": "2026-12-02T23:13:07.787Z",
       "approvedBy": "amppet22-prog"
     }
   },
