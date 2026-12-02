@@ -418,6 +418,80 @@
       },
       "updated": "2026-12-02T23:13:07.787Z",
       "approvedBy": "amppet22-prog"
+    },
+    "n33-pyelonephritis": {
+      "title": "Streaked medulla and pus in the renal pelvis",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n33-pyelonephritis-1796253471223-0.jpg",
+          "source": "",
+          "credit": "Arkana labs",
+          "caption": "Histology of the renal pelvis",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "33"
+          ],
+          "systems": [],
+          "conditionId": "n33-pyelonephritis"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n33-pyelonephritis-1796253471223-0.jpg",
+        "source": "",
+        "credit": "Arkana labs",
+        "caption": "Histology of the renal pelvis",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "33"
+        ],
+        "systems": [],
+        "conditionId": "n33-pyelonephritis"
+      },
+      "text": {
+        "title": "Streaked medulla and pus in the renal pelvis",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Recurrent bacterial lower urinary disease and fever. A cut renal section shows suppurative pelvic exudate.",
+        "gross": "Red-gray streaks radiate from renal pelvis across the medulla; pelvis rough and distended.",
+        "histo": "Suppurative pyelitis with neutrophils spreading into collecting tubules and interstitium.  Neutrophil-rich interstitial inflammatory infiltrate and evidence of acute tubular injury. Some tubular lumens are filled with neutrophils (arrow), and in some areas, neutrophils encircle the outer aspect of the tubules between the tubular basement membrane and the interstitium (arrowhead)",
+        "morph": "Kidney: acute suppurative pyelonephritis",
+        "mechanism": "Ascending infected urine and vesicoureteral reflux allow bacteria to reach renal pelvis and ducts.",
+        "tests": "Urine culture, examine pelvis/tubules histologically and evaluate urinary obstruction.",
+        "species": "Adult female dog with recurrent urinary signs",
+        "options": [
+          {
+            "name": "Ascending bacterial pyelonephritis",
+            "supports": "Pus in pelvis, radial medullary streaks and UTI history",
+            "against": "Culture and tissue evaluation strengthen etiologic assignment",
+            "hist": "Neutrophils in pelvis and tubules",
+            "role": "best"
+          },
+          {
+            "name": "Septic embolic glomerulonephritis",
+            "supports": "Bacteremia can injure kidney",
+            "against": "Typically random cortical glomerular foci instead of pelvic-to-medullary streaks",
+            "hist": "Glomerular septic emboli",
+            "role": "less"
+          },
+          {
+            "name": "Chronic renal infarction",
+            "supports": "May produce a scarred kidney",
+            "against": "Does not create purulent pelvic exudate",
+            "hist": "Wedge fibrosis",
+            "role": "less"
+          }
+        ],
+        "best": "Ascending bacterial pyelonephritis"
+      },
+      "updated": "2026-12-02T23:17:53.235Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
