@@ -56,6 +56,34 @@
       "lecture": "OH3 Final",
       "type": "mc",
       "answer": 2
+    },
+    "oh3-owner-mx5zdufd": {
+      "id": "oh3-owner-mx5zdufd",
+      "topic": "General",
+      "q": "Is there a difference between Echinococcus and Ehrlichia?",
+      "back": "Echinococcus is a parasitic tapeworm, and Ehrilichia is an intracellular bacterium \n",
+      "why": "Similar word differentiation \n\n**Echinococcus** is a chronic cestode infection that can take months to years for cysts to grow large enough to cause symptoms. Acquired via feces of an infected canid species. \n**Ehrlichia** is an intracellular bacterium transmitted via a Lone Star tick bite. It is an acute infection that typically begins 5-14 days after a tick bite. \n",
+      "source": "Custom study card",
+      "exams": [
+        "OH3"
+      ],
+      "options": [
+        "Echinococcus is a parasitic tapeworm, and Ehrilichia is an intracellular bacterium",
+        "They are both the same thing, but said a different way",
+        "Different things but both are intracellular bacterial infections",
+        "They are both chronic infections, with different names denoting infection time"
+      ],
+      "correct": 0,
+      "photo": "",
+      "recallPrompt": "",
+      "clinicalRelevance": "",
+      "difficulty": 2,
+      "includePhoto": true,
+      "disease": "",
+      "objective": "",
+      "lecture": "OH3 Final",
+      "type": "mc",
+      "answer": 0
     }
   }
 }
