@@ -44,7 +44,9 @@ function create({engine,config,showModal,closeModal,body,rewards,onMenu,onNext,o
    }
    html+=btn('pause','Pause')+btn('exit','End practice');
   }
+  const existing=body.querySelector?.('.vpqBattleVisual .vpqCombatSprite');
   showModal((config.title||config.mode)+' • Training',html+'</div></section>');
+  const replacement=body.querySelector?.('.vpqBattleVisual .vpqCombatSprite');if(existing&&replacement&&existing.getAttribute('src')===replacement.getAttribute('src'))replacement.replaceWith(existing);
  }
  function start(){if(disposed)return;impact=false;earnedXP=0;earnedCoins=0;lastReward=null;targetChoice=null;targetOrder=target?[target[1],...target.slice(3)]:[];for(let i=targetOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[targetOrder[i],targetOrder[j]]=[targetOrder[j],targetOrder[i]]}state=engine.start(config,{sessionId:'practice-'+Date.now(),practice:true});render()}
  function click(e){
