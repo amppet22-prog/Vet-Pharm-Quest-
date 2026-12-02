@@ -115,6 +115,28 @@ function install(api){
  #modalBody .vpqRoyalPanel .vpqRewardBar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
  #modalBody .vpqRoyalPanel .vpqRewardBar span{color:#fff!important;background:#292743;border:1px solid #8479b2;border-radius:9px;padding:8px 12px;font-weight:750}
  #modalBody .vpqRoyalPanel .vpqRewardNotice{color:#aff5c3!important;font-weight:750}
+ 
+ /* Compact landscape battle window, with a pinned header and independently scrollable controls. */
+ @media(min-width:761px) and (orientation:landscape){
+ #modalWrap:has(.vpqBattle):not(.hidden){padding:10px!important;align-items:center!important}
+ #modalWrap>.modal:has(.vpqBattle){width:min(96vw,1380px)!important;height:min(94dvh,880px)!important;max-height:94dvh!important;border-radius:14px!important}
+ #modalWrap>.modal:has(.vpqBattle) #modalBody{padding:10px!important;overflow:hidden!important;display:flex}
+ #modalBody .vpqBattle{width:100%;height:100%;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:18px;padding:12px;min-height:0}
+ #modalBody .vpqBattleVisual{position:static;overflow:auto;max-height:100%;min-height:0}
+ #modalBody .vpqBattleContent{overflow:auto;min-height:0;padding-right:8px}
+ #modalBody .vpqBattle .vpqCombatArena{height:clamp(150px,39vh,360px);min-height:0}
+ #modalBody .vpqBattle .vpqCombatTarget{width:min(85%,340px);min-height:0}
+ #modalBody .vpqBattle h3{font-size:19px;margin:6px 0 10px}
+ #modalBody .vpqBattle p{font-size:15px;margin:6px 0;line-height:1.4}
+ #modalBody .vpqBattle button{padding:8px 10px;margin:3px 0;min-height:44px}
+ #modalBody .vpqBattle .vpqAttackChoices{gap:5px;margin:6px 0}
+ #modalBody .vpqBattle .vpqBattleInstructions{padding:8px}
+ #modalBody .vpqBattle .vpqRewardBar{margin:4px 0;gap:5px}
+ #modalBody .vpqBattle .vpqRewardBar span{font-size:13px;padding:5px 8px}
+ }
+ #modalBody .vpqMechanismCard small{display:block;margin-top:6px}
+ #modalBody .vpqMechanismCard button{margin-right:6px}
+ #modalBody .vpqEffectHint{border-left:3px solid #91a7d3;padding:6px 10px}
  `;document.head.appendChild(css);
  function open(id){
   dispose();
