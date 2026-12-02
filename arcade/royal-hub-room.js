@@ -20,13 +20,16 @@ const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',de
 const art=()=>'<img class="vpqRoyalArt" src="royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
 function install(api){
  const stage=document.getElementById('stage'),scene=document.getElementById('scene'),body=document.getElementById('modalBody'),wrap=document.getElementById('modalWrap');
- let practice=null;
+ let practice=null, difficulty='All', currentCabinet='training';
+ const filtered=c=>{const questions=c.questions.filter(q=>difficulty==='All'||q.difficulty===difficulty);return {...c,questions,hp:questions.reduce((sum,q)=>sum+window.VPQArcadeEngine.TIERS[q.difficulty||'Applied'].hp,0)}};
+ const eligible=id=>Object.keys(window.VPQArcadePilots||{}).filter(k=>(id==='training'||window.VPQArcadePilots[k].mode===({bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'})[id])&&filtered(window.VPQArcadePilots[k]).questions.length);
+ function nextBattle(id,random=false){const ids=eligible(currentCabinet);if(!ids.length)return open(currentCabinet);const others=ids.filter(k=>k!==id);const next=random&&others.length?others[Math.floor(Math.random()*others.length)]:ids[(ids.indexOf(id)+1)%ids.length];launch(next)}
  function dispose(){practice?.dispose();practice=null;}
  function launch(id){
   dispose();
-  const config=window.VPQArcadePilots?.[id];
+  const original=window.VPQArcadePilots?.[id];const config=original&&filtered(original);
   try{if(!config||!window.VPQArcadeEngine||!window.VPQArcadePractice)throw Error('Practice resources unavailable');
-   practice=window.VPQArcadePractice.create({engine:window.VPQArcadeEngine,config,showModal:api.showModal,closeModal:api.closeModal,body,rewards:api.rewards});practice.start();
+   practice=window.VPQArcadePractice.create({engine:window.VPQArcadeEngine,config,showModal:api.showModal,closeModal:api.closeModal,body,rewards:api.rewards,onMenu:()=>open(currentCabinet),onNext:()=>nextBattle(id),onRandom:()=>nextBattle(id,true)});practice.start();
   }catch(e){dispose();api.showModal('Practice unavailable','<p>The practice encounter could not initialize. Please refresh and retry.</p>');}
  }
 
@@ -157,8 +160,8 @@ function install(api){
   dispose();
   if(window.VPQSideGames?.bank[id]){practice=window.VPQSideGames.create({id,body,showModal:api.showModal,closeModal:api.closeModal});practice.start();return;}
   if(['bug','path','pharma','training'].includes(id)){
-   const modes={bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'};const ids=Object.keys(window.VPQArcadePilots||{}).filter(k=>id==='training'||window.VPQArcadePilots[k].mode===modes[id]);const mechanisms=(window.VPQMechanismBattles?.scenarios||[]).filter(s=>id==='training'||(id==='bug'&&s.boss.startsWith('BB'))||(id==='pharma'&&s.boss.startsWith('PF')));
-   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><details class="vpqArcadeHelp"><summary>How to play</summary><div class="vpqBattleInstructions">Choose a boss for a question-based battle, or a Mechanism Battle to match drugs to biological targets. Question battles award XP for new independently correct answers. Mechanism Battles are currently practice only. All educational content is available without level requirements.</div></details>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+(mechanisms.length?'<h3>Mechanism Battles • drug + target</h3>'+mechanisms.map(s=>'<button type="button" data-royal-mechanism="'+s.id+'">'+s.title+'</button>').join(''):'')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
+   currentCabinet=id;const ids=eligible(id);const mechanisms=(window.VPQMechanismBattles?.scenarios||[]).filter(s=>id==='training'||(id==='bug'&&s.boss.startsWith('BB'))||(id==='pharma'&&s.boss.startsWith('PF')));
+   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><details class="vpqArcadeHelp"><summary>How to play</summary><div class="vpqBattleInstructions">Choose a boss for a question-based battle, or a Mechanism Battle to match drugs to biological targets. Question battles award XP for new independently correct answers. Mechanism Battles are currently practice only. All educational content is available without level requirements.</div></details>'+ '<div class="vpqAttackChoices" aria-label="Question difficulty">'+['All','Basic','Applied','Advanced'].map(d=>'<button type="button" data-royal-difficulty="'+d+'" aria-pressed="'+(difficulty===d)+'">'+d+'</button>').join('')+'</div>'+(ids.length?'<button type="button" data-royal-random>Random boss</button>':'<p>No questions at this difficulty yet.</p>')+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+' · '+filtered(window.VPQArcadePilots[k]).questions.length+' questions</button>').join('')+(mechanisms.length?'<h3>Mechanism Battles • drug + target</h3>'+mechanisms.map(s=>'<button type="button" data-royal-mechanism="'+s.id+'">'+s.title+'</button>').join(''):'')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
   }
   if(id==='exit'){api.closeModal();api.changeRoom('study');return;}
   const s=stations.find(x=>x[0]===id);if(!s)return;
@@ -169,7 +172,7 @@ function install(api){
   scene.classList.remove('vpqRoyalMissingArt');const img=scene.querySelector('.vpqRoyalArt');if(img&&!img.dataset.bound){img.dataset.bound='1';const failed=()=>{const f=scene.querySelector('.vpqRoyalFallback');if(f)f.hidden=false;scene.classList.add('vpqRoyalMissingArt');scene.querySelectorAll('.vpqRoyalHot').forEach(b=>{b.style.borderColor='#8ba1d9';b.textContent=b.getAttribute('aria-label');b.style.color='white';b.style.background='#23213e';b.style.fontSize='10px';})};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();}
  }
  scene.addEventListener('click',e=>{const b=e.target.closest('[data-royal-station]');if(b&&stage.dataset.room==='royalArcade'){e.stopPropagation();open(b.dataset.royalStation)}});
- body.addEventListener('click',e=>{const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){dispose();api.closeModal();}});
+ body.addEventListener('click',e=>{const diff=e.target.closest('[data-royal-difficulty]');if(diff){difficulty=diff.dataset.royalDifficulty;open(currentCabinet);return}if(e.target.closest('[data-royal-random]')){nextBattle(null,true);return}const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){dispose();api.closeModal();}});
  new MutationObserver(()=>{if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
  new MutationObserver(()=>{if(practice&&!body.querySelector('.vpqBattle'))dispose();}).observe(body,{childList:true});
  new MutationObserver(()=>{if(stage.dataset.room!=='royalArcade')dispose();}).observe(stage,{attributes:true,attributeFilter:['data-room']});
