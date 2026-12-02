@@ -43,8 +43,8 @@ function install(api){
  #stage[data-room="royalArcade"] .vpqRoyalMissingArt .vpqRoyalFallback{position:static;grid-column:1/-1;width:auto}
  #stage[data-room="royalArcade"] .vpqRoyalMissingArt .vpqRoyalHot{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;min-height:44px!important;background:#32284e!important;border-color:#8ba1d9!important;white-space:normal}
  .vpqRoyalFallback{position:absolute;top:1%;left:25%;width:50%;padding:8px;background:#32284e;color:white;z-index:4;text-align:center}
- #stage[data-room="royalArcade"] #avatarSprite{height:clamp(42px,12vw,145px)!important;width:clamp(24px,7vw,85px)!important}
- #stage[data-room="royalArcade"] #petSprite{transform:translateX(-80%) scale(.55)!important}
+ #stage[data-room="royalArcade"] #avatarSprite{height:clamp(85px,calc(var(--vpq-depth-height,240px) * .84),245px)!important;width:clamp(47px,calc(var(--vpq-depth-width,132px) * .84),135px)!important}
+ #stage[data-room="royalArcade"] #petSprite{transform:translateX(-80%) scale(clamp(.65,var(--vpq-depth-pet-scale,1),1.08))!important}
  .vpqRoyalPanel{background:#17162c;color:#f5efff;padding:18px;border:1px solid #6b65a0;border-radius:14px}.vpqRoyalPanel h3{color:#a5eaff}.vpqRoyalPanel button{min-height:44px;color:#f5efff;background:#32284e;border:1px solid #8278ad;margin:4px 0;padding:10px;white-space:normal}.vpqBattle button[data-arcade-event="answer"],.vpqRoyalTraining button{display:block;width:100%;text-align:left}.vpqBattle progress{width:100%;accent-color:#c17ce5}.vpqBattle h3,.vpqBattle p{overflow-wrap:anywhere}.vpqBattle button:focus-visible,.vpqRoyalTraining button:focus-visible{outline:2px solid white}
  
  .vpqCombatArena{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:190px;height:clamp(190px,38vw,320px);border:1px solid #7166a5;border-radius:14px;background:radial-gradient(ellipse at 50% 80%,#49366f,#17162c 70%);margin:10px 0}
@@ -72,6 +72,31 @@ function install(api){
  @keyframes vpqReticle{50%{box-shadow:0 0 22px #84dfff;opacity:.65}}
  @keyframes vpqDefeat{0%{transform:scale(1)}35%{filter:brightness(1.7)}100%{transform:scale(.72);opacity:.25;filter:grayscale(.7)}}
  @media(prefers-reduced-motion:reduce){.vpqCombatArena *{animation:none!important;transition:none!important}.vpqCombatProjectile{display:none}.vpqCombatArena[data-effect="victory"] .vpqCombatTarget{opacity:.35}}
+
+ /* Scoped contrast and fullscreen layout: normal hospital modals are unaffected. */
+ #modalBody .vpqRoyalPanel{color:#f5efff!important;line-height:1.55}
+ #modalBody .vpqRoyalPanel :is(p,small,li,label){color:#e8edff!important;font-size:16px;line-height:1.55;opacity:1}
+ #modalBody .vpqRoyalPanel h3{color:#b9f2ff!important;font-weight:850;font-size:clamp(18px,2vw,24px);text-shadow:0 0 9px #6bdcff55;line-height:1.35}
+ #modalBody .vpqRoyalPanel [data-grade="best"]{color:#98f5b4!important;text-shadow:0 0 8px #70da9550}
+ #modalBody .vpqRoyalPanel [data-grade="partial"],#modalBody .vpqRoyalPanel [data-grade="incorrect"],#modalBody .vpqRoyalPanel [data-grade="harmful"]{color:#ffd0a0!important}
+ #modalBody .vpqRoyalPanel button{color:#fff!important;font-size:16px;font-weight:750;line-height:1.4}
+ #modalBody .vpqRoyalPanel .vpqAttackDescription{display:block;color:#d5def9!important;font-size:13px;font-weight:500;margin-top:4px;line-height:1.35}
+ #modalBody .vpqRoyalPanel .vpqAttackSelected{border-left:3px solid #a5eaff;padding:8px 12px;background:#252741;border-radius:6px}
+ #modalBody .vpqRoyalPanel .vpqRationale{display:block;margin-top:4px;color:#e8edff!important;font-weight:500}
+ #modalBody .vpqRoyalPanel .vpqFeedbackItem{border:1px solid #635c84;border-radius:10px;padding:12px;margin:8px 0;background:#211e36}
+ #modalWrap:has(.vpqBattle):not(.hidden){padding:0!important;align-items:stretch!important;justify-content:center!important}
+ #modalWrap>.modal:has(.vpqBattle){width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ #modalWrap>.modal:has(.vpqBattle) .modalhead{flex:0 0 auto;position:relative;z-index:10}
+ #modalWrap>.modal:has(.vpqBattle) #modalBody{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto!important;padding:clamp(8px,1.5vw,24px)!important;background:#17162c}
+ #modalBody .vpqBattle{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;border:0;padding:clamp(8px,2vw,26px)}
+ #modalBody .vpqBattleVisual{min-width:0;position:sticky;top:0;align-self:start}
+ #modalBody .vpqBattleContent{min-width:0}
+ #modalBody .vpqBattle .vpqCombatArena{height:clamp(220px,48vh,520px)}
+ #modalBody .vpqBattle .vpqCombatTarget{width:min(85%,440px)}
+ #modalBody .vpqBattle .vpqCombatSprite{max-height:100%;max-width:100%;object-fit:contain}
+ #modalBody .vpqBattle progress{height:16px}
+ #modalBody .vpqBattle .vpqBattleActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+ @media(max-width:760px){#modalBody .vpqBattle{display:block}#modalBody .vpqBattleVisual{position:static}#modalBody .vpqBattle .vpqCombatArena{height:clamp(175px,31vh,260px)}#modalBody .vpqBattle .vpqCombatTarget{width:min(75%,250px)}#modalBody .vpqRoyalPanel button{font-size:15px}}
 `;document.head.appendChild(css);
  function open(id){
   dispose();
