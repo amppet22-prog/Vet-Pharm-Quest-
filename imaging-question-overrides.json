@@ -14,8 +14,22 @@
       "a": "Edge shadowing",
       "ex": "Black streaks from the curved lateral margins.",
       "src": "Principles I"
+    },
+    "us:a10": {
+      "q": "Black streaks at the lateral margins of a round, cystic structure; what is this artifact?",
+      "o": [
+        "Acoustic enhancement",
+        "Mirror image",
+        "Edge shadowing",
+        "Comet tail / reverberation",
+        "Acoustic shadowing",
+        "Slice thickness"
+      ],
+      "a": "Edge shadowing",
+      "ex": "No — artifact; changes with angle.",
+      "src": "Principles I"
     }
   },
   "radiology": {},
-  "updated": "2026-12-02T11:26:13.869Z"
+  "updated": "2026-12-02T11:28:11.338Z"
 }
