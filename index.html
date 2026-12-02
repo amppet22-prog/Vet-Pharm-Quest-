@@ -4747,13 +4747,18 @@ const E=v=>escapeHtml(String(v??''));
 const bank=scope.questions.filter(q=>Array.isArray(q.options)&&q.options[q.answer]&& !/\b(tularemia|plague)\b/i.test([q.q,q.why,q.topic].join(' ')));
 const saved=state.oh3FinalProgress&&typeof state.oh3FinalProgress==='object'?state.oh3FinalProgress:{missed:[],attempted:0,correct:0};
 saved.missed=Array.isArray(saved.missed)?saved.missed:[];state.oh3FinalProgress=saved;
-let active=[],idx=0,answered=null,score=0,mode='practice',flash=0,flipped=false;
+let active=[],idx=0,answered=null,score=0,mode='practice',flash=0,flipped=false,answers={};
+const ratings=()=>saved.ratings||(saved.ratings={});
+function saveRound(){saved.round={ids:active.map(q=>q.id),idx,answers,mode};persist()}
+function resume(){const round=saved.round;if(!round?.ids?.length)return home();const lookup=new Map(bank.map(q=>[q.id,q]));if(round.ids.some(id=>!lookup.has(id)))return showModal('Saved round unavailable','<p>Some questions have changed. Your previous results are preserved; start a new round.</p>'+btn('Final center','home'));active=round.ids.map(id=>lookup.get(id));idx=Math.min(Math.max(0,round.idx||0),active.length-1);answers=round.answers||{};mode=round.mode||'practice';score=active.filter((q,i)=>answers[i]===q.answer).length;answered=answers[idx]??null;question()}
+function move(delta){idx=Math.max(0,Math.min(active.length,idx+delta));answered=answers[idx]??null;saveRound();question()}
+function format(v){return E(v).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 const btn=(label,action)=>'<button data-ohfinal="'+action+'">'+E(label)+'</button>';
 const listButtons=entries=>entries.map((x,i)=>'<button class="quest" data-ohfinal="'+E(x.action)+'"><b>'+E(x.title)+'</b><p class="tiny">'+E(x.description||'')+'</p></button>').join('');
 function home(){
  showModal('🌎 OH3 Final · Official Faculty Review',
  '<div class="infobox"><b>Confirmed by faculty</b><p>Final: approximately 20–25 questions, covering all 8 faculty-led sessions and the 20 named disease topics. Tularemia and plague are excluded. SARS-CoV-1 is <b>not one of the named 20 diseases</b>, but faculty separately said a SARS question could appear, so a SARS review item is included under emerging zoonoses.</p></div>'+
- '<div class="buttonrow">'+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full 109-question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
+ '<div class="buttonrow">'+(saved.round?.ids?.length?btn('▶ Resume saved practice','resume'):'')+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full 109-question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
  '<p class="small"><b>'+scope.diseases.length+'</b> official diseases · <b>'+scope.lectureSessions.length+'</b> faculty topics · <b>'+bank.length+'</b> questions, including 4 clinical-vignette questions per disease (transmission, vector/reservoir, zoonotic potential, clinical signs). '+(saved.correct||0)+'/'+(saved.attempted||0)+' correct across saved attempts.</p>'+
  '<div class="buttonrow">'+btn('Original Exams 1–4','legacy')+btn('Full disease encyclopedia','encyclopedia')+'</div>');
 }
@@ -4780,9 +4785,9 @@ function compare(){
 }
 function flashcards(){
  const q=bank[flash%bank.length];
- showModal('🗂️ OH3 Final · Flashcards','<p class="small">Card '+(flash%bank.length+1)+' / '+bank.length+' · '+E(q.topic)+'</p><h3>'+E(q.q)+'</h3>'+
- (flipped?'<div class="infobox"><b>'+E(q.options[q.answer])+'</b><p>'+E(q.why)+'</p></div>':'<p>Recall the answer before revealing it.</p>')+
- '<div class="buttonrow">'+btn('Reveal / hide','flip')+btn('Next →','nextflash')+btn('← Final center','home')+'</div>');
+ showModal('🗂️ OH3 Final · Flashcards','<p class="small">Card '+(flash%bank.length+1)+' / '+bank.length+'</p><h3>'+E(q.q)+'</h3>'+
+ (flipped?'<div class="infobox"><p>'+E(q.topic)+'</p><b>'+E(q.options[q.answer])+'</b><p>'+E(q.why)+'</p></div>':'<p>Recall the answer before revealing it.</p>')+
+ '<div class="buttonrow">'+btn('← Previous','prevflash')+btn('Reveal / hide','flip')+btn('Next →','nextflash')+btn('Save & exit','home')+'<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save & exit','saveexit')+btn('← Final center','home')+'</div></div>');
 }
 
 function drills(){
@@ -4804,19 +4809,20 @@ function begin(kind){
   const lecturesPicked=shuffled(lectureQuestions).slice(0,kind==='mock25'?5:4);
   active=shuffled([...diseasesPicked,...lecturesPicked]);
  }else active=shuffled(choices).slice(0,n);
- idx=0;answered=null;score=0;question();
+ idx=0;answered=null;score=0;answers={};saveRound();question();
 }
 function question(){
  if(idx>=active.length){
-  showModal('🎓 OH3 Final · Round Complete','<h3>'+score+' / '+active.length+' correct</h3>'+
+  delete saved.round;persist();
+  showModal('🎓 OH3 Final · Round Complete','<h3>'+score+' / '+active.length+' correct</h3><p>'+Object.keys(answers).length+' answered · '+(active.length-Object.keys(answers).length)+' skipped</p>'+
    '<p>Review explanations and revisit missed items. This is a study simulation, not a prediction of the faculty exam distribution.</p>'+
    '<div class="buttonrow">'+btn('Review missed','missed')+btn('← Final center','home')+'</div>');return;
  }
  const q=active[idx],done=answered!==null;
  showModal('📝 OH3 Final · '+(mode.startsWith('mock')?'Mock Exam':'Review'),
-  '<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">Question '+(idx+1)+' / '+active.length+' · '+E(q.topic)+'</p><h3>'+E(q.q)+'</h3>'+
+  '<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">Question '+(idx+1)+' / '+active.length+'</p><h3>'+E(q.q)+'</h3>'+
   q.options.map((v,i)=>'<button class="choice vpq-oh3-option '+(done?(i===q.answer?'right':i===answered?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+E(v)+'</button>').join('')+
-  (done?'<div class="infobox"><b>'+(answered===q.answer?'✅ Correct':'💡 Review')+'</b><p>'+E(q.why)+'</p><p class="tiny">'+E(q.source)+'</p></div>'+btn(idx===active.length-1?'Finish round':'Next →','next'):'<p class="tiny">Choose one best answer. The rationale appears after selection.</p>')+
+  (done?'<div class="infobox"><b>'+(answered===q.answer?'✅ Correct':'💡 Review')+'</b><p>'+format(q.why)+'</p><p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>':'<p class="tiny">Choose one best answer. The rationale appears after selection.</p>')+
   btn('← Final center','home')+'</div>');
 }
 const previousHub=openOHHub;
@@ -4828,13 +4834,16 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  e.preventDefault();e.stopImmediatePropagation();
  if(choice!==undefined){
   if(answered!==null)return;
-  answered=Number(choice);const q=active[idx];
+  answered=Number(choice);const q=active[idx];if(!Number.isInteger(answered)||answered<0||answered>=q.options.length){answered=null;return}answers[idx]=answered;ratings()[q.id]=answered===q.answer?'got':'redo';
   saved.attempted=(saved.attempted||0)+1;
   if(answered===q.answer){score++;saved.correct=(saved.correct||0)+1;saved.missed=saved.missed.filter(id=>id!==q.id)}
   else if(!saved.missed.includes(q.id))saved.missed.push(q.id);
-  persist();return question();
+  if(answered===q.answer)masterQuestion('oh3-final',q.id,true);saveRound();return question();
  }
  if(a==='home')return home();
+ if(a==='resume')return resume();
+ if(a==='saveexit'){saveRound();return home()}
+ if(a==='prev')return move(-1);
  if(a==='lectures')return lectures();
  if(a.startsWith('lecture-'))return lecture(Number(a.slice(8)));
  if(a==='diseases')return diseases();
@@ -4845,8 +4854,9 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  if(a==='flash'){flash=0;flipped=false;return flashcards()}
  if(a==='flip'){flipped=!flipped;return flashcards()}
  if(a==='nextflash'){flash++;flipped=false;return flashcards()}
+ if(a==='prevflash'){flash=Math.max(0,flash-1);flipped=false;return flashcards()}
  if(['practice','mock20','mock25','missed','clinical80','all'].includes(a))return begin(a);
- if(a==='next'){idx++;answered=null;return question()}
+ if(a==='next')return move(1);
  if(a==='legacy')return window.vpqOpenOneHealthExamCenter?.();
  if(a==='encyclopedia')return openOHLibrary();
 },true);
