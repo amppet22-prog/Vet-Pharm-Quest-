@@ -1173,8 +1173,8 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="reception-modular-assets.js?v=20261111-cat-hides21"></script>
 <script src="reception-customization.js?v=20261129-catio-tower-shop-v7"></script>
 <script src="reception-hall-25d.js?v=20261108-firsthall"></script>
-<script src="reception-shadowbox-phase-a.js?v=20261130-pastel-safe-walk-v3"></script>
-<script src="reception-pastel-room.js?v=20261202-no-old-art-flash-v6"></script>
+<script src="reception-shadowbox-phase-a.js?v=20261202-fallback-only-v4"></script>
+<script src="reception-pastel-room.js?v=20261202-synchronous-ready-v7"></script>
 <!-- Experimental Reception color pilot disabled until better aligned assets are available. -->
 <script src="study-lounge-phase-a3.js?v=20261129-phase9-arcade-v22"></script>
 <script src="collection-v2.js?v=20261129-placement-slots-v11"></script>
@@ -1780,11 +1780,16 @@ function changeRoom(room){
 }
 function renderRoom(){const r=ROOMS[activeRoom];
  const medCaseRoomBtn=$('vpqPharmRoomCaseBtn');if(medCaseRoomBtn)medCaseRoomBtn.hidden=!['exam','treatment'].includes(activeRoom);$('roomTitle').textContent=r.name;$('roomHint').textContent=activeRoom==='isolation'?'Investigate zoonoses, host roles, infection control and reportability.':'Walk with A/D or ←/→, W/S or ↑/↓ for depth; E interacts near a station. Click equipment directly.';$('mission').textContent={reception:'🏥 Begin your shift',exam:'🐾 Choose a patient',pharmacy:'',treatment:'❤️ Clinical care',isolation:'🛡️ One Health response',study:'📚 Master your material',clinpath:'🩸 Read the smear'}[activeRoom];$('stage').style.background=r.color; $('stage').dataset.room=activeRoom;
+// Set the approved-art gate synchronously, before legacy scene construction or first paint.
+$('stage').dataset.receptionView=activeRoom==='reception'?state.receptionView:'other';
+if(activeRoom==='reception'&&state.receptionView==='isometric')vpqPastelReception.refresh();
 let dec=r.decor.map(d=>`<span class="roomdecor" style="left:${d[1]};top:${d[2]}">${d[0]}</span>`).join('');if(activeRoom==='reception'&&state.upgrades.includes('garden')&&!(state.classicRewardHidden||[]).includes('garden'))dec+='<span class="roomdecor" style="left:5%;top:53%">🌷🌼</span>';if(activeRoom==='pharmacy'&&state.upgrades.includes('pharmDeco')&&!(state.classicRewardHidden||[]).includes('pharmDeco'))dec+='<span class="roomdecor" style="left:53%;top:22%">🧸</span>';if(activeRoom==='treatment'&&state.upgrades.includes('wardDeco')&&!(state.classicRewardHidden||[]).includes('wardDeco'))dec+='<span class="roomdecor" style="left:68%;top:25%">🪴</span>';if(activeRoom==='reception'&&state.upgrades.includes('certificate')&&!(state.classicRewardHidden||[]).includes('certificate'))dec+='<span class="roomdecor" style="left:46%;top:12%">🏆</span>';
 $('scene').innerHTML=window.VPQ_SCENERY.roomArt(activeRoom)+
- (activeRoom==='reception'?'<img class="vpqApprovedReceptionDirect" src="approved_furnished_reference.png?v=20261130-live-direct2" alt="Approved Vet Pharm Quest Reception" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2" />':'')+dec+`<div class="roomBanner" style="${activeRoom==='mechanism'?'display:none':''}">${r.name}</div>`+
+ (activeRoom==='reception'&&state.receptionView!=='isometric'?'<img class="vpqApprovedReceptionDirect" src="approved_furnished_reference.png?v=20261130-live-direct2" alt="Approved Vet Pharm Quest Reception" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2" />':'')+dec+`<div class="roomBanner" style="${activeRoom==='mechanism'?'display:none':''}">${r.name}</div>`+
 (activeRoom==='reception'?'<div class="vpqPatientQueueArt" aria-hidden="true"><span>🐕</span><span>🐈</span><span>🐇</span><small>Next patients</small></div>':'')+
 r.props.map((p,i)=>`<div class="prop" tabindex="0" role="button" aria-label="${p.label}" title="Open ${p.label}" data-prop="${i}" style="left:${p.x}%"><span class="bubble">${p.bubble}</span><div class="emoji">${p.emoji}</div><div class="sign">${p.label}</div></div>`).join('');
+// Mount the approved Reception immediately after replacing scene children, not on a later animation frame.
+if(activeRoom==='reception')vpqPastelReception.refresh();
 // Mechanism room uses the approved PNG directly as its scene. Report image failures visibly.
 if(activeRoom==='mechanism'){
  const img=$('scene').querySelector('.vpqMechanismApprovedScene');
