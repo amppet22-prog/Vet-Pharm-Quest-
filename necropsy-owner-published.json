@@ -512,6 +512,80 @@
       },
       "updated": "2026-12-02T23:19:06.055Z",
       "approvedBy": "amppet22-prog"
+    },
+    "n38-cav1": {
+      "title": "Hemorrhagic liver and edematous gallbladder",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n38-cav1-1796253745757-0.jpg",
+          "source": "",
+          "credit": "(Courtesy Dr. W. Crowell, College of Veterinary Medicine, The University of Georgia and Noah’s Archive, College of Veterinary Medicine, The University of Georgia. In Zachary JF, McGavin M. Pathologic Basis of Veterinary Disease, 5 ed. St. Louis, MO: Mosby; 2012.)",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "38"
+          ],
+          "systems": [],
+          "conditionId": "n38-cav1"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n38-cav1-1796253745757-0.jpg",
+        "source": "",
+        "credit": "(Courtesy Dr. W. Crowell, College of Veterinary Medicine, The University of Georgia and Noah’s Archive, College of Veterinary Medicine, The University of Georgia. In Zachary JF, McGavin M. Pathologic Basis of Veterinary Disease, 5 ed. St. Louis, MO: Mosby; 2012.)",
+        "caption": "Pathology study reference",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "38"
+        ],
+        "systems": [],
+        "conditionId": "n38-cav1"
+      },
+      "text": {
+        "title": "Hemorrhagic liver and edematous gallbladder",
+        "age": "4 months",
+        "speciesName": "Canine ",
+        "breed": "mixed ",
+        "sex": "",
+        "reproductiveStatus": "Intact ",
+        "history": "Acute fever, vomiting and coagulopathy followed by death.",
+        "gross": "Enlarged friable liver with widespread petechiae, fibrin strands, and marked gallbladder-wall edema.",
+        "histo": "Hepatocytes and vascular endothelial cells contain eosinophilic to amphophilic intranuclear inclusion bodies.",
+        "morph": "Liver: multifocal necrohemorrhagic viral hepatitis",
+        "mechanism": "CAV-1 infects hepatocytes and vascular endothelium, contributing to cell death, DIC and hemorrhage.",
+        "tests": "PCR or viral detection and characteristic inclusion bodies; assess renal and ocular lesions.",
+        "species": "Young unvaccinated dog",
+        "options": [
+          {
+            "name": "Infectious canine hepatitis (canine adenovirus 1)",
+            "supports": "Gallbladder wall edema, hemorrhage and nuclear inclusions",
+            "against": "Needs differentiation from other infectious/toxic causes",
+            "hist": "Eosinophilic/amphophilic nuclear inclusions",
+            "role": "best"
+          },
+          {
+            "name": "Leptospirosis",
+            "supports": "Can cause icterus and hemorrhagic renal/hepatic disease",
+            "against": "Adenoviral nuclear inclusions favor CAV-1",
+            "hist": "Leptospiral spirochetes, renal tubulointerstitial nephritis",
+            "role": "less"
+          },
+          {
+            "name": "Aflatoxin hepatotoxicosis",
+            "supports": "Can cause severe hemorrhagic hepatocyte necrosis",
+            "against": "No characteristic viral intranuclear inclusions",
+            "hist": "Central to massive necrosis, steatosis and ductular reaction",
+            "role": "less"
+          }
+        ],
+        "best": "Infectious canine hepatitis (canine adenovirus 1)"
+      },
+      "updated": "2026-12-02T23:22:27.564Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
