@@ -208,8 +208,11 @@ try:
     """)
     wait.until(lambda _: room() == "farm_poultry")
     shot("poultry-center")
-    assert driver.execute_script('return !!document.querySelector("#vpqFarmTravel [data-vpq-farmselect]")'), "Missing farm companion selector"
-    driver.execute_script('document.querySelector("#vpqFarmTravel [data-vpq-farmselect]").click()')
+    # Illustrated poultry/swine rooms intentionally use fixed scenery and suppress the legacy patient overlay.
+    assert driver.execute_script("return document.querySelector('#vpqFarmTravel').hidden"), "Legacy travel controls unexpectedly shown in illustrated Poultry Center"
+    # Exercise the patient-picker UI through its public launcher without changing the owned collection.
+    assert driver.execute_script("return typeof window.VPQ_FARM_OPEN_PATIENT_PICKER === 'function'"), "Missing farm patient picker"
+    driver.execute_script("window.VPQ_FARM_OPEN_PATIENT_PICKER('poultry')")
     wait.until(lambda _: "Select Patient" in driver.find_element(By.ID, "modalTitle").text)
     shot("farm-patient-selector")
     driver.execute_script("document.querySelector('#closeModal').click()")
