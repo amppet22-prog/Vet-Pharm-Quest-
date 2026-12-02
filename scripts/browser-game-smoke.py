@@ -184,19 +184,19 @@ try:
     assert driver.execute_script("return document.querySelector('.vpqEquineScene image')?.getAttribute('href')==='01_main_stable_aisle.png'"), "Equine stable background missing"
     assert driver.execute_script("return document.querySelectorAll('.vpqEquineHotspot').length===3"), "Stable stations missing"
     shot("equine-stable-aisle")
-    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_exam]").click()')
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_exam]").dispatchEvent(new MouseEvent("click",{bubbles:true}))')
     wait.until(lambda _: room() == "equine_exam")
     assert driver.execute_script("return document.querySelectorAll('.vpqEquineHotspot').length===5"), "Examination & Diagnostics stations missing"
     shot("equine-exam-diagnostics")
-    driver.execute_script('document.querySelector("#stage [data-vpq-equine-station=rads]").click()')
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-station=rads]").dispatchEvent(new MouseEvent("click",{bubbles:true}))')
     wait.until(lambda _: not driver.execute_script("return document.querySelector('#modalWrap').classList.contains('hidden')"))
     assert "Radiograph Viewer" in driver.find_element(By.ID, "modalTitle").text, "Radiograph focus did not open"
     driver.execute_script("document.querySelector('#closeModal').click()")
-    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_rehab]").click()')
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_rehab]").dispatchEvent(new MouseEvent("click",{bubbles:true}))')
     wait.until(lambda _: room() == "equine_rehab")
     shot("equine-rehab-lameness")
-    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=farm_equine]").click()')
-    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_farrier]").click()')
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=farm_equine]").dispatchEvent(new MouseEvent("click",{bubbles:true}))')
+    driver.execute_script('document.querySelector("#stage [data-vpq-equine-go=equine_farrier]").dispatchEvent(new MouseEvent("click",{bubbles:true}))')
     wait.until(lambda _: room() == "equine_farrier")
     assert driver.execute_script("return !!document.querySelector('#stage [data-vpq-equine-station=hoofboard]')"), "Farrier hoof wall missing"
     shot("equine-farrier-hoof-wall")
