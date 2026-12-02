@@ -215,15 +215,15 @@ window.VPQ_OH_FINAL_SCOPE={
       "id": "oh3-official-disease-06",
       "topic": "Disease · PPR",
       "lecture": "OH3 Final",
-      "q": "Peste des petits ruminants primarily threatens which animals?",
+      "q": "A highly contagious morbillivirus causes fever, erosive oral lesions, diarrhea and pneumonia. Which domestic livestock species are primarily affected?",
       "options": [
-        "Dogs and cats",
-        "People and horses",
+        "Cattle and water buffalo",
+        "Pigs and wild boar",
         "Sheep and goats",
-        "Cattle only"
+        "Horses and donkeys"
       ],
       "answer": 2,
-      "why": "PPR is a morbillivirus disease especially affecting sheep and goats; it is not a human zoonosis.",
+      "why": "**Peste des petits ruminants (PPR)** primarily affects sheep and goats. It is caused by a morbillivirus in the family Paramyxoviridae.\n\n**Clinical clues:** Fever, erosive oral lesions, ocular and nasal discharge, diarrhea and pneumonia.\n\n**One Health significance:** PPR is not zoonotic, but outbreaks can cause severe animal welfare and economic losses. Suspected cases in disease-free countries require prompt notification to animal-health authorities.\n\n**Remember:** PPR = small ruminants; distinguish it from foot-and-mouth disease, which affects a wider range of cloven-hoofed species.",
       "source": "Faculty disease list; CDC/USDA/course disease guides"
     },
     {
