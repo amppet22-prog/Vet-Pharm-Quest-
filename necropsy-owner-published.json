@@ -323,6 +323,87 @@
       },
       "updated": "2026-11-20T22:11:05.135Z",
       "approvedBy": "amppet22-prog"
+    },
+    "exam7-navle-s7": {
+      "title": "S7 · Patchy puppy",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/exam7-navle-s7-1796253111055-0.jpg",
+          "source": "",
+          "credit": "Google",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "73"
+          ],
+          "systems": [],
+          "conditionId": "exam7-navle-s7"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/exam7-navle-s7-1796253111055-0.jpg",
+        "source": "",
+        "credit": "Google",
+        "caption": "Pathology study reference",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "73"
+        ],
+        "systems": [],
+        "conditionId": "exam7-navle-s7"
+      },
+      "text": {
+        "title": "S7 · Patchy puppy",
+        "age": "6 month ",
+        "speciesName": "Canine ",
+        "breed": "Staffordshire Bull Terrier ",
+        "sex": "Male ",
+        "reproductiveStatus": "Intact ",
+        "history": "6-month-old Staffordshire Bull Terrier puppy, healthy otherwise. Clinical signs: A few non-itchy, round areas of hair loss and redness around the eyes and on the front legs, with scaling and comedones.",
+        "gross": "A separate gross-lesion description is not supplied in this source case. Use the clinical examination and specimen image, when available, before revealing histology.",
+        "histo": "Deep skin scraping and biopsy: cigar-shaped mites inside hair follicles, mild lymphocytic mural folliculitis. No hyphae.",
+        "morph": "Path Exam 7 · Skin · differential reasoning",
+        "mechanism": "Diagnosis: Localized demodicosis.",
+        "tests": "",
+        "species": "6-month-old Staffordshire Bull Terrier puppy",
+        "options": [
+          {
+            "name": "Juvenile localized demodicosis (Demodex canis)",
+            "supports": "young dog, face/forelegs, not itchy, mites in follicles.",
+            "against": "Compare competing causes using lesion location, histology and signalment.",
+            "hist": "Deep skin scraping and biopsy: cigar-shaped mites inside hair follicles, mild lymphocytic mural folliculitis. No hyphae.",
+            "role": "best"
+          },
+          {
+            "name": "Dermatophytosis (Microsporum canis)",
+            "supports": "also round alopecia in young animals; hyphae and spores in hair shafts, zoonotic.",
+            "against": "also round alopecia in young animals; hyphae and spores in hair shafts, zoonotic.",
+            "hist": "Compare the distinguishing lesions described in the source rationale.",
+            "role": "less"
+          },
+          {
+            "name": "Sarcoptic mange",
+            "supports": "intensely itchy, ear margins, elbows, hocks; mites burrow in the stratum corneum (not the follicle), zoonotic, positive pinnal-pedal reflex.",
+            "against": "intensely itchy, ear margins, elbows, hocks; mites burrow in the stratum corneum (not the follicle), zoonotic, positive pinnal-pedal reflex.",
+            "hist": "Compare the distinguishing lesions described in the source rationale.",
+            "role": "less"
+          },
+          {
+            "name": "Bacterial folliculitis",
+            "supports": "papules, pustules, epidermal collarettes; often secondary to the others.",
+            "against": "papules, pustules, epidermal collarettes; often secondary to the others.",
+            "hist": "Compare the distinguishing lesions described in the source rationale.",
+            "role": "less"
+          }
+        ],
+        "best": "Juvenile localized demodicosis (Demodex canis)"
+      },
+      "updated": "2026-12-02T23:11:52.567Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
