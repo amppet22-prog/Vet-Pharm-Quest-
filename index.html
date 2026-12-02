@@ -1131,7 +1131,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <button type="button" class="full" data-vpq-study-room="imaging">🩻 Diagnostic Imaging · Radiology practice</button>
 <button type="button" class="full" data-vpq-study-room="skills">💉 Clinical Skills · Injection &amp; blood draw</button></details>
 <details class="vpq-shift-options"><summary>🕹️ Arcade &amp; minigames</summary>
-<p class="tiny">Learn by playing Drug Match, Bug Battles and other available practice games.</p>
+<p class="tiny">The arcade is being rebuilt. Study resources remain available.</p>
 <div class="vpqArcadeSpotlight"><button class="full accent" id="pharmArcadeBtn">🕹️ Open Pharm Arcade</button></div></details>
 <details class="vpq-shift-options"><summary>🌎 One Health &amp; reference</summary>
 <button class="full" id="goIsol">🛡️ One Health cases</button>
@@ -2129,7 +2129,7 @@ $('roomnav').addEventListener('click',e=>{
  if(target.matches('[data-room]')){e.preventDefault();changeRoom(target.dataset.room)}
 });
 $('upgradeList').addEventListener('click',e=>{const b=e.target.closest('[data-upgrade]');if(b)buyUpgrade(b.dataset.upgrade)});
-$('ohLibraryBtn').onclick=()=>openOHLibrary();$('goExam').onclick=()=>changeRoom('exam');$('goIsol').onclick=()=>changeRoom('isolation');$('goStudy').onclick=()=>changeRoom('study');$('pharmArcadeBtn').onclick=()=>{window.location.href='pharm-arcade.html'};$('editorBtn').onclick=()=>openEditor();if($('saveBtn'))$('saveBtn').onclick=openSavePanel;$('avatarBtn').onclick=openAvatar;$('helpBtn').onclick=openHelp;$('closeModal').onclick=closeModal;/* Backdrop clicks intentionally do not dismiss an active study or game modal. Use the X. */
+$('ohLibraryBtn').onclick=()=>openOHLibrary();$('goExam').onclick=()=>changeRoom('exam');$('goIsol').onclick=()=>changeRoom('isolation');$('goStudy').onclick=()=>changeRoom('study');$('pharmArcadeBtn').onclick=()=>{changeRoom('study')};$('editorBtn').onclick=()=>openEditor();if($('saveBtn'))$('saveBtn').onclick=openSavePanel;$('avatarBtn').onclick=openAvatar;$('helpBtn').onclick=openHelp;$('closeModal').onclick=closeModal;/* Backdrop clicks intentionally do not dismiss an active study or game modal. Use the X. */
 const vpqKeysHeld=new Set();
 const vpqPointerHeld=new Map();
 function vpqResolveMovement(){
@@ -4101,9 +4101,7 @@ const style27=document.createElement('style');style27.textContent='.vpq27grid{di
  function vpqOpenGame(mode){
    const item=modes.find(x=>x[0]===mode&&['battle','match'].includes(x[0]));if(!item)return vpqOpenArcadeGamesHub();
    shared.setLectures(shared.getLectures());
-   const src='pharm-arcade.html?embedded=1&v=20261122-feedback-frame-v5#'+encodeURIComponent(mode);
-   showModal('🎮 '+item[2],
-     '<div class="vpq-arcade-game-frame vpq-sharedframe"><iframe src="'+src+'" title="Vet Pharm Quest — '+item[2]+'" loading="eager" allow="fullscreen"></iframe></div>');
+   return window.VPQ_OPEN_GAMES_ONLY ? window.VPQ_OPEN_GAMES_ONLY() : showModal('Arcade rebuild','<p>The old games have been retired. Study resources remain available.</p>');
 
  }
  $('modalBody').addEventListener('click',e=>{
@@ -7308,12 +7306,10 @@ window.VPQ_ROOM_STAFF_BRIDGE=Object.freeze({
   const title=document.getElementById("modalTitle");
   const body=document.getElementById("modalBody");
   if(!wrap||!title||!body)return;
-  title.textContent="🎮 Pharmacology Arcade · Games Only";
+  title.textContent="🎮 Vet Pharm Quest Arcade";
   body.innerHTML=
-    '<p>The Arcade is for <b>minigames only</b>. Professor guides, flashcards, clinical MCQs, mastery and patient cases are in the Pharmacology Learning Center, organized by exam.</p>'+
-    '<div class="vpq-gamegrid">'+
-    '<button type="button" data-vpqsharedgame="battle"><strong>🦠 Bug Battles</strong><small>Antimicrobials, bacteria and resistance challenges.</small></button>'+
-    '<button type="button" data-vpqsharedgame="match"><strong>🧩 Drug Match</strong><small>Match medication names, classes, targets and mechanisms.</small></button>'+
+    '<p>The original arcade games have been retired. A new native arcade is in development. Your study resources and existing progress are unchanged.</p>'+
+    '<div class="vpq-gamegrid"><p><strong>🦠 Bug Battles</strong> — rebuilding</p><p><strong>🧩 Drug Match</strong> — rebuilding</p></div>'+
     '</div><div class="buttonrow"><button type="button" data-vpqlfhome="1">← Pharmacology Learning Center</button></div>';
   wrap.classList.remove("hidden");
   if(typeof modalVisible!=="undefined")modalVisible=true;
@@ -7321,10 +7317,13 @@ window.VPQ_ROOM_STAFF_BRIDGE=Object.freeze({
  }
  window.VPQ_ARCADE_GAMES_MENU=openGamesMenu;
  window.VPQ_OPEN_GAMES_ONLY=openGamesMenu;
+ if(typeof vpqOpenPharmArcade==='function')vpqOpenPharmArcade=openGamesMenu;
+ if(typeof doAction==='function'){const previous=doAction;doAction=function(action,...args){if(action==='pharmArcade')return openGamesMenu();return previous.call(this,action,...args);};}
+ window.VPQ_LAUNCH_PHARM_DRUG_MATCH=openGamesMenu;
  /* Window capture runs before document click delegates, even if older
     handlers were registered first at document-level capture. */
  window.addEventListener("click",function(event){
-  const target=event.target instanceof Element&&event.target.closest("#pharmArcadeBtn,#vpqArcadeTopBtn,[data-vpqopenarcade]");
+  const target=event.target instanceof Element&&event.target.closest("#pharmArcadeBtn,#vpqArcadeTopBtn,[data-vpqopenarcade],[data-vpqsharedgame=\"battle\"],[data-vpqsharedgame=\"match\"],[data-vpqlfroute=\"battle\"],[data-vpqlfroute=\"match\"],[data-vpqstudyaction=\"pharmArcade\"]");
   if(!target)return;
   event.preventDefault();
   event.stopImmediatePropagation();
