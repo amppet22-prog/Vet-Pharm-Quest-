@@ -140,16 +140,18 @@ window.VPQ_OH_FINAL_SCOPE={
       "id": "oh3-official-disease-01",
       "topic": "Disease · African swine fever",
       "lecture": "OH3 Final",
-      "q": "ASFV is best distinguished from classical swine fever by which feature?",
+      "q": "Which genome and virus-family comparison correctly distinguishes African swine fever from classical swine fever?",
       "options": [
-        "ASFV is a large DNA virus that causes severe nonzoonotic swine disease",
+        "African swine fever: DNA asfarvirus; classical swine fever: RNA pestivirus",
         "ASFV is an RNA pestivirus",
         "ASFV primarily infects horses",
         "ASFV causes human vesicular disease"
       ],
       "answer": 0,
       "why": "ASFV is an asfarvirus (DNA virus). Classical swine fever is caused by a pestivirus (RNA virus). Both warrant urgent reporting in U.S. swine.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Compare African swine fever virus and classical swine fever virus by genome type and virus family.",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-02",
@@ -164,13 +166,15 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "Swine influenza A causes rapid respiratory spread and often high herd morbidity. Bidirectional pig–human influenza transmission can occur.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Describe the typical morbidity, mortality and clinical syndrome of swine influenza A.",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-03",
       "topic": "Disease · Feline Panleukopenia",
       "lecture": "OH3 Final",
-      "q": "Which is the best statement about feline panleukopenia?",
+      "q": "Identify the virus family and major clinical manifestations of feline panleukopenia.",
       "options": [
         "It is a feline retrovirus causing chronic immunodeficiency",
         "It is exclusively a bacterial enteritis",
@@ -179,7 +183,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Feline panleukopenia virus is a parvovirus. Kittens can suffer severe enteritis, immunosuppression, dehydration and death. Vaccination is central to control.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Identify the virus family and major clinical manifestations of feline panleukopenia.",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-04",
@@ -194,7 +200,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "Virulent Newcastle disease (formerly exotic Newcastle disease) is a serious notifiable avian disease; rare human conjunctivitis may occur after heavy exposure.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Why does suspected virulent Newcastle disease require rapid notification of animal-health authorities?",
+      "difficulty": 3
     },
     {
       "id": "oh3-official-disease-05",
@@ -209,7 +217,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "FMD affects cloven-hoofed species such as cattle, pigs, sheep and goats. Horses are not usual FMD hosts, but can have vesicular stomatitis.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Compare the host ranges of foot-and-mouth disease and vesicular stomatitis, particularly in horses.",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-06",
@@ -224,7 +234,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "**Peste des petits ruminants (PPR)** primarily affects sheep and goats. It is caused by a morbillivirus in the family Paramyxoviridae.\n\n**Clinical clues:** Fever, erosive oral lesions, ocular and nasal discharge, diarrhea and pneumonia.\n\n**One Health significance:** PPR is not zoonotic, but outbreaks can cause severe animal welfare and economic losses. Suspected cases in disease-free countries require prompt notification to animal-health authorities.\n\n**Remember:** PPR = small ruminants; distinguish it from foot-and-mouth disease, which affects a wider range of cloven-hoofed species.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "A contagious morbillivirus causes fever, erosive stomatitis, diarrhea and pneumonia. Which domestic livestock species are primarily affected?",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-07",
@@ -239,13 +251,15 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "Dromedary camels are a major animal reservoir; healthcare-associated person-to-person transmission has occurred.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Which animal is the major established reservoir for Middle East respiratory syndrome coronavirus (MERS-CoV) spillover to humans?",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-08",
       "topic": "Disease · West Nile Virus",
       "lecture": "OH3 Final",
-      "q": "Which host relationship accurately describes West Nile virus?",
+      "q": "Identify the amplifying vertebrate hosts and usual dead-end hosts of West Nile virus.",
       "options": [
         "Horses are the primary amplifying reservoir",
         "Birds support amplification, while horses and humans are generally dead-end hosts",
@@ -254,13 +268,15 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "West Nile virus cycles primarily through birds and Culex mosquitoes. Horses and humans are typically dead-end hosts.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Identify the amplifying vertebrate hosts and usual dead-end hosts of West Nile virus.",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-09",
       "topic": "Disease · Mpox",
       "lecture": "OH3 Final",
-      "q": "Which statement about mpox wildlife reservoirs is most accurate?",
+      "q": "What is known about the natural animal reservoir of mpox virus?",
       "options": [
         "Every rodent is a proven reservoir",
         "Domestic dogs are the sole natural reservoir",
@@ -269,7 +285,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "The natural animal reservoir has not been conclusively established. Do not treat one animal species as universally proven.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "What is known about the natural animal reservoir of mpox virus?",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-10",
@@ -284,7 +302,10 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "Serology indicates exposure, not automatically clinical disease; evaluate signs and renal status. Ixodes ticks transmit infection.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "What can a positive Borrelia burgdorferi antibody test in a clinically healthy dog establish, and what can it not establish?",
+      "difficulty": 3,
+      "clinicalRelevance": "Evaluate clinical signs and urinary protein rather than diagnosing clinical Lyme disease from seropositivity alone."
     },
     {
       "id": "oh3-official-disease-11",
@@ -299,7 +320,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "M. bovis is part of the M. tuberculosis complex; unpasteurized dairy is a recognized exposure and pyrazinamide resistance is intrinsic.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Describe a foodborne route of human Mycobacterium bovis infection and the regulatory significance of bovine tuberculosis.",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-12",
@@ -314,7 +337,10 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Opening a suspect anthrax carcass can promote environmental spore contamination; contact authorities and use biosecurity.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "A cow dies suddenly and anthrax is suspected. What should the veterinarian do before performing a necropsy?",
+      "difficulty": 3,
+      "clinicalRelevance": "Do not open a suspected anthrax carcass. Coordinate safe investigation with animal-health authorities."
     },
     {
       "id": "oh3-official-disease-13",
@@ -329,7 +355,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "A broad animal host range and asymptomatic shedding matter for food safety and animal contact.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Which animal groups may shed nontyphoidal Salmonella without clinical signs?",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-14",
@@ -344,13 +372,15 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "Lone star ticks transmit E. chaffeensis, with white-tailed deer important in the enzootic cycle. Canine E. canis has a different tick association.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Identify the reservoir host and tick vector of human monocytic ehrlichiosis caused by Ehrlichia chaffeensis.",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-15",
       "topic": "Disease · Taenia solium",
       "lecture": "OH3 Final",
-      "q": "Which exposure causes human neurocysticercosis, rather than intestinal taeniasis?",
+      "q": "Which life stage of Taenia solium causes human cysticercosis when ingested, as opposed to intestinal taeniasis?",
       "options": [
         "Eating pork with cysticerci",
         "Bite of a tick",
@@ -359,13 +389,15 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Eating undercooked pork with cysticerci causes adult intestinal taeniasis. Ingestion of eggs can produce cysticercosis, including neurocysticercosis.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Which life stage of Taenia solium causes human cysticercosis when ingested, as opposed to intestinal taeniasis?",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-16",
       "topic": "Disease · Toxoplasmosis",
       "lecture": "OH3 Final",
-      "q": "Which statement about Toxoplasma gondii host roles is correct?",
+      "q": "Identify the definitive and intermediate hosts of Toxoplasma gondii.",
       "options": [
         "Felids are definitive hosts; humans and many other warm-blooded animals are intermediate hosts",
         "Humans are the only definitive hosts",
@@ -374,13 +406,15 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "Felids support sexual reproduction and shed oocysts; humans may ingest sporulated oocysts or tissue cysts and can acquire congenital disease.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Identify the definitive and intermediate hosts of Toxoplasma gondii.",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-17",
       "topic": "Disease · Echinococcosis",
       "lecture": "OH3 Final",
-      "q": "Which Echinococcus host pairing is correct?",
+      "q": "Identify the definitive and typical intermediate hosts of common zoonotic Echinococcus species.",
       "options": [
         "Humans routinely shed adult intestinal tapeworm eggs",
         "Canids are definitive hosts; certain ungulates or rodents are intermediate hosts",
@@ -389,7 +423,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "Canids host the adult tapeworm and shed eggs; infected intermediate hosts may develop metacestode cysts. Humans are accidental intermediate hosts.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Identify the definitive and typical intermediate hosts of common zoonotic Echinococcus species.",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-18",
@@ -404,7 +440,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Cochliomyia hominivorax larvae invade living tissue; suspected U.S. cases warrant prompt veterinary/regulatory notification.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "Why does New World screwworm myiasis cause rapidly progressive tissue destruction?",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-disease-19",
@@ -419,7 +457,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "Coccidioidomycosis is usually environmental acquisition from soil-borne fungal arthroconidia rather than ordinary dog-to-human contagion.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "How do dogs and humans usually acquire Valley fever?",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-disease-20",
@@ -434,7 +474,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "Humans ingest embryonated eggs and develop larval migration; dogs are the normal definitive hosts for T. canis and cats for T. cati.",
-      "source": "Faculty disease list; CDC/USDA/course disease guides"
+      "source": "Faculty disease list; CDC/USDA/course disease guides",
+      "recallPrompt": "What host role do humans have in the Toxocara canis life cycle?",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-lecture-1",
@@ -449,7 +491,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Incidence measures new cases in the at-risk population over a defined time; prevalence measures existing cases.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "An outbreak veterinarian counts 12 new cases among 400 animals at risk over a week. What epidemiologic measure describes new cases?",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-lecture-2",
@@ -464,7 +508,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "The latent period ends when the animal becomes infectious; the incubation period ends when clinical signs begin.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "A horse becomes infectious before showing clinical signs. Which epidemiologic period ends before the incubation period?",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-lecture-3",
@@ -479,7 +525,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "Healthy biting dogs/cats/ferrets can be observed for 10 days under public-health direction; exposure management and human PEP depend on case-specific assessment.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "A healthy dog bites a person and is available for observation. What is the standard observation duration, and how does this differ from managing a dog exposed to rabies?",
+      "difficulty": 3
     },
     {
       "id": "oh3-official-lecture-4",
@@ -494,7 +542,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Responsible drug selection, appropriate dosing/duration and prevention reduce unnecessary antibiotic exposure and selection pressure.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "Describe veterinary antimicrobial stewardship practices that reduce selection for resistance.",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-lecture-5",
@@ -509,7 +559,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "Classical BSE exposure has a recognized relationship with variant CJD; human transmission of CWD remains unproven.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "Which prion disease is associated with variant Creutzfeldt–Jakob disease in humans?",
+      "difficulty": 1
     },
     {
       "id": "oh3-official-lecture-6",
@@ -524,7 +576,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "HPAI versus LPAI is based on defined poultry criteria; animal surveillance and zoonotic exposure matter.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "What does the highly pathogenic avian influenza classification describe, and does it rule out mammalian infection?",
+      "difficulty": 2
     },
     {
       "id": "oh3-official-lecture-7",
@@ -539,7 +593,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 2,
       "why": "Suspicious patterns warrant biosafety, evidence preservation and coordinated veterinary/public health investigation, not unsupported accusations.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "What initial biosafety, documentation and reporting actions are appropriate for a suspicious unusual livestock outbreak?",
+      "difficulty": 3
     },
     {
       "id": "oh3-official-lecture-8",
@@ -554,7 +610,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 0,
       "why": "One Health integrates human, animal and environmental data, including ecological drivers and surveillance.",
-      "source": "Faculty-led sessions 1–8; course foundations"
+      "source": "Faculty-led sessions 1–8; course foundations",
+      "recallPrompt": "How would a One Health approach investigate a zoonotic outbreak associated with habitat changes and animal movement?",
+      "difficulty": 3
     },
     {
       "id": "oh3-official-lecture-8-sars",
@@ -569,7 +627,9 @@ window.VPQ_OH_FINAL_SCOPE={
       ],
       "answer": 1,
       "why": "SARS-CoV-1 caused the original SARS epidemic; SARS-CoV-2 caused COVID-19. Faculty separately stated that SARS may be asked, despite not appearing as one of the 20 listed diseases.",
-      "source": "Faculty Q4; session 8 emerging zoonoses; existing SARS-CoV-1 encyclopedia card"
+      "source": "Faculty Q4; session 8 emerging zoonoses; existing SARS-CoV-1 encyclopedia card",
+      "recallPrompt": "Distinguish SARS-CoV-1 from SARS-CoV-2 by the human diseases and outbreaks they caused.",
+      "difficulty": 2
     }
   ]
 };
