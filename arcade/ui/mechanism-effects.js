@@ -14,6 +14,20 @@ const effects={
  chloride:{name:'Arthropod chloride channel disruption',detail:'Isoxazolines interfere with arthropod ligand-gated chloride channel signaling.',shape:'<path d="M8 42h49 M103 42h49 M8 77h49 M103 77h49 M57 36v47 M103 36v47 M64 55l32 16 M96 55L64 71"/><circle cx="80" cy="20" r="8"/>'},
  nkcc:{name:'NKCC2 inhibition',detail:'Furosemide inhibits the Na-K-2Cl cotransporter in the thick ascending limb.',shape:'<path d="M8 42h49 M103 42h49 M8 77h49 M103 77h49 M57 36v47 M103 36v47 M64 55l32 16 M96 55L64 71"/><circle cx="64" cy="18" r="6"/><circle cx="80" cy="18" r="6"/><circle cx="96" cy="18" r="6"/>'}
 };
+const visualGuide={
+ wall:['Beta-lactams','Penicillin-binding proteins (PBPs)','Watch the jagged line appear across the outlined bacterial wall. It represents weakened cross-linking, not a drug physically slicing the cell.','Weakened peptidoglycan can compromise wall integrity during growth.'],
+ ribosome:['Ribosomal inhibitors','Bacterial ribosome','Watch the cross appear over the two ribosomal subunits and the mRNA strand.','Translation is disrupted; the precise effect depends on the drug.'],
+ dna:['Fluoroquinolones','DNA gyrase / topoisomerase IV','Watch the crossing line over the DNA double helix.','DNA replication and chromosome segregation are disrupted.'],
+ membrane:['Amphotericin B','Fungal membrane ergosterol','Watch the gaps in the membrane outline and the lines extending outward.','Membrane permeability and function are disrupted.'],
+ folate:['Sulfonamides / trimethoprim','Microbial folate synthesis enzymes','Watch the central blockade interrupt the chain of three pathway nodes.','Folate-dependent nucleotide synthesis is impaired.'],
+ channel:['Local anesthetics','Voltage-gated sodium channels','Watch the X across the membrane channel.','Sodium conductance and action potential propagation are inhibited.'],
+ cox:['NSAIDs','Cyclooxygenase enzymes','Watch the X over the central enzyme in the three-step pathway.','Prostanoid production decreases.'],
+ entry:['Virus-specific attachment inhibitors','Viral attachment or entry machinery','Watch the crossed connection between the virus and the host receptor.','Attachment or entry is inhibited when the agent is active against that virus.'],
+ insulin:['Insulin','Insulin receptor','Watch the signal branch from the receptor toward the two downstream boxes.','Signaling promotes GLUT4 translocation in responsive muscle and adipose cells.'],
+ chloride:['Isoxazolines','Arthropod ligand-gated chloride channels','Watch the cross over the channel opening.','Disrupted inhibitory signaling impairs arthropod neural function.'],
+ nkcc:['Furosemide','Na-K-2Cl cotransporter (NKCC2)','Watch the three ion symbols above the crossed transporter.','Sodium chloride reabsorption decreases in the thick ascending limb.']
+};
+for(const [id,fx] of Object.entries(effects)){const [drug,target,watch,result]=visualGuide[id];Object.assign(fx,{drug,target,watch,result});Object.freeze(fx)}
 const questionMap={'arcade-bb01-q02':'wall','arcade-bb05-q01':'membrane','arcade-pf02-q01':'cox','arcade-pf04-q01':'nkcc'};
 const targetMap={BB01:'wall',BB02:'entry',BB05:'membrane',BB08:'chloride',PF01:'channel',PF02:'cox',PF03:'insulin',PF04:'nkcc'};
 function get(id){return Object.hasOwn(effects,id)?effects[id]:null}
