@@ -2586,6 +2586,7 @@ function recover(){
  session={pool:reviewed,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
  saveSession();draw();
 }
+function feedbackGraphic(x){return window.VPQ_CYTOLOGY_UNIT?.feedbackGraphic?.(x)||''}
 function drawPrevious(){
  const s=session,old=s.history[s.previewIndex];if(!old){s.previewIndex=null;return draw()}
  const x=all().find(v=>v.id===old.id)||s.pool.find(v=>v.id===old.id);
@@ -2595,7 +2596,7 @@ function drawPrevious(){
  show('Master Study · Previous card',
   '<p>Previously viewed card '+(s.previewIndex+1)+' / '+s.history.length+'</p>'+image+
   '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
-  '<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+'</div>'+
+  '<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+'</div>'+
   acronymHelp(x,true)+'<p class="tiny">Earlier rating: '+E(old.rating||'Not rated')+'. Reviewing history does not alter the repeat queue.</p>'+
   '<div class="buttonrow">'+(s.previewIndex>0?btn('← Previous','data-cpm-action','prev'):'')+
   btn('Next viewed →','data-cpm-action','next')+btn('Return to current','data-cpm-action','current')+'</div>');
@@ -2614,7 +2615,7 @@ function draw(){
  show('🧠 Master Study · '+E(x.topic),'<p class="small">Card '+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
  acronymHelp(x,revealed)+(isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
- (revealed?'<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+'</div>':'')+
+ (revealed?'<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
  '<div class="buttonrow">'+(s.history.length?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
  (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
