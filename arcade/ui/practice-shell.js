@@ -7,7 +7,7 @@ function create({engine,config,showModal,closeModal,body}){
  engine.validate(config);
  let state=null,disposed=false,attack='precision',impact=false;
  const styles={precision:'Precision strike',burst:'Energy burst',wave:'Pulse wave'};
- const sprite={BB01:'bb01-bacillus-baron.png',PP01:'pp01-crimson-chaos.png',PF01:'pf01-pain-phantom.png'}[config.bossId];
+ const sprite={BB01:'bb01-bacillus-baron.png',PP01:'pp01-crimson-chaos.png',PF01:'pf01-pain-phantom.png',BB02:'bb02-viral-villain.png',BB05:'bb05-fungal-fiend.png',PP04:'pp04-renal-rogue.png',PF03:'pf03-glucose-goblin.png'}[config.bossId];
  function arena(v){const hit=impact&&v.phase==='feedback'&&v.feedback;const effect=hit?(hit.damage?'hit':'block'):v.phase==='results'&&v.outcome.defeated?'victory':'idle';return '<div class="vpqCombatArena" data-effect="'+effect+'" data-style="'+attack+'"><div class="vpqCombatTarget">'+(sprite?'<img class="vpqCombatSprite" src="'+sprite+'" alt="'+esc(config.bossName||config.bossId)+'">':'<span>Boss</span>')+'<span class="vpqCombatReticle" aria-hidden="true"></span></div>'+(hit?'<span class="vpqCombatProjectile" aria-hidden="true"></span><strong class="vpqCombatDamage">'+(hit.damage?'−'+hit.damage+' HP':'Blocked')+'</strong>':'')+'</div>';}
 
  const format=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
