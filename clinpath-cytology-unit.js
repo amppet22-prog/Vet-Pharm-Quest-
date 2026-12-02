@@ -637,13 +637,16 @@ function editor(id){const sk=skills();let it=null,skill='extra';for(const [k,g] 
 function collectEdit(){const val=k=>String(api.body.querySelector('#cyed-'+k)?.value||'').trim(),options=val('o').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),correct=Number(val('correct'))-1;const q=val('q'),why=val('ex'),skill=val('skill'),photo=val('photo');if(!q||!why||options.length<2||options.length>6||new Set(options).size!==options.length||!Number.isInteger(correct)||correct<0||correct>=options.length)throw Error('Enter a question, explanation, 2–6 distinct choices and a valid correct answer number.');if(photo&&!/^(https:\/\/|\.\/master-study-photos\/|data:image\/(png|jpeg|webp);base64,)/.test(photo))throw Error('Use an HTTPS photo URL or upload a supported image.');return {id:'cy-edit-'+editing.id.replace(/[^a-zA-Z0-9-]/g,'-'),originalId:editing.id,topic:'Cytology',q,options,correct,why,skill,photo,source:editing.it?.src||'Owner cytology question',exams:['5']}}
 async function saveEdit(publish){const status=api.body.querySelector('#cyed-status');try{const rec=collectEdit();if(!publish){const st=store();st.edits=st.edits||{};st.edits[rec.id]=rec;localStorage.setItem(STORE,JSON.stringify(st));status.textContent='Draft saved on this browser.';return}const token=api.body.querySelector('#cyed-token')?.value.trim()||await window.VPQ_OWNER_KEY_VAULT?.unlock?.(api.body.querySelector('#cyed-pass')?.value||'');if(!token)throw Error('Enter your owner token or unlock your encrypted owner key.');const result=await window.VPQ_MASTER_PUBLISHER.publish(token,rec,t=>status.textContent=t,'cytology');save(st=>{if(st.edits)delete st.edits[rec.id]});status.textContent='Published to GitHub. The live site updates after deployment.';const input=api.body.querySelector('#cyed-token');if(input)input.value='';}catch(e){status.textContent=e.message||String(e)}}
 
+function masterItems(){return Object.entries(skills()).flatMap(([skill,g])=>g.items.map(it=>({id:it.id,topic:'Cytology · '+g.title,q:it.q,options:opts(it),correct:opts(it).indexOf(it.a),why:it.ex,source:it.src||'Cytology practice',exams:['5'],photo:it.img?.[0]?U(it.img[0]):'',photos:(it.img||[]).map(U),skill,cytology:true}))) }
+function markMastery(id,rating){save(s=>{s.attempts=s.attempts||{};s.attempts[id]={...s.attempts[id],ok:rating==='got'};if(rating==='got'){s.items=s.items||{};s.items[id]=1}})}
+function masterRatings(){const st=store();return Object.fromEntries([...new Set([...Object.keys(st.items||{}),...Object.keys(st.attempts||{})])].map(id=>[id,st.attempts?.[id]?.ok===false?'redo':'got']))}
 function open(o){back=o||back;home();window.VPQ_MASTER_PUBLISHER?.loadCytology?.().then(()=>{if(api.body.querySelector('[data-vpqcy="manage"]')&&!api.body.querySelector('#cyed-q'))home()})}
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function init(ctx){api=ctx;if(!api?.body)return;
  api.body.addEventListener('change',ev=>{if(ev.target.id!=='cyed-upload')return;const f=ev.target.files?.[0],status=api.body.querySelector('#cyed-status');if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>350000){status.textContent='Choose PNG, JPEG or WebP under 350 KB.';return}const reader=new FileReader();reader.onload=()=>{const field=api.body.querySelector('#cyed-photo');if(field)field.value=String(reader.result);if(status)status.textContent='Photo attached; save or publish.'};reader.readAsDataURL(f)});
  api.body.addEventListener('click',ev=>{const b=ev.target.closest('[data-vpqcy],[data-vpqcy-qc],[data-vpqcy-ans],[data-vpqcy-step]');if(!b||!api.body.contains(b))return;
   if(b.hasAttribute('data-vpqcy-qc')){const k=L.qi;if(L.ans['c'+k]!==undefined)return;const l=LESSONS[L.i],it=l.check[k],o=order(l.id+k,it.o),i=+b.getAttribute('data-vpqcy-qc');L.ans['c'+k]=i;L.ok[k]=o[i]===it.a;award(l.id+'-q'+k,o[i]===it.a);return check()}
-  if(b.hasAttribute('data-vpqcy-ans')){if(R.chosen[R.at]!==undefined)return;const it=R.list[R.at],i=+b.getAttribute('data-vpqcy-ans'),ok=opts(it)[i]===it.a;R.chosen[R.at]=i;R.key=false;R.reward=award(it.id,ok);save(s=>{s.attempts=s.attempts||{};s.attempts[it.id]={ok,answer:opts(it)[i]};if(ok){s.items=s.items||{};s.items[it.id]=1}});return runRender()}
+  if(b.hasAttribute('data-vpqcy-ans')){if(R.chosen[R.at]!==undefined)return;const it=R.list[R.at],i=+b.getAttribute('data-vpqcy-ans'),ok=opts(it)[i]===it.a;R.chosen[R.at]=i;R.key=false;R.reward=award(it.id,ok);save(s=>{s.attempts=s.attempts||{};s.attempts[it.id]={ok,answer:opts(it)[i]};if(ok){s.items=s.items||{};s.items[it.id]=1}});window.VPQ_CLINPATH_MASTER?.markCytology?.(it.id,ok?'got':'redo');return runRender()}
   if(b.hasAttribute('data-vpqcy-step')){const c=CASES[CS.i],k=CS.step;if(CS.chosen[k]!==undefined)return;const i=+b.getAttribute('data-vpqcy-step');CS.chosen[k]=i;const ok=order(c.id+k,c.steps[k].o)[i]===c.steps[k].a;award(c.id+'-s'+k,ok);if(k<c.steps.length-1)CS.step=k+1;else{const score=c.steps.filter((s,j)=>order(c.id+j,s.o)[CS.chosen[j]]===s.a).length;save(s=>{s.cases=s.cases||{};const old=s.cases[c.id]?.score||0;s.cases[c.id]={done:1,score:Math.max(old,score)}})}return caseRender()}
   const a=b.getAttribute('data-vpqcy');
   if(a==='home')return home();
@@ -664,8 +667,8 @@ function init(ctx){api=ctx;if(!api?.body)return;
    if(k==='mixed'){list=shuffle(Object.values(sk).flatMap(s=>s.items)).slice(0,+c);title='Mixed practice'}else{list=+c?shuffle(sk[k].items).slice(0,+c):sk[k].items.slice();title=sk[k].title}
    return run(list,title)}
   if(a.startsWith('pick-')){const [,k,i]=a.split('-'),sk=skills();return run(sk[k].items.slice(),sk[k].title,+i)}
-  if(a==='rprev'){R.at=Math.max(0,R.at-1);R.key=false;return runRender()}
-  if(a==='rnext'){R.at=Math.min(R.list.length-1,R.at+1);R.key=false;return runRender()}
+  if(a==='rprev'){R.at=Math.max(0,R.at-1);R.key=false;R.reward='';return runRender()}
+  if(a==='rnext'){R.at=Math.min(R.list.length-1,R.at+1);R.key=false;R.reward='';return runRender()}
   if(a==='rkey'){R.key=!R.key;return runRender()}
   if(a.startsWith('case-'))return caseOpen(+a.slice(5));
   if(a==='cprev')return caseOpen(Math.max(0,CS.i-1));
@@ -674,5 +677,5 @@ function init(ctx){api=ctx;if(!api?.body)return;
   if(a==='cdesc')return compareDesc();
  });
 }
-window.VPQ_CYTOLOGY_UNIT=Object.freeze({init,open,home:open,lessons:LESSONS.length,cases:CASES.length,audit:()=>({lessons:LESSONS.map(l=>({id:l.id,title:l.title,check:l.check})),skills:skills(),cases:CASES})});
+window.VPQ_CYTOLOGY_UNIT=Object.freeze({init,open,home:open,lessons:LESSONS.length,cases:CASES.length,masterItems,markMastery,masterRatings,editQuestion:id=>editor(id),audit:()=>({lessons:LESSONS.map(l=>({id:l.id,title:l.title,check:l.check})),skills:skills(),cases:CASES})});
 })();
