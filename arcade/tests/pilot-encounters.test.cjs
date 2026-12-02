@@ -17,7 +17,7 @@ for(const [key,cfg] of Object.entries(pilots)){
    assert.deepEqual(E.restore(s,cfg),s);
    s=E.transition(s,{type:'next',questionId:q.id},cfg);
   }
-  assert.deepEqual(s.outcome,{defeated:true,mastered:true,independentCorrect:3,total:3});
+  assert.deepEqual(s.outcome,{defeated:true,mastered:true,independentCorrect:cfg.questions.length,total:cfg.questions.length});
   assert.deepEqual(E.restore(s,cfg),s);
  });
  test(key+' assisted victory never grants independent mastery',()=>{
