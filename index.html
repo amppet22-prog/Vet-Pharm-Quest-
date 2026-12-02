@@ -1245,7 +1245,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="hospital-patient-journeys-20261121.js?v=20261121-hospital-flow8"></script>
 <script src="pharm-exam2-objective-cards.js?v=20261123-classib-iv-fix25"></script>
 <script src="navle-pharm-expansion.js?v=20261109-navle1"></script>
-<script src="clinpath-master-publisher.js?v=20261201-master-publish-v2"></script>
+<script src="clinpath-master-publisher.js?v=20261201-oh3-publish-v1"></script>
 <script src="clinpath-exam5-classmate-curated.js?v=20261201-mechanism-rationales-v4"></script>
 <script src="clinpath-master-study.js?v=20261201-question-type-v3"></script>
 <script src="clinpath-reference-hub.js?v=20261201-master-map-v3"></script>
@@ -1595,7 +1595,7 @@ function roomArt(key){const r=details[key]||details.reception;return `<svg class
 ${detail(r.kind)}</svg>`}
 return {roomArt};
 })();
-</script><script src="one-health-data.js"></script><script src="one-health-final-scope.js?v=20261201-ppr-card-v2"></script><script src="one-health-final-navle-80.js?v=20261201-taenia-rationale-v2"></script><script>
+</script><script src="one-health-data.js"></script><script src="one-health-final-scope.js?v=20261201-audit-v3"></script><script src="one-health-final-navle-80.js?v=20261201-audit-v3"></script><script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), D=window.VPQ_DATA;
 D.cases.push(...window.VPQ_OH.cases);D.study.push(...window.VPQ_OH.study);
@@ -4744,7 +4744,14 @@ const pharmFlowStyle=document.createElement('style');
 const scope=window.VPQ_OH_FINAL_SCOPE;
 if(!scope||scope.diseases?.length!==20||scope.lectureSessions?.length!==8)return;
 const E=v=>escapeHtml(String(v??''));
-const bank=scope.questions.filter(q=>Array.isArray(q.options)&&q.options[q.answer]&& !/\b(tularemia|plague)\b/i.test([q.q,q.why,q.topic].join(' ')));
+const baseBank=scope.questions.filter(q=>Array.isArray(q.options)&&q.options[q.answer]&& !/\b(tularemia|plague)\b/i.test([q.q,q.why,q.topic].join(' ')));
+const bank=baseBank.map(q=>({...q})),isMC=q=>Array.isArray(q.options)&&q.options.length>=2&&!!q.options[q.answer],canRecall=q=>!isMC(q)||!!q.recallPrompt;
+const DRAFT='vpq-oh3-owner-drafts-v1';
+function drafts(){try{return JSON.parse(localStorage.getItem(DRAFT)||'{}')}catch{return {}}}
+function applyRecord(v){const q=bank.find(x=>x.id===v.id);if(q)Object.assign(q,v);else bank.push({...v});flashLookup.set(v.id,q||bank[bank.length-1])}
+async function loadOwner(){const p=window.VPQ_MASTER_PUBLISHER;if(!p)return;await p.loadOneHealth();for(const v of Object.values(p.oneHealth()))applyRecord(v)}
+let editorBack=null,editId=null;
+
 const saved=state.oh3FinalProgress&&typeof state.oh3FinalProgress==='object'?state.oh3FinalProgress:{missed:[],attempted:0,correct:0};
 saved.missed=Array.isArray(saved.missed)?saved.missed:[];state.oh3FinalProgress=saved;
 let active=[],idx=0,answered=null,score=0,mode='practice',flash=0,flipped=false,answers={};
@@ -4752,13 +4759,13 @@ const ratings=()=>saved.ratings||(saved.ratings={});
 function saveRound(){saved.round={ids:active.map(q=>q.id),idx,answers,mode};persist()}
 function resume(){const round=saved.round;if(!round?.ids?.length)return home();const lookup=new Map(bank.map(q=>[q.id,q]));if(round.ids.some(id=>!lookup.has(id)))return showModal('Saved round unavailable','<p>Some questions have changed. Your previous results are preserved; start a new round.</p>'+btn('Final center','home'));active=round.ids.map(id=>lookup.get(id));idx=Math.min(Math.max(0,round.idx||0),active.length-1);answers=round.answers||{};mode=round.mode||'practice';score=active.filter((q,i)=>answers[i]===q.answer).length;answered=answers[idx]??null;question()}
 function move(delta){idx=Math.max(0,Math.min(active.length,idx+delta));answered=answers[idx]??null;saveRound();question()}
-function format(v){return E(v).replace(/\r\n?/g,'\n').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/\n/g,'<br>')}
+function format(v){return E(v).replace(/\r\n?/g,'\n').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/__([^\n]+?)__/g,'<u>$1</u>').replace(/==([^\n]+?)==/g,'<mark style="background:#ffe18a;color:#604a16">$1</mark>').replace(/\n/g,'<br>')}
 const btn=(label,action)=>'<button data-ohfinal="'+action+'">'+E(label)+'</button>';
 const listButtons=entries=>entries.map((x,i)=>'<button class="quest" data-ohfinal="'+E(x.action)+'"><b>'+E(x.title)+'</b><p class="tiny">'+E(x.description||'')+'</p></button>').join('');
 function home(){
  showModal('🌎 OH3 Final · Official Faculty Review',
  '<div class="infobox"><b>Confirmed by faculty</b><p>Final: approximately 20–25 questions, covering all 8 faculty-led sessions and the 20 named disease topics. Tularemia and plague are excluded. SARS-CoV-1 is <b>not one of the named 20 diseases</b>, but faculty separately said a SARS question could appear, so a SARS review item is included under emerging zoonoses.</p></div>'+
- '<div class="buttonrow">'+(saved.round?.ids?.length?btn('▶ Resume saved practice','resume'):'')+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards · Master Study','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full 109-question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
+ '<div class="buttonrow">'+btn('Edit & Publish Questions','manage')+btn('Add Question','add')+(saved.round?.ids?.length?btn('▶ Resume saved practice','resume'):'')+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards · Master Study','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
  '<p class="small"><b>'+scope.diseases.length+'</b> official diseases · <b>'+scope.lectureSessions.length+'</b> faculty topics · <b>'+bank.length+'</b> questions, including 4 clinical-vignette questions per disease (transmission, vector/reservoir, zoonotic potential, clinical signs). '+(saved.correct||0)+'/'+(saved.attempted||0)+' correct across saved attempts.</p>'+
  '<div class="buttonrow">'+btn('Original Exams 1–4','legacy')+btn('Full disease encyclopedia','encyclopedia')+'</div>');
 }
@@ -4787,25 +4794,38 @@ let deck=null;
 const flashLookup=new Map(bank.map(q=>[q.id,q]));
 function saveFlash(){saved.flashDeck=deck;persist()}
 function loadFlash(){const d=saved.flashDeck;if(!d||!Array.isArray(d.queue)||!Array.isArray(d.history))return false;if(d.queue.some(id=>!flashLookup.has(id))||d.history.some(h=>!flashLookup.has(h.id)))return false;deck=d;deck.preview=null;return true}
-function newFlash(recover=false){const ids=bank.map(q=>q.id),priority=id=>ratings()[id]==='redo'||saved.missed.includes(id)?0:ratings()[id]==='almost'?1:2;deck={queue:recover?shuffled(ids.filter(id=>ratings()[id]!=='got')).sort((a,b)=>priority(a)-priority(b)):shuffled(ids),history:[],face:false,preview:null,notice:''};saveFlash();flashcards()}
-function flashHome(){const canResume=loadFlash()&&deck.queue.length>0;showModal('🗂️ OH3 Final · Master Study','<p>Flashcard recall · '+bank.length+' cards. Redo returns after about 2 cards; Almost after about 6; Got It retires the card for this deck.</p><div class="infobox">'+Object.values(ratings()).filter(v=>v==='got').length+' mastered · '+saved.missed.length+' needing review</div><div class="buttonrow">'+(canResume?btn('▶ Resume where I left off','flashresume'):'')+btn('Continue unmastered cards','flashrecover')+btn('New deck / reset deck','flashnew')+btn('← Final center','home')+'</div>')}
+function newFlash(recover=false,kind='mixed'){const ids=bank.filter(q=>kind==='mc'?isMC(q):kind==='recall'?canRecall(q):true).map(q=>q.id),priority=id=>ratings()[id]==='redo'||saved.missed.includes(id)?0:ratings()[id]==='almost'?1:2;deck={kind,choice:null,queue:recover?shuffled(ids.filter(id=>ratings()[id]!=='got')).sort((a,b)=>priority(a)-priority(b)):shuffled(ids),history:[],face:false,preview:null,notice:''};saveFlash();flashcards()}
+function flashHome(){const canResume=loadFlash()&&deck.queue.length>0;showModal('🗂️ OH3 Final · Master Study','<p>Quick Review · '+bank.length+' cards. Redo returns after about 2 cards; Almost after about 6; Got It retires the card for this deck.</p><div class="infobox">'+Object.values(ratings()).filter(v=>v==='got').length+' mastered · '+saved.missed.length+' needing review</div><div class="buttonrow">'+(canResume?btn('▶ Resume where I left off','flashresume'):'')+btn('Continue unmastered','flashrecover')+btn('New mixed deck','flashnew')+btn('Flashcards only','flashrecall')+btn('Multiple choice only','flashmc')+btn('Edit & Publish Questions','manage')+btn('Add Question','add')+btn('← Final center','home')+'</div>')}
 function flashcards(){
  if(!deck)return flashHome();
  const preview=deck.preview!==null&&deck.preview!==undefined;
  if(!preview&&!deck.queue.length){saveFlash();return showModal('🏁 OH3 Master Study · Deck finished','<p>Ratings and rewards are saved. Start a new deck to review again.</p><div class="buttonrow">'+(deck.history.length?btn('← Previous','prevflash'):'')+btn('Study menu','flash')+btn('Final center','home')+'</div>')}
  const item=preview?deck.history[deck.preview]:null,q=flashLookup.get(preview?item.id:deck.queue[0]);if(!q)return flashHome();
+ const mc=isMC(q)&&(deck.kind==='mc'||(deck.kind==='mixed'&&!q.recallPrompt)||!canRecall(q)),selected=preview?item.choice:deck.choice;
  const revealed=preview||deck.face;
  const rating=ratings()[q.id]||'Not rated';
- const answer='<div style="background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:20px!important;line-height:1.7"><b style="font-size:21px!important">Answer</b><div style="margin:8px 0;font-size:23px!important;font-weight:700;line-height:1.45">'+format(q.options[q.answer])+'</div>'+(q.why?'<div style="margin-top:12px;font-size:19px!important;line-height:1.7">'+format(q.why)+'</div>':'')+'<p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>';
- showModal('🧠 OH3 Final · Master Study','<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">'+(preview?'Previously viewed card '+(deck.preview+1)+' / '+deck.history.length:deck.queue.length+' remaining · '+deck.history.length+' viewed')+'</p><h3 style="font-size:clamp(20px,2.7vw,27px);line-height:1.35">'+E(q.q)+'</h3>'+ (revealed?answer:'<p>Recall the answer before revealing it.</p>'+btn('Show answer','flip'))+
+ const answer='<div style="background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:20px!important;line-height:1.7"><b style="font-size:21px!important">Answer</b><div style="margin:8px 0;font-size:23px!important;font-weight:700;line-height:1.45">'+format(isMC(q)?q.options[q.answer]:q.back)+'</div>'+(q.why?'<div style="margin-top:12px;padding:12px;background:#f0eafa;color:#4e4168;border-radius:10px;font-size:19px!important;line-height:1.7"><b>Explanation</b><br>'+format(q.why)+'</div>':'')+(q.clinicalRelevance?'<div style="background:#fff3df;color:#69491f;padding:12px;border-radius:10px;font-size:19px"><b>Clinical Relevance</b><br>'+format(q.clinicalRelevance)+'</div>':'')+'<p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>';
+ showModal('🧠 OH3 Final · Master Study','<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">'+(preview?'Previously viewed card '+(deck.preview+1)+' / '+deck.history.length:deck.queue.length+' remaining · '+deck.history.length+' viewed')+'</p><h3 style="font-size:clamp(20px,2.7vw,27px);line-height:1.35">'+format(mc?q.q:q.recallPrompt||q.q)+'</h3>'+photo(q)+(mc?q.options.map((v,i)=>'<button class="choice '+(revealed?(i===q.answer?'right':i===selected?'wrong':''):'')+'" data-ohfinal="fchoice-'+i+'" '+(revealed?'disabled':'')+'>'+format(v)+'</button>').join(''):'')+(revealed?answer:mc?'<p>Choose one best answer.</p>':'<p>Recall the answer before revealing it.</p>'+btn('Show answer','flip'))+
  (!preview&&revealed?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0"><button data-ohfinal="flashredo" style="background:#fff1e9;color:#814522;white-space:normal">↻ Redo</button><button data-ohfinal="flashalmost" style="background:#fff9e7;color:#735718;white-space:normal">◐ Almost Got It</button><button data-ohfinal="flashgot" style="background:#edf8f1;color:#285e43;white-space:normal">✓ Got It</button></div>':'')+
- '<div class="buttonrow">'+((preview?deck.preview>0:deck.history.length>0)?btn('← Previous','prevflash'):'')+(preview?btn('Next viewed →','nextflash')+btn('Return to current','flashcurrent'):btn('Next →','nextflash'))+btn('Save & Exit','flashsave')+'</div>'+
+ '<div class="buttonrow">'+((preview?deck.preview>0:deck.history.length>0)?btn('← Previous','prevflash'):'')+(preview?btn('Next viewed →','nextflash')+btn('Return to current','flashcurrent'):btn('Next →','nextflash'))+btn('Save & Exit','flashsave')+btn('Edit Card','fedit-'+q.id)+'</div>'+
  (preview?'<p class="tiny">Earlier rating: '+E(item.rating||'Skipped')+' · History does not change progress.</p>':'<p class="tiny">Review status: '+E(rating)+' · Progress saves automatically.</p>')+
  (!preview&&deck.notice?'<p role="status" style="color:#285e43;font-weight:800">'+E(deck.notice)+'</p>':'')+'</div>');
 }
-function flashRate(rating){if(!deck||deck.preview!=null||!deck.face||!deck.queue.length)return;const id=deck.queue.shift();deck.queue=deck.queue.filter(v=>v!==id);ratings()[id]=rating;deck.history.push({id,rating});deck.notice='';if(rating==='got'){saved.missed=saved.missed.filter(v=>v!==id);const reward=masterQuestion('oh3-final',id,true);deck.notice=reward?.xp?'+'+reward.xp+' XP'+(reward.coins?' · +'+reward.coins+' coins':''):'Already mastered — no duplicate XP'}else{if(!saved.missed.includes(id))saved.missed.push(id);deck.queue.splice(Math.min(deck.queue.length,rating==='redo'?2:6),0,id)}deck.face=false;saveFlash();flashcards()}
-function flashNext(){if(!deck)return flashHome();if(deck.preview!=null){deck.preview++;if(deck.preview>=deck.history.length)deck.preview=null;return flashcards()}if(deck.queue.length){deck.history.push({id:deck.queue.shift(),rating:null});deck.face=false;deck.notice='';saveFlash()}flashcards()}
+function flashRate(rating){if(!deck||deck.preview!=null||!deck.face||!deck.queue.length)return;const id=deck.queue.shift();deck.queue=deck.queue.filter(v=>v!==id);ratings()[id]=rating;const selected=deck.choice;deck.history.push({id,rating,choice:selected});deck.notice='';if(rating==='got'){saved.missed=saved.missed.filter(v=>v!==id);const reward=(selected==null||selected===flashLookup.get(id)?.answer)?masterQuestion('oh3-final',id,true):null;deck.notice=reward?.xp?'+'+reward.xp+' XP'+(reward.coins?' · +'+reward.coins+' coins':''):'Already mastered — no duplicate XP'}else{if(!saved.missed.includes(id))saved.missed.push(id);deck.queue.splice(Math.min(deck.queue.length,rating==='redo'?2:6),0,id)}deck.face=false;deck.choice=null;saveFlash();flashcards()}
+function flashNext(){if(!deck)return flashHome();if(deck.preview!=null){deck.preview++;if(deck.preview>=deck.history.length)deck.preview=null;return flashcards()}if(deck.queue.length){deck.history.push({id:deck.queue.shift(),rating:null});deck.face=false;deck.choice=null;deck.notice='';saveFlash()}flashcards()}
 function flashPrev(){if(!deck?.history.length)return;deck.preview=deck.preview==null?deck.history.length-1:Math.max(0,deck.preview-1);flashcards()}
+
+
+function photo(q){const url=String(q.photo||'');return q.includePhoto!==false&&/^(https:\/\/|\.\/master-study-photos\/|data:image\/(png|jpeg|webp);base64,)/i.test(url)?'<img alt="Educational question image" src="'+E(url)+'" style="display:block;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain;margin:12px auto">':''}
+function manage(term=''){const t=String(term).toLowerCase();showModal('Edit & Publish · One Health Final','<label>Search questions <input id="ohEditSearch" value="'+E(term)+'"></label>'+btn('Search','search-edit')+btn('Add Question','add')+btn('Final center','home')+'<div style="max-height:55vh;overflow:auto">'+bank.filter(q=>[q.q,q.topic,q.id].join(' ').toLowerCase().includes(t)).map(q=>'<p>'+E(q.q)+' '+btn('Edit','edit-'+q.id)+'</p>').join('')+'</div>')}
+let formatTarget=null;
+function formatField(k){const el=formatTarget;if(!el||!el.isConnected)return;const map={bold:'**',italic:'*',under:'__',highlight:'==',paragraph:'\n\n'},v=map[k];if(v==null)return;const a=el.selectionStart,b=el.selectionEnd;el.setRangeText(k==='paragraph'?v:v+el.value.slice(a,b)+v,a,b,'end');el.focus()}
+function editor(id,back){editorBack=back;editId=id||'oh3-owner-'+Date.now().toString(36);const q={...(bank.find(x=>x.id===id)||{}),...(drafts()[editId]||{})};const field=(k,label,v)=>'<label style="display:block;margin:10px 0;font-weight:800">'+label+'<textarea data-oh-edit="'+k+'" style="display:block;width:100%;min-height:70px">'+E(v||'')+'</textarea></label>';
+ showModal('Edit & Publish · One Health Final','<p>Drafts stay on this browser. Publish updates the shared question bank.</p><div class="buttonrow">'+btn('Bold','fmt-bold')+btn('Italic','fmt-italic')+btn('Underline','fmt-under')+btn('Highlight','fmt-highlight')+btn('Paragraph','fmt-paragraph')+'</div><label>Question type <select id="ohEditType"><option value="mc" '+(isMC(q)?'selected':'')+'>Multiple choice</option><option value="recall" '+(!isMC(q)?'selected':'')+'>Flashcard</option></select></label>'+field('q','Question',q.q)+field('recallPrompt','Self-contained recall prompt (optional for MCQ)',q.recallPrompt)+field('options','Options, one per line',q.options?.join('\n'))+'<label>Correct option number <input id="ohEditCorrect" type="number" min="1" max="6" value="'+((q.answer??0)+1)+'"></label>'+field('back','Open recall answer',q.back)+field('why','Explanation',q.why)+field('clinicalRelevance','Clinical relevance (optional)',q.clinicalRelevance)+field('topic','Topic',q.topic)+field('disease','Disease / drill membership',q.disease)+field('source','Source',q.source)+'<label>Difficulty <select id="ohEditDifficulty">'+[0,1,2,3,4].map(n=>'<option value="'+n+'" '+(Number(q.difficulty||0)===n?'selected':'')+'>'+['Unclassified','Foundation','Understanding','Application','Advanced'][n]+'</option>').join('')+'</select></label><label><input type="checkbox" id="ohEditInclude" '+(q.includePhoto!==false?'checked':'')+'> Include photo</label>'+field('photo','Photo URL (HTTPS)',q.photo)+'<label>Upload image <input type="file" id="ohEditUpload" accept="image/png,image/jpeg,image/webp"></label><details><summary>Owner publishing credentials</summary><label>Password <input id="ohEditPassword" type="password" autocomplete="off"></label><label>GitHub token (first setup) <input id="ohEditToken" type="password" autocomplete="off"></label></details><div class="buttonrow">'+btn('Save Draft','editsave')+btn('Publish to Site','editpublish')+btn('Cancel','editcancel')+'</div><p id="ohEditStatus" role="status"></p>');
+ const body=document.getElementById('modalBody');body.querySelectorAll('[data-oh-edit]').forEach(el=>el.addEventListener('focus',()=>formatTarget=el));const type=body.querySelector('#ohEditType'),sync=()=>{for(const k of ['options','recallPrompt'])body.querySelector('[data-oh-edit="'+k+'"]').closest('label').hidden=type.value!=='mc';body.querySelector('#ohEditCorrect').closest('label').hidden=type.value!=='mc';body.querySelector('[data-oh-edit="back"]').closest('label').hidden=type.value!=='recall'};type.addEventListener('change',sync);sync();
+ body.querySelector('#ohEditUpload').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>350000){body.querySelector('#ohEditStatus').textContent='Use a hosted URL for images over 350 KB.';return}const reader=new FileReader();reader.onload=()=>body.querySelector('[data-oh-edit="photo"]').value=String(reader.result);reader.readAsDataURL(file)});
+}
+async function saveEditor(publish){const root=document.getElementById('modalBody'),get=k=>root.querySelector('[data-oh-edit="'+k+'"]')?.value||'',id=k=>root.querySelector('#ohEdit'+k),status=id('Status');let token=id('Token').value,password=id('Password').value;id('Token').value='';id('Password').value='';const old=bank.find(q=>q.id===editId)||{};try{const mc=id('Type').value==='mc',opts=mc?get('options').split('\n').map(x=>x.trim()).filter(Boolean):[],correct=mc?Number(id('Correct').value)-1:0;const item={...old,id:editId,q:get('q').trim(),options:opts,answer:correct,correct,back:get('back'),recallPrompt:mc?get('recallPrompt'):'',why:get('why'),clinicalRelevance:get('clinicalRelevance'),topic:get('topic'),disease:get('disease'),source:get('source'),difficulty:Number(id('Difficulty').value)||null,photo:get('photo').trim(),includePhoto:id('Include').checked,exams:['OH3'],lecture:old.lecture||'OH3 Final'};if(!item.q||mc&&(opts.length<2||opts.length>6||!Number.isInteger(correct)||!opts[correct])||!mc&&!item.back.trim())throw Error('Enter a question and valid answer(s).');if(!publish){const d=drafts();d[editId]=item;localStorage.setItem(DRAFT,JSON.stringify(d));status.textContent='Draft saved privately. Publish to apply to the shared bank.';return}const v=window.VPQ_OWNER_KEY_VAULT;if(!token){if(!password)throw Error('Enter your publishing password.');token=await v.unlock(password)}const rec=await window.VPQ_MASTER_PUBLISHER.publish(token,item,msg=>status.textContent=msg,'one-health');applyRecord(rec);const d=drafts();delete d[editId];localStorage.setItem(DRAFT,JSON.stringify(d));if(v&&!v.exists()&&password)await v.store(token,password);status.textContent='Published to GitHub. Site deployment may still be pending.';}catch(e){status.textContent='Could not save: '+e.message}finally{token='';password=''}}
 
 function drills(){
  showModal('🎯 OH3 Final · Disease-specific Drills',
@@ -4814,8 +4834,8 @@ function drills(){
 }
 function begin(kind){
  mode=kind;
- let choices=kind==='missed'?bank.filter(q=>saved.missed.includes(q.id)):kind==='clinical80'?bank.filter(q=>q.id.startsWith('oh3-navle-')):bank;
- if(kind.startsWith('drill-')){const name=kind.slice(6);choices=bank.filter(q=>q.disease===name);if(!choices.length)return drills();}
+ let choices=(kind==='missed'?bank.filter(q=>saved.missed.includes(q.id)):kind==='clinical80'?bank.filter(q=>q.id.startsWith('oh3-navle-')):bank).filter(isMC);
+ if(kind.startsWith('drill-')){const name=kind.slice(6);choices=bank.filter(q=>q.disease===name&&isMC(q));if(!choices.length)return drills();}
  if(!choices.length){showModal('↺ Missed Questions','<p>No missed questions yet in the official OH3 final question bank.</p>'+btn('← Final center','home'));return;}
  const n=kind==='mock25'?25:kind==='mock20'?20:kind==='practice'?10:choices.length;
  if(kind==='mock20'||kind==='mock25'){
@@ -4840,7 +4860,7 @@ function question(){
   '<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">Question '+(idx+1)+' / '+active.length+'</p><h3>'+E(q.q)+'</h3>'+
   q.options.map((v,i)=>'<button class="choice vpq-oh3-option '+(done?(i===q.answer?'right':i===answered?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+E(v)+'</button>').join('')+
   (done?'<div class="infobox"><b style="font-size:21px!important">'+(answered===q.answer?'✅ Correct':'💡 Review')+'</b><div style="font-size:23px!important;line-height:1.45;font-weight:700;margin:8px 0">'+format(q.options[q.answer])+'</div><div style="font-size:19px!important;line-height:1.7;margin:10px 0">'+format(q.why)+'</div><p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>':'<p class="tiny">Choose one best answer. The rationale appears after selection.</p>')+
-  '<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save & Exit','saveexit')+btn('← Final center','home')+'</div></div>');
+  '<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save & Exit','saveexit')+btn('← Final center','home')+btn('Edit Card','qedit-'+q.id)+'</div></div>');
 }
 const previousHub=openOHHub;
 openOHHub=function(...args){previousHub(...args);const body=document.getElementById('modalBody');if(body&&!body.querySelector('[data-ohfinal="home"]'))body.insertAdjacentHTML('afterbegin','<div class="infobox"><b>🌎 OH3 Final — Official Faculty Scope</b><p>8 lectures, 20 confirmed diseases, study cards and mock finals.</p>'+btn('Open OH3 Final Study','home')+'</div>');};
@@ -4857,7 +4877,7 @@ document.getElementById('modalBody').addEventListener('click',e=>{
   else if(!saved.missed.includes(q.id))saved.missed.push(q.id);
   if(answered===q.answer)masterQuestion('oh3-final',q.id,true);saveRound();return question();
  }
- if(a==='home')return home();
+ if(a==='home')return loadOwner().then(home);
  if(a==='resume')return resume();
  if(a==='saveexit'){saveRound();return home()}
  if(a==='prev')return move(-1);
@@ -4868,11 +4888,21 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  if(a.startsWith('drill-'))return begin(a);
  if(a.startsWith('disease-'))return openOHCard(a.slice(8));
  if(a==='compare')return compare();
- if(a==='flash')return flashHome();
+ if(a==='flash')return loadOwner().then(flashHome);
  if(a==='flashresume'){if(loadFlash())return flashcards();return flashHome()}
- if(a==='flashnew'||a==='flashrecover')return newFlash(a==='flashrecover');
+ if(['flashnew','flashrecover','flashmc','flashrecall'].includes(a))return newFlash(a==='flashrecover',a==='flashmc'?'mc':a==='flashrecall'?'recall':'mixed');
+ if(a.startsWith('fchoice-')&&deck&&deck.preview==null&&!deck.face){deck.choice=Number(a.slice(8));deck.face=true;saveFlash();return flashcards()}
+ if(a==='manage')return manage();
+ if(a==='search-edit')return manage(document.getElementById('ohEditSearch')?.value||'');
+ if(a==='add')return editor(null,manage);
+ if(a.startsWith('fedit-'))return editor(a.slice(6),flashcards);
+ if(a.startsWith('qedit-'))return editor(a.slice(6),question);
+ if(a.startsWith('edit-'))return editor(a.slice(5),manage);
+ if(a==='editcancel')return editorBack?.();
+ if(a==='editsave'||a==='editpublish')return saveEditor(a==='editpublish');
+ if(a.startsWith('fmt-'))return formatField(a.slice(4));
  if(a==='flip'&&deck&&deck.preview==null){deck.face=true;saveFlash();return flashcards()}
- if(a==='flashredo'||a==='flashalmost'||a==='flashgot')return flashRate(a.slice(5));
+ if(a==='flashredo'||a==='flashalmost'||a==='flashgot'){if(a==='flashgot'&&deck?.choice!=null&&deck.choice!==flashLookup.get(deck.queue[0])?.answer)return flashRate('almost');return flashRate(a.slice(5))}
  if(a==='nextflash')return flashNext();
  if(a==='prevflash')return flashPrev();
  if(a==='flashcurrent'&&deck){deck.preview=null;return flashcards()}
