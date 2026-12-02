@@ -17,6 +17,9 @@ const route={
   cases:()=>api?.openCases?.('Clinical Pathology'),
   referral:()=>window.VPQ_CLINPATH_REFERRAL_LIBRARY?.home?.(),
   interactive:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.menu?.(),
+  multistage:()=>window.VPQ_CLINPATH_MULTISTAGE?.home?.(),
+  referral:()=>window.VPQ_CLINPATH_REFERRAL_LIBRARY?.home?.(),
+  interactive:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.menu?.(),
   workups:()=>window.VPQ_CLINPATH_MULTISTAGE?.home?.(),
   editor:()=>window.VPQ_ATLAS_EDITOR?.editor?.('plateletclump','visual'),
   newcell:()=>window.VPQ_CONTENT_STUDIO?.addNew?.()
@@ -41,6 +44,9 @@ function open(){
  tile('workups','🧪','Multistage CBC & Chemistry','Classify laboratory abnormalities, prioritize mechanisms and choose confirmatory tests')+
  tile('rounds','🏥','Full Diagnostic Rounds','Simulated laboratory workflow: specimen, instrument, artifact, interpretation and next action')+
  tile('cases','🐾','General Patient Cases','Apply multiple tests to patients and explain why values change')+
+ tile('referral','🩺','Referral Cases · Differential Diagnosis','Interpret lab panels, rank differentials and choose additional tests; filter by exam and lecture')+
+ tile('interactive','🐾','Interactive Patient Cases','Progressive lecture-based clinical reasoning')+
+ tile('multistage','🧪','Multistage CBC & Chemistry','Classify abnormalities and choose confirmatory tests')+
  '</div><p style="font-size:12px;margin-top:12px"><b>Content editing:</b> <button type="button" data-cph-nav="editor">✏️ Edit Microscope Atlas</button> <button type="button" data-cph-nav="cells">🩸 Edit Cell Recognition</button> <button type="button" data-cph-nav="newcell">➕ Add New Cell</button>. Drafts save privately; owner publishing needs approved GitHub repository write access.</p>');
 }
 function init(context){if(api)return;api=context;context.body.addEventListener('click',event=>{
