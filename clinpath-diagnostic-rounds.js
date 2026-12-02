@@ -22,14 +22,17 @@ function record(id){
  return store[id];
 }
 function persist(){api?.persist?.()}
+let examFilter='all';
 function home(){
  if(!api)return;
  active=null;
- const items=patients.map(c=>{
+ const visible=patients.filter(c=>examFilter==='all'||String(c.exam)===examFilter);
+ const filters='<div class="buttonrow" role="group" aria-label="Filter diagnostic rounds by exam">'+['all','1','2','3','4','5'].map(v=>'<button type="button" data-cdr-filter="'+v+'" aria-pressed="'+(examFilter===v)+'" style="'+(examFilter===v?'background:#dceafa;border:2px solid #7599bc;':'')+'">'+(v==='all'?'All exams':'Exam '+v)+' ('+patients.filter(c=>v==='all'||String(c.exam)===v).length+')</button>').join('')+'</div><p class="small">Showing '+visible.length+' of '+patients.length+' rounds</p>';
+ const items=visible.map(c=>{
  const r=saved().byPatient[c.id],count=r?Object.keys(r.answers||{}).length:0;
  return '<div style="border:1px solid #d5e3f0;padding:12px;border-radius:12px;margin:9px 0"><b>🐾 '+esc(c.title)+'</b><p class="vpq-case-meta">Exam '+c.exam+' · '+count+'/5 checkpoints · '+(r?.complete?'✓ Completed':'Practice in progress')+'</p><button data-cdr-open="'+esc(c.id)+'">'+(r?.complete?'Review':'Begin')+' diagnostic round →</button></div>';
  }).join('');
- api.showModal('🏥 Clinical Pathology · Full Diagnostic Rounds','<p class="vpq-case-presentation">Work a patient through specimen collection → test selection → sample quality → interpretation → next clinical action. These patients are <strong>simulations</strong>; figures are not taken from your instructor case slides.</p>'+items+'<div class="buttonrow"><button data-cdr-advanced="1">🧪 Advanced Lab</button><button data-cdr-ward="1">🩺 Treatment Ward</button><button data-cdr-reference="1">📚 Reference Map</button></div>');
+ api.showModal('🏥 Clinical Pathology · Full Diagnostic Rounds','<p class="vpq-case-presentation">Work a patient through specimen collection → test selection → sample quality → interpretation → next clinical action. These patients are <strong>simulations</strong>; figures are not taken from your instructor case slides.</p>'+filters+(items||'<p>No diagnostic rounds assigned to this exam yet.</p>')+'<div class="buttonrow"><button data-cdr-advanced="1">🧪 Advanced Lab</button><button data-cdr-ward="1">🩺 Treatment Ward</button><button data-cdr-reference="1">📚 Reference Map</button></div>');
 }
 function open(id){if(!patients.some(p=>p.id===id))return home();active=id;render()}
 function render(){
@@ -67,8 +70,9 @@ function replay(){const p=patients.find(x=>x.id===active);if(!p)return;record(p.
 function init(context){
  if(api)return;api=context;
  context.body.addEventListener('click',event=>{
- const b=event.target.closest('[data-cdr-open],[data-cdr-answer],[data-cdr-next],[data-cdr-list],[data-cdr-replay],[data-cdr-advanced],[data-cdr-ward],[data-cdr-reference]');
+ const b=event.target.closest('[data-cdr-filter],[data-cdr-open],[data-cdr-answer],[data-cdr-next],[data-cdr-list],[data-cdr-replay],[data-cdr-advanced],[data-cdr-ward],[data-cdr-reference]');
  if(!b)return;const d=b.dataset;
+ if(d.cdrFilter!==undefined){examFilter=d.cdrFilter;return home()}
  if(d.cdrOpen!==undefined)return open(d.cdrOpen);
  if(d.cdrAnswer!==undefined)return answer(Number(d.cdrAnswer));
  if(d.cdrNext!==undefined)return next();
