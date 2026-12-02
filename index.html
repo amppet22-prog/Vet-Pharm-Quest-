@@ -4752,13 +4752,13 @@ const ratings=()=>saved.ratings||(saved.ratings={});
 function saveRound(){saved.round={ids:active.map(q=>q.id),idx,answers,mode};persist()}
 function resume(){const round=saved.round;if(!round?.ids?.length)return home();const lookup=new Map(bank.map(q=>[q.id,q]));if(round.ids.some(id=>!lookup.has(id)))return showModal('Saved round unavailable','<p>Some questions have changed. Your previous results are preserved; start a new round.</p>'+btn('Final center','home'));active=round.ids.map(id=>lookup.get(id));idx=Math.min(Math.max(0,round.idx||0),active.length-1);answers=round.answers||{};mode=round.mode||'practice';score=active.filter((q,i)=>answers[i]===q.answer).length;answered=answers[idx]??null;question()}
 function move(delta){idx=Math.max(0,Math.min(active.length,idx+delta));answered=answers[idx]??null;saveRound();question()}
-function format(v){return E(v).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function format(v){return E(v).replace(/\r\n?/g,'\n').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/\n/g,'<br>')}
 const btn=(label,action)=>'<button data-ohfinal="'+action+'">'+E(label)+'</button>';
 const listButtons=entries=>entries.map((x,i)=>'<button class="quest" data-ohfinal="'+E(x.action)+'"><b>'+E(x.title)+'</b><p class="tiny">'+E(x.description||'')+'</p></button>').join('');
 function home(){
  showModal('🌎 OH3 Final · Official Faculty Review',
  '<div class="infobox"><b>Confirmed by faculty</b><p>Final: approximately 20–25 questions, covering all 8 faculty-led sessions and the 20 named disease topics. Tularemia and plague are excluded. SARS-CoV-1 is <b>not one of the named 20 diseases</b>, but faculty separately said a SARS question could appear, so a SARS review item is included under emerging zoonoses.</p></div>'+
- '<div class="buttonrow">'+(saved.round?.ids?.length?btn('▶ Resume saved practice','resume'):'')+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full 109-question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
+ '<div class="buttonrow">'+(saved.round?.ids?.length?btn('▶ Resume saved practice','resume'):'')+btn('📖 Sessions 1–8','lectures')+btn('🦠 All 20 diseases','diseases')+btn('🔬 Compare diseases','compare')+btn('🗂️ Flashcards · Master Study','flash')+btn('🧠 10-question practice','practice')+btn('🎯 Disease-specific drills','drills')+btn('🩺 All 80 clinical cases','clinical80')+btn('📚 Full 109-question bank','all')+btn('📝 20-question mock','mock20')+btn('📝 25-question mock','mock25')+btn('↺ Missed questions ('+saved.missed.length+')','missed')+'</div>'+
  '<p class="small"><b>'+scope.diseases.length+'</b> official diseases · <b>'+scope.lectureSessions.length+'</b> faculty topics · <b>'+bank.length+'</b> questions, including 4 clinical-vignette questions per disease (transmission, vector/reservoir, zoonotic potential, clinical signs). '+(saved.correct||0)+'/'+(saved.attempted||0)+' correct across saved attempts.</p>'+
  '<div class="buttonrow">'+btn('Original Exams 1–4','legacy')+btn('Full disease encyclopedia','encyclopedia')+'</div>');
 }
@@ -4783,12 +4783,29 @@ function compare(){
  showModal('🔬 OH3 Final · Comparison Chart','<p class="small">All 20 faculty-confirmed diseases. Compare agents, transmission and differentiating findings; scroll horizontally when necessary.</p>'+
  '<div class="vpq-oh-final-comparison"><div class="vpq-oh-final-table-scroll" tabindex="0" aria-label="Horizontally scrollable OH3 disease comparison"><table class="vpq-table vpq-oh-final-table"><thead><tr><th>Disease</th><th>Agent</th><th>Transmission</th><th>High-yield distinction</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+btn('← Final center','home'));
 }
+let deck=null;
+const flashLookup=new Map(bank.map(q=>[q.id,q]));
+function saveFlash(){saved.flashDeck=deck;persist()}
+function loadFlash(){const d=saved.flashDeck;if(!d||!Array.isArray(d.queue)||!Array.isArray(d.history))return false;if(d.queue.some(id=>!flashLookup.has(id))||d.history.some(h=>!flashLookup.has(h.id)))return false;deck=d;deck.preview=null;return true}
+function newFlash(recover=false){const ids=bank.map(q=>q.id),priority=id=>ratings()[id]==='redo'||saved.missed.includes(id)?0:ratings()[id]==='almost'?1:2;deck={queue:recover?shuffled(ids.filter(id=>ratings()[id]!=='got')).sort((a,b)=>priority(a)-priority(b)):shuffled(ids),history:[],face:false,preview:null,notice:''};saveFlash();flashcards()}
+function flashHome(){const canResume=loadFlash()&&deck.queue.length>0;showModal('🗂️ OH3 Final · Master Study','<p>Flashcard recall · '+bank.length+' cards. Redo returns after about 2 cards; Almost after about 6; Got It retires the card for this deck.</p><div class="infobox">'+Object.values(ratings()).filter(v=>v==='got').length+' mastered · '+saved.missed.length+' needing review</div><div class="buttonrow">'+(canResume?btn('▶ Resume where I left off','flashresume'):'')+btn('Continue unmastered cards','flashrecover')+btn('New deck / reset deck','flashnew')+btn('← Final center','home')+'</div>')}
 function flashcards(){
- const q=bank[flash%bank.length];
- showModal('🗂️ OH3 Final · Flashcards','<p class="small">Card '+(flash%bank.length+1)+' / '+bank.length+'</p><h3>'+E(q.q)+'</h3>'+
- (flipped?'<div class="infobox"><p>'+E(q.topic)+'</p><b>'+E(q.options[q.answer])+'</b><p>'+E(q.why)+'</p></div>':'<p>Recall the answer before revealing it.</p>')+
- '<div class="buttonrow">'+btn('← Previous','prevflash')+btn('Reveal / hide','flip')+btn('Next →','nextflash')+btn('Save & exit','home')+'<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save & exit','saveexit')+btn('← Final center','home')+'</div></div>');
+ if(!deck)return flashHome();
+ const preview=deck.preview!==null&&deck.preview!==undefined;
+ if(!preview&&!deck.queue.length){saveFlash();return showModal('🏁 OH3 Master Study · Deck finished','<p>Ratings and rewards are saved. Start a new deck to review again.</p><div class="buttonrow">'+(deck.history.length?btn('← Previous','prevflash'):'')+btn('Study menu','flash')+btn('Final center','home')+'</div>')}
+ const item=preview?deck.history[deck.preview]:null,q=flashLookup.get(preview?item.id:deck.queue[0]);if(!q)return flashHome();
+ const revealed=preview||deck.face;
+ const rating=ratings()[q.id]||'Not rated';
+ const answer='<div style="background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.65"><b style="font-size:18px">Answer</b><div style="margin:8px 0">'+format(q.options[q.answer])+'</div>'+(q.why?'<div style="margin-top:12px">'+format(q.why)+'</div>':'')+'<p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>';
+ showModal('🧠 OH3 Final · Master Study','<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">'+(preview?'Previously viewed card '+(deck.preview+1)+' / '+deck.history.length:deck.queue.length+' remaining · '+deck.history.length+' viewed')+'</p><h3 style="font-size:clamp(20px,2.7vw,27px);line-height:1.35">'+E(q.q)+'</h3>'+ (revealed?answer:'<p>Recall the answer before revealing it.</p>'+btn('Show answer','flip'))+
+ (!preview&&revealed?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0"><button data-ohfinal="flashredo" style="background:#fff1e9;color:#814522;white-space:normal">↻ Redo</button><button data-ohfinal="flashalmost" style="background:#fff9e7;color:#735718;white-space:normal">◐ Almost Got It</button><button data-ohfinal="flashgot" style="background:#edf8f1;color:#285e43;white-space:normal">✓ Got It</button></div>':'')+
+ '<div class="buttonrow">'+((preview?deck.preview>0:deck.history.length>0)?btn('← Previous','prevflash'):'')+(preview?btn('Next viewed →','nextflash')+btn('Return to current','flashcurrent'):btn('Next →','nextflash'))+btn('Save & Exit','flashsave')+'</div>'+
+ (preview?'<p class="tiny">Earlier rating: '+E(item.rating||'Skipped')+' · History does not change progress.</p>':'<p class="tiny">Review status: '+E(rating)+' · Progress saves automatically.</p>')+
+ (!preview&&deck.notice?'<p role="status" style="color:#285e43;font-weight:800">'+E(deck.notice)+'</p>':'')+'</div>');
 }
+function flashRate(rating){if(!deck||deck.preview!=null||!deck.face||!deck.queue.length)return;const id=deck.queue.shift();deck.queue=deck.queue.filter(v=>v!==id);ratings()[id]=rating;deck.history.push({id,rating});deck.notice='';if(rating==='got'){saved.missed=saved.missed.filter(v=>v!==id);const reward=masterQuestion('oh3-final',id,true);deck.notice=reward?.xp?'+'+reward.xp+' XP'+(reward.coins?' · +'+reward.coins+' coins':''):'Already mastered — no duplicate XP'}else{if(!saved.missed.includes(id))saved.missed.push(id);deck.queue.splice(Math.min(deck.queue.length,rating==='redo'?2:6),0,id)}deck.face=false;saveFlash();flashcards()}
+function flashNext(){if(!deck)return flashHome();if(deck.preview!=null){deck.preview++;if(deck.preview>=deck.history.length)deck.preview=null;return flashcards()}if(deck.queue.length){deck.history.push({id:deck.queue.shift(),rating:null});deck.face=false;deck.notice='';saveFlash()}flashcards()}
+function flashPrev(){if(!deck?.history.length)return;deck.preview=deck.preview==null?deck.history.length-1:Math.max(0,deck.preview-1);flashcards()}
 
 function drills(){
  showModal('🎯 OH3 Final · Disease-specific Drills',
@@ -4823,7 +4840,7 @@ function question(){
   '<div class="vpq-oh3-question"><p class="small vpq-oh3-progress">Question '+(idx+1)+' / '+active.length+'</p><h3>'+E(q.q)+'</h3>'+
   q.options.map((v,i)=>'<button class="choice vpq-oh3-option '+(done?(i===q.answer?'right':i===answered?'wrong':''):'')+'" data-ohfinalanswer="'+i+'" '+(done?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+E(v)+'</button>').join('')+
   (done?'<div class="infobox"><b>'+(answered===q.answer?'✅ Correct':'💡 Review')+'</b><p>'+format(q.why)+'</p><p class="tiny">'+E(q.topic)+' · '+E(q.source)+'</p></div>':'<p class="tiny">Choose one best answer. The rationale appears after selection.</p>')+
-  btn('← Final center','home')+'</div>');
+  '<div class="buttonrow">'+(idx>0?btn('← Previous','prev'):'')+btn(idx===active.length-1?'Finish round':'Next →','next')+btn('Save & Exit','saveexit')+btn('← Final center','home')+'</div></div>');
 }
 const previousHub=openOHHub;
 openOHHub=function(...args){previousHub(...args);const body=document.getElementById('modalBody');if(body&&!body.querySelector('[data-ohfinal="home"]'))body.insertAdjacentHTML('afterbegin','<div class="infobox"><b>🌎 OH3 Final — Official Faculty Scope</b><p>8 lectures, 20 confirmed diseases, study cards and mock finals.</p>'+btn('Open OH3 Final Study','home')+'</div>');};
@@ -4851,10 +4868,15 @@ document.getElementById('modalBody').addEventListener('click',e=>{
  if(a.startsWith('drill-'))return begin(a);
  if(a.startsWith('disease-'))return openOHCard(a.slice(8));
  if(a==='compare')return compare();
- if(a==='flash'){flash=0;flipped=false;return flashcards()}
- if(a==='flip'){flipped=!flipped;return flashcards()}
- if(a==='nextflash'){flash++;flipped=false;return flashcards()}
- if(a==='prevflash'){flash=Math.max(0,flash-1);flipped=false;return flashcards()}
+ if(a==='flash')return flashHome();
+ if(a==='flashresume'){if(loadFlash())return flashcards();return flashHome()}
+ if(a==='flashnew'||a==='flashrecover')return newFlash(a==='flashrecover');
+ if(a==='flip'&&deck&&deck.preview==null){deck.face=true;saveFlash();return flashcards()}
+ if(a==='flashredo'||a==='flashalmost'||a==='flashgot')return flashRate(a.slice(5));
+ if(a==='nextflash')return flashNext();
+ if(a==='prevflash')return flashPrev();
+ if(a==='flashcurrent'&&deck){deck.preview=null;return flashcards()}
+ if(a==='flashsave'){if(deck){deck.preview=null;saveFlash()}return home()}
  if(['practice','mock20','mock25','missed','clinical80','all'].includes(a))return begin(a);
  if(a==='next')return move(1);
  if(a==='legacy')return window.vpqOpenOneHealthExamCenter?.();
