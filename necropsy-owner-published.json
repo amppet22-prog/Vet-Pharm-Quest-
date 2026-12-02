@@ -621,6 +621,20 @@
           ],
           "systems": [],
           "conditionId": "s73-pruritus"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/s73-pruritus-1796254079018-0.jpg",
+          "source": "",
+          "credit": "https://doi.org/10.1186/1751-0147-51-40",
+          "caption": "Numerous mites (arrows) can be observed within the superficial keratin layer of the epidermis.",
+          "comparisonLabel": "",
+          "type": "histology",
+          "external": false,
+          "lectures": [
+            "73"
+          ],
+          "systems": [],
+          "conditionId": "s73-pruritus"
         }
       ],
       "photo": {
@@ -683,7 +697,7 @@
         ],
         "best": "Demodex gatoi infestation"
       },
-      "updated": "2026-12-02T23:26:27.220Z",
+      "updated": "2026-12-02T23:28:00.360Z",
       "approvedBy": "amppet22-prog"
     }
   },
