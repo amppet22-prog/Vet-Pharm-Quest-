@@ -699,6 +699,87 @@
       },
       "updated": "2026-12-02T23:28:00.360Z",
       "approvedBy": "amppet22-prog"
+    },
+    "n31-renal-infarct": {
+      "title": "A triangular lesion in the renal cortex",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n31-renal-infarct-1796254636737-0.jpg",
+          "source": "",
+          "credit": "https://webpath.med.utah.edu/",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "31"
+          ],
+          "systems": [],
+          "conditionId": "n31-renal-infarct"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n31-renal-infarct-1796254636737-0.jpg",
+        "source": "",
+        "credit": "https://webpath.med.utah.edu/",
+        "caption": "Pathology study reference",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "31"
+        ],
+        "systems": [],
+        "conditionId": "n31-renal-infarct"
+      },
+      "text": {
+        "title": "A triangular lesion in the renal cortex",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Necropsy finds one sharply demarcated wedge-shaped region of discolored renal cortex. The broad edge reaches the capsule; the narrow end points toward the medulla.",
+        "gross": "Wedge-shaped pale-red infarct with focal swelling; no diffuse cortical pinpoint pattern.",
+        "histo": "Coagulative necrosis of renal tissue with preserved but nonviable outlines, possible hemorrhagic margin.",
+        "morph": "Kidney: focal acute coagulative necrosis (infarct)",
+        "mechanism": "A valvular thromboembolus can occlude a renal arterial branch, producing tissue death within its vascular territory.",
+        "tests": "Examine heart valves and renal arterial supply; assess histologic edge and look for septic emboli.",
+        "species": "Older dog with documented bacterial endocarditis",
+        "options": [
+          {
+            "name": "Acute renal infarction",
+            "supports": "Characteristic vascular wedge and endocarditis-associated thromboembolus. Note the wedge shape of this zone of coagulative necrosis resulting from loss of blood supply with resultant tissue ischemia that produces the pale infarct. The small amount of blood supply from the capsule supplies the immediate subcortical zone. The remaining cortex is congested, as is the medulla. Such an infarct might produce pain felt in the abdomen or flank. Hematuria could be present. Since only a small portion of cortex is affected, renal function should be unaffected.",
+            "against": "A random distribution of many pinpoints would instead suggest embolic glomeruli",
+            "hist": "Wedge of coagulative necrosis",
+            "role": "best"
+          },
+          {
+            "name": "Embolic glomerulonephritis",
+            "supports": "Infection in blood stream is possible",
+            "against": "Usually produces scattered cortical pinpoints rather than a large continuous vascular wedge",
+            "hist": "Glomerular neutrophils with bacteria",
+            "role": "less"
+          },
+          {
+            "name": "Chronic renal infarct",
+            "supports": "Also a wedge in a vascular territory",
+            "against": "Would be sunken, firm and fibrotic rather than swollen",
+            "hist": "Replacement collagen scar",
+            "role": "less"
+          },
+          {
+            "name": "Renal hemorrhage",
+            "supports": "Can cause red cortex",
+            "against": "Petechiae/ecchymoses do not conform to a wedge of coagulative necrosis",
+            "hist": "Extravasated RBCs without territorial necrosis",
+            "role": "less"
+          }
+        ],
+        "best": "Acute renal infarction"
+      },
+      "updated": "2026-12-02T23:37:18.234Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
