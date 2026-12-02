@@ -604,6 +604,87 @@
       },
       "updated": "2026-12-02T23:23:44.262Z",
       "approvedBy": "amppet22-prog"
+    },
+    "s73-pruritus": {
+      "title": "Itchy cats sharing a home",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/s73-pruritus-1796253985898-0.jpg",
+          "source": "",
+          "credit": "https://doi.org/10.1186/1751-0147-51-40",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "73"
+          ],
+          "systems": [],
+          "conditionId": "s73-pruritus"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/s73-pruritus-1796253985898-0.jpg",
+        "source": "",
+        "credit": "https://doi.org/10.1186/1751-0147-51-40",
+        "caption": "Pathology study reference",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "73"
+        ],
+        "systems": [],
+        "conditionId": "s73-pruritus"
+      },
+      "text": {
+        "title": "Itchy cats sharing a home",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Two cats become intensely pruritic and overgroom, producing symmetrical ventral hair loss; a third cat has few signs. Surface tape samples may show small mites; deep follicular scrapings are less useful.",
+        "gross": "Self-induced symmetrical alopecia with variable subtle scaling and no obligate follicular pustules.",
+        "histo": "Superficial mites in stratum corneum if captured, rather than mites within hair follicles.",
+        "morph": "Skin: superficial parasitic dermatitis / alopecia caused by grooming",
+        "mechanism": "D. gatoi is a contagious surface-dwelling feline Demodex species. Asymptomatic carriers can maintain transmission.",
+        "tests": "Superficial scrapings/tape and household contact assessment; confirm mite species and exclude allergic pruritus.",
+        "species": "Three domestic cats",
+        "options": [
+          {
+            "name": "Demodex gatoi infestation",
+            "supports": "Multiple cats, contagious pruritus/overgrooming and surface-dwelling mites, with asymptomatic carrier.",
+            "against": "Mites may be difficult to find due to grooming; other pruritic dermatoses can coexist.",
+            "hist": "Mites in stratum corneum.",
+            "role": "best"
+          },
+          {
+            "name": "Demodex cati infestation",
+            "supports": "Feline demodicosis may cause alopecia and sometimes pruritus.",
+            "against": "D. cati lives in follicles/sebaceous glands and is often associated with immunosuppression; does not fit surface mite clue.",
+            "hist": "Mites in hair follicles.",
+            "role": "less"
+          },
+          {
+            "name": "Feline atopic dermatitis",
+            "supports": "Symmetric self-induced alopecia and pruritus fit.",
+            "against": "Contagion across cats and observed surface mites are not explained by atopy alone.",
+            "hist": "Variable hypersensitivity dermatitis without Demodex.",
+            "role": "less"
+          },
+          {
+            "name": "Cheyletiellosis",
+            "supports": "Contagious superficial mites may affect multiple cats.",
+            "against": "Dorsal flaky 'walking dandruff' more characteristic than this ventral self-induced alopecia pattern.",
+            "hist": "Surface mites with scale.",
+            "role": "less"
+          }
+        ],
+        "best": "Demodex gatoi infestation"
+      },
+      "updated": "2026-12-02T23:26:27.220Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
