@@ -76,8 +76,8 @@ function install(api){
  function open(id){
   dispose();
   if(['bug','path','pharma','training'].includes(id)){
-   const ids=id==='training'?['bug','path','pharma']:[id];
-   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed draft practice. No permanent rewards or saved mastery.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+stations.find(s=>s[0]===k)[1]+' — '+(window.VPQArcadePilots?.[k]?.bossName||'Training')+'</button>').join('')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
+   const modes={bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'};const ids=Object.keys(window.VPQArcadePilots||{}).filter(k=>id==='training'||window.VPQArcadePilots[k].mode===modes[id]);
+   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed draft practice. No permanent rewards or saved mastery.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
   }
   if(id==='exit'){api.closeModal();api.changeRoom('study');return;}
   const s=stations.find(x=>x[0]===id);if(!s)return;
