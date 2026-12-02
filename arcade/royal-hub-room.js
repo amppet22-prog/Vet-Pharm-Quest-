@@ -15,7 +15,7 @@ const stations=[
  ['studio','Master Content Studio',91,28,83,24,13,9],
  ['exit','Return to Student Lounge',94,53,90,35,10,37]
 ];
-const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Future diagnostic imaging challenges.',anatomy:'Future anatomy challenges.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
+const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Practice diagnostic imaging principles and artifacts.',anatomy:'Practice anatomical identification and function.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
 const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',decor:[],props:stations.filter(s=>!['gallery','training','studio'].includes(s[0])).map(s=>({x:s[2],emoji:'🎮',label:s[1],action:'royalArcade:'+s[0],bubble:'Interact'}))};
 const art=()=>'<img class="vpqRoyalArt" src="royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
 const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-flow15","arcade/ui/mechanism-effects.js?v=20261202-compact10","arcade/content/mechanism-battles.js?v=20261202-mech11","arcade/ui/mechanism-mode.js?v=20261202-phase1-1","arcade/ui/practice-shell.js?v=20261202-phase1-1"],side:["arcade/ui/side-games.js?v=20261202-phase1-1"]};
@@ -56,8 +56,6 @@ function install(api){
  #stage[data-room="royalArcade"] .vpqRoyalMissingArt .vpqRoyalFallback{position:static;grid-column:1/-1;width:auto}
  #stage[data-room="royalArcade"] .vpqRoyalMissingArt .vpqRoyalHot{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;min-height:44px!important;background:#32284e!important;border-color:#8ba1d9!important;white-space:normal}
  .vpqRoyalFallback{position:absolute;top:1%;left:25%;width:50%;padding:8px;background:#32284e;color:white;z-index:4;text-align:center}
- #stage[data-room="royalArcade"]>#avatarSprite{height:clamp(115px,calc(var(--vpq-depth-height,240px) * 1.35),330px)!important;width:clamp(65px,calc(var(--vpq-depth-width,132px) * 1.35),182px)!important;min-height:0!important;min-width:0!important}
- #stage[data-room="royalArcade"]>#petSprite.petSprite{transform:translateX(-80%) scale(clamp(.9,calc(var(--vpq-depth-pet-scale,1) * 1.5),1.55))!important;transform-origin:center bottom!important}
  .vpqRoyalPanel{background:#17162c;color:#f5efff;padding:18px;border:1px solid #6b65a0;border-radius:14px}.vpqRoyalPanel h3{color:#a5eaff}.vpqRoyalPanel button{min-height:44px;color:#f5efff;background:#32284e;border:1px solid #8278ad;margin:4px 0;padding:10px;white-space:normal}.vpqBattle button[data-arcade-event="answer"],.vpqRoyalTraining button{display:block;width:100%;text-align:left}.vpqBattle progress{width:100%;accent-color:#c17ce5}.vpqBattle h3,.vpqBattle p{overflow-wrap:anywhere}.vpqBattle button:focus-visible,.vpqRoyalTraining button:focus-visible{outline:2px solid white}
  
  .vpqCombatArena{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:190px;height:clamp(190px,38vw,320px);border:1px solid #7166a5;border-radius:14px;background:radial-gradient(ellipse at 50% 80%,#49366f,#17162c 70%);margin:10px 0}
@@ -151,14 +149,17 @@ function install(api){
  #modalBody .vpqMechanismCard button{margin-right:6px}
  #modalBody .vpqEffectHint{border-left:3px solid #91a7d3;padding:6px 10px}
  
- /* Scale against the actual arcade stage, not viewport or small-clinic dimensions. */
+ /* Arcade-only size, using the shared depth model rather than a fixed character size. */
  #stage[data-room="royalArcade"]{container-type:inline-size}
- #stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(155px,25cqw,420px)!important;width:clamp(85px,13.75cqw,231px)!important;min-height:0!important;min-width:0!important}
- #stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-95%) scale(1.95)!important;transform-origin:center bottom!important}
+ #stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(110px,calc(var(--vpq-depth-height,240px) * 1.55),min(43cqw,420px))!important;width:clamp(60px,calc(var(--vpq-depth-width,132px) * 1.55),min(24cqw,231px))!important;min-height:0!important;min-width:0!important}
+ #stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-95%) scale(clamp(.85,calc(var(--vpq-depth-pet-scale,1) * 2.1),2.15))!important;transform-origin:center bottom!important}
  #stage[data-room="royalArcade"]#stage>#avatarSprite .vpq-game-avatar{height:100%!important;width:100%!important}
- @media(max-width:600px){#stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(100px,28cqw,190px)!important;width:clamp(55px,15.4cqw,105px)!important}#stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-80%) scale(1.25)!important}}
- 
- #modalBody .vpqArcadeHelp{margin:4px 0 10px}
+ @media(max-width:600px){#stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(65px,calc(var(--vpq-depth-height,240px) * .65),36cqw)!important;width:clamp(36px,calc(var(--vpq-depth-width,132px) * .65),20cqw)!important}#stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-80%) scale(clamp(.55,calc(var(--vpq-depth-pet-scale,1) * 1.25),1.25))!important}}
+ #modalWrap:has(.vpqRoyalPanel) .modalhead{display:flex;align-items:center;gap:8px;overflow:visible}
+ #modalWrap:has(.vpqRoyalPanel) #modalTitle{min-width:0;overflow-wrap:anywhere}
+ #modalWrap:has(.vpqRoyalPanel) .vpqArcadeHeaderHelp{z-index:35}
+ #modalBody .vpqBattleContent :is([data-arcade-event="next"],[data-side="next"],[data-vpq-mech="next"]){border-color:#a5eaff;background:#354c65}
+  #modalBody .vpqArcadeHelp{margin:4px 0 10px}
  #modalBody .vpqArcadeHelp summary{display:inline-block;cursor:pointer;border:1px solid #a5c7e9;border-radius:8px;background:#32284e;color:#e8f7ff!important;font-size:14px;font-weight:800;padding:8px 12px;min-height:36px}
  #modalBody .vpqArcadeHelp summary::before{content:'?';display:inline-grid;place-items:center;border:1px solid #b9f2ff;border-radius:50%;width:17px;height:17px;margin-right:7px}
  #modalBody .vpqArcadeHelp summary:focus-visible{outline:2px solid #fff}
