@@ -685,5 +685,5 @@ function init(ctx){api=ctx;if(!api?.body)return;
   if(a==='cdesc')return compareDesc();
  });
 }
-window.VPQ_CYTOLOGY_UNIT=Object.freeze({init,open,home:open,lessons:LESSONS.length,cases:CASES.length,masterItems,markMastery,masterRatings,editQuestion:id=>editor(id),audit:()=>({lessons:LESSONS.map(l=>({id:l.id,title:l.title,check:l.check})),skills:skills(),cases:CASES})});
+window.VPQ_CYTOLOGY_UNIT=Object.freeze({init,open,home:open,lessons:LESSONS.length,cases:CASES.length,masterItems,feedbackGraphic:effusionTeachingGraphic,markMastery,masterRatings,editQuestion:id=>editor(id),audit:()=>({lessons:LESSONS.map(l=>({id:l.id,title:l.title,check:l.check})),skills:skills(),cases:CASES})});
 })();
