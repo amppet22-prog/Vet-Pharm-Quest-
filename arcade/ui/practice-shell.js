@@ -3,9 +3,9 @@
 'use strict';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(action,label,extra='')=>'<button type="button" data-arcade-event="'+action+'" '+extra+'>'+esc(label)+'</button>';
-function create({engine,config,showModal,closeModal,body}){
+function create({engine,config,showModal,closeModal,body,rewards}){
  engine.validate(config);
- let state=null,disposed=false,attack='precision',impact=false,targetChoice=null,targetOrder=[];
+ let state=null,disposed=false,attack='precision',impact=false,targetChoice=null,targetOrder=[],earnedXP=0,earnedCoins=0,lastReward=null;
  const targetBank={"BB01":["A susceptible growing bacterium is exposed to penicillin. Select the direct drug target.","Penicillin-binding proteins","Beta-lactams inhibit PBPs involved in peptidoglycan cross-linking.","30S ribosomal subunit","DNA gyrase","Dihydrofolate reductase"],"BB02":["A viral attachment inhibitor would interfere most directly with which stage?","Receptor binding and entry","Attachment inhibitors disrupt the initial interaction between a virus and its susceptible host cell; activity depends on the specific virus and agent.","Bacterial cell-wall assembly","Host erythrocyte maturation","Bacterial folate metabolism"],"BB05":["Identify the direct binding target of amphotericin B.","Ergosterol","Amphotericin B binds fungal membrane ergosterol; susceptibility and clinical suitability still matter.","Chitin synthase","Bacterial 50S ribosome","Viral RNA polymerase"],"PP01":["Identify the compartment responsible for the regenerative response to blood loss.","Bone marrow erythroid precursors","Erythroid precursors increase production under erythropoietic stimulation; circulating reticulocytes reflect the response.","Mature circulating erythrocytes","Platelet granules","Bile canaliculi"],"PP04":["Identify the structure primarily involved in albumin leakage in glomerular proteinuria.","Glomerular filtration barrier","Endothelium, basement membrane and podocyte slit diaphragms contribute to selective filtration.","Renal pelvis","Distal urethra","Bladder detrusor"],"PF01":["Identify the target of local anesthetics used to interrupt nociceptive conduction.","Voltage-gated sodium channels","Local anesthetics inhibit voltage-gated sodium channels, preventing action potential propagation.","Cyclooxygenase only","Insulin receptors","Fungal ergosterol"],"PF03":["Identify the receptor through which insulin promotes glucose uptake in responsive tissues.","Insulin receptor","Insulin receptor signaling promotes GLUT4 translocation in skeletal muscle and adipose tissue.","Glucagon receptor","Muscarinic receptor","Beta-1 adrenergic receptor"],"BB04":["Methicillin resistance in a staphylococcal isolate is mediated by mecA. Which target has altered drug affinity?","Penicillin-binding protein 2a","PBP2a has reduced affinity for many beta-lactams.","30S ribosome","DNA gyrase","Ergosterol"],"BB08":["An isoxazoline acts on arthropod neural signaling. Which channel type is a principal target?","Ligand-gated chloride channels","Isoxazolines disrupt arthropod GABA- and glutamate-gated chloride channel signaling; use species-appropriate labeled products.","Insulin receptor","Bacterial porin","Fungal CYP51"],"PP06":["Identify the coagulation factor specific to the extrinsic initiation pathway.","Factor VII","Tissue factor complexes with factor VIIa to initiate coagulation.","Factor XII","Factor VIII","Factor IX"],"PP05":["Identify the compartment in which bile is initially secreted by hepatocytes.","Bile canaliculi","Hepatocytes secrete bile into canaliculi before it enters the ductal system.","Glomerular capillaries","Splenic sinusoids","Bone marrow"],"PF02":["Identify the enzyme family directly inhibited by conventional NSAIDs.","Cyclooxygenase","NSAIDs reduce prostanoid formation by inhibiting COX enzymes.","Phospholipase C","DNA gyrase","Acetylcholinesterase"],"PF04":["Identify the renal transporter inhibited by furosemide.","Na-K-2Cl cotransporter","NKCC2 is inhibited in the thick ascending limb, reducing sodium chloride reabsorption.","GLUT4","Na-Cl cotransporter","Epithelial sodium channel"]};
  const target=targetBank[config.bossId];
  const styles={precision:'Precision Strike',burst:'Energy Burst',wave:'Pulse Wave'};
@@ -19,7 +19,8 @@ function create({engine,config,showModal,closeModal,body}){
  function render(){
   const v=engine.view(state,config);
   let html;
-  html='<section class="vpqRoyalPanel vpqBattle"><div class="vpqBattleVisual"><h3>'+esc(config.bossName||config.bossId)+'</h3><p>Practice preview • no permanent rewards</p>'+arena(v)+'<p><strong>Boss HP: '+state.hp+' / '+state.maxHp+'</strong></p><progress aria-label="Boss health" max="'+state.maxHp+'" value="'+state.hp+'"></progress></div><div class="vpqBattleContent">';
+  html='<section class="vpqRoyalPanel vpqBattle"><div class="vpqBattleVisual"><h3>'+esc(config.bossName||config.bossId)+'</h3><p>Arcade training • independent mastery earns rewards</p>'+arena(v)+'<p><strong>Boss HP: '+state.hp+' / '+state.maxHp+'</strong></p><progress aria-label="Boss health" max="'+state.maxHp+'" value="'+state.hp+'"></progress></div><div class="vpqBattleContent">';
+  const totals=rewards?.totals?.();if(totals)html+='<div class="vpqRewardBar"><span>Session XP: +'+earnedXP+'</span><span>Session coins: +'+earnedCoins+'</span><span>Total XP: '+totals.xp+'</span><span>Coins: '+totals.coins+'</span></div><p>Study coin progress: '+totals.progress+' / 100 XP</p>';
   const fx=mechanism(v);if(fx)html+='<div class="vpqMechanismCard"><h3>Mechanism activated: '+esc(fx.name)+'</h3><p>'+esc(fx.detail)+'</p><small>Conceptual learning effect • not a prediction of clinical efficacy</small></div>';
   if(v.phase==='results'){
    html+=targetExercise();
@@ -29,13 +30,14 @@ function create({engine,config,showModal,closeModal,body}){
   }else{
    html+='<p><strong>Question '+(v.cursor+1)+' of '+v.total+'</strong></p><h3>'+format(v.prompt)+'</h3>';
    if(v.phase==='question'){
-    html+='<p><strong>Choose your attack style</strong> — animation only; answer accuracy determines damage.</p><div class="vpqAttackChoices">'+Object.entries(styles).map(([id,label])=>'<button type="button" data-arcade-event="style" data-style="'+id+'" aria-pressed="'+(attack===id)+'">'+esc(label)+'<span class="vpqAttackDescription">'+esc(descriptions[id])+'</span></button>').join('')+'</div><p class="vpqAttackSelected"><strong>Selected: '+esc(styles[attack])+'</strong> — '+esc(descriptions[attack])+'</p>';
+    html+='<p class="vpqBattleInstructions"><strong>How to play:</strong> Choose an attack style, then select the best answer. Correct: 20 damage; partial: 8; incorrect: 0. New independent correct answers earn 10 XP. Every 100 study XP earns 10 coins.</p><p><strong>Choose your attack style</strong> — animation only; answer accuracy determines damage.</p><div class="vpqAttackChoices">'+Object.entries(styles).map(([id,label])=>'<button type="button" data-arcade-event="style" data-style="'+id+'" aria-pressed="'+(attack===id)+'">'+esc(label)+'<span class="vpqAttackDescription">'+esc(descriptions[id])+'</span></button>').join('')+'</div><p class="vpqAttackSelected"><strong>Selected: '+esc(styles[attack])+'</strong> — '+esc(descriptions[attack])+'</p>';
     html+=v.choices.map((c,i)=>btn('answer',String.fromCharCode(65+i)+'. '+c.text,'data-choice="'+esc(c.id)+'" data-question="'+esc(v.questionId)+'"')).join('');
     const q=config.questions.find(q=>q.id===v.questionId);
     if(state.hinted)html+='<p>Hint: '+esc(q.hint||'Consider the mechanism, not only the name.')+'</p>';
     else html+=btn('hint','Hint');
    }else{
     html+='<h3 aria-live="polite" data-grade="'+esc(v.feedback.grade)+'">'+(v.feedback.grade==='best'?'Correct':v.feedback.grade==='partial'?'Partially correct':'Review this answer')+' • '+v.feedback.damage+' damage</h3>';
+    if(lastReward)html+='<p class="vpqRewardNotice" role="status">'+(lastReward.xp?'+'+lastReward.xp+' XP'+(lastReward.coins?' · +'+lastReward.coins+' coins':''):lastReward.reason==='already-mastered'?'Already mastered — no duplicate XP':'No new XP for this attempt')+'</p>';
     html+=v.feedback.alternatives.map(c=>'<div class="vpqFeedbackItem"><strong data-grade="'+esc(c.grade)+'">'+esc(c.text)+(c.id===v.feedback.choiceId?' (your answer)':'')+'</strong><span class="vpqRationale">'+format(c.rationale)+'</span></div>').join('');
     html+=btn('next',v.cursor+1===v.total?'See results':'Next question','data-question="'+esc(v.questionId)+'"');
    }
@@ -43,7 +45,7 @@ function create({engine,config,showModal,closeModal,body}){
   }
   showModal((config.title||config.mode)+' • Training',html+'</div></section>');
  }
- function start(){if(disposed)return;impact=false;targetChoice=null;targetOrder=target?[target[1],...target.slice(3)]:[];for(let i=targetOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[targetOrder[i],targetOrder[j]]=[targetOrder[j],targetOrder[i]]}state=engine.start(config,{sessionId:'practice-'+Date.now(),practice:true});render()}
+ function start(){if(disposed)return;impact=false;earnedXP=0;earnedCoins=0;lastReward=null;targetChoice=null;targetOrder=target?[target[1],...target.slice(3)]:[];for(let i=targetOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[targetOrder[i],targetOrder[j]]=[targetOrder[j],targetOrder[i]]}state=engine.start(config,{sessionId:'practice-'+Date.now(),practice:true});render()}
  function click(e){
   const b=e.target.closest?.('[data-arcade-event]');if(!b||!body.contains(b)||!state)return;
   const type=b.dataset.arcadeEvent;
@@ -52,7 +54,7 @@ function create({engine,config,showModal,closeModal,body}){
   if(type==='target'&&state.phase==='results'){const idx=Number(b.dataset.target);if(Number.isInteger(idx)&&targetOrder[idx]!==undefined){targetChoice=targetOrder[idx];render()}return}
   if(type==='style'&&state.phase==='question'&&Object.hasOwn(styles,b.dataset.style)){attack=b.dataset.style;impact=false;render();return}
   const next=engine.transition(state,{type,choiceId:b.dataset.choice,questionId:b.dataset.question},config);
-  if(next!==state){impact=type==='answer';state=next;render()}
+  if(next!==state){impact=type==='answer';if(impact){lastReward=rewards?.claim?.(config,next.attempts[next.attempts.length-1])||null;if(lastReward){earnedXP+=Number(lastReward.xp)||0;earnedCoins+=Number(lastReward.coins)||0}}state=next;render()}
  }
  body.addEventListener('click',click);
  function dispose(){disposed=true;state=null;body.removeEventListener('click',click)}
