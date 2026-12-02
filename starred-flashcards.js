@@ -27,6 +27,7 @@ function save(c){
 }
 function setCurrent(c){current=normalize(c)}
 function has(id){return cards.some(c=>c.id===String(id))}
+function remove(id){const before=cards.length;cards=cards.filter(c=>c.id!==String(id));persist();updateCounts();return cards.length!==before}
 function getPharm(id){
  const bank=window.VPQ_PHARM_EXAM2_FLASHCARDS?.bank||[];
  const c=bank.find(x=>String(x.id)===String(id));
@@ -184,5 +185,5 @@ function init(){
  updateCounts();addDepartmentButtons();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.VPQ_STARRED=Object.freeze({save,has,open,setCurrent,add:toggleDialog,count:()=>cards.length,exportForOwner:()=>cards.map(c=>({...c}))});
+window.VPQ_STARRED=Object.freeze({save,has,remove,open,setCurrent,add:toggleDialog,count:()=>cards.length,exportForOwner:()=>cards.map(c=>({...c}))});
 })();
