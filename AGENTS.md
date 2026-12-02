@@ -60,3 +60,9 @@ Before creating or modifying any flashcard, multiple-choice practice deck, Maste
 Do **not** touch Supabase configuration, authentication, save structure, reward economics, or shared global movement during a visual fix without a specific need and an explicit dependency audit. Do not simplify a room by disabling its click zones. Keep legacy fallback code until you have demonstrated it is truly unused.
 
 When in doubt, **audit first, change less, preserve editability, test what players actually experience, and document the verified result**.
+
+## Mandatory practice-card answer editor standard
+
+- Every new or revised multiple-choice practice-card editor, across all subjects and mastery modes, must display each answer choice in its own individually labeled editable field (A, B, C, D, and additional options when supported). Never use a shared newline-delimited answer textarea.
+- Select the correct answer directly beside its option (radio for single-answer MCQ; checkboxes for select-all). Preserve choice order and stable card IDs; validate that selected choices are nonempty and remap answer indices correctly if blank slots are removed. Existing question-bank array formats and answer shuffling remain unchanged.
+- Apply this rule to both Add and Edit flows, preserve existing options on load, and check draft save and publishing with the new fields. Do not claim other editors have been migrated until verified.
