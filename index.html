@@ -7253,7 +7253,16 @@ window.VPQ_ROOM_STAFF_BRIDGE=Object.freeze({
 
 
 (function(){
- const hub=window.VPQ_ROYAL_ARCADE?.install({changeRoom,showModal,closeModal});
+ const arcadeRewards={
+  claim(config,attempt){
+   const canonical=Object.values(window.VPQArcadePilots||{}).find(c=>c.id===config.id&&c.revision===config.revision);
+   const q=canonical?.questions.find(q=>q.id===attempt.questionId);
+   if(!q||attempt.assisted||attempt.grade!=='best'||!q.choices.some(c=>c.id===attempt.choiceId&&c.grade==='best'))return {xp:0,coins:0,reason:'not-independent'};
+   return masterQuestion('arcade',q.id,true);
+  },
+  totals:()=>({xp:Number(state.xp)||0,coins:Number(state.coins)||0,progress:studyRewardInfo().progress})
+ };
+ const hub=window.VPQ_ROYAL_ARCADE?.install({changeRoom,showModal,closeModal,rewards:arcadeRewards});
  if(!hub)return;
  window.VPQ_OPEN_GAMES_ONLY=hub.enter;
  window.VPQ_ARCADE_GAMES_MENU=hub.enter;
