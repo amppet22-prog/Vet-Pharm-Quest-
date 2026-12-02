@@ -137,6 +137,13 @@ function install(api){
  #modalBody .vpqMechanismCard small{display:block;margin-top:6px}
  #modalBody .vpqMechanismCard button{margin-right:6px}
  #modalBody .vpqEffectHint{border-left:3px solid #91a7d3;padding:6px 10px}
+ 
+ /* Scale against the actual arcade stage, not viewport or small-clinic dimensions. */
+ #stage[data-room="royalArcade"]{container-type:inline-size}
+ #stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(155px,25cqw,420px)!important;width:clamp(85px,13.75cqw,231px)!important;min-height:0!important;min-width:0!important}
+ #stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-95%) scale(1.95)!important;transform-origin:center bottom!important}
+ #stage[data-room="royalArcade"]#stage>#avatarSprite .vpq-game-avatar{height:100%!important;width:100%!important}
+ @media(max-width:600px){#stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(100px,28cqw,190px)!important;width:clamp(55px,15.4cqw,105px)!important}#stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-80%) scale(1.25)!important}}
  `;document.head.appendChild(css);
  function launchMechanism(id){dispose();const scenario=window.VPQMechanismBattles?.scenarios.find(s=>s.id===id);if(!scenario||!window.VPQMechanismMode)return;practice=window.VPQMechanismMode.create({scenario,showModal:api.showModal,closeModal:api.closeModal,body});practice.start();}
  function open(id){
