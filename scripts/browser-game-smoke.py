@@ -178,7 +178,7 @@ try:
     driver.execute_script("""
       const door=document.querySelector('#stage [data-vpq-farmgo="farm_equine"]');
       if(!door)throw new Error("Missing Equine Center entrance");
-      door.click();
+      door.dispatchEvent(new MouseEvent("click",{bubbles:true}));
     """)
     wait.until(lambda _: room() == "farm_equine")
     assert driver.execute_script("return document.querySelector('.vpqEquineScene image')?.getAttribute('href')==='01_main_stable_aisle.png'"), "Equine stable background missing"
