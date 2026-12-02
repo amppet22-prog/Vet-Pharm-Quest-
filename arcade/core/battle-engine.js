@@ -13,12 +13,14 @@ function validate(config){
  if(!config||!str(config.id)||!str(config.revision)||!str(config.bossId)||!MODES.includes(config.mode))fail('Invalid encounter identity');
  if(!Number.isInteger(config.hp)||config.hp<1||config.hp>10000)fail('Invalid boss HP');
  if(!Array.isArray(config.questions)||!config.questions.length)fail('Empty question pool');
+ if(config.hp>config.questions.length*DAMAGE.best)fail('Boss HP exceeds attainable damage');
  const ids=new Set();
  for(const q of config.questions){
   if(!q||!str(q.id)||ids.has(q.id)||!str(q.prompt)||!Array.isArray(q.choices)||q.choices.length<2)fail('Invalid or duplicate question');
   ids.add(q.id);const choices=new Set();
   for(const c of q.choices){if(!c||!str(c.id)||choices.has(c.id)||!str(c.text)||!GRADES.includes(c.grade)||!str(c.rationale))fail('Invalid or duplicate choice');choices.add(c.id)}
   if(!q.choices.some(c=>c.grade==='best'))fail('Question needs a best answer');
+  if(q.choices.every(c=>c.grade==='best'))fail('Question needs a non-best alternative');
  }
  return true;
 }
@@ -50,7 +52,7 @@ function transition(state,event,config){
 function view(state,config){
  if(state.phase==='results')return {phase:state.phase,outcome:clone(state.outcome)};
  const q=question(state,config);if(!q)return {phase:state.phase};
- return {phase:state.phase,questionId:q.id,prompt:q.prompt,choices:state.optionOrder[q.id].map(id=>{const c=q.choices.find(x=>x.id===id);return {id:c.id,text:c.text}}),feedback:state.feedback?clone(state.feedback):null,hp:state.hp,maxHp:state.maxHp,cursor:state.cursor,total:state.order.length};
+ return {phase:state.phase,questionId:q.id,prompt:q.prompt,choices:state.optionOrder[q.id].map(id=>{const c=q.choices.find(x=>x.id===id);return {id:c.id,text:c.text}}),feedback:state.feedback?{...clone(state.feedback),alternatives:state.optionOrder[q.id].map(id=>{const c=q.choices.find(x=>x.id===id);return {id:c.id,text:c.text,grade:c.grade,rationale:c.rationale}})}:null,hp:state.hp,maxHp:state.maxHp,cursor:state.cursor,total:state.order.length};
 }
 function restore(snapshot,config){
  validate(config);const s=clone(snapshot);
