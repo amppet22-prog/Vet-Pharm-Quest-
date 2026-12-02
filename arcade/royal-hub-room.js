@@ -97,7 +97,16 @@ function install(api){
  #modalBody .vpqBattle progress{height:16px}
  #modalBody .vpqBattle .vpqBattleActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
  @media(max-width:760px){#modalBody .vpqBattle{display:block}#modalBody .vpqBattleVisual{position:static}#modalBody .vpqBattle .vpqCombatArena{height:clamp(175px,31vh,260px)}#modalBody .vpqBattle .vpqCombatTarget{width:min(75%,250px)}#modalBody .vpqRoyalPanel button{font-size:15px}}
-`;document.head.appendChild(css);
+
+ .vpqMechanismOverlay{position:absolute;inset:12%;z-index:6;display:grid;place-items:center;pointer-events:none;color:#b9f2ff;filter:drop-shadow(0 0 9px #73dfff);animation:vpqMechanismReveal 1.25s ease-out both}
+ .vpqMechanismDiagram{width:min(85%,300px);height:auto;max-height:100%;background:#15152bd9;border:1px solid #a5eaff;border-radius:16px;padding:10px}
+ .vpqMechanismDiagram :is(path,ellipse,rect,circle){animation:vpqMechanismDraw .85s ease-out both;stroke-dashoffset:0}
+ #modalBody .vpqMechanismCard{background:#242d43;border:1px solid #8bd6eb;border-radius:12px;padding:12px;margin:8px 0 16px}
+ #modalBody .vpqMechanismCard h3{margin:0 0 6px}#modalBody .vpqMechanismCard p{margin:0 0 6px}
+ @keyframes vpqMechanismReveal{0%,20%{opacity:0;transform:scale(.75)}45%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+ @keyframes vpqMechanismDraw{0%{opacity:.15;stroke-width:1}60%{opacity:1;stroke-width:5}100%{opacity:1;stroke-width:4}}
+ @media(prefers-reduced-motion:reduce){.vpqMechanismOverlay,.vpqMechanismDiagram *{animation:none!important}}
+ `;document.head.appendChild(css);
  function open(id){
   dispose();
   if(['bug','path','pharma','training'].includes(id)){
