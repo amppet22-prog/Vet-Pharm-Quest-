@@ -510,7 +510,118 @@ const CASES=[
    S('Pleural fluid with fibrin strands:','Pleuropneumonia',['Pleuropneumonia','Normal pleural fluid','Pneumothorax','Hemoabdomen'],'Slide 59.','eqx/eq-pleuropneumonia-fibrin.jpg'),
    S('Neonate: free abdominal fluid around the bladder/urachus:','Uroperitoneum (bladder rupture or urachal tear)',['Uroperitoneum (bladder rupture or urachal tear)','Normal neonatal fluid','Meconium impaction','Omphalophlebitis only'],'Slide 65.','eqx/eq-uroperitoneum.jpg'),
    S('Absence of lung glide with a lung point would mean…','Pneumothorax',['Pneumothorax','Pneumonia','Normal lung','Pleural effusion'],'Slide 60.')],
-  findings:'Consolidation/pleuropneumonia in foal 1; uroperitoneum in foal 2.',interp:'Thoracic and abdominal ultrasound are fast, radiation-free foal screening tools.'}
+  findings:'Consolidation/pleuropneumonia in foal 1; uroperitoneum in foal 2.',interp:'Thoracic and abdominal ultrasound are fast, radiation-free foal screening tools.'},
+ {
+  "g": "Equine · Additional uploaded cases",
+  "id": "us-eq-postfoaling-hemorrhage",
+  "title": "Broodmare · Acute discomfort after foaling",
+  "species": "Equine",
+  "history": "A 17-year-old multiparous Thoroughbred broodmare was admitted at gestation day 333 for high-risk foaling because of prior postfoaling shock-like episodes. Admission ultrasound showed a viable fetus. At day 341 she delivered a healthy colt and passed the fetal membranes uneventfully. About 30 minutes later she repeatedly lay down and rose, watched her flank and displayed flehmen. Mucous membranes were pale pink and tacky; capillary refill was prolonged.",
+  "caution": "Adapted from Janine Baker, Periparturient Hemorrhage in a Mare, Today's Veterinary Nurse, Winter 2022, pp. 62–67. Figure references 2–4 correspond to the uploaded article; original images are not republished here. Case management is historical, not a universal treatment protocol.",
+  "steps": [
+    {
+      "q": "A 17-year-old multiparous Thoroughbred mare develops discomfort 30 minutes after delivering a healthy foal. Which imaging study is most useful for rapidly assessing free abdominal fluid?",
+      "a": "Transabdominal ultrasonography",
+      "o": [
+        "Transabdominal ultrasonography",
+        "Distal limb ultrasonography",
+        "Thoracic radiography",
+        "Transrectal fetal viability assessment"
+      ],
+      "ex": "The report used abdominal ultrasound immediately when postpartum colic signs appeared. Her age, reproductive history and prior postfoaling shock increase concern for a serious complication."
+    },
+    {
+      "q": "The initial scan shows a small volume of free hyperechoic fluid. Repeat scanning reveals abundant heterogeneous fluid with swirling internal echoes. How should you describe this finding?",
+      "a": "Increasing complex free peritoneal fluid",
+      "o": [
+        "Increasing complex free peritoneal fluid",
+        "A simple anechoic urinary bladder",
+        "A localized intraluminal gas artifact",
+        "A stable encapsulated fluid collection"
+      ],
+      "ex": "Describe location, amount, echogenicity and motion before assigning a cause. Figure 2 (p. 64) shows the free fluid about an hour after delivery; swirling was observed dynamically, not demonstrated by a still image."
+    },
+    {
+      "q": "The mare has pale tacky mucous membranes and prolonged capillary refill. Which cause of the abdominal fluid is most concerning?",
+      "a": "Hemoabdomen from reproductive tract hemorrhage",
+      "o": [
+        "Hemoabdomen from reproductive tract hemorrhage",
+        "Uroperitoneum from urinary tract injury",
+        "Inflammatory effusion from peritonitis",
+        "Incidental physiologic peritoneal fluid"
+      ],
+      "ex": "The rapid increase in complex fluid plus deteriorating perfusion immediately after foaling strongly supports bleeding. Echogenicity alone does not establish fluid composition or identify the ruptured vessel."
+    },
+    {
+      "q": "Immediately postpartum PCV was 47% and total protein 7.6 g/dL. At workup they are 40% and 6.8 g/dL; lactate is 1.7 mmol/L. What is the best interpretation?",
+      "a": "Serial decreases support blood loss despite values now within reference intervals",
+      "o": [
+        "Serial decreases support blood loss despite values now within reference intervals",
+        "Normal-range PCV and protein exclude acute hemorrhage",
+        "Normal-range lactate proves perfusion is adequate",
+        "The initial high PCV establishes chronic erythrocytosis"
+      ],
+      "ex": "Report-specific reference intervals: PCV 27–43%, total protein 4.6–6.9 g/dL, lactate 0.5–1.78 mmol/L. Trends and clinical findings matter more than an isolated value; acute hemorrhage cannot be ruled out by a normal PCV or lactate."
+    },
+    {
+      "q": "Which additional test in the report confirmed the nature of the free peritoneal fluid?",
+      "a": "Abdominocentesis yielding frank blood",
+      "o": [
+        "Abdominocentesis yielding frank blood",
+        "Transrectal detection of pneumouterus",
+        "Repeat mammary secretion pH",
+        "Neonatal isoerythrolysis screening"
+      ],
+      "ex": "Frank blood obtained from the abdomen confirmed hemoabdomen in this patient. It did not independently localize the vessel of origin."
+    },
+    {
+      "q": "Given the postpartum timing and confirmed hemoabdomen, which vascular injury is most likely?",
+      "a": "Rupture of the uterine artery",
+      "o": [
+        "Rupture of the uterine artery",
+        "Rupture of the cranial mesenteric artery",
+        "Rupture of the external iliac vein",
+        "Rupture of the splenic artery"
+      ],
+      "ex": "The report attributes the hemorrhage to uterine artery rupture. This is a clinical attribution; direct imaging of the arterial tear was not reported. Bleeding may collect within the broad ligament or enter the peritoneal cavity."
+    },
+    {
+      "q": "During treatment the PCV rises from 23% to 40% while lactate spikes to 9 mmol/L after an adverse drug reaction. Why is PCV alone misleading?",
+      "a": "Splenic contraction can transiently increase PCV despite ongoing physiologic stress",
+      "o": [
+        "Splenic contraction can transiently increase PCV despite ongoing physiologic stress",
+        "An increased PCV proves hemorrhage has stopped",
+        "Lactate increases whenever circulating red cell mass increases",
+        "A normal PCV excludes inadequate oxygen delivery"
+      ],
+      "ex": "The authors considered splenic contraction the likely explanation for the transient PCV rise. Lactate and clinical perfusion must be followed alongside serial PCV. Figure 3 (p. 66) shows the trends; lactate later normalized to 0.8 mmol/L."
+    },
+    {
+      "q": "At 72 hours, ultrasound still shows substantial free fluid, but less than before. Rectal examination identifies a large hematoma. Which interpretation is best?",
+      "a": "Improving free-fluid burden with a probable broad ligament hematoma",
+      "o": [
+        "Improving free-fluid burden with a probable broad ligament hematoma",
+        "Complete resolution of hemorrhage with no residual fluid",
+        "Progressive fluid accumulation proving continued arterial rupture",
+        "A confirmed bladder rupture with urine accumulation"
+      ],
+      "ex": "Figure 4A/B (p. 66) documents residual abdominal fluid of reduced volume. The hematoma was detected by rectal examination and considered likely associated with the broad ligament; the exact site was not definitively demonstrated."
+    },
+    {
+      "q": "The mare is clinically improving and is discharged seven days after foaling. Which follow-up was recommended?",
+      "a": "Serial rectal ultrasound of the hematoma with restricted activity",
+      "o": [
+        "Serial rectal ultrasound of the hematoma with restricted activity",
+        "Immediate return to strenuous exercise once lactate normalizes",
+        "Repeat fetal viability scans before same-year breeding",
+        "No further imaging because free fluid has decreased"
+      ],
+      "ex": "The report recommends monitoring hematoma size with rectal ultrasonography and stall rest or small-pen turnout to reduce disruption and rebleeding risk. The owner ultimately retired the mare from breeding."
+    }
+  ],
+  "findings": "Serial abdominal ultrasound: small hyperechoic free-fluid volume progressing to abundant swirling heterogeneous fluid. Abdominocentesis yielded frank blood. At 72 hours free fluid decreased; rectal examination detected a probable broad ligament hematoma. Serial PCV and lactate supported monitoring of perfusion and recovery.",
+  "interp": "Periparturient hemorrhage with hemoabdomen attributed to uterine artery rupture. Supportive care included fluids, whole-blood transfusions and oxygen. Mare and colt discharged on day 7. Serial rectal ultrasound and restricted activity were recommended."
+}
 ];
 
 /* ================================================================== rendering */
