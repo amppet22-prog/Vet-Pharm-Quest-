@@ -54,7 +54,7 @@ function home(message=''){
  '<div class="note"><b>'+viewed+' / 186 original prompts viewed</b> · '+personal.added.length+' added cards · '+known+' understood · '+weak+' to review</div>'+
  '<h3>Select lecture groups</h3><div class="pg2-grid">'+groups.map(g=>'<label><input type="checkbox" data-pg2group="'+esc(g)+'" '+(chosen.has(g)?'checked':'')+'><span><b>'+esc(g)+'</b><small>'+items.filter(x=>x.lecture===g).length+' cards</small></span></label>').join('')+'</div>'+
  '<p>'+pool().length+' cards in selected groups. Short rounds prioritize unseen and missed cards.</p>'+
- '<div class="pg2-actions"><button class="btn primary" data-pg2start="short">🎲 12-card recall round</button><button class="btn green" data-pg2start="full">📖 Review all selected</button><button class="btn pink" data-pg2start="weak">↻ Review weak cards</button><button class="btn" data-pg2old="1">📝 Original MCQ drill</button></div>'+
+ '<div class="pg2-actions"><button class="btn primary" data-pg2start="short">🎲 12-card recall round</button><button class="btn green" data-pg2start="full">📖 Review all selected</button><button class="btn pink" data-pg2start="weak">↻ Review weak cards</button></div>'+
  '<section class="pg2-editor-menu"><h3>✏️ Edit and Add Cards</h3><p>Changes are saved <b>only in this browser</b> and included in exports. They do not change the shared GitHub game automatically.</p>'+
  '<div class="pg2-actions"><button class="btn primary" data-pg2new="1">＋ Add Card</button><button class="btn" data-pg2browse="1">✏️ Edit Cards</button><button class="btn" data-pg2export="1">⬇ Export Cards</button><button class="btn" data-pg2import="1">⬆ Import Cards</button></div><input type="file" id="pg2File" accept="application/json,.json" style="display:none"></section>';
 }
@@ -126,16 +126,11 @@ function importCards(file){
  reader.readAsText(file);
 }
 // Preserve the legacy MCQ helpers; this version uses distinct pg2- event names.
-const previous=vpqGuideStart37;
-vpqGuideStart37=function(){home()};
+if(typeof vpqGuideStart37==='function')vpqGuideStart37=function(){home()};
+window.VPQ_OPEN_PROFESSOR_GUIDE=home;
 screen.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.pg2old!==undefined){
-  const items=vpqGuideBankFiltered310();
-  if(!items.length){setTab('examcenter');return}
-  vpqGuideIds37=sample(items,Math.min(12,items.length)).map(x=>x.id);
-  vpqGuideIndex37=0;vpqGuideScore37=0;return vpqGuideQuestion37();
- }
+ if(d.pg2old!==undefined){return home('Use the Exam 1 Learning Center for multiple-choice practice.');}
  if(d.pg2learning!==undefined)return backToLearning();
  if(d.pg2flash!==undefined){const current=card(queue[position]);return jumpToFlashcards(current?.lecture||[...chosen][0]||'Lecture 1')}
  if(d.pg2home!==undefined||d.pg2cancel!==undefined)return home();
@@ -158,7 +153,7 @@ screen.addEventListener('change',e=>{
 });
 screen.addEventListener('submit',e=>{if(e.target.id==='pg2Form'){e.preventDefault();useForm(e.target)}});
 screen.addEventListener('input',e=>{if(e.target.id!=='pg2Search')return;const q=e.target.value.toLowerCase();screen.querySelectorAll('.pg2-list').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))});
-try{if(typeof tab!=='undefined'&&tab==='guide')home()}catch(e){}
+home();
 const style=document.createElement('style');
 style.textContent='.pg2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:12px 0}.pg2-grid label{display:flex;gap:9px;align-items:center;padding:11px;background:#fff;border:1px solid #cbd9ea;border-radius:11px;cursor:pointer}.pg2-grid small,.pg2-grid b{display:block}.pg2-grid small{font-size:11px}.pg2-actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.pg2-question,.pg2-answer{margin:15px 0;padding:18px;border-radius:14px}.pg2-question{background:#fff;border:2px solid #bea5ed}.pg2-answer{background:#eef9f1;border:2px solid #a7d8b8;line-height:1.55}.pg2-answer-line{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #c5dfcc;font-size:15px;line-height:1.65;font-weight:550}.pg2-answer-line strong{font-weight:900;color:#205d48}.pg2-answer-line:last-child{border:0}.pg2-editor-menu{background:#f7f3fc;padding:15px;border-radius:13px;border:1px solid #d6c5e8}.pg2-form{display:grid;gap:15px}.pg2-form label{display:grid;gap:5px;font-weight:700}.pg2-form select,.pg2-form textarea,.pg2-form input,#pg2Search{padding:10px;width:100%;border:1px solid #b4c6d9;border-radius:8px;background:white;color:#233c57}.pg2-list{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;background:white;border:1px solid #ccd8e6;border-radius:9px}.pg2-list[hidden]{display:none}';
 document.head.appendChild(style);
