@@ -100,7 +100,7 @@ try:
         wait.until(lambda _: driver.execute_script("return document.querySelector('.vpqCombatSprite')?.naturalWidth > 0"))
         driver.execute_script("document.querySelector('[data-arcade-event=style][data-style=wave]').click()")
         assert driver.execute_script("return document.querySelector('.vpqCombatArena').dataset.style === 'wave'")
-        for step in range(3):
+        for step in range(driver.execute_script("return window.VPQArcadePilots[arguments[0]].questions.length", key)):
             driver.execute_script("document.querySelector('[data-arcade-event=answer]').click()")
             wait.until(lambda _: driver.execute_script("return !!document.querySelector('.vpqCombatDamage')"))
             if key == "bug" and step == 0:
