@@ -174,7 +174,13 @@ try:
     driver.execute_script("document.dispatchEvent(new KeyboardEvent('keydown',{key:'e',bubbles:true}));")
     wait.until(lambda _: room() == "farm_clinical")
     # Four approved Equine Center scenes must load as navigable in-game views.
-    travel("farm_equine")
+    travel("farm")
+    driver.execute_script("""
+      const door=document.querySelector('#stage [data-vpq-farmgo="farm_equine"]');
+      if(!door)throw new Error("Missing Equine Center entrance");
+      door.click();
+    """)
+    wait.until(lambda _: room() == "farm_equine")
     assert driver.execute_script("return document.querySelector('.vpqEquineScene image')?.getAttribute('href')==='01_main_stable_aisle.png'"), "Equine stable background missing"
     assert driver.execute_script("return document.querySelectorAll('.vpqEquineHotspot').length===3"), "Stable stations missing"
     shot("equine-stable-aisle")
