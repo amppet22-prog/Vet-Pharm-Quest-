@@ -1,9 +1,2 @@
-Veterinary Student Study Center Background Package
-
-Contents:
-- veterinary-student-study-center-background.png
-
-Notes:
-- This is the approved single background image for the Student Study Center.
-- This package does not include separated layers yet.
-- Recommended use: install as the room background first, then add layering/customization later after traced assets are prepared.
+Royal Arcade approved-source sprite crop pack
+Copy assets/arcade/bosses/ to the same repository path. Existing IDs preserved; proposed IDs require registry review. No new artwork generated. Original alpha retained, transparent padding added. Names for adrenal, bladder, mixed parasite provisional. CELL03 shield requires review. Alternate source sheets retained unchanged outside pack. No production install performed.

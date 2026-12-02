@@ -1,0 +1,1043 @@
+{
+  "version": 1,
+  "status": "staged-not-installed",
+  "bosses": [
+    {
+      "id": "BB01",
+      "name": "Bacillus Baron",
+      "artPath": "assets/arcade/bosses/bb01-bacillus-baron.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        12,
+        5,
+        397,
+        398
+      ],
+      "width": 409,
+      "height": 417,
+      "sha256": "2aa1956c168bea172376b35904a7156f8365d8c4e2cc8397724bb425852ed675",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB02",
+      "name": "Viral Villain",
+      "artPath": "assets/arcade/bosses/bb02-viral-villain.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        455,
+        12,
+        841,
+        378
+      ],
+      "width": 410,
+      "height": 390,
+      "sha256": "ab1d7e037ab4e8be6f1f1f70fc669bb7f6c0ca7f9c217ce3937315f2c19024a9",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB03",
+      "name": "Parasite Prince",
+      "artPath": "assets/arcade/bosses/bb03-parasite-prince.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        904,
+        10,
+        1234,
+        393
+      ],
+      "width": 354,
+      "height": 407,
+      "sha256": "31f051dc0a9ff3106e0eed93e681385c822f868dc4b8162b99bbd8b96529dec0",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP01",
+      "name": "Crimson Chaos",
+      "artPath": "assets/arcade/bosses/pp01-crimson-chaos.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        22,
+        449,
+        399,
+        758
+      ],
+      "width": 401,
+      "height": 333,
+      "sha256": "ddb9b4d290038d9b3f71150297bce5f7a52dff6d8deb087248638acf68071fa4",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP02",
+      "name": "Neoplasia Nemesis",
+      "artPath": "assets/arcade/bosses/pp02-neoplasia-nemesis.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        436,
+        432,
+        838,
+        760
+      ],
+      "width": 426,
+      "height": 352,
+      "sha256": "9c64e2d0f5e501dd3f710311fa6ed32520a8907a9dd05de7a4012a8c7ed7a5da",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP03",
+      "name": "Gastric Gremlin",
+      "artPath": "assets/arcade/bosses/pp03-gastric-gremlin.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        887,
+        421,
+        1261,
+        829
+      ],
+      "width": 398,
+      "height": 432,
+      "sha256": "20544d1b216d9e55a35d2b349cd84441fcf6f1b5e8e7213633a1cb4e37e68b59",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF01",
+      "name": "Pain Phantom",
+      "artPath": "assets/arcade/bosses/pf01-pain-phantom.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        6,
+        813,
+        443,
+        1187
+      ],
+      "width": 461,
+      "height": 398,
+      "sha256": "993bc12b0e81908ce693b680625e30f50c193304cf91a93fad9e7fd92819ac26",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF02",
+      "name": "Inflammation Inferno",
+      "artPath": "assets/arcade/bosses/pf02-inflammation-inferno.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        436,
+        798,
+        842,
+        1166
+      ],
+      "width": 430,
+      "height": 392,
+      "sha256": "f1f20ddf559e993dfb02c2df13712b77e4dd7a4137d007bba4d90dbea45c0c27",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF03",
+      "name": "Glucose Goblin",
+      "artPath": "assets/arcade/bosses/pf03-glucose-goblin.png",
+      "source": "a_clean_transparent_background_illustration_png.png",
+      "source_box": [
+        901,
+        822,
+        1250,
+        1146
+      ],
+      "width": 373,
+      "height": 348,
+      "sha256": "87ce733856d4c02e251f052e272312909120c32ec1a02e2d1313d44e920df6de",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP09",
+      "name": "Respiratory Ruler",
+      "artPath": "assets/arcade/bosses/pp09-respiratory-ruler.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        56,
+        0,
+        514,
+        387
+      ],
+      "width": 482,
+      "height": 411,
+      "sha256": "1540ec02ddbc3020267f28148ccce3daa4acac45066a0e0789da4d86c6505813",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP04",
+      "name": "Renal Rogue",
+      "artPath": "assets/arcade/bosses/pp04-renal-rogue.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        548,
+        0,
+        1001,
+        329
+      ],
+      "width": 477,
+      "height": 353,
+      "sha256": "4b7b716e171f7c798e19d7839302625bf71228bff12b59b06c727ebde699a918",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP05",
+      "name": "Hepatic Havoc",
+      "artPath": "assets/arcade/bosses/pp05-hepatic-havoc.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        1028,
+        11,
+        1517,
+        328
+      ],
+      "width": 513,
+      "height": 341,
+      "sha256": "cafecf1e4e23954a746aabb182964d9dc48f1b2a4e2660aa3a356e465b2be6c7",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP06",
+      "name": "Coagulation Colossus",
+      "artPath": "assets/arcade/bosses/pp06-coagulation-colossus.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        66,
+        327,
+        502,
+        645
+      ],
+      "width": 460,
+      "height": 342,
+      "sha256": "25a87f6685a3adaac7c10c6886ba4ee7c35d286b86a2c36f2302fa10a52a330b",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB04",
+      "name": "Cocci Commander",
+      "artPath": "assets/arcade/bosses/bb04-cocci-commander.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        563,
+        328,
+        989,
+        642
+      ],
+      "width": 450,
+      "height": 338,
+      "sha256": "df9547274ed89bb7d85d9e6067fd7be9cf86757b061d4e882c23301eeecb5d76",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB05",
+      "name": "Fungal Fiend",
+      "artPath": "assets/arcade/bosses/bb05-fungal-fiend.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        1055,
+        316,
+        1489,
+        652
+      ],
+      "width": 458,
+      "height": 360,
+      "sha256": "3bea46d6621eefb6b4107cc3725a46787841f00e64eefc33511ef9d4cc692035",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB06",
+      "name": "Protozoan Phantom",
+      "artPath": "assets/arcade/bosses/bb06-protozoan-phantom.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        49,
+        634,
+        493,
+        1016
+      ],
+      "width": 468,
+      "height": 406,
+      "sha256": "193c316e4fe6754cfdb6c9ee068f73c1c47c3ca9292fa54572c6ace64a415db2",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP07",
+      "name": "Leukocyte Legion",
+      "artPath": "assets/arcade/bosses/pp07-leukocyte-legion.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        527,
+        644,
+        986,
+        990
+      ],
+      "width": 483,
+      "height": 370,
+      "sha256": "ded2b98457ab741b21ea6471cbd970443d0af90cfd9354e063c37ba79ad20f51",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP08",
+      "name": "Cellular Shapeshifter",
+      "artPath": "assets/arcade/bosses/pp08-cellular-shapeshifter.png",
+      "source": "a_clean_png_style_cartoon_illustration_sheet_with.png",
+      "source_box": [
+        1031,
+        641,
+        1489,
+        1016
+      ],
+      "width": 482,
+      "height": 399,
+      "sha256": "60d742ea229409f06e72f5eb2439d67e21bf3164ba82d813fa4a730ff758b09a",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF06",
+      "name": "Pituitary Puppetmaster",
+      "artPath": "assets/arcade/bosses/pf06-pituitary-puppetmaster.png",
+      "source": "a_clean_high_detail_chibi_cartoon_sticker_sheet_o.png",
+      "source_box": [
+        20,
+        10,
+        525,
+        543
+      ],
+      "width": 529,
+      "height": 557,
+      "sha256": "5f53ba20bb14fec9a120ac0d4b90f3f6bb3b990c4d56fe098efd46ed9b79dea1",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF07",
+      "name": "Thyroid Tyrant",
+      "artPath": "assets/arcade/bosses/pf07-thyroid-tyrant.png",
+      "source": "a_clean_high_detail_chibi_cartoon_sticker_sheet_o.png",
+      "source_box": [
+        505,
+        12,
+        988,
+        529
+      ],
+      "width": 507,
+      "height": 541,
+      "sha256": "ef5dd5e95d515d83219eb1a5ffd0554401666e1e6583b156b7170228119b408d",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF08",
+      "name": "Parathyroid Phantom",
+      "artPath": "assets/arcade/bosses/pf08-parathyroid-phantom.png",
+      "source": "a_clean_high_detail_chibi_cartoon_sticker_sheet_o.png",
+      "source_box": [
+        967,
+        11,
+        1530,
+        468
+      ],
+      "width": 587,
+      "height": 481,
+      "sha256": "0a80cd8081182d52f51157945758252a4053be476e50a3cb0de65b915d8ca089",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP10",
+      "name": "Electrolyte Emperor",
+      "artPath": "assets/arcade/bosses/pp10-electrolyte-emperor.png",
+      "source": "a_clean_high_detail_chibi_cartoon_sticker_sheet_o.png",
+      "source_box": [
+        743,
+        462,
+        1414,
+        994
+      ],
+      "width": 695,
+      "height": 556,
+      "sha256": "bb8ea24676ffb3d81f7de22dcfa6932d1c7c880362d5cf12c56c1db5aa28f5e9",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF09",
+      "name": "Adrenal boss",
+      "artPath": "assets/arcade/bosses/pf09-adrenal-boss.png",
+      "source": "a_clean_png_style_illustration_on_a_transparent_ba.png",
+      "source_box": [
+        9,
+        0,
+        686,
+        690
+      ],
+      "width": 701,
+      "height": 714,
+      "sha256": "bf0b698b9580658c972fc4b61bd7b3ef6ff361c9c377f4cc3789a54393a14f49",
+      "idStatus": "proposed",
+      "reviewNote": "Provisional name; confirm with owner"
+    },
+    {
+      "id": "PP11",
+      "name": "Bladder boss",
+      "artPath": "assets/arcade/bosses/pp11-bladder-boss.png",
+      "source": "a_clean_png_style_illustration_on_a_transparent_ba.png",
+      "source_box": [
+        1503,
+        11,
+        2162,
+        698
+      ],
+      "width": 683,
+      "height": 711,
+      "sha256": "691beabae147ab9b5166833a032eca94a83a473714da6dfd7e42dfdcdcfffcf0",
+      "idStatus": "proposed",
+      "reviewNote": "Provisional name; confirm with owner"
+    },
+    {
+      "id": "PF04",
+      "name": "Cardiac Catastrophe",
+      "artPath": "assets/arcade/bosses/pf04-cardiac-catastrophe.png",
+      "source": "a_clean_high_resolution_png_style_illustration_s.png",
+      "source_box": [
+        20,
+        43,
+        485,
+        519
+      ],
+      "width": 489,
+      "height": 500,
+      "sha256": "245c35d9d73cff8b383f819bae42bd28bf768facbe8489283f6102562855e6d9",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP12",
+      "name": "Reproductive Queen",
+      "artPath": "assets/arcade/bosses/pp12-reproductive-queen.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        505,
+        2,
+        998,
+        374
+      ],
+      "width": 517,
+      "height": 396,
+      "sha256": "b9c7ec5910a736a0d1dddf0b38e8b1e3c32b69e55a71bd6e7db5ab3d3151ced6",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP13",
+      "name": "Testicular Tyrant",
+      "artPath": "assets/arcade/bosses/pp13-testicular-tyrant.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        1052,
+        5,
+        1452,
+        449
+      ],
+      "width": 424,
+      "height": 468,
+      "sha256": "56125c169a203cb2562866ac602db9aea53bb960e36a5065c7b1f25c6b822d9e",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF05",
+      "name": "Neuro Nemesis",
+      "artPath": "assets/arcade/bosses/pf05-neuro-nemesis.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        61,
+        401,
+        509,
+        723
+      ],
+      "width": 472,
+      "height": 346,
+      "sha256": "634f6ea7f36df308feb64163bb1f684ad1bf66a9426874b6b464fdc267e89aba",
+      "idStatus": "existing",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB07",
+      "name": "Mixed parasite boss",
+      "artPath": "assets/arcade/bosses/bb07-mixed-parasite-boss.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        994,
+        361,
+        1468,
+        728
+      ],
+      "width": 498,
+      "height": 391,
+      "sha256": "91a8ff83a47cbd7b62c85c93734901dd15c324b35fef5af0831b75147108b2f4",
+      "idStatus": "proposed",
+      "reviewNote": "Provisional name; confirm with owner"
+    },
+    {
+      "id": "BB08",
+      "name": "Tick Tyrant",
+      "artPath": "assets/arcade/bosses/bb08-tick-tyrant.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        98,
+        732,
+        504,
+        1007
+      ],
+      "width": 430,
+      "height": 299,
+      "sha256": "028f5b96d56335fa6467393470b2aad3d2b6fedfb179e82c2d28b4e5b192170b",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB09",
+      "name": "Flea Fiend",
+      "artPath": "assets/arcade/bosses/bb09-flea-fiend.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        591,
+        731,
+        949,
+        1003
+      ],
+      "width": 382,
+      "height": 296,
+      "sha256": "70c18ea911477a4ded1f41f197f04c5a17557df8b1970243846c9d0a71b0743d",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB10",
+      "name": "Mite Menace",
+      "artPath": "assets/arcade/bosses/bb10-mite-menace.png",
+      "source": "transparent_png_style_checkerboard_alpha_backgrou.png",
+      "source_box": [
+        1043,
+        732,
+        1434,
+        1008
+      ],
+      "width": 415,
+      "height": 300,
+      "sha256": "2271681d44a14d3f86e834c9ccc94834cce38a589cf97ed3a15ba10b5e5330e2",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP14",
+      "name": "Intestinal Invader",
+      "artPath": "assets/arcade/bosses/pp14-intestinal-invader.png",
+      "source": "a_clean_transparent_background_illustration_png_s.png",
+      "source_box": [
+        2,
+        5,
+        514,
+        483
+      ],
+      "width": 536,
+      "height": 502,
+      "sha256": "f6246cc4f8b06d3750b22660ad86081ab94579e59b04d7d64d38ddc05f8a7489",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP15",
+      "name": "Skeletal Scoundrel",
+      "artPath": "assets/arcade/bosses/pp15-skeletal-scoundrel.png",
+      "source": "a_clean_transparent_background_illustration_png_s.png",
+      "source_box": [
+        498,
+        7,
+        1019,
+        565
+      ],
+      "width": 545,
+      "height": 582,
+      "sha256": "adf415e0519ab19251905e7fe561123cdcadb0e033ed8f8c284c56e89708a092",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP16",
+      "name": "Pancreatic Punk",
+      "artPath": "assets/arcade/bosses/pp16-pancreatic-punk.png",
+      "source": "a_clean_transparent_background_illustration_png_s.png",
+      "source_box": [
+        141,
+        506,
+        862,
+        966
+      ],
+      "width": 745,
+      "height": 484,
+      "sha256": "490d20ce2015161aafe4dfed93d0fff30f7b5d10f0cab0347fb3ae3bc6726689",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PF10",
+      "name": "Toxic Titan",
+      "artPath": "assets/arcade/bosses/pf10-toxic-titan.png",
+      "source": "a_clean_transparent_background_illustration_png_s.png",
+      "source_box": [
+        778,
+        458,
+        1331,
+        977
+      ],
+      "width": 577,
+      "height": 543,
+      "sha256": "55f975a8be36b344bc46b59dc1939ac57e06714177be0de013143acdf2a7832c",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP17",
+      "name": "Ocular Overlord",
+      "artPath": "assets/arcade/bosses/pp17-ocular-overlord.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        19,
+        10,
+        372,
+        332
+      ],
+      "width": 377,
+      "height": 346,
+      "sha256": "e44385a57312a7fbe386a0faf7b1d92fb38c9974517712a1e10609f45fc89e5a",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP18",
+      "name": "Auditory Antagonist",
+      "artPath": "assets/arcade/bosses/pp18-auditory-antagonist.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        389,
+        15,
+        725,
+        330
+      ],
+      "width": 360,
+      "height": 339,
+      "sha256": "1946ba31b93c6137eeacb03ccaf5d01c5306197ef168706ffdc57b5bac9c119a",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP19",
+      "name": "Muscle Menace",
+      "artPath": "assets/arcade/bosses/pp19-muscle-menace.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        719,
+        11,
+        1137,
+        330
+      ],
+      "width": 442,
+      "height": 343,
+      "sha256": "c2362a85b7aacfa1e3e79adb2aed75fbe48858ef8a8748c6ffdc8ce86bdf4ddd",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP20",
+      "name": "Immune Invader",
+      "artPath": "assets/arcade/bosses/pp20-immune-invader.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        1157,
+        12,
+        1515,
+        320
+      ],
+      "width": 382,
+      "height": 332,
+      "sha256": "c3cddcf4c57b45bcdce8e9333c3c1c4dbeac9962bedc976ef0c76c6247e5132d",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP21",
+      "name": "Acid-Base Abyss",
+      "artPath": "assets/arcade/bosses/pp21-acid-base-abyss.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        56,
+        334,
+        454,
+        653
+      ],
+      "width": 422,
+      "height": 343,
+      "sha256": "13668936d730815cd0b72d8835a534d1d792035828b36ac4f89c7c5292442e77",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP22",
+      "name": "Crystal Crusader",
+      "artPath": "assets/arcade/bosses/pp22-crystal-crusader.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        1037,
+        330,
+        1432,
+        648
+      ],
+      "width": 419,
+      "height": 342,
+      "sha256": "2a756b7983d86560f1682f677b7f8daa183fc615aa884d8ba2b938cdddad53de",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB11",
+      "name": "Spirochete Sorcerer",
+      "artPath": "assets/arcade/bosses/bb11-spirochete-sorcerer.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        75,
+        649,
+        455,
+        995
+      ],
+      "width": 404,
+      "height": 370,
+      "sha256": "d6c1b99c9c57e2fed232ecaafc748b1cb024277ac02cd0f5cad8c36b93ce7e95",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB12",
+      "name": "Tapeworm Terror",
+      "artPath": "assets/arcade/bosses/bb12-tapeworm-terror.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        516,
+        651,
+        962,
+        984
+      ],
+      "width": 470,
+      "height": 357,
+      "sha256": "af81255e59eeeef4437b37f417649de67a27402eb77d9d82152cbf161b733b01",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "BB13",
+      "name": "Fluke Phantom",
+      "artPath": "assets/arcade/bosses/bb13-fluke-phantom.png",
+      "source": "a_clean_png_sheet_on_a_transparent_background_che.png",
+      "source_box": [
+        1016,
+        656,
+        1418,
+        987
+      ],
+      "width": 426,
+      "height": 355,
+      "sha256": "0ed69c53d14588dfb45824097d9c000215e55a42dc998adf1a392d24b990467d",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL01",
+      "name": "Neutrophil Knight",
+      "artPath": "assets/arcade/bosses/cell01-neutrophil-knight.png",
+      "source": "a_transparent_background_illustration_featuring_fi.png",
+      "source_box": [
+        0,
+        4,
+        499,
+        490
+      ],
+      "width": 523,
+      "height": 510,
+      "sha256": "536616c4dd133bcf8f57c5cfeff7e9bef16e45e8f724b64c564b24d07fdc8261",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL02",
+      "name": "Bandit Band",
+      "artPath": "assets/arcade/bosses/cell02-bandit-band.png",
+      "source": "a_transparent_background_illustration_featuring_fi.png",
+      "source_box": [
+        514,
+        10,
+        994,
+        490
+      ],
+      "width": 504,
+      "height": 504,
+      "sha256": "d8107b78cc390093c64636aeea2985fd87908ed7582fdf871a203444a5f8c191",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL03",
+      "name": "Heterophil Hero",
+      "artPath": "assets/arcade/bosses/cell03-heterophil-hero.png",
+      "source": "a_transparent_background_illustration_featuring_fi.png",
+      "source_box": [
+        996,
+        8,
+        1536,
+        491
+      ],
+      "width": 564,
+      "height": 507,
+      "sha256": "ad561b64095543ddeeea459b97f742aaf9996ae72e02a0c7468a5800ae321016",
+      "idStatus": "proposed",
+      "reviewNote": "Heterophil shield species artwork needs review"
+    },
+    {
+      "id": "CELL04",
+      "name": "Eosinophil Empress",
+      "artPath": "assets/arcade/bosses/cell04-eosinophil-empress.png",
+      "source": "a_transparent_background_illustration_featuring_fi.png",
+      "source_box": [
+        232,
+        479,
+        760,
+        1011
+      ],
+      "width": 552,
+      "height": 556,
+      "sha256": "97d1e00cc443ac5b169d6c6645aba7607699763d0a70c6c3ed6c822037d5022a",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL05",
+      "name": "Basophil Baron",
+      "artPath": "assets/arcade/bosses/cell05-basophil-baron.png",
+      "source": "a_transparent_background_illustration_featuring_fi.png",
+      "source_box": [
+        773,
+        485,
+        1311,
+        1005
+      ],
+      "width": 562,
+      "height": 544,
+      "sha256": "e79edb380ee29751113e85d1561950c42edcb9e7033a359b774f00a2db1c9ba8",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL06",
+      "name": "Lymphocyte Lord",
+      "artPath": "assets/arcade/bosses/cell06-lymphocyte-lord.png",
+      "source": "cute_colorful_chibi_cartoon_illustration_on_a_tra.png",
+      "source_box": [
+        11,
+        9,
+        491,
+        511
+      ],
+      "width": 504,
+      "height": 526,
+      "sha256": "497b544d54670ad4259d4b972c36ec4f1ea351bbc8007a7638b449c440fdc90d",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL07",
+      "name": "Monocyte Monarch",
+      "artPath": "assets/arcade/bosses/cell07-monocyte-monarch.png",
+      "source": "cute_colorful_chibi_cartoon_illustration_on_a_tra.png",
+      "source_box": [
+        508,
+        8,
+        993,
+        505
+      ],
+      "width": 509,
+      "height": 521,
+      "sha256": "2ccb0c87c03c74383c309605ca109887ec8965bc53b6754d9d155b3ed77ac9b8",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL08",
+      "name": "Macrophage Marauder",
+      "artPath": "assets/arcade/bosses/cell08-macrophage-marauder.png",
+      "source": "cute_colorful_chibi_cartoon_illustration_on_a_tra.png",
+      "source_box": [
+        1014,
+        9,
+        1527,
+        573
+      ],
+      "width": 537,
+      "height": 588,
+      "sha256": "f943941c07625c3e9ab08d1a110315e9714bc67f6d95777c41e8d7b8dafb31a0",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL09",
+      "name": "Mast Cell Majesty",
+      "artPath": "assets/arcade/bosses/cell09-mast-cell-majesty.png",
+      "source": "cute_colorful_chibi_cartoon_illustration_on_a_tra.png",
+      "source_box": [
+        180,
+        496,
+        711,
+        1005
+      ],
+      "width": 555,
+      "height": 533,
+      "sha256": "d1caba04159e5fb02e347f7a7aacca4308bec1dd3a9e1628f09992594c9ce710",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL10",
+      "name": "Plasma Princess",
+      "artPath": "assets/arcade/bosses/cell10-plasma-princess.png",
+      "source": "cute_colorful_chibi_cartoon_illustration_on_a_tra.png",
+      "source_box": [
+        747,
+        496,
+        1359,
+        1006
+      ],
+      "width": 636,
+      "height": 534,
+      "sha256": "0641ee96fee9e7db2ab2484d36f8d972b048a6dd4d454dd7254028d725422cf8",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL11",
+      "name": "Platelet Paladin",
+      "artPath": "assets/arcade/bosses/cell11-platelet-paladin.png",
+      "source": "a_clean_png_style_illustration_on_transparent_chec.png",
+      "source_box": [
+        15,
+        85,
+        562,
+        657
+      ],
+      "width": 571,
+      "height": 596,
+      "sha256": "16d2b5cc8dbf666a69e74a5bf735e02ff3fe462cbd2f5991b49dd4168b476607",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL12",
+      "name": "Thrombocyte Titan",
+      "artPath": "assets/arcade/bosses/cell12-thrombocyte-titan.png",
+      "source": "a_clean_png_style_illustration_on_transparent_chec.png",
+      "source_box": [
+        495,
+        56,
+        1073,
+        660
+      ],
+      "width": 602,
+      "height": 628,
+      "sha256": "84d38b116010409c652dbb3297247df8b12b0fb602301cc59f1e4072147cde7c",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL13",
+      "name": "Reticulocyte Rebel",
+      "artPath": "assets/arcade/bosses/cell13-reticulocyte-rebel.png",
+      "source": "a_clean_png_style_illustration_on_transparent_chec.png",
+      "source_box": [
+        1045,
+        61,
+        1578,
+        644
+      ],
+      "width": 557,
+      "height": 607,
+      "sha256": "d4eeb5a872a73bea1129f62092b6803670945dbd0a299f1bb134e08e8873ecdb",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "CELL14",
+      "name": "Erythroblast Emperor",
+      "artPath": "assets/arcade/bosses/cell14-erythroblast-emperor.png",
+      "source": "a_clean_png_style_illustration_on_transparent_chec.png",
+      "source_box": [
+        1574,
+        37,
+        2156,
+        655
+      ],
+      "width": 606,
+      "height": 642,
+      "sha256": "6537555890b72a418eb8666047e299a1f0391f509352c42bf2c0c771a1c51537",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP23",
+      "name": "Gallbladder Queen",
+      "artPath": "assets/arcade/bosses/pp23-gallbladder-queen.png",
+      "source": "glorious_gallbladder_boss_sticker.png",
+      "source_box": [
+        29,
+        8,
+        1195,
+        1245
+      ],
+      "width": 1190,
+      "height": 1261,
+      "sha256": "d121e7eb4a98ce345b5957fa905d25a5da415b0f42308f1ca43e990b5ec4a3e4",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    },
+    {
+      "id": "PP24",
+      "name": "Derm Defender",
+      "artPath": "assets/arcade/bosses/pp24-derm-defender.png",
+      "source": "kawaii_skin_boss_mascot_sticker.png",
+      "source_box": [
+        2,
+        8,
+        1247,
+        1253
+      ],
+      "width": 1269,
+      "height": 1269,
+      "sha256": "ed2cea644a3baea0d556fe14760c5d7faf98bf90e417a8dbb545321f8f884504",
+      "idStatus": "proposed",
+      "reviewNote": ""
+    }
+  ]
+}
