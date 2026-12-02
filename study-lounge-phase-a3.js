@@ -141,7 +141,7 @@ rooms.study.props=[
  {x:49,emoji:'🏆',label:'Mastery Tracker',action:'masteryTracker',bubble:'Review progress'},
  {x:62,emoji:'💻',label:'Study Computer',action:'study',bubble:'Lectures & questions'},
  {x:78,emoji:'💉',label:'Clinical Skills Simulator',action:'skillsWing',bubble:'Hands-on practice'},
- {x:91,emoji:'🎮',label:'Vet Pharm Arcade',action:'pharmArcade',bubble:'Drug Match & Bug Battles'}
+ {x:91,emoji:'🎮',label:'Arcade Portal',action:'pharmArcade',bubble:'Enter the Royal Arcade'}
 ];
 function refresh(){
  stage.querySelector('#vpqLoungeHotspots')?.remove();
@@ -150,7 +150,7 @@ function refresh(){
  node.innerHTML='<button type="button" class="vpqLoungeHot vpqLoungeLibrary" data-vpqstudyaction="masterDiseaseLibrary" aria-label="Open the veterinary reference library and NAVLE disease index"><span><b>📚 Reference Library</b><small>NAVLE disease index</small></span></button>'+ 
  '<button type="button" class="vpqLoungeHot vpqLoungeDesk" data-vpqstudyaction="study" aria-label="Study computer: Pharmacology, Toxicology and clinical learning"><span><b>💻 Study Computer</b><small>Lectures &amp; cases</small></span></button>'+
  '<button type="button" class="vpqLoungeHot vpqLoungeMastery" data-vpqstudyaction="masteryTracker" aria-label="Mastery Tracker: revisit weak concepts"><span><b>🏆 Progress</b><small>Mastery tracker</small></span></button>'+
- '<button type="button" class="vpqLoungeHot vpqLoungeGames" data-vpqstudyaction="pharmArcade" aria-label="Play the arcade cabinet: Drug Match and Bug Battles"><span><b>🕹️ Arcade</b><small>Drug Match • Bug Battles</small></span></button>'+
+ '<button type="button" class="vpqLoungeHot vpqLoungeGames" data-vpqstudyaction="pharmArcade" aria-label="Enter the Royal Arcade portal"><span><b>🕹️ Arcade Portal</b><small>Enter the Royal Arcade</small></span></button>'+
  '<button type="button" class="vpqLoungeSkills" data-vpqstudyaction="skillsWing" aria-label="Enter the Clinical Skills Wing to practice injections and blood collection">💉 Skills Wing</button>'+
 '<button type="button" class="vpqLoungeExit" data-vpqstudyreturn="1" aria-label="Return to reception">← Reception</button>';
  node.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.vpqstudyreturn!==undefined)changeRoom('reception');else if(b.dataset.vpqstudyaction)doAction(b.dataset.vpqstudyaction)});
