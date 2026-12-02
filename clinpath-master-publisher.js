@@ -2,7 +2,7 @@
 window.VPQ_MASTER_PUBLISHER=(function(){
 'use strict';
 const OWNER='amppet22-prog',REPO='Vet-Pharm-Quest-',FILE='clinpath-master-published.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-let records={},ready=false,cyRecords={},ohRecords={};
+let records={},ready=false,cyRecords={},ohRecords={},ohSessionRecords={};
 const OHFILE='one-health-final-published.json';
 const CYFILE='clinpath-cytology-published.json';
 const validId=id=>/^[a-zA-Z0-9-]{2,90}$/.test(String(id||''));
@@ -14,7 +14,7 @@ async function load(){
  ready=true;return records;
 }
 async function loadCytology(){try{const r=await fetch('./'+CYFILE+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const x=await r.json();if(x?.cards&&typeof x.cards==='object'&&!Array.isArray(x.cards))cyRecords=x.cards}}catch(e){console.warn('Cytology published questions unavailable',e)}return cyRecords}
-async function loadOneHealth(){try{const r=await fetch('./'+OHFILE+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const x=await r.json();if(x?.cards&&typeof x.cards==='object'&&!Array.isArray(x.cards))ohRecords=x.cards}}catch(e){console.warn('One Health published questions unavailable',e)}return ohRecords}
+async function loadOneHealth(){for(const url of ['https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'+OHFILE+'?v='+Date.now(),'./'+OHFILE+'?v='+Date.now()]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;const x=await r.json();if(x?.cards&&typeof x.cards==='object'&&!Array.isArray(x.cards)){ohRecords={...x.cards,...ohSessionRecords};break}}catch(e){console.warn('One Health published questions unavailable at source',e)}}return ohRecords}
 function oneHealth(){return ohRecords}
 function cytology(){return cyRecords}
 function all(){return records}
@@ -54,13 +54,13 @@ async function publish(token,item,progress=()=>{},target='master'){
  }
  if(photo&&!photo.startsWith('./master-study-photos/')&&!/^https:\/\//i.test(photo))throw Error('Only HTTPS image URLs or uploaded images can be published.');
  record.photo=photo;
- if(isOH){record.recallPrompt=String(item.recallPrompt||'').slice(0,5000);record.clinicalRelevance=String(item.clinicalRelevance||'').slice(0,12000);record.difficulty=[1,2,3,4].includes(Number(item.difficulty))?Number(item.difficulty):null;record.includePhoto=item.includePhoto!==false;record.disease=String(item.disease||'').slice(0,150);record.objective=String(item.objective||'').slice(0,150);record.lecture=String(item.lecture||'OH3 Final');record.type=options.length?'mc':'recall';record.answer=correct;}
+ if(isOH){record.recallPrompt=String(item.recallPrompt||'').slice(0,5000);record.clinicalRelevance=String(item.clinicalRelevance||'').slice(0,12000);record.difficulty=[1,2,3,4].includes(Number(item.difficulty))?Number(item.difficulty):null;record.includePhoto=item.includePhoto!==false;record.disease=String(item.disease||'').slice(0,150);record.objective=String(item.objective||'').slice(0,150);record.lecture=String(item.lecture||'OH3 Final');record.type=options.length?'mc':'recall';record.answer=correct;record.supplemental=item.supplemental===true;record.classmate=item.classmate===true;}
 
  if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'');}
  parsed.cards[item.id]=record;
  progress('Publishing question updates to GitHub…');
  await request(file,token,'PUT',{message:'Publish '+(isOH?'One Health Final': 'Clinical Pathology Master Study')+' card '+item.id,content:enc(JSON.stringify(parsed,null,2)+'\n'),...(current?.sha?{sha:current.sha}:{}),branch:'main'});
- if(isOH)ohRecords[item.id]=record;else if(isCy)cyRecords[item.id]=record;else{records[item.id]=record;ready=true;}
+ if(isOH){ohRecords[item.id]=record;ohSessionRecords[item.id]=record;}else if(isCy)cyRecords[item.id]=record;else{records[item.id]=record;ready=true;}
  return record;
 }
 return Object.freeze({load,all,isReady,publish,loadCytology,cytology,loadOneHealth,oneHealth});
