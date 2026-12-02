@@ -1,4 +1,4 @@
-/* Stable boss families. Art paths remain null until approved crops are installed and verified. */
+/* Stable boss families with uploaded root-level sprite paths. */
 (function(root){
 'use strict';
 const families=[
@@ -20,8 +20,36 @@ const families=[
  ['PF02','Inflammation Inferno','pharma-fighters','Inflammation'],
  ['PF03','Glucose Goblin','pharma-fighters','Glucose regulation'],
  ['PF04','Cardiac Catastrophe','pharma-fighters','Cardiovascular pharmacology'],
- ['PF05','Neuro Nemesis','pharma-fighters','Neurologic pharmacology']
-].map(([id,name,mode,topic])=>Object.freeze({id,name,mode,topic,artPath:null,assetStatus:'pending-install',archived:false}));
+ ['PF05','Neuro Nemesis','pharma-fighters','Neurologic pharmacology'],
+["BB07","Mixed Parasite Boss","bug-battles","Mixed parasitology"],
+["BB08","Tick Tyrant","bug-battles","Ticks"],
+["BB09","Flea Fiend","bug-battles","Fleas"],
+["BB10","Mite Menace","bug-battles","Mites"],
+["BB11","Spirochete Sorcerer","bug-battles","Spirochetes"],
+["BB12","Tapeworm Terror","bug-battles","Cestodes"],
+["BB13","Fluke Phantom","bug-battles","Trematodes"],
+["PP09","Respiratory Ruler","pathology-pursuit","Respiratory Ruler"],
+["PP10","Electrolyte Emperor","pathology-pursuit","Electrolyte Emperor"],
+["PP11","Bladder Boss","pathology-pursuit","Bladder Boss"],
+["PP12","Reproductive Queen","pathology-pursuit","Reproductive Queen"],
+["PP13","Testicular Tyrant","pathology-pursuit","Testicular Tyrant"],
+["PP14","Intestinal Invader","pathology-pursuit","Intestinal Invader"],
+["PP15","Skeletal Scoundrel","pathology-pursuit","Skeletal Scoundrel"],
+["PP16","Pancreatic Punk","pathology-pursuit","Pancreatic Punk"],
+["PP17","Ocular Overlord","pathology-pursuit","Ocular Overlord"],
+["PP18","Auditory Antagonist","pathology-pursuit","Auditory Antagonist"],
+["PP19","Muscle Menace","pathology-pursuit","Muscle Menace"],
+["PP20","Immune Invader","pathology-pursuit","Immune Invader"],
+["PP21","Acid Base Abyss","pathology-pursuit","Acid Base Abyss"],
+["PP22","Crystal Crusader","pathology-pursuit","Crystal Crusader"],
+["PP23","Gallbladder Queen","pathology-pursuit","Gallbladder Queen"],
+["PP24","Derm Defender","pathology-pursuit","Derm Defender"],
+["PF06","Pituitary Puppetmaster","pharma-fighters","Pituitary Puppetmaster"],
+["PF07","Thyroid Tyrant","pharma-fighters","Thyroid Tyrant"],
+["PF08","Parathyroid Phantom","pharma-fighters","Parathyroid Phantom"],
+["PF09","Adrenal Boss","pharma-fighters","Adrenal Boss"],
+["PF10","Toxic Titan","pharma-fighters","Toxic Titan"]
+].map(([id,name,mode,topic])=>Object.freeze({id,name,mode,topic,artPath:id.toLowerCase()+'-'+name.toLowerCase().replace(/ /g,'-')+'.png',assetStatus:'installed',archived:false}));
 const byId=Object.freeze(Object.fromEntries(families.map(b=>[b.id,b])));
 const api=Object.freeze({families:Object.freeze(families),get:id=>Object.hasOwn(byId,id)?byId[id]:null});
 if(typeof module==='object'&&module.exports)module.exports=api;else root.VPQArcadeBosses=api;
