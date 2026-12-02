@@ -428,12 +428,30 @@
           "credit": "Arkana labs",
           "caption": "Histology of the renal pelvis",
           "comparisonLabel": "",
+          "type": "histology",
+          "external": false,
+          "lectures": [
+            "33"
+          ],
+          "systems": [
+            "Urinary / Renal"
+          ],
+          "conditionId": "n33-pyelonephritis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n33-pyelonephritis-1796253544794-0.jpg",
+          "source": "",
+          "credit": "Pathology lab on google",
+          "caption": "Cross section of kidneys",
+          "comparisonLabel": "",
           "type": "gross",
           "external": false,
           "lectures": [
             "33"
           ],
-          "systems": [],
+          "systems": [
+            "Urinary / Renal"
+          ],
           "conditionId": "n33-pyelonephritis"
         }
       ],
@@ -443,12 +461,14 @@
         "credit": "Arkana labs",
         "caption": "Histology of the renal pelvis",
         "comparisonLabel": "",
-        "type": "gross",
+        "type": "histology",
         "external": false,
         "lectures": [
           "33"
         ],
-        "systems": [],
+        "systems": [
+          "Urinary / Renal"
+        ],
         "conditionId": "n33-pyelonephritis"
       },
       "text": {
@@ -490,7 +510,7 @@
         ],
         "best": "Ascending bacterial pyelonephritis"
       },
-      "updated": "2026-12-02T23:17:53.235Z",
+      "updated": "2026-12-02T23:19:06.055Z",
       "approvedBy": "amppet22-prog"
     }
   },
