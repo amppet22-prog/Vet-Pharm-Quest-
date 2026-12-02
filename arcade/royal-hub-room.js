@@ -144,6 +144,13 @@ function install(api){
  #stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-95%) scale(1.95)!important;transform-origin:center bottom!important}
  #stage[data-room="royalArcade"]#stage>#avatarSprite .vpq-game-avatar{height:100%!important;width:100%!important}
  @media(max-width:600px){#stage[data-room="royalArcade"]#stage>#avatarSprite{height:clamp(100px,28cqw,190px)!important;width:clamp(55px,15.4cqw,105px)!important}#stage[data-room="royalArcade"]#stage>#petSprite.petSprite{transform:translateX(-80%) scale(1.25)!important}}
+ 
+ #modalBody .vpqArcadeHelp{margin:4px 0 10px}
+ #modalBody .vpqArcadeHelp summary{display:inline-block;cursor:pointer;border:1px solid #a5c7e9;border-radius:8px;background:#32284e;color:#e8f7ff!important;font-size:14px;font-weight:800;padding:8px 12px;min-height:36px}
+ #modalBody .vpqArcadeHelp summary::before{content:'?';display:inline-grid;place-items:center;border:1px solid #b9f2ff;border-radius:50%;width:17px;height:17px;margin-right:7px}
+ #modalBody .vpqArcadeHelp summary:focus-visible{outline:2px solid #fff}
+ #modalBody .vpqArcadeHelp[open] summary{margin-bottom:8px}
+ #modalBody .vpqArcadeHelp .vpqBattleInstructions{font-size:15px;line-height:1.5}
  `;document.head.appendChild(css);
  function launchMechanism(id){dispose();const scenario=window.VPQMechanismBattles?.scenarios.find(s=>s.id===id);if(!scenario||!window.VPQMechanismMode)return;practice=window.VPQMechanismMode.create({scenario,showModal:api.showModal,closeModal:api.closeModal,body});practice.start();}
  function open(id){
@@ -151,7 +158,7 @@ function install(api){
   if(window.VPQSideGames?.bank[id]){practice=window.VPQSideGames.create({id,body,showModal:api.showModal,closeModal:api.closeModal});practice.start();return;}
   if(['bug','path','pharma','training'].includes(id)){
    const modes={bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'};const ids=Object.keys(window.VPQArcadePilots||{}).filter(k=>id==='training'||window.VPQArcadePilots[k].mode===modes[id]);const mechanisms=(window.VPQMechanismBattles?.scenarios||[]).filter(s=>id==='training'||(id==='bug'&&s.boss.startsWith('BB'))||(id==='pharma'&&s.boss.startsWith('PF')));
-   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><p>Untimed practice. Earn XP for new independently correct answers; coins follow the hospital study reward system.</p>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+(mechanisms.length?'<h3>Mechanism Battles • drug + target</h3>'+mechanisms.map(s=>'<button type="button" data-royal-mechanism="'+s.id+'">'+s.title+'</button>').join(''):'')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
+   api.showModal(id==='training'?'Training Grounds':stations.find(s=>s[0]===id)[1],'<section class="vpqRoyalPanel vpqRoyalTraining"><details class="vpqArcadeHelp"><summary>How to play</summary><div class="vpqBattleInstructions">Choose a boss for a question-based battle, or a Mechanism Battle to match drugs to biological targets. Question battles award XP for new independently correct answers. Mechanism Battles are currently practice only. All educational content is available without level requirements.</div></details>'+ids.map(k=>'<button type="button" data-royal-launch="'+k+'">'+window.VPQArcadePilots[k].title+' — '+window.VPQArcadePilots[k].bossName+'</button>').join('')+(mechanisms.length?'<h3>Mechanism Battles • drug + target</h3>'+mechanisms.map(s=>'<button type="button" data-royal-mechanism="'+s.id+'">'+s.title+'</button>').join(''):'')+'<button type="button" data-royal-close>Return to arcade</button></section>');return;
   }
   if(id==='exit'){api.closeModal();api.changeRoom('study');return;}
   const s=stations.find(x=>x[0]===id);if(!s)return;
