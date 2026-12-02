@@ -28,6 +28,34 @@
       "lecture": "OH3 Final",
       "type": "mc",
       "answer": 1
+    },
+    "oh3-navle-12-zoonosis": {
+      "id": "oh3-navle-12-zoonosis",
+      "topic": "Disease · Anthrax",
+      "q": "A hide processor develops a severe infection, suspected to be anthrax, after handling contaminated animal hides. Which statement is correct?",
+      "back": "",
+      "why": "Cutaneous, inhalational and gastrointestinal anthrax can follow relevant spore exposures; ordinary person-to-person spread is not typical.",
+      "source": "OH3 official faculty disease list; game course fact sheets + CDC/USDA reference verification",
+      "exams": [
+        "OH3"
+      ],
+      "options": [
+        "Exposure causes disease primarily through ordinary human contact",
+        "Occupational risk is limited to ingestion of meat",
+        "Anthrax is zoonotic through exposure to infected animals, spores or animal products",
+        "Infection requires a tick bite following animal contact"
+      ],
+      "correct": 2,
+      "photo": "",
+      "recallPrompt": "How can handling contaminated hides expose a person to anthrax?",
+      "clinicalRelevance": "Occupational exposure to infected animals or contaminated animal materials can cause human disease.",
+      "difficulty": 3,
+      "includePhoto": true,
+      "disease": "Anthrax",
+      "objective": "Zoonotic potential",
+      "lecture": "OH3 Final",
+      "type": "mc",
+      "answer": 2
     }
   }
 }
