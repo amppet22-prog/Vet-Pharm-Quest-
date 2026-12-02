@@ -3249,7 +3249,7 @@ const vpqNewPharmQuestions34=[{"id":"vpq34-001","lecture":"Lecture 1","topic":"R
 const vpqExistingQuestionIds34=new Set(D.study.map(q=>q.id));
 for(const q of vpqNewPharmQuestions34)if(!vpqExistingQuestionIds34.has(q.id))D.study.push(q);
 function vpqOpenPharmArcade(){
- showModal('🦠 Pharm Arcade — Learn by Playing','<div class="vpq-arcade-shell"><p class="vpq-arcade-help">🧩 Original pharmacology games, playable right here in the hospital: Patient Rounds · Bug Battles · Drug Match · Exam Boss · Missed Concepts. Their older arcade XP remains saved independently in this same browser.</p><iframe src="pharm-arcade.html?embedded=1" title="Vet Pharm Quest original pharmacology arcade" loading="eager" allow="fullscreen"></iframe></div>');
+ return window.VPQ_OPEN_GAMES_ONLY ? window.VPQ_OPEN_GAMES_ONLY() : showModal('Arcade rebuild','<p>The original games have been retired.</p>');
 }
 const vpqPreviousAction34=doAction;
 doAction=function(a){if(a==='pharmArcade')return vpqOpenPharmArcade();return vpqPreviousAction34(a)};
@@ -3866,8 +3866,7 @@ $('modalBody').addEventListener('click',e=>{
 
 // VPQ EXAM CENTER HOSPITAL ACCESS 3.10
 function vpqOpenExamCenter310(){
- showModal('🎓 Pharm 1 · Exam 1 Learning Center',
- '<div class="vpq-arcade-shell"><p class="vpq-arcade-help">Choose multiple lectures and learning areas for Dr. Carlson’s study-guide practice, mixed Exam Boss rounds, and clinical challenges. Bug Battles and Drug Match are still available.</p><iframe src="pharm-arcade.html?embedded=1#exam-center" title="Pharm 1 Exam Center" loading="eager"></iframe></div>');
+ return showModal('Pharmacology Exam 1','<p>Open the Pharmacology Learning Center for your Exam 1 study resources.</p><button data-vpqlfhome="1">Pharmacology Learning Center</button>');
 }
 const vpqPriorAction310=doAction;
 doAction=function(action){if(action==='pharmExamCenter')return vpqOpenExamCenter310();return vpqPriorAction310(action)};
