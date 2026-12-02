@@ -18,9 +18,17 @@ const stations=[
 const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Future diagnostic imaging challenges.',anatomy:'Future anatomy challenges.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
 const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',decor:[],props:stations.filter(s=>!['gallery','training','studio'].includes(s[0])).map(s=>({x:s[2],emoji:'🎮',label:s[1],action:'royalArcade:'+s[0],bubble:'Interact'}))};
 const art=()=>'<img class="vpqRoyalArt" src="royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
+const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-flow15","arcade/ui/mechanism-effects.js?v=20261202-compact10","arcade/content/mechanism-battles.js?v=20261202-mech11","arcade/ui/mechanism-mode.js?v=20261202-help13","arcade/ui/practice-shell.js?v=20261202-flow15"],side:["arcade/ui/side-games.js?v=20261202-help13"]};
+const pendingScripts=new Map();
+function loadScript(src){
+ if(pendingScripts.has(src))return pendingScripts.get(src);
+ const promise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.async=true;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Arcade resource failed: '+src))};document.head.appendChild(script);});
+ pendingScripts.set(src,promise);promise.catch(()=>pendingScripts.delete(src));return promise;
+}
+function loadGroup(group){return Promise.all(lazyGroups[group].map(loadScript));}
 function install(api){
  const stage=document.getElementById('stage'),scene=document.getElementById('scene'),body=document.getElementById('modalBody'),wrap=document.getElementById('modalWrap');
- let practice=null, difficulty='All', currentCabinet='training';
+ let practice=null, difficulty='All', currentCabinet='training',openRequest=0;
  const filtered=c=>{const questions=c.questions.filter(q=>difficulty==='All'||q.difficulty===difficulty);return {...c,questions,hp:questions.reduce((sum,q)=>sum+window.VPQArcadeEngine.TIERS[q.difficulty||'Applied'].hp,0)}};
  const eligible=id=>Object.keys(window.VPQArcadePilots||{}).filter(k=>(id==='training'||window.VPQArcadePilots[k].mode===({bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'})[id])&&filtered(window.VPQArcadePilots[k]).questions.length);
  function nextBattle(id,random=false){const ids=eligible(currentCabinet);if(!ids.length)return open(currentCabinet);const others=ids.filter(k=>k!==id);const next=random&&others.length?others[Math.floor(Math.random()*others.length)]:ids[(ids.indexOf(id)+1)%ids.length];launch(next)}
@@ -156,8 +164,11 @@ function install(api){
  #modalBody .vpqArcadeHelp .vpqBattleInstructions{font-size:15px;line-height:1.5}
  `;document.head.appendChild(css);
  function launchMechanism(id){dispose();const scenario=window.VPQMechanismBattles?.scenarios.find(s=>s.id===id);if(!scenario||!window.VPQMechanismMode)return;practice=window.VPQMechanismMode.create({scenario,showModal:api.showModal,closeModal:api.closeModal,body});practice.start();}
- function open(id){
-  dispose();
+ async function open(id){
+  const request=++openRequest;dispose();
+  const group=['bug','path','pharma','training'].includes(id)?'battle':['match','imaging','anatomy','outbreak'].includes(id)?'side':null;
+  if(group){const loaded=group==='battle'?window.VPQArcadeEngine&&window.VPQArcadePilots&&window.VPQArcadePractice&&window.VPQMechanismMode&&window.VPQArcadeEffects&&window.VPQArcadeBosses&&window.VPQMechanismBattles:window.VPQSideGames;if(!loaded){api.showModal('Loading arcade','<section class="vpqRoyalPanel"><p role="status">Loading this cabinet for the first time…</p><button data-royal-close>Cancel</button></section>');try{await loadGroup(group)}catch(e){if(request===openRequest&&!wrap.classList.contains('hidden'))api.showModal('Arcade unavailable','<section class="vpqRoyalPanel"><p>A resource failed to load. Reopen the cabinet to retry.</p><button data-royal-close>Return to arcade</button></section>');return}if(request!==openRequest||stage.dataset.room!=='royalArcade'||wrap.classList.contains('hidden'))return;}}
+
   if(window.VPQSideGames?.bank[id]){practice=window.VPQSideGames.create({id,body,showModal:api.showModal,closeModal:api.closeModal});practice.start();return;}
   if(['bug','path','pharma','training'].includes(id)){
    currentCabinet=id;const ids=eligible(id);const mechanisms=(window.VPQMechanismBattles?.scenarios||[]).filter(s=>id==='training'||(id==='bug'&&s.boss.startsWith('BB'))||(id==='pharma'&&s.boss.startsWith('PF')));
@@ -172,10 +183,10 @@ function install(api){
   scene.classList.remove('vpqRoyalMissingArt');const img=scene.querySelector('.vpqRoyalArt');if(img&&!img.dataset.bound){img.dataset.bound='1';const failed=()=>{const f=scene.querySelector('.vpqRoyalFallback');if(f)f.hidden=false;scene.classList.add('vpqRoyalMissingArt');scene.querySelectorAll('.vpqRoyalHot').forEach(b=>{b.style.borderColor='#8ba1d9';b.textContent=b.getAttribute('aria-label');b.style.color='white';b.style.background='#23213e';b.style.fontSize='10px';})};img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();}
  }
  scene.addEventListener('click',e=>{const b=e.target.closest('[data-royal-station]');if(b&&stage.dataset.room==='royalArcade'){e.stopPropagation();open(b.dataset.royalStation)}});
- body.addEventListener('click',e=>{const diff=e.target.closest('[data-royal-difficulty]');if(diff){difficulty=diff.dataset.royalDifficulty;open(currentCabinet);return}if(e.target.closest('[data-royal-random]')){nextBattle(null,true);return}const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){dispose();api.closeModal();}});
+ body.addEventListener('click',e=>{const diff=e.target.closest('[data-royal-difficulty]');if(diff){difficulty=diff.dataset.royalDifficulty;open(currentCabinet);return}if(e.target.closest('[data-royal-random]')){nextBattle(null,true);return}const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){openRequest++;dispose();api.closeModal();}});
  new MutationObserver(()=>{if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
  new MutationObserver(()=>{if(practice&&!body.querySelector('.vpqBattle'))dispose();}).observe(body,{childList:true});
- new MutationObserver(()=>{if(stage.dataset.room!=='royalArcade')dispose();}).observe(stage,{attributes:true,attributeFilter:['data-room']});
+ new MutationObserver(()=>{if(stage.dataset.room!=='royalArcade'){openRequest++;dispose();}}).observe(stage,{attributes:true,attributeFilter:['data-room']});
  new MutationObserver(refresh).observe(scene,{childList:true});refresh();
  return {open,enter:()=>{api.closeModal();api.changeRoom('royalArcade')}};
 }
