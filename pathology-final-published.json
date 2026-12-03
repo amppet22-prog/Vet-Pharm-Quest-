@@ -925,6 +925,104 @@
       "category": "pathogen",
       "difficulty": "Advanced",
       "needsFigure": false
+    },
+    "visual-v1:001": {
+      "key": "visual-v1:001",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Visual mastery · Meningeal localization",
+      "prompt": "Examine the external surface of this brain. Which anatomical compartment should you assess first when investigating the superficial vascular and meningeal changes?",
+      "options": [
+        "Cerebral ventricular ependyma",
+        "Leptomeninges and subarachnoid space",
+        "Deep cerebral white matter",
+        "Central canal of the spinal cord"
+      ],
+      "correctIndex": 1,
+      "explanation": "The superficial sulcal vessels and tissue surface are the relevant location. Leptomeningitis involves the pia/arachnoid and subarachnoid space. Congestion alone cannot establish inflammation or a bacterial cause; histology and microbiology are needed.\n\nImage focus: Observe the exposed brain surface and sulcal vascular pattern; do not infer suppuration from redness alone.",
+      "source": "Lecture 68 · slides 7–8; existing owner-approved specimen photograph (publication rights confirmed in atlas record)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "image": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-68-meningitis-1795063102655-0.jpg"
+    },
+    "visual-v1:002": {
+      "key": "visual-v1:002",
+      "custom": true,
+      "lecture": "69",
+      "sourceSection": "Visual mastery · Spinal cord cavitation",
+      "prompt": "These transverse spinal cord sections contain conspicuous cavities. Which observations would help distinguish a syrinx from hydromyelia? Select all that apply.",
+      "options": [
+        "Whether the cavity extends into cord parenchyma",
+        "Whether the central canal is separately identifiable",
+        "Whether the cavity is lined by ependymal cells",
+        "Whether the specimen was photographed against a dark background",
+        "Whether the cavity displaces or compresses the central canal"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Hydromyelia is dilation of the central canal; syringomyelia is a parenchymal cavity that can compress the canal. Relationship to the canal and histologic lining matter more than cavity shape alone. These gross sections demonstrate cavitation, but the lining cannot be established from this image.\n\nImage focus: Compare the cavities in the three transverse sections. Trace their relationship to surrounding spinal cord tissue; histology is needed to assess lining.",
+      "source": "Lecture 69 · slides 12–13; existing owner-approved specimen photograph (publication rights confirmed in atlas record)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "image": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/specimen-custom-69-syringomyelia-1795065739613-0.jpg"
+    },
+    "visual-v1:003": {
+      "key": "visual-v1:003",
+      "custom": true,
+      "lecture": "69",
+      "sourceSection": "Visual mastery · Spinal cord cavitation",
+      "prompt": "The pictured spinal cord has a cavity in each cross section. If histology confirms a parenchymal syrinx separate from the central canal, which associated process would be particularly relevant in a Cavalier King Charles spaniel?",
+      "options": [
+        "Chiari-like malformation disrupting CSF flow",
+        "Primary inflammatory injury to peripheral nerves",
+        "Congenital absence of the cerebellum",
+        "Diffuse neuronal lipofuscin accumulation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chiari-like malformation can cause displacement of the cerebellar vermis and medulla into the foramen magnum and interfere with CSF flow, contributing to syringomyelia. The image illustrates cavities; it does not itself establish the breed or underlying cause.\n\nImage focus: The visible abnormality is spinal cord cavitation. The signalment and histologic finding are hypothetical additions to the question.",
+      "source": "Lecture 69 · slides 13–15; existing owner-approved specimen photograph (publication rights confirmed in atlas record)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "image": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/specimen-custom-69-syringomyelia-1795065739613-0.jpg"
+    },
+    "visual-v1:004": {
+      "key": "visual-v1:004",
+      "custom": true,
+      "lecture": "69",
+      "sourceSection": "Visual mastery · Intracranial mass differentiation",
+      "prompt": "This sagittal brain specimen is accompanied by a removed mass. The case record identifies the mass as a meningioma. Which findings would support that classification over an infiltrative astrocytoma? Select all that apply.",
+      "options": [
+        "Arachnoid-cell origin",
+        "A well-defined extra-axial mass",
+        "Pressure atrophy of adjacent brain",
+        "Diffuse infiltration between normal neurons as the defining growth pattern",
+        "A firm, readily separable mass, particularly in a cat"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Meningiomas arise from arachnoid cells and commonly compress adjacent brain. Feline meningiomas are often separable, while canine tumors can adhere more closely. Astrocytomas are intra-axial and may infiltrate adjacent parenchyma. The removed specimen does not by itself establish the original attachment site.\n\nImage focus: Observe the separate mass and sagittal brain anatomy. Use the supplied case diagnosis to study growth behavior, rather than assume a precise attachment site from this view.",
+      "source": "Lecture 69 · slides 17; existing owner-approved specimen photograph (publication rights confirmed in atlas record)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "image": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-69-13-1795065501071-0.jpg"
     }
   }
 }
