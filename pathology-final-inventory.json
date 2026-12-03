@@ -124,6 +124,68 @@
       ],
       "status": "First-pass student-version text extraction; blanks and image-dependent material pending verification"
     },
+    "36": {
+      "title": "Hepatic normal physiology",
+      "pages": 42,
+      "concepts": [
+        "Relative liver mass by species and age",
+        "Portal venous vs arterial blood supply and hepatic venous drainage",
+        "Lobule and portal tract components",
+        "Hepatocyte cords and sinusoids",
+        "Hepatic zonation (image-dependent details)",
+        "Opposing bile and blood flow",
+        "Carbohydrate metabolism",
+        "Lipid metabolism",
+        "Xenobiotic metabolism (enzyme blank)",
+        "Protein and clotting factor synthesis",
+        "Ammonia and urea cycle",
+        "Bile composition and functions",
+        "Bile acid functions and enterohepatic recycling",
+        "Bilirubin formation from senescent RBCs",
+        "Bilirubin uptake, conjugation and excretion",
+        "Urobilinogen and stercobilin",
+        "Hepatic immune functions",
+        "Normal liver assessment (image-dependent)",
+        "Random hepatocellular necrosis",
+        "Zonal hepatocellular injury",
+        "Centrilobular injury and hypoxia/P450",
+        "Panlobular and multilobular necrosis",
+        "Hepatobiliary disease classification",
+        "Intrahepatic vs extrahepatic cholestasis",
+        "Hyperbilirubinemia vs icterus; course threshold 1.5–2 mg/dL",
+        "Hepatic regeneration vs fibrosis"
+      ],
+      "status": "First-pass source text extraction; blanks and image-only slides pending"
+    },
+    "37": {
+      "title": "Hepatic vascular anomalies, congestion and failure",
+      "pages": 31,
+      "concepts": [
+        "Acute passive congestion",
+        "Chronic passive congestion and nutmeg liver",
+        "Anemia-associated centrilobular injury",
+        "Congenital portosystemic shunts",
+        "Intrahepatic shunts and persistent ductus venosus",
+        "Extrahepatic shunts and ammonium biurate crystalluria",
+        "Portal vein thrombosis and predispositions",
+        "Prehepatic/intrahepatic/posthepatic portal hypertension",
+        "Portal vein hypoplasia and arteriole reduplication",
+        "Telangiectasia vs vascular neoplasia",
+        "Cirrhosis: fibrosis, regenerative nodules and atrophy",
+        "Hepatic reserve and failure",
+        "Hepatic encephalopathy and ammonia",
+        "Bleeding tendencies and vitamin K",
+        "Hypoalbuminemia and delayed detection",
+        "Acquired shunts and hemodynamic changes",
+        "Ascites and edema mechanisms",
+        "Hepatocutaneous syndrome",
+        "Hepatogenous photosensitization and phylloerythrin",
+        "Endotoxemia, hypoglycemia, icterus and PU/PD (listed consequences)",
+        "Tension lipidosis",
+        "Capsular fibrosis"
+      ],
+      "status": "First-pass source text extraction; blanks and image-only slides pending"
+    },
     "38": {
       "title": "Liver injury 1",
       "pages": 34,
@@ -186,6 +248,35 @@
         "Pigments: bile, melanin, parasitic hematin (objective only; details not found in supplied slide text)"
       ],
       "status": "First-pass text extraction; image-only material, source discrepancies, and question mapping pending"
+    },
+    "40": {
+      "title": "Hepatic neoplasia and gallbladder",
+      "pages": 34,
+      "concepts": [
+        "Nodular hyperplasia vs regenerative nodules",
+        "Hepatocellular adenoma",
+        "Hepatocellular carcinoma and massive/nodular/diffuse forms",
+        "Hepatoblastoma",
+        "Cholangiocellular adenoma and carcinoma",
+        "Biliary neuroendocrine carcinoma",
+        "Primary mesenchymal neoplasia",
+        "Metastatic melanoma, hemangiosarcoma and hematopoietic tumors",
+        "Metastatic carcinoma appearance (blank)",
+        "Gallbladder anatomy and absence of muscularis mucosa",
+        "CCK and bile release",
+        "Fasting-associated gallbladder enlargement",
+        "Cholelithiasis and obstruction sequelae",
+        "Gallbladder infection entry and defenses",
+        "Cholecystitis and rupture",
+        "Gallbladder mucocele",
+        "Gallbladder adenoma vs carcinoma",
+        "Indications for hepatic biopsy",
+        "Multiple lobes and normal-abnormal junction sampling",
+        "Ancillary microbiology and toxicology samples",
+        "Biopsy methods (image-dependent)",
+        "Submission history and prior treatment"
+      ],
+      "status": "First-pass source text extraction; blanks and image-only slides pending"
     },
     "44": {
       "title": "Lymphoma and thymus",
@@ -8182,6 +8273,7 @@
     "L46–49 student versions indexed. Missing pathogen name on L46 incidental parasitism slide, L47 pigeon fever predilection, L49 Mycoplasma age cutoffs and discospondylitis agents require annotated slides/recordings. L49 involucrum definition and hepatozoonosis vector wording require reconciliation; not treated as verified. No images copied.",
     "L44/45/50/51/52 indexed from student versions. L45 Rhodococcus oxygen classification and Langerhans terminology require reconciliation; splenic hematoma sampling and several image-only objectives pending. L51/52 congenital species blanks, Histophilus cardiac site and myocarditis modifier pending. L53 practice file located but not reviewed. No images copied.",
     "L67/69/70/71/74 indexed. L67 slides 41–43 marked FYI. L69 and L74 post-closing slides retained. L71 epidermal layer count and Langerhans description, photosensitization terminology need reconciliation. L70 endocrine and aganglionosis objective details not present in reviewed slide text. L74 some text corrupted; no invented replacements. Thyroid/eye/ear cross-system content retained pending final eligibility check. No images copied.",
-    "L56/58/75/76 indexed. L76 includes reproductive viral material despite L77 abortion lecture exclusion; exact topic-level final eligibility requires review. L76 BVD and border disease objectives lack dedicated slides; BoHV-4 attribution and streptococcal habitat generalization flagged. L75 TVT behavior wording and blood-testis barrier wording require reconciliation. No images copied."
+    "L56/58/75/76 indexed. L76 includes reproductive viral material despite L77 abortion lecture exclusion; exact topic-level final eligibility requires review. L76 BVD and border disease objectives lack dedicated slides; BoHV-4 attribution and streptococcal habitat generalization flagged. L75 TVT behavior wording and blood-testis barrier wording require reconciliation. No images copied.",
+    "L36/37/40 indexed; no individually named infectious organisms in these texts. L36 bilirubin pre/posthepatic classification wording inconsistent; ruminant cause blank, verify recap before scoring. L40 species blanks for hyperplasia, adenoma, hepatoblastoma and mucocele association pending. L37 clotting factor wording requires reconciliation. No photos copied."
   ]
 }
