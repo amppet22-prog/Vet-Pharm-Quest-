@@ -11,6 +11,8 @@ const route={
   idlab:()=>window.VPQ_ID_LAB?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   cytology:()=>window.VPQ_CYTOLOGY_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   exam1:()=>window.VPQ_CLINPATH_EXAM1_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
+  exam2:()=>window.VPQ_CLINPATH_EXAM2_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
+  exam2cases:()=>window.VPQ_CLINPATH_EXAM2_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
   exam1cases:()=>window.VPQ_CLINPATH_EXAM1_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
   final:()=>window.VPQ_CLINPATH_FINAL_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   atlas:()=>window.VPQ_CLINPATH_VISUAL_ATLAS?.menu?.(),
@@ -49,6 +51,7 @@ function open(only){
   tile('referral','🩺','5 · Independent referral cases','Full panels on your own; rank three differentials. Hardest — exam practice.')])+
  section(2,'🎓','Each exam\'s own cases','The professors\' lecture cases, worked step by step inside each exam unit.','#f8fbff','#d6e3f2',[
   tile('exam1cases','🩸','Exam 1 · Dr. Harvey\'s anemia cases','6 cases.'),
+  tile('exam2cases','⚪','Exam 2 · Dr. Harvey\'s leukocyte & hemostasis cases','15 cases.'),
   tile('cytocases','🔬','Exam 5 · Dr. Andersson\'s cytology cases','21 aspirate and fluid cases.'),
   tile('finalcases','🧾','Final · Dr. Helmer\'s comprehensive cases','6 whole-panel cases.')]);
  if(only==='apply')return api.showModal('🩺 Clinical Case Center','<div class="buttonrow" style="margin-bottom:8px"><button type="button" data-cph-nav="hub">← Start Here</button><button type="button" data-cph-nav="bench">🔬 Cases by machine</button></div><p style="margin:0 0 8px">Every patient case in one place. Want cases about one machine (coag, blood gas, urine…)? Use <b>Cases by machine</b>.</p>'+apply);
@@ -61,7 +64,8 @@ function open(only){
   hero('master','🧠','Master Study','Any and all questions: by exam, Final Mastery, flashcards or multiple choice, starred and missed.','linear-gradient(120deg,#eaf2ff,#f1eaff)','#9db7e6','#23407a'))+'<div style="height:12px"></div>'+
  door('🎓','Study by exam','Each unit: lessons with quick checks → practice by skill → mini-games → that lecture\'s cases.','linear-gradient(120deg,#eef5ff,#f4eaff)','#9dbfe0',grid(210,
   tile('exam1','🩸','Exam 1 · Blood, marrow, RBCs, anemia','Lectures 1–11 · Dr. Helmer & Dr. Harvey.')+
-  tile('learn','📚','Exams 2–4 · lecture pages','Leukocytes, hemostasis, renal, liver, acid–base, endocrine. Being rebuilt as units like Exam 1.')+
+  tile('exam2','⚪','Exam 2 · White cells & hemostasis','CP12–CP19 · Dr. Harvey: leukograms, leukemia, platelets, coagulation + 15 cases.')+
+  tile('learn','📚','Exams 3–4 · lecture pages','Renal, liver, UA, acid–base, endocrine. Being rebuilt as units like Exams 1–2.')+
   tile('cytology','🔬','Exam 5 · Cytology','Lectures 41–45 · Dr. Andersson + her 21 cases.')+
   tile('final','🧾','Final · Comprehensive','Lectures 46–47 · Dr. Helmer: read any panel + his 6 cases.')))+
  door('🔬','Lab bench by machine','The machines in this room. Each one has the same four parts: learn it · practice · games · cases.','#f7fbf9','#cfe6d9',grid(220,window.VPQ_CLINPATH_BENCH?.tiles?.()||tile('advanced','🧪','Lab stations','Coagulation, blood gas, urinalysis and specialty assays.')))+
