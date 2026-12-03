@@ -114,7 +114,9 @@ function addNavBar(){try{const body=api.body;if(!body||body.querySelector('[data
  /* Clin Path screens, plus the hospital Patient Rounds viewer when it was opened from Clin Path (Case Center → Integrated hospital patients). */
  const isCP=CP_SCREEN.test(body.innerHTML.slice(0,200000))||(lastWasCP&&/Patient Rounds/.test(title));
  lastWasCP=isCP;if(!isCP){lastArea='';return}
- body.insertAdjacentHTML('afterbegin',navBar(title))}catch(e){}}
+ body.insertAdjacentHTML('afterbegin',navBar(title));
+ const bar=body.querySelector('[data-cp-navbar]'),cur=bar?.querySelector('[aria-current]');
+ if(bar&&cur&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=Math.max(0,cur.offsetLeft-bar.clientWidth/2)}catch(e){}}
 function init(context){if(api)return;api=context;context.body.addEventListener('click',event=>{
  const control=event.target.closest('[data-cph-nav]');
  if(!control)return;
