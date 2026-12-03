@@ -92,10 +92,34 @@ function openSection(key){return open(key)}
 /* Second microscope: cytology + urine sediment (the first microscope is hematology / blood smears). */
 function openScope(){if(!api)return;api.showModal('🔬 Microscope · Cytology & urine sediment','<p>This microscope is for aspirates, fluids, infectious agents and urine sediment. Blood smears are on the hematology microscope.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px">'+
  ['cytology|🔬|Exam 5 · Cytology unit|Lessons, practice by skill and Dr. Andersson\'s cases.','urineatlas|🧪|Urine sediment atlas|Urine cells, casts and crystals — reference with photos.','idlab|🎯|Identify-It Lab|Photo quiz: blood cells and urine sediment.'].map(x=>{const [k,i,t,d]=x.split('|');return '<button type="button" data-cph-nav="'+k+'" style="display:block;text-align:left;border:1px solid #c9d8ec;border-radius:12px;background:#fff;padding:10px 12px;white-space:normal;width:100%"><b style="display:block">'+i+' '+t+'</b><small>'+d+'</small></button>'}).join('')+'</div><p style="margin-top:10px"><button type="button" data-cph-nav="hub">🧭 Start Here map</button></p>')}
+/* ---- One navigation bar on every Clinical Pathology screen ----
+   Single owner: this hub. Each module keeps its own Back button; this bar adds the same
+   jump-anywhere row everywhere so the areas connect (reference map ⇄ units ⇄ machines ⇄ cases ⇄ Master Study).
+   It is recognized by the click attributes each Clin Path module already uses, and it reuses the hub's routes. */
+const CP_SCREEN=/data-(vpqe\d|vpqcy|vpqdiag|cdr-|vpqfin|cpg-|vpqid|cic-|cpm-|vpqms|cph-nav|cpv-|clp-|ref-|vpq-report|vpqspecies|vpqsb|cwr-|smear-|vpqadvanced|vpqbench|atlas-|cell-)/;
+const NAV=[['hub','🧭','Start Here'],['apply','🩺','Case Center'],['master','🧠','Master Study'],['bench','🔬','Lab bench'],['atlas','🖼️','Photo Atlas']];
+const EXAMS=[['exam1','1','Exam 1 · red cells'],['exam2','2','Exam 2 · white cells & hemostasis'],['exam3','3','Exam 3 · liver, kidney, urine'],['exam4','4','Exam 4 · electrolytes, acid–base, endocrine'],['cytology','5','Exam 5 · cytology'],['final','F','Final · comprehensive']];
+function here(title){const t=String(title||'');
+ const m=[[/Exam 1\b/,'exam1'],[/Exam 2\b/,'exam2'],[/Exam 3\b/,'exam3'],[/Exam 4\b/,'exam4'],[/Exam 5|Cytology ·/,'cytology'],[/Comprehensive Final|Final unit/,'final'],[/Case Center/,'apply'],[/Master Study/,'master'],[/Photo Atlas|Microscope Atlas/,'atlas'],[/Lab bench|analyzer|Microscope · /,'bench'],[/^\W*Clinical Pathology · Start Here/,'hub']];
+ for(const [re,k] of m)if(re.test(t))return k;return ''}
+const NAVCSS='<style>[data-cp-navbar]{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 10px;padding:5px 6px;border:1px solid #dbe5f2;border-radius:12px;background:#f5f8fd}[data-cp-navbar] button{flex:0 0 auto;font-size:11.5px!important;line-height:1.2!important;min-height:0!important;padding:4px 9px!important;margin:0!important;border-radius:999px!important;border:1px solid #c9d8ec!important;background:#fff!important;color:#2f4a70!important;font-weight:700!important;white-space:nowrap;box-shadow:none!important}[data-cp-navbar] button[aria-current]{background:#2f4a70!important;color:#fff!important;border-color:#2f4a70!important}[data-cp-navbar] span{flex:0 0 auto;font-size:11px;color:#6b7a90;margin:0 2px 0 6px}</style>';
+let lastArea='',lastWasCP=false;
+function navBar(title){const found=here(title);if(found)lastArea=found;const cur=found||lastArea,ac=k=>cur===k?' aria-current="page"':'';
+ return NAVCSS+'<nav data-cp-navbar="1" aria-label="Clinical Pathology navigation">'+
+  NAV.map(([k,i,t])=>'<button type="button" data-cph-nav="'+k+'" title="'+t+'"'+ac(k)+'>'+i+' '+t+'</button>').join('')+
+  '<span>Exams</span>'+
+  EXAMS.map(([k,n,t])=>'<button type="button" data-cph-nav="'+k+'" title="'+t+'" aria-label="'+t+'"'+ac(k)+'>'+n+'</button>').join('')+'</nav>'}
+function addNavBar(){try{const body=api.body;if(!body||body.querySelector('[data-cp-navbar]'))return;
+ const title=(typeof document!=='undefined'&&document.getElementById('modalTitle')?.textContent)||'';
+ /* Clin Path screens, plus the hospital Patient Rounds viewer when it was opened from Clin Path (Case Center → Integrated hospital patients). */
+ const isCP=CP_SCREEN.test(body.innerHTML.slice(0,200000))||(lastWasCP&&/Patient Rounds/.test(title));
+ lastWasCP=isCP;if(!isCP){lastArea='';return}
+ body.insertAdjacentHTML('afterbegin',navBar(title))}catch(e){}}
 function init(context){if(api)return;api=context;context.body.addEventListener('click',event=>{
  const control=event.target.closest('[data-cph-nav]');
  if(!control)return;
  const go=route[control.dataset.cphNav];if(go){event.preventDefault();go()}
-});}
+});
+ try{if(typeof MutationObserver!=='undefined')new MutationObserver(()=>addNavBar()).observe(context.body,{childList:true})}catch(e){}}
 return Object.freeze({init,open:()=>open(),openSection,openScope});
 })();
