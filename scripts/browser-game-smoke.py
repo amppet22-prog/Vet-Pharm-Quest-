@@ -111,6 +111,44 @@ try:
         assert driver.execute_script("return !!document.querySelector('.vpqTargetExercise [role=status]')")
         driver.execute_script("document.querySelector('[data-arcade-event=exit]').click()")
         driver.execute_script("document.querySelector('[data-royal-station=training]').click()")
+    # Validate every mechanism scenario and diagram, including the newer staged encounters.
+    assert driver.execute_script("""const a=window.VPQMechanismBattles,fx=window.VPQArcadeEffects,b=window.VPQArcadeBosses;
+        return a.drugs.length>=32 && a.scenarios.length>=31 &&
+        new Set(a.scenarios.map(s=>s.id)).size===a.scenarios.length &&
+        a.scenarios.every(s=>b.get(s.boss)&&['Basic','Applied','Advanced'].includes(s.difficulty)&&
+          s.allowed.length>0 && s.allowed.every(id=>{const d=a.drugs.find(x=>x.id===id);return d&&s.options.includes(id)&&a.resolve(s,id,d.target).damage>0&&fx.get(d.effect)}) &&
+          s.options.every(id=>a.drugs.some(d=>d.id===id)) &&
+          (!s.stages||(s.stages.length===s.allowed.length&&new Set(s.stages.map(t=>t.drug)).size===s.allowed.length&&s.stages.every(t=>s.allowed.includes(t.drug)&&t.prompt))))"""), "Mechanism content validation failed"
+    assert driver.execute_script("""const a=window.VPQMechanismBattles,s=a.scenarios.find(s=>s.id==='steroid-risk');
+        return a.resolve(s,'nsaid','Cyclooxygenase').status==='Clinical safety block' &&
+          a.resolve(a.scenarios.find(s=>s.id==='mr'),'penicillin','PBP / peptidoglycan cross-linking').damage===0 &&
+          a.resolve(s,'local','Cyclooxygenase').damage===0"""), "Mechanism safety/resistance/target checks failed"
+    driver.execute_script("document.querySelector('[data-royal-difficulty=Advanced]').click()")
+    assert driver.execute_script("""return [...document.querySelectorAll('[data-royal-mechanism]')].length>0 &&
+        [...document.querySelectorAll('[data-royal-mechanism]')].every(b=>window.VPQMechanismBattles.scenarios.find(s=>s.id===b.dataset.royalMechanism).difficulty==='Advanced')"""), "Mechanism difficulty filter failed"
+    driver.execute_script("document.querySelector('[data-royal-mechanism=dual-folate]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('.vpqStageObjective')"))
+    assert driver.execute_script("return !!document.querySelector('.modalhead .vpqArcadeHeaderHelp') && !document.querySelector('#modalBody .vpqArcadeHelp')"), "Help not in modal header"
+    def mechanism_attack(drug):
+        driver.execute_script("document.querySelector('[data-vpq-mech=drug][data-value='+arguments[0]+']').click()", drug)
+        wait.until(lambda _: driver.execute_script("return document.querySelectorAll('.vpqTargetRegion').length>1"))
+        driver.execute_script("""const d=window.VPQMechanismBattles.drugs.find(x=>x.id===arguments[0]);
+            const m=[...document.querySelectorAll('.vpqTargetRegion')].find(b=>b.dataset.value===d.target);
+            if(m.getBoundingClientRect().width<40)throw Error('Target marker too small');
+            m.click()""", drug)
+        assert driver.execute_script("return !document.querySelector('[data-vpq-mech=launch]').disabled")
+        driver.execute_script("document.querySelector('[data-vpq-mech=launch]').click()")
+    mechanism_attack("trim")
+    assert driver.execute_script("return document.querySelector('[data-grade=incorrect]').textContent.includes('learning stage')"), "Ordered stage accepted out-of-order attack"
+    driver.execute_script("document.querySelector('[data-vpq-mech=next]').click()")
+    mechanism_attack("sulfa")
+    assert driver.execute_script("return !!document.querySelector('.vpqMechanismDiagram') && document.querySelector('.vpqMechanismTier').textContent.includes('Stage 2')"), "First mechanism stage did not advance"
+    driver.execute_script("document.querySelector('[data-vpq-mech=next]').click()")
+    assert driver.execute_script("return document.querySelector('[data-vpq-mech=drug][data-value=sulfa]').disabled"), "Successful attack reusable"
+    mechanism_attack("trim")
+    assert driver.execute_script("return document.querySelector('.vpqCombatArena').dataset.effect==='victory' && !!document.querySelector('[data-vpq-mech=next-boss]')"), "Mechanism victory/navigation missing"
+    driver.execute_script("document.querySelector('[data-vpq-mech=menu]').click()")
+    driver.execute_script("document.querySelector('[data-royal-difficulty=All]').click()")
     driver.execute_script("document.querySelector('#closeModal').click()")
     driver.execute_script("document.querySelector('[data-royal-station=exit]').click()")
     wait.until(lambda _: room() == "study")
