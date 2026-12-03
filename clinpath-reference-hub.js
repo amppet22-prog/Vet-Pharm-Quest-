@@ -8,6 +8,7 @@ const route={
   master:()=>window.VPQ_CLINPATH_MASTER?.home?.(),
   idlab:()=>window.VPQ_ID_LAB?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   cytology:()=>window.VPQ_CYTOLOGY_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
+  final:()=>window.VPQ_CLINPATH_FINAL_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   atlas:()=>window.VPQ_CLINPATH_VISUAL_ATLAS?.menu?.(),
   smear:()=>window.VPQ_BLOOD_SMEAR_LAB?.menu?.(),
   cells:()=>window.VPQ_BLOOD_SMEAR_LAB?.reference?.(),
@@ -33,6 +34,7 @@ function open(){
  tile('atlas','🔬','Microscope Atlas','58 visual findings: RBCs, WBCs, platelets, urine, casts and crystals; identification and lookalikes')+
  tile('cells','🩸','Cell Recognition Reference','Full written descriptions, blood-cell significance and photographed examples where available')+
  tile('cytology','🔬','Exam 5 · Cytology (Lectures 41–45)','Dr. Andersson: cell basics, inflammation, neoplasia, fluids & artifacts, and her 21 case presentations')+
+ tile('final','🧾','Comprehensive Final (Lectures 46–47)','Dr. Helmer: how to read any CBC + chemistry + UA, 6 lessons with quick checks, practice by skill, and his 6 cases step by step')+
  tile('smear','📸','Blood Smear Lab','Image-identification quizzes, artifacts and smear-based patient decisions')+
  tile('advanced','🧪','Advanced Diagnostics','Coagulation, blood gas, urine sediment and complex diagnostic questions')+
  '</div><h3 style="margin:18px 0 8px;color:#234672">🐾 Patient Cases & Clinical Reasoning</h3><p style="font-size:13px">Choose the type of case practice you want.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+
