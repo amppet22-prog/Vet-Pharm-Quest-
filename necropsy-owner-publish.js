@@ -14,12 +14,20 @@ function ownerTokenField(id){
 }
 const goodUrl=s=>{try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 let published={version:1,cases:{},specimens:{},lectures:{},customCases:{}},api=null,pending=null,loaded=false;
-async function load(){
+let manifestRequest=null,manifestLastSuccess=0;
+async function load(force=false){
+ if(manifestRequest)return manifestRequest;
+ if(!force&&loaded&&Date.now()-manifestLastSuccess<60000)return published;
+ manifestRequest=(async()=>{
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
  try{
-  const r=await fetch('./'+MANIFEST+'?v='+Date.now(),{cache:'no-store'});
-  if(r.ok){const j=await r.json();if(j&&typeof j.cases==='object'&&typeof j.specimens==='object')published=j;}
- }catch(e){/* Offline game still shows default teaching material. */}
- loaded=true;return published;
+  const r=await fetch('./'+MANIFEST,{cache:'no-cache',signal:controller.signal});
+  if(r.ok){const j=await r.json();if(j&&typeof j.cases==='object'&&typeof j.specimens==='object'){published=j;loaded=true;manifestLastSuccess=Date.now();}}
+ }catch(e){/* Preserve last successful published data or built-in defaults. */}
+ finally{clearTimeout(timeout);}
+ return published;
+ })();
+ try{return await manifestRequest;}finally{manifestRequest=null;}
 }
 
 
