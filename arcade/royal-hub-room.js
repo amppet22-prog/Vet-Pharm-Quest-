@@ -109,11 +109,38 @@ function install(api){
  #modalBody .vpqBattle .vpqBattleActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
  @media(max-width:760px){#modalBody .vpqBattle{display:block}#modalBody .vpqBattleVisual{position:static}#modalBody .vpqBattle .vpqCombatArena{height:clamp(175px,31vh,260px)}#modalBody .vpqBattle .vpqCombatTarget{width:min(75%,250px)}#modalBody .vpqRoyalPanel button{font-size:15px}}
 
- .vpqCombatArena[data-mechanism='true'] .vpqCombatProjectile{z-index:7;width:38px;height:38px;animation-duration:1.15s}
- .vpqCombatArena[data-mechanism='true'] .vpqMechanismOverlay{animation-delay:1.05s;animation-fill-mode:both}
- .vpqCombatArena[data-mechanism='true'] .vpqCombatDamage{animation-delay:.85s;animation-duration:1.6s}
- .vpqCombatArena[data-mechanism='true'][data-effect='victory'] .vpqCombatTarget{animation-delay:.85s}
- .vpqCombatArena[data-mechanism='true'][data-effect='hit'] .vpqCombatTarget{animation-delay:.85s}
+ /* Cosmetic special attacks: all styles preserve the same answer, damage and reward rules. */
+ .vpqCombatArena{--vpq-impact: .62s}
+ .vpqCombatArena[data-style="burst"]{--vpq-impact:.85s}
+ .vpqCombatArena[data-style="wave"]{--vpq-impact:.72s}
+ .vpqCombatArena .vpqCombatProjectile{z-index:7;left:50%;top:52%;width:88px;height:9px;border:0;border-radius:50%;background:linear-gradient(90deg,transparent,#57cfff 38%,#f0ffff 93%);box-shadow:0 0 15px #61e6ff;animation:vpqBoltTravel .95s linear both}
+ .vpqCombatProjectile::before,.vpqCombatProjectile::after{content:"";position:absolute;pointer-events:none}
+ .vpqCombatArena[data-style="precision"] .vpqCombatProjectile::after{inset:-20px 18px;clip-path:polygon(50% 0,58% 37%,100% 50%,58% 61%,50% 100%,42% 61%,0 50%,42% 37%);background:#e7ffff;animation:vpqSharpSpark .95s both}
+ .vpqCombatArena[data-style="burst"] .vpqCombatProjectile{width:44px;height:44px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffbe5 0 12%,#ffe49a 32%,#ff9e31 65%,#d8520b);box-shadow:0 0 20px 8px #ffad45;animation:vpqOrbTravel 1.4s ease-in-out both}
+ .vpqCombatArena[data-style="burst"] .vpqCombatProjectile::before{inset:-24px;border-radius:50%;border:4px solid #ffd67d;box-shadow:0 0 22px #ff953c;animation:vpqBlastRing 1.4s both}
+ .vpqCombatArena[data-style="burst"] .vpqCombatProjectile::after{inset:-28px;background:radial-gradient(circle,#fff4b4,#ffae36 40%,transparent 70%);clip-path:polygon(50% 0,61% 32%,85% 8%,79% 39%,100% 50%,74% 59%,90% 90%,60% 74%,50% 100%,38% 71%,8% 90%,27% 58%,0 50%,31% 38%,12% 12%,40% 31%);animation:vpqBlastRing 1.4s both}
+ .vpqCombatArena[data-style="wave"] .vpqCombatProjectile{width:54px;height:54px;border:3px solid #e0c7ff;border-radius:50%;background:transparent;box-shadow:0 0 16px #c4a4ff,inset 0 0 12px #a67cff;animation:vpqRipple 1.3s ease-out both}
+ .vpqCombatArena[data-style="wave"] .vpqCombatProjectile::before,.vpqCombatArena[data-style="wave"] .vpqCombatProjectile::after{inset:0;border:2px solid #b699ff;border-radius:50%;box-shadow:0 0 10px #bd96ff;animation:vpqEcho 1.05s ease-out both}
+ .vpqCombatArena[data-style="wave"] .vpqCombatProjectile::after{animation-delay:.18s}
+ .vpqCombatArena[data-effect="hit"] .vpqCombatTarget,.vpqCombatArena[data-mechanism="true"][data-effect="hit"] .vpqCombatTarget{animation:vpqNeedleRecoil .5s var(--vpq-impact) both}
+ .vpqCombatArena[data-effect="hit"][data-style="burst"] .vpqCombatTarget,.vpqCombatArena[data-mechanism="true"][data-effect="hit"][data-style="burst"] .vpqCombatTarget{animation:vpqBlastShake .62s var(--vpq-impact) both}
+ .vpqCombatArena[data-effect="hit"][data-style="wave"] .vpqCombatTarget,.vpqCombatArena[data-mechanism="true"][data-effect="hit"][data-style="wave"] .vpqCombatTarget{animation:vpqWaveWobble .65s var(--vpq-impact) both}
+ .vpqCombatArena[data-effect="block"] .vpqCombatTarget{animation-delay:var(--vpq-impact)}
+ .vpqCombatArena[data-effect="victory"][data-style="precision"] .vpqCombatTarget{animation:vpqNeedleRecoil .5s var(--vpq-impact) both,vpqDefeat .9s 1.18s forwards}
+ .vpqCombatArena[data-effect="victory"][data-style="burst"] .vpqCombatTarget{animation:vpqBlastShake .62s var(--vpq-impact) both,vpqDefeat .9s 1.5s forwards}
+ .vpqCombatArena[data-effect="victory"][data-style="wave"] .vpqCombatTarget{animation:vpqWaveWobble .65s var(--vpq-impact) both,vpqDefeat .9s 1.4s forwards}
+ @keyframes vpqBoltTravel{0%{transform:translate(-235px,70px) rotate(-20deg);opacity:0}12%{opacity:1}64%{transform:translate(-50%,-50%) rotate(-20deg);opacity:1}75%{transform:translate(-50%,-50%) rotate(-20deg) scale(.7);opacity:1}100%{transform:translate(-50%,-50%) rotate(-20deg) scale(.3);opacity:0}}
+ @keyframes vpqSharpSpark{0%,57%{opacity:0;transform:scale(.15)}68%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(.5)}}
+ @keyframes vpqOrbTravel{0%{transform:translate(-200px,75px) scale(.35);opacity:0}20%{opacity:1;transform:translate(-170px,65px) scale(.9)}60%{transform:translate(-50%,-50%) scale(1);opacity:1}75%{transform:translate(-50%,-50%) scale(1.5);opacity:1}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+ @keyframes vpqBlastRing{0%,55%{opacity:0;transform:scale(.25)}65%{opacity:1;transform:scale(.65)}100%{opacity:0;transform:scale(2.3)}}
+ @keyframes vpqRipple{0%{transform:translate(-50%,-50%) scale(.15);opacity:.95}35%{opacity:1}75%{opacity:.8}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
+ @keyframes vpqEcho{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+ @keyframes vpqNeedleRecoil{0%,100%{transform:translateX(0)}30%{transform:translateX(12px) rotate(3deg);filter:brightness(1.45)}}
+ @keyframes vpqBlastShake{0%,100%{transform:translateX(0)}15%{transform:translate(13px,-6px) rotate(5deg);filter:brightness(1.7)}35%{transform:translate(-12px,3px) rotate(-4deg)}55%{transform:translate(8px,-3px)}75%{transform:translateX(-4px)}}
+ @keyframes vpqWaveWobble{0%,100%{transform:scale(1)}28%{transform:scale(1.08,.94) rotate(-3deg);filter:drop-shadow(0 0 14px #be9cff) brightness(1.35)}58%{transform:scale(.95,1.05) rotate(2deg)}}
+
+ .vpqCombatArena[data-mechanism='true'] .vpqMechanismOverlay{animation-delay:1.42s;animation-fill-mode:both}
+ .vpqCombatArena[data-mechanism='true'] .vpqCombatDamage{animation-delay:var(--vpq-impact);animation-duration:1.6s}
  .vpqMechanismOverlay{position:absolute;inset:12%;z-index:6;display:grid;place-items:center;pointer-events:none;color:#b9f2ff;filter:drop-shadow(0 0 9px #73dfff);animation:vpqMechanismReveal 1.25s ease-out both}
  .vpqMechanismDiagram{width:min(85%,300px);height:auto;max-height:100%;background:#15152bd9;border:1px solid #a5eaff;border-radius:16px;padding:10px}
  .vpqMechanismDiagram :is(path,ellipse,rect,circle){animation:vpqMechanismDraw .85s ease-out both;stroke-dashoffset:0}
@@ -121,7 +148,7 @@ function install(api){
  #modalBody .vpqMechanismCard h3{margin:0 0 6px}#modalBody .vpqMechanismCard p{margin:0 0 6px}
  @keyframes vpqMechanismReveal{0%,20%{opacity:0;transform:scale(.75)}45%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
  @keyframes vpqMechanismDraw{0%{opacity:.15;stroke-width:1}60%{opacity:1;stroke-width:5}100%{opacity:1;stroke-width:4}}
- @media(prefers-reduced-motion:reduce){.vpqMechanismOverlay,.vpqMechanismDiagram *{animation:none!important}}
+ @media(prefers-reduced-motion:reduce){.vpqMechanismOverlay,.vpqMechanismDiagram *,.vpqCombatProjectile::before,.vpqCombatProjectile::after{animation:none!important}}
  
  #modalBody .vpqRoyalPanel :is(strong,b){color:#f1f6ff!important;font-weight:800}
  #modalBody .vpqRoyalPanel [data-grade="best"]{color:#98f5b4!important}
