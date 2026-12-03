@@ -98,6 +98,11 @@ for name in ("clinical-skills.svg", "clinical-hallway.svg"):
 for filename in ("farm-campus-live.js", "game-experience-polish.css"):
     require((ROOT / filename).exists(), f"Missing {filename}")
 
+arcade_test = subprocess.run(["node", str(ROOT / "scripts/test-arcade-phase11.cjs")], capture_output=True, text=True)
+require(arcade_test.returncode == 0, "Arcade regression: " + arcade_test.stderr.strip()[:1500])
+if arcade_test.stdout:
+    print(arcade_test.stdout.strip())
+
 if errors:
     print("Game build verification FAILED:")
     for issue in errors:
