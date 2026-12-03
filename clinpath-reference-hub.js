@@ -25,15 +25,27 @@ const route={
   dxmaster:()=>window.VPQ_DIAGNOSTIC_MASTER?.home?.(),
   species:()=>window.VPQ_CLINPATH_SPECIES_GUIDE?.open?.('cbc','dog'),
   stationbank:()=>window.VPQ_STATION_BANK?.open?.({backLabel:'Start Here map',onBack:()=>open()}),
-  ward:()=>window.VPQ_CLINPATH_WARD_ROUNDS?.home?.()
+  ward:()=>window.VPQ_CLINPATH_WARD_ROUNDS?.home?.(),
+  cytocases:()=>window.VPQ_CYTOLOGY_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
+  finalcases:()=>window.VPQ_CLINPATH_FINAL_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
+  urineatlas:()=>{const a=window.VPQ_CLINPATH_VISUAL_ATLAS;if(!a)return;a.menu();try{api.body.querySelector('[data-cpv-group="Urine cells"]')?.click()}catch(e){}}
 };
-function open(){
+function open(only){
  if(!api)return;
  /* Owner request (Dec 2026): one clear Start Here. Five destinations — Learn · Recognize · Perform · Apply · Review —
     each tile says when to use it, so similar-looking resources are not presented as equal choices. */
  const tile=(key,icon,title,when)=>'<button type="button" data-cph-nav="'+key+'" style="display:block;min-height:84px;text-align:left;border:1px solid #c9d8ec;border-radius:12px;background:#fff;padding:10px 12px;white-space:normal;width:100%"><span style="display:block;font-weight:800;font-size:14px;color:#24395c">'+icon+' '+title+'</span><span style="display:block;margin-top:4px;font-size:12px;line-height:1.45;color:#4f6280">'+when+'</span></button>';
  const section=(num,icon,title,verb,bg,bd,tiles)=>'<section style="margin:0 0 12px;padding:11px 12px;border:1px solid '+bd+';border-radius:14px;background:'+bg+'"><h3 style="margin:0 0 2px;font-size:16px;color:#234672">'+num+' · '+icon+' '+title+'</h3><p style="margin:0 0 8px;font-size:12.5px;color:#4f6280">'+verb+'</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px">'+tiles.join('')+'</div></section>';
  const soon=(t,d)=>'<div style="min-height:84px;border:1px dashed #c9d3e0;border-radius:12px;padding:10px 12px;color:#7a8799;font-size:12px"><b style="display:block;font-size:14px">'+t+'</b>'+d+'</div>';
+ const apply=section(4,'🩺','Apply','Work a patient — from guided to independent.','#fffaf3','#f0dcc0',[
+  tile('interactive','📋','Guided lecture cases','Step-by-step reasoning tied to one lecture. Easiest — start here.'),
+  tile('workups','🧪','Guided interpretation (CBC + chemistry)','Six patients: why abnormalities occur together, which test confirms.'),
+  tile('referral','🩺','Independent referral cases','Full panels on your own; rank three differentials. Hardest — exam practice.'),
+  tile('cases','🐾','Integrated hospital patients','Mixed cases pulled from across the hospital.'),
+  tile('ward','🛏️','Treatment Ward rechecks','Is the patient improving? What to monitor next.'),
+  tile('cytocases','🔬','Cytology cases (Exam 5)','Dr. Andersson\'s 21 aspirate and fluid cases.'),
+  tile('finalcases','🧾','Comprehensive cases (Final)','Dr. Helmer\'s 6 whole-panel cases.')]);
+ if(only==='apply')return api.showModal('🩺 Clinical Case Center','<p style="margin:0 0 8px">Every patient-case type in one place, from guided to independent.</p>'+apply+'<button type="button" data-cph-nav="hub">🧭 Full Start Here map</button>');
  api.showModal('🧭 Clinical Pathology · Start Here',
  '<p style="margin:0 0 10px"><b>Start here.</b> Learn it → recognize it → do the test → apply it to a patient → review. Pick the step you need; everything is open.</p>'+
  '<section style="margin:0 0 12px;padding:11px 12px;border:2px solid #9dbfe0;border-radius:14px;background:linear-gradient(120deg,#eef5ff,#f4eaff)"><h3 style="margin:0 0 2px;font-size:16px;color:#234672">🎓 Study by exam</h3><p style="margin:0 0 8px;font-size:12.5px;color:#4f6280">Each exam unit is self-contained: short lessons with quick checks → practice by skill → the lecture\'s cases step by step.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px">'+
@@ -54,20 +66,19 @@ function open(){
   tile('advanced','🧪','Lab stations','Coagulation, blood gas, urinalysis and specialty assays — the analyzers in this room.'),
   tile('stationbank','📋','Station question bank','Your 76 class questions by station (coag, gas, UA, microscopy, thyroid, artifacts).'),
   tile('rounds','🏥','Laboratory simulations','Specimen → instrument → artifact → interpretation → next step (Mera, Oliver, Jinx).')])+
- section(4,'🩺','Apply','Work a patient — from guided to independent.','#fffaf3','#f0dcc0',[
-  tile('interactive','📋','Guided lecture cases','Step-by-step reasoning tied to one lecture. Easiest — start here.'),
-  tile('workups','🧪','Guided interpretation (CBC + chemistry)','Six patients: why abnormalities occur together, which test confirms.'),
-  tile('referral','🩺','Independent referral cases','Full panels on your own; rank three differentials. Hardest — exam practice.'),
-  tile('cases','🐾','Integrated hospital patients','Mixed cases pulled from across the hospital.'),
-  tile('ward','🛏️','Treatment Ward rechecks','Is the patient improving? What to monitor next.')])+
+ apply+
  section(5,'🧠','Review','Lock it in — flashcards, MCQs, exam and final pools.','#f3f7ff','#c9d8ec',[
   tile('master','🧠','Master Study','Flashcards or multiple choice by exam, Final Mastery, starred and missed questions.')])+
  '<p style="font-size:12px;margin-top:6px;color:#5d6d84"><b>Owner editing:</b> <button type="button" data-cph-nav="editor">✏️ Edit Microscope Atlas</button> <button type="button" data-cph-nav="cells">🩸 Edit Blood Cell Reference</button> <button type="button" data-cph-nav="newcell">➕ Add New Cell</button> Drafts save privately; publishing needs owner access.</p>');
 }
+function openSection(key){return open(key)}
+/* Second microscope: cytology + urine sediment (the first microscope is hematology / blood smears). */
+function openScope(){if(!api)return;api.showModal('🔬 Microscope · Cytology & urine sediment','<p>This microscope is for aspirates, fluids, infectious agents and urine sediment. Blood smears are on the hematology microscope.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px">'+
+ ['cytology|🔬|Exam 5 · Cytology unit|Lessons, practice by skill and Dr. Andersson\'s cases.','urineatlas|🧪|Urine sediment atlas|Urine cells, casts and crystals — reference with photos.','idlab|🎯|Identify-It Lab|Photo quiz: blood cells and urine sediment.'].map(x=>{const [k,i,t,d]=x.split('|');return '<button type="button" data-cph-nav="'+k+'" style="display:block;text-align:left;border:1px solid #c9d8ec;border-radius:12px;background:#fff;padding:10px 12px;white-space:normal;width:100%"><b style="display:block">'+i+' '+t+'</b><small>'+d+'</small></button>'}).join('')+'</div><p style="margin-top:10px"><button type="button" data-cph-nav="hub">🧭 Start Here map</button></p>')}
 function init(context){if(api)return;api=context;context.body.addEventListener('click',event=>{
  const control=event.target.closest('[data-cph-nav]');
  if(!control)return;
  const go=route[control.dataset.cphNav];if(go){event.preventDefault();go()}
 });}
-return Object.freeze({init,open});
+return Object.freeze({init,open:()=>open(),openSection,openScope});
 })();
