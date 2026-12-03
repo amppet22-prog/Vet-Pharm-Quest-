@@ -833,6 +833,80 @@
       },
       "updated": "2026-12-03T00:33:36.190Z",
       "approvedBy": "amppet22-prog"
+    },
+    "n32-ethylene-glycol": {
+      "title": "Acute renal failure",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n32-ethylene-glycol-1796262631248-0.jpg",
+          "source": "",
+          "credit": "Awanui Vet",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "32"
+          ],
+          "systems": [],
+          "conditionId": "n32-ethylene-glycol"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n32-ethylene-glycol-1796262631248-0.jpg",
+        "source": "",
+        "credit": "Awanui Vet",
+        "caption": "Pathology study reference",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "32"
+        ],
+        "systems": [],
+        "conditionId": "n32-ethylene-glycol"
+      },
+      "text": {
+        "title": "Acute renal failure",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Acute vomiting and oliguria after an extended time in a garage. ",
+        "gross": "Pale, slightly enlarged, swollen kidneys without a diagnostic mass or wedge.",
+        "histo": "Acute tubular necrosis with abundant birefringent calcium oxalate crystal material in tubular lumina.",
+        "morph": "Kidneys: diffuse acute toxic tubular necrosis with oxalate crystalluria",
+        "mechanism": "Toxic ethylene glycol metabolites drive acidosis and formation of injurious oxalate crystals.",
+        "tests": "Exposure/toxicology history, acid–base assessment, urine sediment and histology.",
+        "species": "Young dog",
+        "options": [
+          {
+            "name": "Ethylene glycol nephrotoxicity",
+            "supports": "Crystalline oxalate-associated tubulopathy and compatible exposure",
+            "against": "Needs exposure confirmation where available",
+            "hist": "Calcium oxalate crystals and tubule necrosis",
+            "role": "best"
+          },
+          {
+            "name": "Ischemic acute tubular injury",
+            "supports": "Also causes acute tubular necrosis",
+            "against": "Not characterized by abundant oxalate crystals",
+            "hist": "Tubulorrhexis may appear",
+            "role": "less"
+          },
+          {
+            "name": "Amyloidosis",
+            "supports": "Can produce renal failure",
+            "against": "Deposits are extracellular glomerular, not intratubular crystals",
+            "hist": "Congo red-positive deposits",
+            "role": "less"
+          }
+        ],
+        "best": "Ethylene glycol nephrotoxicity"
+      },
+      "updated": "2026-12-03T01:50:33.320Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
