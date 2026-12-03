@@ -1023,6 +1023,851 @@
       "needsFigure": true,
       "verifiedImage": true,
       "image": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-69-13-1795065501071-0.jpg"
+    },
+    "recap-v1:001": {
+      "key": "recap-v1:001",
+      "custom": true,
+      "lecture": "3",
+      "sourceSection": "Exam 1 recap · Cell injury",
+      "prompt": "An ischemic epithelium remains viable but its cells become enlarged and pale. Which early mechanisms can contribute to this change?",
+      "options": [
+        "ATP depletion impairing sodium-potassium transport",
+        "Intracellular sodium accumulation followed by water entry",
+        "Increased membrane permeability after lipid peroxidation",
+        "Increased collagen synthesis around epithelial cells",
+        "Caspase-mediated cell fragmentation"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Failure of ATP-dependent ion transport is the principal mechanism emphasized in the review. Membrane injury with increased permeability is another accepted route to swelling. Collagen deposition and apoptotic fragmentation are different processes.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 1; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:002": {
+      "key": "recap-v1:002",
+      "custom": true,
+      "lecture": "5",
+      "sourceSection": "Exam 1 recap · Renal adaptation",
+      "prompt": "A mature cat has one normal kidney and one small pale kidney. Which finding would best distinguish acquired atrophy from congenital hypoplasia?",
+      "options": [
+        "Prior imaging documenting a normally developed affected kidney",
+        "Normal size of the contralateral kidney at necropsy",
+        "The animal having survived to adulthood",
+        "The affected kidney having a smooth capsular surface"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acquired atrophy requires loss of previously developed tissue. Adult age was the intended clue in the instructor's case, but adult survival does not exclude congenital hypoplasia, particularly with contralateral compensation.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 1; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:003": {
+      "key": "recap-v1:003",
+      "custom": true,
+      "lecture": "10",
+      "sourceSection": "Exam 1 recap · Mechanisms of edema",
+      "prompt": "A goat with severe gastrointestinal parasitism has marked pallor, reduced serum albumin and low-protein abdominal fluid. Which mechanism best links these findings?",
+      "options": [
+        "Reduced plasma colloid osmotic pressure",
+        "Increased hydrostatic pressure from right-sided heart failure",
+        "Lymphatic obstruction from metastatic tumor",
+        "Increased vascular permeability from primary peritonitis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blood and protein loss can reduce plasma albumin and oncotic pressure. A low-protein effusion supports this mechanism over highly proteinaceous inflammatory exudation. Other causes can coexist.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 3; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:004": {
+      "key": "recap-v1:004",
+      "custom": true,
+      "lecture": "10",
+      "sourceSection": "Exam 1 recap · Mechanisms of edema",
+      "prompt": "During necropsy, a wet heavy lung releases clear fluid from its cut parenchyma, and a separate clear fluid collection is present in the pleural space. Which terminology is appropriate?",
+      "options": [
+        "Pulmonary edema describes the parenchymal fluid",
+        "Pleural effusion describes the free cavity fluid",
+        "Pulmonary effusion specifically describes the interstitial fluid",
+        "The two findings necessarily have different causes",
+        "Edema and effusion can coexist through related mechanisms"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "The review distinguishes excess tissue fluid from free fluid in a body cavity. The two abnormalities may result from the same underlying circulatory or inflammatory process; their names describe location, not a unique mechanism.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 2; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:005": {
+      "key": "recap-v1:005",
+      "custom": true,
+      "lecture": "11",
+      "sourceSection": "Exam 1 recap · Primary hemostasis",
+      "prompt": "A defect selectively prevents platelet activation and granule release after initial adhesion. Which events would be expected to be impaired downstream?",
+      "options": [
+        "Recruitment of additional platelets by ADP",
+        "Amplification through thromboxane A2",
+        "Formation of an effective platelet aggregate",
+        "Initial exposure of subendothelial collagen",
+        "Initial binding of von Willebrand factor to exposed subendothelium"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Primary hemostasis proceeds from adhesion to activation and amplification, then aggregation. Defective activation impairs recruitment and aggregation even when initial vessel injury and adhesion are intact.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 2; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:006": {
+      "key": "recap-v1:006",
+      "custom": true,
+      "lecture": "12",
+      "sourceSection": "Exam 1 recap · Virchow triad",
+      "prompt": "A stationary catheter damages venous endothelium and impairs local flow in an animal with a hypercoagulable disorder. Which observations correspond to distinct categories of Virchow's triad?",
+      "options": [
+        "Endothelial injury",
+        "Blood stasis",
+        "Hypercoagulability",
+        "Turbulence as a fourth independent category",
+        "Thrombus formation as an initiating category"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The three categories are endothelial injury, abnormal blood flow and hypercoagulability. Stasis and turbulence are examples of the same category. The lecture emphasized endothelial injury as the most important component.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 4; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:007": {
+      "key": "recap-v1:007",
+      "custom": true,
+      "lecture": "10",
+      "sourceSection": "Exam 1 recap · Distribution terminology",
+      "prompt": "An opened urinary bladder contains dozens of dark red mucosal foci separated by visibly normal pale pink mucosa. Which distribution is most accurate?",
+      "options": [
+        "Multifocal",
+        "Diffuse",
+        "Segmental circumferential",
+        "Focal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Discrete lesions separated by unaffected tissue are multifocal even when they occur across much of the organ. Diffuse involvement lacks intervening normal tissue; segmental refers to a defined segment.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 3; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:008": {
+      "key": "recap-v1:008",
+      "custom": true,
+      "lecture": "13",
+      "sourceSection": "Exam 1 recap · Vascular lesions",
+      "prompt": "A parrot has thickened yellow arterial walls. The deposits are soft to firm rather than gritty. Which risk factor is emphasized for this particular lesion in the course review?",
+      "options": [
+        "High dietary cholesterol",
+        "Chronic dietary calcium deficiency",
+        "Persistent loss of circulating platelets",
+        "Dietary vitamin E deficiency"
+      ],
+      "correctIndex": 0,
+      "explanation": "The described deposits favor lipid-rich atherosclerotic plaques. The course contrasts these with hard or gritty mineralized arterial lesions. Arteriosclerosis is a broader term in general pathology; texture alone is not definitive.",
+      "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 4; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:009": {
+      "key": "recap-v1:009",
+      "custom": true,
+      "lecture": "24",
+      "sourceSection": "Exam 2 recap · Inflammatory mass",
+      "prompt": "A lung nodule contains liquefied necrotic debris and degenerate neutrophils. Which additional finding most supports an established abscess rather than merely a necrotic focus?",
+      "options": [
+        "A distinct surrounding fibrous wall",
+        "A few viable vessels traversing the lesion",
+        "Scattered macrophages in adjacent tissue",
+        "Congestion in the neighboring alveoli"
+      ],
+      "correctIndex": 0,
+      "explanation": "The course emphasizes a fibrous capsule around a mature abscess, with granulation tissue near its inner surface. Neutrophils and necrosis alone are not specific. Early abscesses and some CNS abscesses may lack a mature capsule.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 5; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:010": {
+      "key": "recap-v1:010",
+      "custom": true,
+      "lecture": "27",
+      "sourceSection": "Exam 2 recap · Neoplasia metastatic routes",
+      "prompt": "Which general associations are appropriate when comparing conventional routes of tumor dissemination?",
+      "options": [
+        "Sarcomas commonly spread hematogenously",
+        "Carcinomas commonly spread through lymphatics",
+        "Hematopoietic round-cell tumors can disseminate through blood",
+        "Carcinomas are incapable of hematogenous spread",
+        "All round-cell tumors follow a single obligatory metastatic route"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The course contrasts the typical epithelial and mesenchymal metastatic routes and accepted hematopoietic round-cell dissemination in the review. These are tendencies, not absolute restrictions.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 5; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:011": {
+      "key": "recap-v1:011",
+      "custom": true,
+      "lecture": "21",
+      "sourceSection": "Exam 2 recap · Leukocyte recruitment",
+      "prompt": "An experiment disrupts binding between leukocyte beta-2 integrins and endothelial ICAM-1. Which part of the recruitment cascade is most directly affected?",
+      "options": [
+        "Firm adhesion",
+        "Initial selectin-mediated rolling",
+        "PECAM-mediated transmigration",
+        "Chemotaxis within the extravascular tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "Beta-2 integrins on leukocytes interact with endothelial adhesion molecules including ICAM-1 for stable adhesion. Selectins mediate rolling and PECAM-1 contributes to transmigration.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 5; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:012": {
+      "key": "recap-v1:012",
+      "custom": true,
+      "lecture": "21",
+      "sourceSection": "Exam 2 recap · Inflammatory resolution",
+      "prompt": "A wound has passed its peak neutrophilic response and now requires removal of debris and initiation of repair. Which cell population is best positioned to coordinate both?",
+      "options": [
+        "Macrophages",
+        "Eosinophils",
+        "Mature plasma cells",
+        "Basophils"
+      ],
+      "correctIndex": 0,
+      "explanation": "Macrophages clear inflammatory debris and release mediators that support repair and fibrosis, linking the acute response with subsequent tissue healing.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 6; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:013": {
+      "key": "recap-v1:013",
+      "custom": true,
+      "lecture": "22",
+      "sourceSection": "Exam 2 recap · Granulomatous inflammation",
+      "prompt": "A ruminant has extensive intestinal mucosal thickening. Histology shows widespread macrophages throughout the lamina propria rather than discrete nodules. Which pairing best fits the course association?",
+      "options": [
+        "Johne disease — diffuse granulomatous enteritis",
+        "Johne disease — localized fibrous abscess",
+        "Salmonellosis — desmoplastic carcinoma",
+        "Paratuberculosis — isolated granulation tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "The review emphasizes diffuse rather than nodular granulomatous inflammation in the classic Johne disease presentation. Granulation tissue is reparative vascular connective tissue, not a macrophage-dominated granuloma.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 6; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:014": {
+      "key": "recap-v1:014",
+      "custom": true,
+      "lecture": "22",
+      "sourceSection": "Exam 2 recap · Granuloma histology",
+      "prompt": "A firm renal nodule contains many large epithelioid cells and multinucleated giant cells. Which observations support granulomatous inflammation over a fibrous scar or abscess?",
+      "options": [
+        "Macrophage-dominated cellular population",
+        "Multinucleated giant cells",
+        "Neutrophil-rich liquefied center as the defining lesion",
+        "Predominantly spindle-shaped fibroblasts with dense collagen",
+        "Epithelioid differentiation of macrophages"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Macrophages and their epithelioid and multinucleated forms are the key histologic features. Dense collagen with spindle cells favors fibrosis; a neutrophil-rich suppurative center favors an abscess.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 7; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:015": {
+      "key": "recap-v1:015",
+      "custom": true,
+      "lecture": "24",
+      "sourceSection": "Exam 2 recap · Morphologic descriptors",
+      "prompt": "A strip of tan exudate lifts readily from intestinal mucosa, exposing an ulcerated surface. Which morphologic modifier is most informative?",
+      "options": [
+        "Pseudomembranous",
+        "Catarrhal",
+        "Granulomatous",
+        "Fibrosing"
+      ],
+      "correctIndex": 0,
+      "explanation": "The review defines the readily removable surface material over an ulcer as a pseudomembranous pattern. The finding is not simply mucus, granulomas or chronic fibrosis.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 8; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:016": {
+      "key": "recap-v1:016",
+      "custom": true,
+      "lecture": "24",
+      "sourceSection": "Exam 2 recap · Morphologic descriptors",
+      "prompt": "A bladder mucosa is dark red with scattered nearly black areas, but its surface remains smooth and glistening. Which interpretation is best supported?",
+      "options": [
+        "Hemorrhagic mucosal lesion",
+        "Necrotizing lesion established by black color alone",
+        "Fibrinous exudate covering the mucosa",
+        "Diffuse gelatinous mucosal edema"
+      ],
+      "correctIndex": 0,
+      "explanation": "The course emphasizes that hemorrhage can be very dark while the surface remains smooth. Necrosis tends to disrupt surface architecture and roughen it. Color alone does not prove tissue death.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 10; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "finalExcluded": true
+    },
+    "recap-v1:017": {
+      "key": "recap-v1:017",
+      "custom": true,
+      "lecture": "28",
+      "sourceSection": "Exam 2 recap · Round-cell neoplasia",
+      "prompt": "A feline intestinal mass is pale, soft and bulges beyond the cut surface. Which tumor class and diagnosis are most consistent with the described gross behavior?",
+      "options": [
+        "Round-cell tumor — lymphoma",
+        "Mesenchymal tumor — fibrosarcoma",
+        "Epithelial tumor — adenocarcinoma",
+        "Mesenchymal tumor — leiomyosarcoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Soft bulging cut surfaces favor round-cell neoplasia, and feline intestinal lymphoma is a classic association. Histology and immunophenotyping are needed for confirmation.",
+      "source": "Exam 2 review recording (0:15–20:05); annotated review PDF p. 10; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:018": {
+      "key": "recap-v1:018",
+      "custom": true,
+      "lecture": "31",
+      "sourceSection": "Exam 3 recap · Secondary renal lesions",
+      "prompt": "A Persian cat has markedly enlarged bilateral cystic kidneys. The question asks for a consequence of expanding cysts rather than the primary lesion. What is the best response?",
+      "options": [
+        "Compression and atrophy of renal parenchyma",
+        "Development of new cortical epithelial cysts",
+        "Primary hemorrhage confined to the medulla",
+        "Acute papillary coagulative necrosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "The review emphasizes distinguishing the primary cysts from secondary cortical atrophy due to progressive compression and loss of functional tissue.",
+      "source": "Exam 3 review recording (35:00–47:20); annotated review PDF p. 11; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:019": {
+      "key": "recap-v1:019",
+      "custom": true,
+      "lecture": "36",
+      "sourceSection": "Exam 3 recap · Icterus in ruminants",
+      "prompt": "A ruminant carcass has generalized yellow discoloration. Which mechanism does the course emphasize as the most common cause in this species group?",
+      "options": [
+        "Increased bilirubin production from hemolysis",
+        "Extrahepatic obstruction by a pancreatic tumor",
+        "Loss of albumin through glomerular injury",
+        "Reduced erythrocyte production by bone marrow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hemolysis is the most common cause emphasized in this course review. Icterus has prehepatic, hepatic and posthepatic causes, so confirmation requires additional findings.",
+      "source": "Exam 3 review recording (35:00–47:20); annotated review PDF p. 11; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:020": {
+      "key": "recap-v1:020",
+      "custom": true,
+      "lecture": "31",
+      "sourceSection": "Exam 3 recap · Renal hemorrhage",
+      "prompt": "Both kidneys have numerous cortical petechiae. Which interpretation best reflects what this gross pattern can and cannot establish?",
+      "options": [
+        "Systemic sepsis is an important differential",
+        "Vascular injury or coagulation abnormalities can produce petechiae",
+        "The gross pattern alone proves bacterial septicemia",
+        "The lesions warrant examination of other organs",
+        "The distribution proves an ascending urinary tract infection"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The instructor emphasizes the possibility of systemic sepsis in this pattern. Renal petechiae are nonspecific and should be interpreted with other lesions, clinical history and ancillary testing.",
+      "source": "Exam 3 review recording (35:00–47:20); annotated review PDF p. 12; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:021": {
+      "key": "recap-v1:021",
+      "custom": true,
+      "lecture": "32",
+      "sourceSection": "Exam 3 recap · Renal toxic injury",
+      "prompt": "A horse with prolonged NSAID exposure develops renal insufficiency. Gross lesions are concentrated at the papillary tips rather than the cortex. Which diagnosis fits the location?",
+      "options": [
+        "Renal papillary necrosis",
+        "Glomerulonephritis",
+        "Renal cortical infarction",
+        "Diffuse interstitial fibrosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "The equine NSAID-associated lesion emphasized is papillary or medullary crest necrosis. Identifying the compartment is critical; glomeruli and cortical infarcts primarily involve the cortex.",
+      "source": "Exam 3 review recording (35:00–47:20); annotated review PDF p. 12; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:022": {
+      "key": "recap-v1:022",
+      "custom": true,
+      "lecture": "33",
+      "sourceSection": "Exam 3 recap · Infectious nephritis",
+      "prompt": "A bovine kidney has chronic firm tan cortical streaks. Microscopy shows lymphoplasmacytic inflammation. Which additional evidence would most strongly support the specific bacterial association emphasized in review?",
+      "options": [
+        "Spirochetes demonstrated with a silver stain",
+        "Acid-fast rods in a caseating granuloma",
+        "Large intranuclear viral inclusions",
+        "Branching hyphae within infarcted vessels"
+      ],
+      "correctIndex": 0,
+      "explanation": "The lecture associates chronic bovine leptospiral nephritis with tan cortical streaks, lymphoplasmacytic inflammation and silver-stain demonstration of spirochetes. Silver staining supports but does not alone establish species identity.",
+      "source": "Exam 3 review recording (35:00–47:20); annotated review PDF p. 13; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:023": {
+      "key": "recap-v1:023",
+      "custom": true,
+      "lecture": "36",
+      "sourceSection": "Exam 3 recap · Hepatic localization",
+      "prompt": "A horse has a soft pale tan wedge at a liver margin. Which observations favor tension lipidosis rather than capsular fibrosis or telangiectasia?",
+      "options": [
+        "Peripheral location at a liver margin",
+        "Soft consistency",
+        "Pale tan discoloration",
+        "Gritty mineralized capsule",
+        "Dark red blood-filled vascular spaces"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The course uses peripheral localization to distinguish tension lipidosis from more generalized hepatic steatosis. Capsular fibrosis is firm; telangiectasia produces red vascular spaces.",
+      "source": "Exam 3 review recording (35:00–47:20); annotated review PDF p. 13; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:024": {
+      "key": "recap-v1:024",
+      "custom": true,
+      "lecture": "49",
+      "sourceSection": "Exam 4 recap · Fracture repair",
+      "prompt": "A healing fracture has a bridge of fibrous connective tissue and cartilage but lacks a mature bony bridge. Which phase is represented?",
+      "options": [
+        "Primary soft callus",
+        "Initial hematoma",
+        "Secondary bony callus",
+        "Late cortical remodeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "The primary callus provides temporary stability through fibrous tissue and cartilage. Secondary callus contains newly formed bone; remodeling reorganizes that bone.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 14; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:025": {
+      "key": "recap-v1:025",
+      "custom": true,
+      "lecture": "42",
+      "sourceSection": "Exam 4 recap · Adrenal neoplasia",
+      "prompt": "A canine adrenal mass resembles cortex in color, replaces cortical tissue, compresses the medulla and extends beyond the gland capsule. Which diagnosis is most concerning?",
+      "options": [
+        "Adrenocortical carcinoma",
+        "Adrenocortical adenoma",
+        "Pheochromocytoma",
+        "Diffuse adrenal cortical hyperplasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cortical origin plus invasive behavior favors adrenocortical carcinoma. Medullary origin favors pheochromocytoma. Size and hemorrhage can increase concern but are not independently definitive; invasion is key.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 14; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:026": {
+      "key": "recap-v1:026",
+      "custom": true,
+      "lecture": "44",
+      "sourceSection": "Exam 4 recap · Epitheliotropic lymphoma",
+      "prompt": "A dog has plaques at multiple mucocutaneous junctions and histology shows atypical lymphocytes infiltrating epidermal epithelium. Which features most strongly support the intended diagnosis?",
+      "options": [
+        "Epitheliotropism of neoplastic lymphocytes",
+        "Mucocutaneous distribution",
+        "Atypical T-cell population on immunophenotyping",
+        "Diffuse marrow replacement without skin lesions",
+        "A neoplastic population restricted to vascular endothelium"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Mycosis fungoides is an epitheliotropic cutaneous T-cell lymphoma. The distribution and epithelial tropism are the major review clues; lineage should be confirmed as appropriate.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 15; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:027": {
+      "key": "recap-v1:027",
+      "custom": true,
+      "lecture": "44",
+      "sourceSection": "Exam 4 recap · Plasma-cell neoplasia",
+      "prompt": "A dog has a plasma-cell-rich aspirate, marked hyperglobulinemia and a monoclonal protein. Which distinction is most useful when evaluating systemic myeloma versus a solitary plasmacytoma?",
+      "options": [
+        "Evidence of systemic marrow or organ involvement",
+        "Presence of an eccentric nucleus alone",
+        "Presence of a perinuclear clear zone alone",
+        "Basophilic cytoplasm alone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Plasma-cell morphology supports lineage but cannot by itself establish systemic myeloma. A monoclonal gammopathy and systemic evaluation help distinguish multiple myeloma from a localized plasma-cell tumor.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 15; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:028": {
+      "key": "recap-v1:028",
+      "custom": true,
+      "lecture": "45",
+      "sourceSection": "Exam 4 recap · Lymph node abscesses",
+      "prompt": "A sheep has multiple enlarged nodes containing concentrically laminated necrotic material enclosed by fibrous tissue. Which combination is most consistent?",
+      "options": [
+        "Corynebacterium pseudotuberculosis — chronic abscessating lymphadenitis",
+        "Rhodococcus equi — diffuse non-necrotizing lymphoid hyperplasia",
+        "Mycoplasma bovis — acute catarrhal lymphadenitis",
+        "Clostridium chauvoei — diffuse hemorrhagic lymphadenitis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Caseous lymphadenitis in small ruminants is a classic C. pseudotuberculosis association. Lamination, encapsulation and necrosuppurative material support chronic abscessation.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 16; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:029": {
+      "key": "recap-v1:029",
+      "custom": true,
+      "lecture": "46",
+      "sourceSection": "Exam 4 recap · Muscle adaptation",
+      "prompt": "After prolonged orthopedic pain, a dog avoids weight bearing on one limb. Its muscle fibers become smaller while the original cell type remains unchanged. Which adaptation best fits the history?",
+      "options": [
+        "Disuse atrophy",
+        "Compensatory hypertrophy",
+        "Squamous metaplasia",
+        "Reactive hyperplasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reduced mechanical use causes muscle atrophy. Fiber size decreases without a change in lineage. The recording describes disuse rather than denervation for this particular case.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 16; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:030": {
+      "key": "recap-v1:030",
+      "custom": true,
+      "lecture": "47",
+      "sourceSection": "Exam 4 recap · Equine myopathy",
+      "prompt": "A young Quarter Horse has generalized muscle loss, elevated CK and AST, and pale necrotic muscle rather than extensive hemorrhage. Which etiologic association is emphasized in the course?",
+      "options": [
+        "Streptococcal-associated rhabdomyolysis",
+        "Clostridial-associated necrohemorrhagic myositis",
+        "Primary skeletal muscle lymphoma",
+        "Diffuse muscle fibrosis without active injury"
+      ],
+      "correctIndex": 0,
+      "explanation": "The combination is the course's streptococcal-associated rhabdomyolysis example. Clostridial myositis often has prominent hemorrhage and necrosis. CK and AST indicate muscle injury but are not specific to the infectious cause.",
+      "source": "Exam 4 review recording (47:50–recording end); annotated review PDF p. 17; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:031": {
+      "key": "recap-v1:031",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Exam 5 recap · Caseonecrotic pneumonia",
+      "prompt": "A cow has multiple caseonecrotic nodules within consolidated cranioventral lung. Which findings or tests would help distinguish Mycoplasma bovis from Mycobacterium bovis?",
+      "options": [
+        "Bronchiolocentric caseonecrotic lesions favor mycoplasmal bronchopneumonia",
+        "Acid-fast organisms support mycobacterial disease",
+        "An organism-specific PCR or culture can help establish etiology",
+        "A negative acid-fast stain alone definitively excludes tuberculosis",
+        "Gross nodules alone establish Mycoplasma bovis"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The review distinguishes the two organisms using pulmonary distribution and acid-fast staining. Acid-fast-negative lesions are not sufficient to exclude tuberculosis in clinical practice; confirmatory testing matters.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 18; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:032": {
+      "key": "recap-v1:032",
+      "custom": true,
+      "lecture": "58",
+      "sourceSection": "Exam 5 recap · Respiratory parasites",
+      "prompt": "Which host and parasite associations are consistent with the course comparison?",
+      "options": [
+        "Dog — Oslerus osleri",
+        "Cattle — Dictyocaulus viviparus",
+        "Cat — Aelurostrongylus abstrusus",
+        "Small ruminants — Muellerius capillaris",
+        "Dog — Muellerius capillaris as the classic canine airway parasite"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "These are the species associations contrasted in the review. Oslerus is a canine tracheobronchial parasite; the other three are emphasized in cattle, cats and small ruminants, respectively.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 18; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:033": {
+      "key": "recap-v1:033",
+      "custom": true,
+      "lecture": "58",
+      "sourceSection": "Exam 5 recap · Respiratory viral neoplasia",
+      "prompt": "A sheep has a primary pulmonary epithelial neoplasm. Which agent should rank highest when the lesion is an adenocarcinoma arising within lung rather than a nasal conchal tumor?",
+      "options": [
+        "Jaagsiekte sheep retrovirus",
+        "Enzootic nasal tumor virus 1",
+        "Enzootic nasal tumor virus 2",
+        "Visna-maedi virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "JSRV causes ovine pulmonary adenocarcinoma. ENTV causes nasal tumors, while visna-maedi is associated with chronic interstitial pneumonia rather than this oncogenic lesion.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 19; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:034": {
+      "key": "recap-v1:034",
+      "custom": true,
+      "lecture": "52",
+      "sourceSection": "Exam 5 recap · Valvular lesions",
+      "prompt": "A cow's mitral valve bears friable irregular red-tan material. Which secondary findings would be consistent with vegetative endocarditis rather than uncomplicated degenerative valve nodules?",
+      "options": [
+        "Septic embolic lesions in systemic organs",
+        "Bacterial colonization within thrombotic debris",
+        "Valvular destruction with regurgitation",
+        "Smooth glistening nodules without inflammation",
+        "Myxomatous expansion alone as proof of infection"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Vegetative endocarditis is inflammatory and can cause valvular dysfunction, septic embolization and systemic infection. Smooth, pale glistening nodules more strongly suggest degenerative endocardiosis, especially in dogs.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 19; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:035": {
+      "key": "recap-v1:035",
+      "custom": true,
+      "lecture": "55",
+      "sourceSection": "Exam 5 recap · Porcine nasal lesions",
+      "prompt": "A growing pig has nasal septal deviation and asymmetric loss of turbinates. Which cause best fits the progressive destructive pattern emphasized in the review?",
+      "options": [
+        "Toxigenic Pasteurella multocida",
+        "Fusobacterium necrophorum",
+        "Cryptococcus neoformans",
+        "Aspergillus fumigatus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Toxigenic P. multocida is associated with progressive atrophic rhinitis; Bordetella can contribute. F. necrophorum is associated with necrotizing rhinitis/bullnose in the course, not the same turbinate atrophy pattern.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 20; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:036": {
+      "key": "recap-v1:036",
+      "custom": true,
+      "lecture": "55",
+      "sourceSection": "Exam 5 recap · Upper respiratory localization",
+      "prompt": "A feedlot calf has necrotic fibrinous material over the laryngeal mucosa near the epiglottis. Which infectious cause best matches this localization?",
+      "options": [
+        "Fusobacterium necrophorum",
+        "Bovine herpesvirus 1",
+        "Mannheimia haemolytica",
+        "Mycoplasma bovis"
+      ],
+      "correctIndex": 0,
+      "explanation": "F. necrophorum causes necrotic laryngitis in cattle. BHV-1 more typically produces rhinotracheitis; Mannheimia and Mycoplasma are important pulmonary agents.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 21; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:037": {
+      "key": "recap-v1:037",
+      "custom": true,
+      "lecture": "56",
+      "sourceSection": "Exam 5 recap · Canine pleural infection",
+      "prompt": "A dog has orange-red turbid pleural fluid containing small granules, with granulomatous pleuritis. Which etiologic interpretation is most defensible?",
+      "options": [
+        "Nocardia is a high-priority differential",
+        "Actinomyces is a reasonable differential",
+        "Granules establish a unique organism without testing",
+        "Culture and organism characterization are important",
+        "The fluid color rules out bacterial infection"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The course emphasizes Nocardia with a tomato-soup-like effusion and sulfur granules, while other bacteria such as Actinomyces can produce overlapping findings. Confirm with microbiologic testing.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 22; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:038": {
+      "key": "recap-v1:038",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Exam 5 recap · Equine nodular lung lesions",
+      "prompt": "Which findings favor rhodococcal bronchopneumonia over equine multinodular pulmonary fibrosis?",
+      "options": [
+        "A young foal rather than an older horse",
+        "Encapsulated suppurative lesions",
+        "Pyogranulomatous inflammation",
+        "Collagen-rich nodules without purulent centers as the dominant lesion",
+        "Airway-centered consolidation"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "The instructor emphasizes foal age, abscessation and granulomas as clues to R. equi. EHV-5-associated multinodular fibrosis has collagen-rich lesions and is more typical in older horses.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 22; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "recap-v1:039": {
+      "key": "recap-v1:039",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Exam 5 recap · Pneumonia distribution",
+      "prompt": "A lung contains multiple tan nodules scattered through different lobes, with a macrophage-rich histologic infiltrate. Which findings favor granulomatous pneumonia over acute embolic pneumonia?",
+      "options": [
+        "Firm tan nodules",
+        "Macrophage-rich inflammation",
+        "Variably sized coalescing granulomas",
+        "Predominantly fresh red vessel-centered foci",
+        "Uniformly diffuse alveolar septal thickening without nodules"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The review distinguishes randomly scattered tan granulomas from fresh red vascular-centered embolic lesions. Chronic embolic disease can become suppurative or abscessating, so gross color alone is not diagnostic.",
+      "source": "Exam 5 review recording (3:10–18:53); annotated review PDF p. 23; original question, topic-based lecture tag",
+      "category": "recap",
+      "difficulty": "Advanced",
+      "needsFigure": false
     }
   }
 }
