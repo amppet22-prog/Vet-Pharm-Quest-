@@ -843,6 +843,20 @@
           "credit": "Awanui Vet",
           "caption": "Pathology study reference",
           "comparisonLabel": "",
+          "type": "histology",
+          "external": false,
+          "lectures": [
+            "32"
+          ],
+          "systems": [],
+          "conditionId": "n32-ethylene-glycol"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n32-ethylene-glycol-1796263123702-0.jpg",
+          "source": "",
+          "credit": "https://doi.org/10.1007/s00240-017-0978-x",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
           "type": "gross",
           "external": false,
           "lectures": [
@@ -858,7 +872,7 @@
         "credit": "Awanui Vet",
         "caption": "Pathology study reference",
         "comparisonLabel": "",
-        "type": "gross",
+        "type": "histology",
         "external": false,
         "lectures": [
           "32"
@@ -905,7 +919,7 @@
         ],
         "best": "Ethylene glycol nephrotoxicity"
       },
-      "updated": "2026-12-03T01:50:33.320Z",
+      "updated": "2026-12-03T01:58:45.557Z",
       "approvedBy": "amppet22-prog"
     }
   },
