@@ -131,6 +131,8 @@ try:
     assert driver.execute_script("return !!document.querySelector('.modalhead .vpqArcadeHeaderHelp') && !document.querySelector('#modalBody .vpqArcadeHelp')"), "Help not in modal header"
     def mechanism_attack(drug):
         driver.execute_script("document.querySelector('[data-vpq-mech=drug][data-value='+arguments[0]+']').click()", drug)
+        assert driver.execute_script("return !document.querySelector('.vpqTargetRegion')"), "Targets revealed before drug confirmation"
+        driver.execute_script("document.querySelector('[data-vpq-mech=confirm-drug]').click()")
         wait.until(lambda _: driver.execute_script("return document.querySelectorAll('.vpqTargetRegion').length>1"))
         driver.execute_script("""const d=window.VPQMechanismBattles.drugs.find(x=>x.id===arguments[0]);
             const m=[...document.querySelectorAll('.vpqTargetRegion')].find(b=>b.dataset.value===d.target);
@@ -138,14 +140,20 @@ try:
             m.click()""", drug)
         assert driver.execute_script("return !document.querySelector('[data-vpq-mech=launch]').disabled")
         driver.execute_script("document.querySelector('[data-vpq-mech=launch]').click()")
+    driver.execute_script("document.querySelector('[data-vpq-mech=style][data-value=precision]').click()")
     mechanism_attack("trim")
+    assert driver.execute_script("return getComputedStyle(document.querySelector('.vpqCombatProjectile')).animationName==='vpqBoltTravel'"), "Precision visual missing"
     assert driver.execute_script("return document.querySelector('[data-grade=incorrect]').textContent.includes('learning stage')"), "Ordered stage accepted out-of-order attack"
     driver.execute_script("document.querySelector('[data-vpq-mech=next]').click()")
+    driver.execute_script("document.querySelector('[data-vpq-mech=style][data-value=burst]').click()")
     mechanism_attack("sulfa")
+    assert driver.execute_script("return getComputedStyle(document.querySelector('.vpqCombatProjectile')).animationName==='vpqOrbTravel'"), "Burst visual missing"
     assert driver.execute_script("return !!document.querySelector('.vpqMechanismDiagram') && document.querySelector('.vpqMechanismTier').textContent.includes('Stage 2')"), "First mechanism stage did not advance"
     driver.execute_script("document.querySelector('[data-vpq-mech=next]').click()")
     assert driver.execute_script("return document.querySelector('[data-vpq-mech=drug][data-value=sulfa]').disabled"), "Successful attack reusable"
+    driver.execute_script("document.querySelector('[data-vpq-mech=style][data-value=wave]').click()")
     mechanism_attack("trim")
+    assert driver.execute_script("return getComputedStyle(document.querySelector('.vpqCombatProjectile')).animationName==='vpqRipple'"), "Pulse visual missing"
     assert driver.execute_script("return document.querySelector('.vpqCombatArena').dataset.effect==='victory' && !!document.querySelector('[data-vpq-mech=next-boss]')"), "Mechanism victory/navigation missing"
     driver.execute_script("document.querySelector('[data-vpq-mech=menu]').click()")
     driver.execute_script("document.querySelector('[data-royal-difficulty=All]').click()")
