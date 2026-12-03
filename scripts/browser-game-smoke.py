@@ -158,6 +158,49 @@ try:
     driver.execute_script("document.querySelector('[data-vpq-mech=menu]').click()")
     driver.execute_script("document.querySelector('[data-royal-difficulty=All]').click()")
     driver.execute_script("document.querySelector('#closeModal').click()")
+    # Cover the new cabinets, first-mastery rewards and owner draft lifecycle.
+    driver.execute_script("document.querySelector('[data-royal-station=match]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-dm=start]')"))
+    driver.execute_script("document.querySelector('[data-dm=mode][data-value=group]').click()")
+    driver.execute_script("document.querySelector('[data-dm=size][data-value=5]').click()")
+    driver.execute_script("document.querySelector('[data-dm=start]').click()")
+    for _ in range(5):
+        before_xp = int(driver.find_element(By.ID, "xp").get_attribute("textContent"))
+        driver.execute_script("""const q=document.querySelector('.vpqQuestionPrompt').textContent;const d=window.VPQDrugMatchContent.drugs.find(d=>q==='Which drug class contains '+d.name+'?');if(!d)throw Error(q);
+            const b=[...document.querySelectorAll('[data-dm=answer]')].find(b=>b.textContent.slice(3)===d.group);b.click()""")
+        assert int(driver.find_element(By.ID, "xp").get_attribute("textContent")) == before_xp+5, "Drug Match first mastery reward failed"
+        driver.execute_script("document.querySelector('[data-dm=advance]').click()")
+    assert "5 / 5 correct" in driver.find_element(By.ID,"modalBody").text
+    shot("drug-match-results")
+    driver.execute_script("document.querySelector('[data-dm=exit]').click()")
+    for cabinet in ("imaging","anatomy","outbreak"):
+        driver.execute_script("document.querySelector('[data-royal-station='+arguments[0]+']').click()",cabinet)
+        wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-cabinet-game=start]')"))
+        driver.execute_script("document.querySelector('[data-cabinet-game=size][data-value=5]').click()")
+        driver.execute_script("document.querySelector('[data-cabinet-game=start]').click()")
+        for _ in range(5):
+            driver.execute_script("""const prompt=document.querySelector('.vpqQuestionPrompt').textContent;const q=window.VPQCabinetContent[arguments[0]].find(q=>q.prompt===prompt);const correct=q.choices.find(c=>c.correct).text;[...document.querySelectorAll('[data-cabinet-game=answer]')].find(b=>b.textContent.slice(3)===correct).click()""",cabinet)
+            assert driver.execute_script("return document.querySelectorAll('.vpqFeedbackItem').length===4"), "Individual rationales missing"
+            driver.execute_script("document.querySelector('[data-cabinet-game=advance]').click()")
+        assert "5 / 5 correct" in driver.find_element(By.ID,"modalBody").text
+        driver.execute_script("document.querySelector('[data-cabinet-game=exit]').click()")
+    driver.execute_script("document.querySelector('[data-royal-station=gallery]').click()")
+    wait.until(lambda _: "Arcade mastery collection" in driver.find_element(By.ID,"modalBody").text)
+    shot("arcade-mastery-gallery")
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    driver.execute_script("document.querySelector('[data-royal-station=studio]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-studio=edit]')"))
+    driver.execute_script("document.querySelector('[data-studio=edit]').click()")
+    driver.execute_script("document.querySelector('[data-studio-field=prompt]').value+=' QA draft';document.querySelector('[data-studio=save]').click()")
+    assert "Draft saved" in driver.find_element(By.CSS_SELECTOR,"[data-studio-status]").text
+    driver.execute_script("document.querySelector('[data-studio=back]').click()")
+    assert "QA draft" in driver.find_element(By.ID,"modalBody").text
+    driver.execute_script("document.querySelector('[data-studio=edit]').click()")
+    driver.execute_script("document.querySelector('[data-studio=discard]').click()")
+    driver.switch_to.alert.accept()
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-studio=edit]')"))
+    assert "QA draft" not in driver.find_element(By.ID,"modalBody").text
+    driver.execute_script("document.querySelector('[data-studio=exit]').click()")
     driver.execute_script("document.querySelector('[data-royal-station=exit]').click()")
     wait.until(lambda _: room() == "study")
 
