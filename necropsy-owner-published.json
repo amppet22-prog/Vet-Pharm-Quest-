@@ -780,6 +780,59 @@
       },
       "updated": "2026-12-02T23:37:18.234Z",
       "approvedBy": "amppet22-prog"
+    },
+    "drill-loc-adrenal-medulla-vs-cortex": {
+      "title": "Where is it? Mass in the adrenal gland",
+      "photos": [],
+      "photo": null,
+      "text": {
+        "title": "Where is it? Mass in the adrenal gland",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Intermittent tachycardia, hypertension and weakness. A hemorrhagic adrenal mass invades the caudal vena cava.",
+        "gross": "Large hemorrhagic adrenal mass replacing the medulla, invading the caudal vena cava.",
+        "histo": "Packets of polygonal chromaffin cells separated by fine septa; chromogranin positive.",
+        "morph": "Adrenal gland (medulla): pheochromocytoma",
+        "mechanism": "Medulla = chromaffin cells = catecholamines (episodic hypertension, tachycardia). A CORTICAL tumour would cause Cushing's signs (PU/PD, pot belly, calcinosis cutis).",
+        "tests": "Plasma/urine metanephrines; IHC.",
+        "species": "11-year-old dog with episodic panting and collapse",
+        "options": [
+          {
+            "name": "Pheochromocytoma",
+            "supports": "Medulla, catecholamine signs, vena cava invasion",
+            "against": "—",
+            "hist": "Chromaffin cell packets",
+            "role": "best"
+          },
+          {
+            "name": "Adrenocortical carcinoma",
+            "supports": "Adrenal mass, can invade the vena cava",
+            "against": "Cortex; Cushing's signs, not episodic hypertension",
+            "hist": "Cortical cells",
+            "role": "less"
+          },
+          {
+            "name": "Metastatic hemangiosarcoma",
+            "supports": "Hemorrhagic mass",
+            "against": "Primary elsewhere (spleen/heart); blood-filled channels",
+            "hist": "Neoplastic endothelium",
+            "role": "less"
+          },
+          {
+            "name": "Adrenal hematoma",
+            "supports": "Hemorrhage",
+            "against": "No neoplastic chromaffin cells",
+            "hist": "Blood and organizing clot",
+            "role": "less"
+          }
+        ],
+        "best": "Pheochromocytoma"
+      },
+      "updated": "2026-12-03T00:33:36.190Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
