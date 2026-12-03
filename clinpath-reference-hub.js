@@ -70,7 +70,7 @@ function open(only){
   tile('final','🧾','Final · Comprehensive','Lectures 46–47 · Dr. Helmer: read any panel + his 6 cases.')))+
  door('🔬','Lab bench by machine','The machines in this room. Each one has the same four parts: learn it · practice · games · cases.','#f7fbf9','#cfe6d9',grid(220,window.VPQ_CLINPATH_BENCH?.tiles?.()||tile('advanced','🧪','Lab stations','Coagulation, blood gas, urinalysis and specialty assays.')))+
  door('📖','Look it up & extra games','Reference pages and the all-in-one versions of the games (the machine pages link straight into these).','#fbf8ff','#e1d6f0',grid(200,
-  tile('atlas','🔬','Microscope Atlas','Photos: blood cells, urine sediment, artifacts.')+
+  tile('atlas','🔬','Photo Atlas','Every photo: blood cells (with descriptions & species differences), urine sediment, artifacts.')+
   tile('report','📄','How to read a lab report','CBC, chemistry, UA from the start.')+
   tile('dxmaster','🧬','Diagnostic test reference','ACTH stim, LDDST, thyroid, bile acids…')+
   tile('species','🐾','Species differences','Dog vs cat vs horse vs ruminant values.')+
