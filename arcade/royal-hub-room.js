@@ -18,7 +18,7 @@ const stations=[
 const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Practice diagnostic imaging principles and artifacts.',anatomy:'Practice anatomical identification and function.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
 const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',decor:[],props:stations.filter(s=>!['gallery','training','studio'].includes(s[0])).map(s=>({x:s[2],emoji:'🎮',label:s[1],action:'royalArcade:'+s[0],bubble:'Interact'}))};
 const art=()=>'<img class="vpqRoyalArt" src="royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
-const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-phase6-1","arcade/ui/mechanism-effects.js?v=20261202-phase3-1","arcade/content/mechanism-battles.js?v=20261202-phase3-1","arcade/ui/mechanism-mode.js?v=20261202-attacks-visible","arcade/ui/practice-shell.js?v=20261202-attacks-visible"],side:["arcade/ui/side-games.js?v=20261202-phase1-1"]};
+const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-phase6-1","arcade/ui/mechanism-effects.js?v=20261202-phase3-1","arcade/content/mechanism-battles.js?v=20261202-clinical-prompts","arcade/ui/mechanism-mode.js?v=20261202-clinical-prompts","arcade/ui/practice-shell.js?v=20261202-attacks-visible"],side:["arcade/ui/side-games.js?v=20261202-phase1-1"]};
 const pendingScripts=new Map();
 function loadScript(src){
  if(pendingScripts.has(src))return pendingScripts.get(src);
@@ -109,6 +109,11 @@ function install(api){
  #modalBody .vpqBattle .vpqBattleActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
  @media(max-width:760px){#modalBody .vpqBattle{display:block}#modalBody .vpqBattleVisual{position:static}#modalBody .vpqBattle .vpqCombatArena{height:clamp(175px,31vh,260px)}#modalBody .vpqBattle .vpqCombatTarget{width:min(75%,250px)}#modalBody .vpqRoyalPanel button{font-size:15px}}
 
+ .vpqCombatArena[data-mechanism='true'] .vpqCombatProjectile{z-index:7;width:38px;height:38px;animation-duration:1.15s}
+ .vpqCombatArena[data-mechanism='true'] .vpqMechanismOverlay{animation-delay:1.05s;animation-fill-mode:both}
+ .vpqCombatArena[data-mechanism='true'] .vpqCombatDamage{animation-delay:.85s;animation-duration:1.6s}
+ .vpqCombatArena[data-mechanism='true'][data-effect='victory'] .vpqCombatTarget{animation-delay:.85s}
+ .vpqCombatArena[data-mechanism='true'][data-effect='hit'] .vpqCombatTarget{animation-delay:.85s}
  .vpqMechanismOverlay{position:absolute;inset:12%;z-index:6;display:grid;place-items:center;pointer-events:none;color:#b9f2ff;filter:drop-shadow(0 0 9px #73dfff);animation:vpqMechanismReveal 1.25s ease-out both}
  .vpqMechanismDiagram{width:min(85%,300px);height:auto;max-height:100%;background:#15152bd9;border:1px solid #a5eaff;border-radius:16px;padding:10px}
  .vpqMechanismDiagram :is(path,ellipse,rect,circle){animation:vpqMechanismDraw .85s ease-out both;stroke-dashoffset:0}
