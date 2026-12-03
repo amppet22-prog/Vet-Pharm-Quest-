@@ -83,7 +83,7 @@ function render(){
  +'<div class="buttonrow"><button data-cic-index="1">All cases</button></div></section>';
  return api.showModal('🏥 '+c.title,body);
 }
-function start(id){/* Exam 3 handout cases now live (with their real lab values) in the Exam 3 unit */if(['creamsicle','reginald','scout','milo','stella'].includes(id)&&window.VPQ_CLINPATH_EXAM3_UNIT?.openCase)return window.VPQ_CLINPATH_EXAM3_UNIT.openCase(id);const c=cases.find(x=>x.id===id);if(!c)return;active=id;stage=c.steps.findIndex((_,i)=>!state().answers[stepKey(c,i)]);if(stage<0)stage=0;chosen=null;render();}
+function start(id){/* Exam 3 handout cases now live (with their real lab values) in the Exam 3 unit */if(['creamsicle','reginald','scout','milo','stella'].includes(id)&&window.VPQ_CLINPATH_EXAM3_UNIT?.openCase)return window.VPQ_CLINPATH_EXAM3_UNIT.openCase(id);const E4={tinker:'tinker',amaryllis:'amaryllis',holstein:'ab-holstein',newfoundland:'ab-newfie'};if(E4[id]&&window.VPQ_CLINPATH_EXAM4_UNIT?.openCase)return window.VPQ_CLINPATH_EXAM4_UNIT.openCase(E4[id]);const c=cases.find(x=>x.id===id);if(!c)return;active=id;stage=c.steps.findIndex((_,i)=>!state().answers[stepKey(c,i)]);if(stage<0)stage=0;chosen=null;render();}
 function select(i){if(!active)return;const c=cases.find(x=>x.id===active);if(!c||chosen!==null)return;const key=stepKey(c,stage),s=state();if(s.answers[key])return;chosen=i;s.answers[key]={choice:i,correct:i===c.steps[stage].answer};save();render();}
 function next(){if(!active)return;const c=cases.find(x=>x.id===active);if(stage+1<c.steps.length){stage++;chosen=null;render();return;}state().finished[c.id]=true;save();active=null;render();}
 function prev(){if(stage>0){stage--;chosen=null;render();}}

@@ -15,6 +15,8 @@ const route={
   exam2cases:()=>window.VPQ_CLINPATH_EXAM2_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
   exam3:()=>window.VPQ_CLINPATH_EXAM3_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   exam3cases:()=>window.VPQ_CLINPATH_EXAM3_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
+  exam4:()=>window.VPQ_CLINPATH_EXAM4_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
+  exam4cases:()=>window.VPQ_CLINPATH_EXAM4_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
   exam1cases:()=>window.VPQ_CLINPATH_EXAM1_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
   final:()=>window.VPQ_CLINPATH_FINAL_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   atlas:()=>window.VPQ_CLINPATH_VISUAL_ATLAS?.menu?.(),
@@ -55,6 +57,7 @@ function open(only){
   tile('exam1cases','🩸','Exam 1 · Dr. Harvey\'s anemia cases','6 cases.'),
   tile('exam2cases','⚪','Exam 2 · Dr. Harvey\'s leukocyte & hemostasis cases','15 cases.'),
   tile('exam3cases','🫘','Exam 3 · Dr. Parsley\'s & Dr. Swan\'s cases','13 cases: liver, muscle, pancreas, kidney.'),
+  tile('exam4cases','🧪','Exam 4 · acid–base, electrolyte & endocrine cases','18 cases: Parsley, Swan, Helmer.'),
   tile('cytocases','🔬','Exam 5 · Dr. Andersson\'s cytology cases','21 aspirate and fluid cases.'),
   tile('finalcases','🧾','Final · Dr. Helmer\'s comprehensive cases','6 whole-panel cases.')]);
  if(only==='apply')return api.showModal('🩺 Clinical Case Center','<div class="buttonrow" style="margin-bottom:8px"><button type="button" data-cph-nav="hub">← Start Here</button><button type="button" data-cph-nav="bench">🔬 Cases by machine</button></div><p style="margin:0 0 8px">Every patient case in one place. Want cases about one machine (coag, blood gas, urine…)? Use <b>Cases by machine</b>.</p>'+apply);
@@ -69,7 +72,8 @@ function open(only){
   tile('exam1','🩸','Exam 1 · Blood, marrow, RBCs, anemia','Lectures 1–11 · Dr. Helmer & Dr. Harvey.')+
   tile('exam2','⚪','Exam 2 · White cells & hemostasis','CP12–CP19 · Dr. Harvey: leukograms, leukemia, platelets, coagulation + 15 cases.')+
   tile('exam3','🫘','Exam 3 · Liver, pancreas, kidney & urine','L21–L29 · Dr. Parsley & Dr. Swan: liver, muscle, pancreas/GI, renal, urinalysis + 13 cases.')+
-  tile('learn','📚','Exam 4 · lecture pages','Acid–base, electrolytes, endocrine. Being rebuilt as a unit like Exams 1–3.')+
+  tile('exam4','🧪','Exam 4 · Electrolytes, acid–base & endocrine','L30–L32 + Dr. Swan\'s endocrine lectures: Na/K/Cl, blood gases, Ca/P, adrenal, thyroid, diabetes + 18 cases. Links back to Exam 3 for the overlap.')+
+  tile('learn','📚','Older lecture pages','The original lecture-by-lecture pages (Exams 1–4).')+
   tile('cytology','🔬','Exam 5 · Cytology','Lectures 41–45 · Dr. Andersson + her 21 cases.')+
   tile('final','🧾','Final · Comprehensive','Lectures 46–47 · Dr. Helmer: read any panel + his 6 cases.')))+
  door('🔬','Lab bench by machine','The machines in this room. Each one has the same four parts: learn it · practice · games · cases.','#f7fbf9','#cfe6d9',grid(220,window.VPQ_CLINPATH_BENCH?.tiles?.()||tile('advanced','🧪','Lab stations','Coagulation, blood gas, urinalysis and specialty assays.')))+
