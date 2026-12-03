@@ -974,6 +974,84 @@
       },
       "updated": "2026-12-03T02:50:13.110Z",
       "approvedBy": "amppet22-prog"
+    },
+    "n33-cat-fip": {
+      "title": "White cortical nodules in a cat",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n33-cat-fip-1796266394737-0.jpg",
+          "source": "",
+          "credit": "Pathology lecture LMU",
+          "caption": "Pathology study reference",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "33"
+          ],
+          "systems": [
+            "Urinary / Renal"
+          ],
+          "conditionId": "n33-cat-fip"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/n33-cat-fip-1796266394737-0.jpg",
+        "source": "",
+        "credit": "Pathology lecture LMU",
+        "caption": "Pathology study reference",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "33"
+        ],
+        "systems": [
+          "Urinary / Renal"
+        ],
+        "conditionId": "n33-cat-fip"
+      },
+      "text": {
+        "title": "White cortical nodules in a cat",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Weight loss and persistent fever. Both kidneys have scattered pale, raised cortical nodules.",
+        "gross": "Multifocal irregular pale-gray firm subcapsular cortical masses.",
+        "histo": "Pyogranulomatous inflammation centered on vessels, with macrophages, lymphocytes and neutrophils.",
+        "morph": "Kidneys: multifocal pyogranulomatous vasculitis and nephritis",
+        "mechanism": "Coronavirus-associated immune inflammation targets vessels, producing vasocentric nodules.",
+        "tests": "Histopathology and appropriate feline coronavirus antigen demonstration in lesions.",
+        "species": "Young cat",
+        "options": [
+          {
+            "name": "FIP-associated pyogranulomatous nephritis",
+            "supports": "Young cat, fever and vasocentric pyogranulomas",
+            "against": "Gross can easily be confused for lymphoma",
+            "hist": "Vasocentric macrophages with mixed inflammatory cells",
+            "role": "best"
+          },
+          {
+            "name": "Renal lymphoma",
+            "supports": "Common feline renal neoplasm with pale nodules",
+            "against": "Monomorphic neoplastic lymphocytes rather than vasocentric granulomas",
+            "hist": "Neoplastic lymphoid cells",
+            "role": "less"
+          },
+          {
+            "name": "Fungal granulomatous nephritis",
+            "supports": "Can cause pale cortical masses",
+            "against": "Expect infectious organisms or fungal-specific evidence",
+            "hist": "Granulomas with fungal organisms",
+            "role": "less"
+          }
+        ],
+        "best": "FIP-associated pyogranulomatous nephritis"
+      },
+      "updated": "2026-12-03T02:53:16.286Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
