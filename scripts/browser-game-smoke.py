@@ -171,6 +171,22 @@ try:
     shot("imaging-suite")
     travel("necropsy")
     shot("necropsy-lab")
+    # Exercise the actual patient-case renderer, not merely the room art.
+    wait.until(lambda _: driver.execute_script("return !!window.VPQ_NECROPSY_DIFFERENTIAL_LAB?.openCase"))
+    driver.execute_script("""const lab=window.VPQ_NECROPSY_DIFFERENTIAL_LAB;
+        const c=lab.cases.find(x=>String(x.lecture)==='75'&&x.sourceType!=='SBA');
+        if(!c)throw Error('Lecture 75 patient missing');lab.openCase(c.id)""")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#modalBody [data-pathdiff-case-star]')"))
+    assert driver.execute_script("""const b=document.querySelector('#modalBody [data-pathdiff-case-star]');return b.getBoundingClientRect().height>0&&b.closest('.buttonrow')!==null"""), "Review star missing from patient toolbar"
+    driver.execute_script("document.querySelector('#modalBody [data-pathdiff-case-star]').click()")
+    assert driver.execute_script("return document.querySelector('#modalBody [data-pathdiff-case-star]').getAttribute('aria-pressed')==='true'"), "Review star did not toggle"
+    driver.execute_script("document.querySelector('#modalBody [data-pathdiff-list]').click()")
+    driver.execute_script("document.querySelector('#modalBody [data-pathdiff-starred-only]').click()")
+    assert driver.execute_script("return document.querySelectorAll('#modalBody [data-pathdiff-open]').length===1"), "Starred case filter failed"
+    shot("pathology-starred-cases")
+    driver.execute_script("document.querySelector('#modalBody [data-pathdiff-case-star]').click()")
+    assert driver.execute_script("return document.querySelectorAll('#modalBody [data-pathdiff-open]').length===0"), "Unstar did not remove case"
+    driver.execute_script("document.querySelector('#closeModal').click()")
     travel("surgery")
     shot("surgery-suite")
     travel("catcorner")
