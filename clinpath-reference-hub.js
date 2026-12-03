@@ -8,6 +8,8 @@ const route={
   master:()=>window.VPQ_CLINPATH_MASTER?.home?.(),
   idlab:()=>window.VPQ_ID_LAB?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   cytology:()=>window.VPQ_CYTOLOGY_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
+  exam1:()=>window.VPQ_CLINPATH_EXAM1_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
+  exam1cases:()=>window.VPQ_CLINPATH_EXAM1_UNIT?.open?.({backLabel:'Case Center',onBack:()=>open('apply')}),
   final:()=>window.VPQ_CLINPATH_FINAL_UNIT?.open?.({backLabel:'Clinical Pathology map',onBack:()=>open()}),
   atlas:()=>window.VPQ_CLINPATH_VISUAL_ATLAS?.menu?.(),
   smear:()=>window.VPQ_BLOOD_SMEAR_LAB?.menu?.(),
@@ -43,13 +45,15 @@ function open(only){
   tile('referral','🩺','Independent referral cases','Full panels on your own; rank three differentials. Hardest — exam practice.'),
   tile('cases','🐾','Integrated hospital patients','Mixed cases pulled from across the hospital.'),
   tile('ward','🛏️','Treatment Ward rechecks','Is the patient improving? What to monitor next.'),
+  tile('exam1cases','🩸','Anemia cases (Exam 1)','Dr. Harvey\'s 6 anemia cases, step by step.'),
   tile('cytocases','🔬','Cytology cases (Exam 5)','Dr. Andersson\'s 21 aspirate and fluid cases.'),
   tile('finalcases','🧾','Comprehensive cases (Final)','Dr. Helmer\'s 6 whole-panel cases.')]);
  if(only==='apply')return api.showModal('🩺 Clinical Case Center','<p style="margin:0 0 8px">Every patient-case type in one place, from guided to independent.</p>'+apply+'<button type="button" data-cph-nav="hub">🧭 Full Start Here map</button>');
  api.showModal('🧭 Clinical Pathology · Start Here',
  '<p style="margin:0 0 10px"><b>Start here.</b> Learn it → recognize it → do the test → apply it to a patient → review. Pick the step you need; everything is open.</p>'+
  '<section style="margin:0 0 12px;padding:11px 12px;border:2px solid #9dbfe0;border-radius:14px;background:linear-gradient(120deg,#eef5ff,#f4eaff)"><h3 style="margin:0 0 2px;font-size:16px;color:#234672">🎓 Study by exam</h3><p style="margin:0 0 8px;font-size:12.5px;color:#4f6280">Each exam unit is self-contained: short lessons with quick checks → practice by skill → the lecture\'s cases step by step.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px">'+
-  soon('Exams 1–4','Being rebuilt in this format. Until then use <b>Learn This First</b> below.')+
+  tile('exam1','🩸','Exam 1 · Blood, marrow, RBCs, anemia (L1–11)','Dr. Helmer & Dr. Harvey: analyzers, proteins, marrow, RBCs, anemia + Harvey\'s 6 anemia cases.')+
+  soon('Exams 2–4','Being rebuilt in this format. Until then use <b>Learn This First</b> below.')+
   tile('cytology','🔬','Exam 5 · Cytology (L41–45)','Dr. Andersson: cell basics, inflammation, neoplasia, fluids, artifacts + her 21 cases.')+
   tile('final','🧾','Comprehensive Final (L46–47)','Dr. Helmer: how to read any CBC + chemistry + UA, plus his 6 cases.')+'</div></section>'+
  section(1,'📚','Learn','Read it first — lectures, mechanisms, how tests work.','#f8fbff','#d6e3f2',[

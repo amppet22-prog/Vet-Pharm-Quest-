@@ -57,7 +57,8 @@ async function publish(token,item,progress=()=>{},target='master'){
  record.photo=photo;
  if(isOH){record.recallPrompt=String(item.recallPrompt||'').slice(0,5000);record.clinicalRelevance=String(item.clinicalRelevance||'').slice(0,12000);record.difficulty=[1,2,3,4].includes(Number(item.difficulty))?Number(item.difficulty):null;record.includePhoto=item.includePhoto!==false;record.disease=String(item.disease||'').slice(0,150);record.objective=String(item.objective||'').slice(0,150);record.lecture=String(item.lecture||'OH3 Final');record.type=options.length?'mc':'recall';record.answer=correct;record.supplemental=item.supplemental===true;record.classmate=item.classmate===true;}
 
- if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'');if(Array.isArray(item.answers)){const ans=item.answers.filter(v=>typeof v==='string'&&options.includes(v)).slice(0,6);if(ans.length)record.answers=ans}}
+ if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'')}else if(item.skill)record.skill=String(item.skill).slice(0,40);
+ if(Array.isArray(item.answers)){const ans=item.answers.filter(v=>typeof v==='string'&&options.includes(v)).slice(0,6);if(ans.length>1)record.answers=ans}
  parsed.cards[item.id]=record;
  progress('Publishing question updates to GitHub…');
  await request(file,token,'PUT',{message:'Publish '+(isOH?'One Health Final': 'Clinical Pathology Master Study')+' card '+item.id,content:enc(JSON.stringify(parsed,null,2)+'\n'),...(current?.sha?{sha:current.sha}:{}),branch:'main'});
