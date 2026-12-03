@@ -1,1 +1,385 @@
-{"version":1,"cards":{}}
+{
+  "version": 1,
+  "cards": {
+    "pathogen-v1:001": {
+      "key": "pathogen-v1:001",
+      "custom": true,
+      "lecture": "31",
+      "sourceSection": "Pathogen mastery · Neonatal viral renal injury",
+      "prompt": "A neonatal puppy has extensive renal cortical ecchymoses and multifocal tubular and vascular necrosis. Which etiology best fits?",
+      "options": [
+        "Canid herpesvirus 1",
+        "Canine distemper virus",
+        "Canine adenovirus 2",
+        "Canine parainfluenza virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "The combination of neonatal age and prominent renal hemorrhage with tubular and vascular necrosis supports systemic herpesvirus infection. The other viruses do not match this characteristic lecture association.",
+      "source": "Lecture 31 · slide 31 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:002": {
+      "key": "pathogen-v1:002",
+      "custom": true,
+      "lecture": "31",
+      "sourceSection": "Pathogen mastery · Renal inflammation",
+      "prompt": "A kidney is pale, swollen and mottled gray-tan. In chronic cases the capsule adheres and the cut surface has tan fibrous streaks. Which process best explains this pattern?",
+      "options": [
+        "Tubulointerstitial nephritis",
+        "Acute cortical hemorrhage",
+        "Isolated glomerular embolism",
+        "Acute renal infarction"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tubulointerstitial inflammation obscures architecture; chronic repair produces fibrosis, capsular adherence and pitting. An infarct instead follows a vascular territory.",
+      "source": "Lecture 31 · slide 30 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:003": {
+      "key": "pathogen-v1:003",
+      "custom": true,
+      "lecture": "56",
+      "sourceSection": "Pathogen mastery · Canine pyothorax",
+      "prompt": "A dog has blood-stained purulent thoracic fluid with yellow bacterial aggregates and pyogranulomatous pleuritis. Which organism belongs to the characteristic differential group?",
+      "options": [
+        "Nocardia spp.",
+        "Bordetella bronchiseptica",
+        "Mycoplasma cynos",
+        "Streptococcus equi"
+      ],
+      "correctIndex": 0,
+      "explanation": "The lecture groups Nocardia, Actinomyces and Bacteroides with this tomato-soup-like effusion. Appearance alone does not identify a single organism; culture and other testing are needed.",
+      "source": "Lecture 56 · slide 8 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:004": {
+      "key": "pathogen-v1:004",
+      "custom": true,
+      "lecture": "56",
+      "sourceSection": "Pathogen mastery · Equine pleuropneumonia",
+      "prompt": "Following prolonged transport with its head elevated, a horse develops pneumonia extending to the pleural surface with fibrin deposition. Which bacterium is the most frequent isolate listed in the lecture?",
+      "options": [
+        "Streptococcus equi subsp. zooepidemicus",
+        "Streptococcus equi subsp. equi",
+        "Actinobacillus lignieresii",
+        "Corynebacterium pseudotuberculosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "S. zooepidemicus is the most frequent isolate listed for equine pleuropneumonia. Prolonged head elevation interferes with clearance of nasopharyngeal secretions, and mixed infections can occur.",
+      "source": "Lecture 56 · slide 27 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:005": {
+      "key": "pathogen-v1:005",
+      "custom": true,
+      "lecture": "56",
+      "sourceSection": "Pathogen mastery · Septic pulmonary emboli",
+      "prompt": "A cow with hepatic abscesses develops scattered pulmonary abscesses. Which mechanism best explains the lung lesions?",
+      "options": [
+        "Septic embolization through the venous circulation",
+        "Ascending infection through the trachea",
+        "Direct extension across the diaphragm",
+        "Aspiration of infected ruminal contents"
+      ],
+      "correctIndex": 0,
+      "explanation": "Infected thrombotic material may reach pulmonary vessels and produce embolic pneumonia with necrosis or abscess formation. A hepatic abscess is a recognized source of septic pulmonary emboli.",
+      "source": "Lecture 56 · slide 19 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:006": {
+      "key": "pathogen-v1:006",
+      "custom": true,
+      "lecture": "58",
+      "sourceSection": "Pathogen mastery · Respiratory viral neoplasia",
+      "prompt": "A goat has an invasive carcinoma arising from the epithelium and glands of the ethmoidal conchae. Which virus is associated with this tumor?",
+      "options": [
+        "Enzootic nasal tumor virus 2",
+        "Enzootic nasal tumor virus 1",
+        "Jaagsiekte sheep retrovirus",
+        "Caprine arthritis encephalitis virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "ENTV-2 is the goat association and ENTV-1 the sheep association. JSRV produces pulmonary adenocarcinoma in sheep rather than this nasal tumor.",
+      "source": "Lecture 58 · slide 5 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:007": {
+      "key": "pathogen-v1:007",
+      "custom": true,
+      "lecture": "58",
+      "sourceSection": "Pathogen mastery · Respiratory viral neoplasia",
+      "prompt": "A sheep has gray firm pulmonary nodules that become confluent. Which virus is associated with pulmonary adenocarcinoma?",
+      "options": [
+        "Jaagsiekte sheep retrovirus",
+        "Enzootic nasal tumor virus 1",
+        "Border disease virus",
+        "Bluetongue virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "JSRV causes ovine pulmonary adenocarcinoma. ENTV-1 is associated with ethmoidal nasal tumors; the other choices are not the neoplastic association described here.",
+      "source": "Lecture 58 · slide 7 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:008": {
+      "key": "pathogen-v1:008",
+      "custom": true,
+      "lecture": "60",
+      "sourceSection": "Pathogen mastery · Developmental dental lesions",
+      "prompt": "A dog has permanent enamel defects following a systemic viral illness before tooth eruption. Which pathogen is the classic association?",
+      "options": [
+        "Canine distemper virus",
+        "Canine herpesvirus 1",
+        "Canine parvovirus 2",
+        "Canine influenza virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Distemper damages ameloblasts while enamel is being formed. Once enamel has formed and erupted, this developmental mechanism cannot produce the same hypoplasia.",
+      "source": "Lecture 60 · slide 4 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:009": {
+      "key": "pathogen-v1:009",
+      "custom": true,
+      "lecture": "60",
+      "sourceSection": "Pathogen mastery · Wooden tongue",
+      "prompt": "An adult cow has a diffusely firm enlarged tongue following oral mucosal trauma. Histology shows pyogranulomatous inflammation and fibrosis. Which agent is most likely?",
+      "options": [
+        "Actinobacillus lignieresii",
+        "Actinomyces bovis",
+        "Fusobacterium necrophorum",
+        "Trueperella pyogenes"
+      ],
+      "correctIndex": 0,
+      "explanation": "A. lignieresii invades injured lingual soft tissue and causes chronic pyogranulomatous glossitis and fibrosis. A. bovis is associated with bony lumpy jaw, not the characteristic wooden tongue lesion.",
+      "source": "Lecture 60 · slide 13 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:010": {
+      "key": "pathogen-v1:010",
+      "custom": true,
+      "lecture": "60",
+      "sourceSection": "Pathogen mastery · Fungal mucosal disease",
+      "prompt": "A bird receiving prolonged antibiotic therapy develops thick, friable tan-yellow plaques on the esophageal mucosa. Which organism is the best fit?",
+      "options": [
+        "Candida spp.",
+        "Aspergillus spp.",
+        "Cryptococcus spp.",
+        "Malassezia spp."
+      ],
+      "correctIndex": 0,
+      "explanation": "Candida-associated thrush follows disruption of normal flora and produces friable mucosal plaques. Antibiotic exposure is a predisposing clue.",
+      "source": "Lecture 60 · slide 23 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:011": {
+      "key": "pathogen-v1:011",
+      "custom": true,
+      "lecture": "61",
+      "sourceSection": "Pathogen mastery · Rumen acidosis microbiology",
+      "prompt": "After abrupt grain overload, ruminal pH begins to fall and normal flora decline. Which organism proliferates early and contributes substantially to lactic acid production in the lecture sequence?",
+      "options": [
+        "Streptococcus bovis",
+        "Fusobacterium necrophorum",
+        "Trueperella pyogenes",
+        "Actinobacillus lignieresii"
+      ],
+      "correctIndex": 0,
+      "explanation": "S. bovis proliferates early as ruminal pH falls. Lactobacilli increase later at lower pH; F. necrophorum is an important secondary invader of damaged mucosa.",
+      "source": "Lecture 61 · slide 33 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:012": {
+      "key": "pathogen-v1:012",
+      "custom": true,
+      "lecture": "61",
+      "sourceSection": "Pathogen mastery · Rumen-liver disease pathway",
+      "prompt": "A feedlot cow has ulcerative rumenitis after grain overload and multiple hepatic abscesses. Which organism best links these lesions?",
+      "options": [
+        "Fusobacterium necrophorum",
+        "Streptococcus bovis",
+        "Clostridium chauvoei",
+        "Corynebacterium renale"
+      ],
+      "correctIndex": 0,
+      "explanation": "F. necrophorum can invade the injured rumen and disseminate via portal blood to the liver. S. bovis contributes to the acidotic environment rather than being the characteristic metastatic abscess agent.",
+      "source": "Lecture 61 · slide 38 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:013": {
+      "key": "pathogen-v1:013",
+      "custom": true,
+      "lecture": "75",
+      "sourceSection": "Pathogen mastery · Ovine epididymitis",
+      "prompt": "A breeding ram has slowly progressive infertility and inflammation centered on the epididymal tail. Which organism has the characteristic systemic dissemination and persistence described in the lecture?",
+      "options": [
+        "Brucella ovis",
+        "Brucella canis",
+        "Brucella abortus",
+        "Brucella suis"
+      ],
+      "correctIndex": 0,
+      "explanation": "B. ovis spreads from mucosal infection to lymph nodes and blood, then persists in genital and other organs. Actinobacillus seminis is another important cause of ram epididymitis, but is not among these options.",
+      "source": "Lecture 75 · slide 20 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:014": {
+      "key": "pathogen-v1:014",
+      "custom": true,
+      "lecture": "75",
+      "sourceSection": "Pathogen mastery · Ulcerative posthitis",
+      "prompt": "A wether fed a high-protein legume-rich diet has ulceration and progressive stenosis of the preputial orifice. Which bacterial property contributes to this disease?",
+      "options": [
+        "Urea hydrolysis",
+        "Intracellular replication in macrophages",
+        "Production of a neuroparalytic toxin",
+        "Destruction of erythrocytes by a hemolysin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Urea-rich urine and a urea-hydrolyzing organism such as Corynebacterium renale contribute to ulcerative posthitis. Local epithelial necrosis progresses to ulceration, granulation and stenosis.",
+      "source": "Lecture 75 · slide 33 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:015": {
+      "key": "pathogen-v1:015",
+      "custom": true,
+      "lecture": "75",
+      "sourceSection": "Pathogen mastery · Bovine genital neoplasia",
+      "prompt": "A young bull develops multiple pink-gray multilobulated fibropapillomas on the glans penis. Which virus is implicated?",
+      "options": [
+        "Bovine papillomavirus 1",
+        "Bovine herpesvirus 1",
+        "Bovine leukosis virus",
+        "Bovine viral diarrhea virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "BPV-1 is the lecture association for penile fibropapillomas in young bulls. These benign masses may bleed or interfere with penile movement.",
+      "source": "Lecture 75 · slide 36 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:016": {
+      "key": "pathogen-v1:016",
+      "custom": true,
+      "lecture": "76",
+      "sourceSection": "Pathogen mastery · Bovine mastitis",
+      "prompt": "A dairy cow has a sharply demarcated region of mammary necrosis, extensive edema and scant watery blood-stained secretion with fibrin. Which organism best fits the coliform pattern?",
+      "options": [
+        "Escherichia coli",
+        "Mycoplasma spp.",
+        "Streptococcus agalactiae",
+        "Trueperella pyogenes"
+      ],
+      "correctIndex": 0,
+      "explanation": "E. coli is the emphasized coliform agent. Mycoplasma mastitis instead features sudden agalactia and initially painless firm glands; summer mastitis commonly involves ductal abscesses.",
+      "source": "Lecture 76 · slide 40 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:017": {
+      "key": "pathogen-v1:017",
+      "custom": true,
+      "lecture": "76",
+      "sourceSection": "Pathogen mastery · Summer mastitis",
+      "prompt": "A nonlactating cow at pasture develops necrosuppurative galactophoritis with multiple ductal abscesses. Which bacterium is a common isolate in this mixed infection?",
+      "options": [
+        "Trueperella pyogenes",
+        "Staphylococcus epidermidis",
+        "Mycoplasma agalactiae",
+        "Brucella ovis"
+      ],
+      "correctIndex": 0,
+      "explanation": "T. pyogenes is a common summer mastitis isolate. The dry-period/pasture history and necrosuppurative ductal lesions are distinguishing clues; mixed infections are typical.",
+      "source": "Lecture 76 · slide 41 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:018": {
+      "key": "pathogen-v1:018",
+      "custom": true,
+      "lecture": "76",
+      "sourceSection": "Pathogen mastery · Mycoplasma mastitis",
+      "prompt": "Several cows develop sudden agalactia. Multiple glands are firm, swollen and initially painless, with little systemic illness and intermittent organism shedding. Which etiology fits best?",
+      "options": [
+        "Mycoplasma spp.",
+        "Escherichia coli",
+        "Staphylococcus aureus",
+        "Streptococcus agalactiae"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mycoplasma mastitis is characterized by sudden agalactia, multiple gland involvement, poor therapeutic response and inconsistent shedding. The lecture does not specify a Mycoplasma species on this slide.",
+      "source": "Lecture 76 · slide 42 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:019": {
+      "key": "pathogen-v1:019",
+      "custom": true,
+      "lecture": "76",
+      "sourceSection": "Pathogen mastery · Ovine mastitis",
+      "prompt": "An ewe near the end of lactation has a unilateral tense blue-black mammary gland with extensive necrosis. Pneumonia is also occurring in the lambs. Which pathogen is emphasized for this presentation?",
+      "options": [
+        "Mannheimia haemolytica",
+        "Mycoplasma agalactiae",
+        "Corynebacterium pseudotuberculosis",
+        "Streptococcus agalactiae"
+      ],
+      "correctIndex": 0,
+      "explanation": "The lecture describes this characteristic ovine Mannheimia mastitis pattern and notes possible concurrent lamb pneumonia. Other organisms can cause mastitis, so culture remains important.",
+      "source": "Lecture 76 · slide 44 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "pathogen-v1:020": {
+      "key": "pathogen-v1:020",
+      "custom": true,
+      "lecture": "76",
+      "sourceSection": "Pathogen mastery · Uterine neoplasia",
+      "prompt": "A cow has large soft white-tan uterine masses associated with enzootic lymphoma. Which virus is linked to this disease?",
+      "options": [
+        "Bovine leukosis virus",
+        "Bovine herpesvirus 4",
+        "Bovine papillomavirus 1",
+        "Bovine viral diarrhea virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "BLV is associated with enzootic bovine lymphoma, and the uterus is a predilection site. Large soft friable masses may contain central necrosis.",
+      "source": "Lecture 76 · slide 47 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    }
+  }
+}
