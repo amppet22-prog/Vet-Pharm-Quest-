@@ -380,6 +380,551 @@
       "category": "pathogen",
       "difficulty": "Applied",
       "needsFigure": false
+    },
+    "pathogen-v1:021": {
+      "key": "pathogen-v1:021",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Pulmonary patterns",
+      "prompt": "A calf has firm cranioventral consolidation, yellow expanded interlobular septa and pleural fibrin. Which findings would favor an airway-centered process over primary interstitial pneumonia?",
+      "options": [
+        "Cranioventral distribution",
+        "Exudate within bronchioles",
+        "Diffuse rubbery texture without airway exudate",
+        "Fibrinous expansion of interlobular septa",
+        "Random vascular-centered foci in every lobe"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Cranioventral consolidation, airway exudation and septal fibrin support fibrinous bronchopneumonia. Diffuse rubbery lungs without airway exudate favor interstitial disease; random vascular-centered foci favor embolic disease.",
+      "source": "Lecture 57 · slide(s) 12–19 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:022": {
+      "key": "pathogen-v1:022",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Equine pulmonary disease",
+      "prompt": "Two equids have multifocal pulmonary nodules. Which findings favor progressive multinodular pulmonary fibrosis rather than rhodococcal bronchopneumonia?",
+      "options": [
+        "Firm tan nodules throughout pulmonary lobes",
+        "Collagen deposition thickening alveolar walls",
+        "Intramacrophage Gram-positive bacteria",
+        "Purulent airway exudate in a young foal",
+        "Detection of equid herpesvirus 5 in compatible lesions"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Firm fibrotic nodules with alveolar-wall collagen and compatible EHV-5 findings favor multinodular pulmonary fibrosis. Intracellular bacteria and suppurative bronchopneumonia in a foal favor R. equi. Viral detection alone is not conclusive.",
+      "source": "Lecture 57 · slide(s) 26–27 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:023": {
+      "key": "pathogen-v1:023",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Porcine respiratory disease",
+      "prompt": "A grower-finisher herd has chronic cough and cranioventral consolidation. Mortality increases after secondary infection. Which agent is the best initial etiologic consideration for the underlying enzootic pneumonia pattern?",
+      "options": [
+        "Pasteurella multocida",
+        "Mycoplasma hyopneumoniae",
+        "Actinobacillus pleuropneumoniae",
+        "Glaesserella parasuis"
+      ],
+      "correctIndex": 1,
+      "explanation": "M. hyopneumoniae produces enzootic pneumonia in grower-finisher pigs, with low mortality unless complicated. Pasteurella can be secondary; APP often causes severe necrotizing fibrinous disease, and Glaesserella may cause systemic polyserositis.",
+      "source": "Lecture 57 · slide(s) 30–34 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:024": {
+      "key": "pathogen-v1:024",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Porcine respiratory disease",
+      "prompt": "Several pigs die with dark red areas of pulmonary coagulative necrosis and extensive pleural fibrin. Which additional findings would make systemic Glaesserella infection a stronger differential than uncomplicated Actinobacillus pleuropneumoniae infection?",
+      "options": [
+        "Fibrinous polyarthritis",
+        "Fibrinous peritonitis",
+        "Pulmonary coagulative necrosis alone",
+        "Meningitis",
+        "Pleural fibrin alone"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The combination of polyarthritis, peritonitis and meningitis supports systemic Glasser disease. Pulmonary necrosis and pleural fibrin alone do not establish that distinction.",
+      "source": "Lecture 57 · slide(s) 33–34 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:025": {
+      "key": "pathogen-v1:025",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Bovine respiratory disease",
+      "prompt": "A feedlot animal has cranioventral fibrinous bronchopneumonia with marbling. Which additional findings would favor Histophilus somni septicemia over a localized Mannheimia haemolytica infection?",
+      "options": [
+        "Myocardial necrosis associated with vascular injury",
+        "Thrombotic meningoencephalitis",
+        "Pleural fibrin alone",
+        "Polyarthritis",
+        "Interlobular edema alone"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Histophilus can cause myocarditis, TME and polyarthritis in addition to pneumonia. Both organisms can produce fibrinous bronchopneumonia, so the lung appearance by itself does not differentiate them.",
+      "source": "Lecture 57 · slide(s) 38–40 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:026": {
+      "key": "pathogen-v1:026",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Bovine pulmonary differentials",
+      "prompt": "Adult cattle develop abrupt respiratory distress after pasture transfer. The lungs fail to collapse and have marked edema and interlobular emphysema. Which process is most consistent?",
+      "options": [
+        "Larval migration causing verminous bronchitis",
+        "Hematogenous bacterial embolization",
+        "Metabolic activation of a ruminal tryptophan metabolite",
+        "Chronic mycobacterial granuloma formation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fog fever follows ingestion of lush pasture; ruminal tryptophan metabolism produces 3-methylindole, which is bioactivated in the lung. Lungworms can also cause respiratory disease but the pasture transition and diffuse edema/emphysema favor toxic injury.",
+      "source": "Lecture 57 · slide(s) 41–44 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:027": {
+      "key": "pathogen-v1:027",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Ruminant pulmonary parasites",
+      "prompt": "Which host, parasite and lesion combinations are supported by the lecture?",
+      "options": [
+        "Cattle — Dictyocaulus viviparus — adult worms in caudal bronchi",
+        "Sheep — Muellerius capillaris — nodular pulmonary lesions",
+        "Cattle — Muellerius capillaris — classic caudal bronchial worms",
+        "Sheep — Dictyocaulus viviparus — classic bovine lungworm presentation",
+        "Sheep and goats — Muellerius capillaris — snail intermediate host"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "D. viviparus is the bovine bronchial lungworm emphasized here. Muellerius is the nodular lungworm of sheep and goats and uses a gastropod intermediate host.",
+      "source": "Lecture 57 · slide(s) 44–49 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:028": {
+      "key": "pathogen-v1:028",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Ovine pulmonary disease",
+      "prompt": "An adult ewe has progressive wasting with retained appetite. The lungs are heavy, pale tan and retain rib impressions; no dominant nodular mass is described. Which agent best matches this pattern?",
+      "options": [
+        "Jaagsiekte sheep retrovirus",
+        "Visna-maedi virus",
+        "Enzootic nasal tumor virus 1",
+        "Muellerius capillaris"
+      ],
+      "correctIndex": 1,
+      "explanation": "Visna-maedi causes chronic progressive interstitial pneumonia with noncollapsing heavy lungs. JSRV causes pulmonary adenocarcinoma with nodular to confluent growth. Muellerius may cause nodules.",
+      "source": "Lecture 57 · slide(s) 46;58:7 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:029": {
+      "key": "pathogen-v1:029",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Fungal pulmonary disease",
+      "prompt": "A hunting dog has pulmonary nodules and skin lesions. Which findings would help distinguish blastomycosis from histoplasmosis?",
+      "options": [
+        "Broad-based budding yeast in pyogranulomatous lesions",
+        "Small intracellular yeasts in macrophages favor histoplasmosis",
+        "Firm lung nodules alone establish blastomycosis",
+        "Dissemination alone establishes histoplasmosis",
+        "Organism morphology on histology provides useful evidence"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "Yeast morphology helps discriminate these systemic fungi: broad-based budding favors Blastomyces; small intracellular yeasts favor Histoplasma. Both may disseminate or produce pulmonary nodules. Confirm with appropriate diagnostics.",
+      "source": "Lecture 57 · slide(s) 55–57 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:030": {
+      "key": "pathogen-v1:030",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Ruminant neurologic disease",
+      "prompt": "A feedlot steer circles and becomes blind. The cerebrum has irregular hemorrhagic necrotic foci at the gray-white junction. Histology shows thrombosed vessels and vascular necrosis. Which pathogen is most likely?",
+      "options": [
+        "Listeria monocytogenes",
+        "Histophilus somni",
+        "Clostridium perfringens type D",
+        "Bovine herpesvirus 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vascular injury with thrombosis and randomly distributed hemorrhagic necrosis favors Histophilus TME. Listeria more typically produces brainstem microabscesses, often without conspicuous gross lesions.",
+      "source": "Lecture 68 · slide(s) 10–12 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:031": {
+      "key": "pathogen-v1:031",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Ruminant neurologic differential",
+      "prompt": "A sheep develops neurologic signs. Which findings favor listeriosis rather than type D enterotoxemia?",
+      "options": [
+        "Unilateral facial paralysis with drooling",
+        "Brainstem microabscesses",
+        "Bilaterally symmetric white matter malacia",
+        "Retrograde spread via trigeminal axons",
+        "Sudden dietary change with intestinal clostridial proliferation"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Listeria enters damaged oral mucosa and migrates along trigeminal axons, producing brainstem inflammation and asymmetric cranial nerve deficits. Type D enterotoxemia can cause symmetric malacia through vascular injury.",
+      "source": "Lecture 68 · slide(s) 10–13 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:032": {
+      "key": "pathogen-v1:032",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Enterotoxemia",
+      "prompt": "A rapidly growing lamb dies after a dietary change. Brain lesions consist of bilateral symmetric foci of white matter malacia. What mechanism best accounts for the lesions?",
+      "options": [
+        "Retrograde bacterial spread in cranial nerves",
+        "Direct invasion of neurons by intestinal bacteria",
+        "Toxin-associated vascular injury and BBB disruption",
+        "Intracellular protozoal replication in astrocytes"
+      ],
+      "correctIndex": 2,
+      "explanation": "C. perfringens type D enterotoxemia damages vessels and disrupts the blood-brain barrier, sometimes causing symmetric encephalomalacia. Gross lesions may be absent.",
+      "source": "Lecture 68 · slide(s) 13 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:033": {
+      "key": "pathogen-v1:033",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Equine neurologic disease",
+      "prompt": "An adult horse develops acute hindlimb weakness. Histology shows small-vessel vasculitis, thrombosis and ischemic necrosis in both gray and white matter of the spinal cord. Which etiology fits best?",
+      "options": [
+        "West Nile virus",
+        "Eastern equine encephalitis virus",
+        "Equine herpesvirus 1",
+        "Sarcocystis neurona"
+      ],
+      "correctIndex": 2,
+      "explanation": "EHV-1 targets CNS vascular endothelium and produces thrombosis and ischemic necrosis. WNV and equine alphaviruses preferentially affect gray matter neurons; EPM produces inflammatory necrosis without characteristic vasculitis.",
+      "source": "Lecture 68 · slide(s) 18–21 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:034": {
+      "key": "pathogen-v1:034",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Equine neurologic differential",
+      "prompt": "Which findings favor West Nile encephalomyelitis over EHV-1 vascular myeloencephalopathy?",
+      "options": [
+        "Predominant gray matter injury",
+        "Brainstem and thoracolumbar spinal cord predilection",
+        "Thrombosis from primary endothelial infection",
+        "Neuronal inflammation associated with mosquito transmission",
+        "Focal ischemic injury equally involving white and gray matter as the defining pattern"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "WNV produces polioencephalomyelitis and preferential brainstem/spinal gray matter involvement. EHV-1 produces endothelial infection and thrombosis with ischemic lesions in either tissue compartment.",
+      "source": "Lecture 68 · slide(s) 20–21;34 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:035": {
+      "key": "pathogen-v1:035",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Caprine lentivirus",
+      "prompt": "Which findings are consistent with the age-dependent manifestations of caprine arthritis encephalitis?",
+      "options": [
+        "White matter inflammation in young kids",
+        "Chronic proliferative synovitis in adult goats",
+        "Lymphocytic mastitis in adults",
+        "Necrotizing tonsillitis as the characteristic adult lesion",
+        "Colostral transmission"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "CAE is a macrophage-tropic lentiviral disease transmitted through milk/colostrum or contact. Young kids commonly show neurologic disease; adults can have arthritis, mastitis and pulmonary disease.",
+      "source": "Lecture 68 · slide(s) 23 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:036": {
+      "key": "pathogen-v1:036",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Feline neurologic disease",
+      "prompt": "A cat has ventriculitis, firm tan meningeal plaques and pyogranulomatous nodules centered on small veins. Which mechanism most closely accounts for the distribution?",
+      "options": [
+        "Macrophage-associated coronavirus dissemination",
+        "Direct fungal invasion through the cribriform plate",
+        "Retrograde spread of bacteria in trigeminal axons",
+        "Aberrant larval migration through cerebral tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "FIP-associated coronavirus disseminates within macrophages and produces pyogranulomatous perivascular inflammation. Cryptococcus can extend through the cribriform plate but its gelatinous lesions differ.",
+      "source": "Lecture 68 · slide(s) 27;30 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:037": {
+      "key": "pathogen-v1:037",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Fungal CNS disease",
+      "prompt": "Which findings favor cryptococcosis over angioinvasive aspergillosis in a cat with neurologic disease?",
+      "options": [
+        "Viscous gelatinous meningeal lesions",
+        "Thick polysaccharide capsule",
+        "Small cyst-like foci in CNS parenchyma",
+        "Primary vascular invasion with thrombosis as the dominant feature",
+        "Possible extension from nasal disease through the cribriform plate"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Cryptococcus is encapsulated and may produce gelatinous lesions or extend directly from nasal infection. Aspergillus is a classic angioinvasive fungus with vascular thrombosis and infarction.",
+      "source": "Lecture 68 · slide(s) 29–30 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:038": {
+      "key": "pathogen-v1:038",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Protozoal neurologic disease",
+      "prompt": "A young dog has progressive limb weakness with polyradiculoneuritis and polymyositis. Which organism should rank highest among these choices?",
+      "options": [
+        "Toxoplasma gondii",
+        "Neospora caninum",
+        "Sarcocystis neurona",
+        "Neospora hughesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Young dogs with neosporosis characteristically develop polyradiculoneuritis and polymyositis. Toxoplasmosis may affect the CNS and muscles but is particularly associated with immunosuppression in mature dogs.",
+      "source": "Lecture 68 · slide(s) 32–33 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:039": {
+      "key": "pathogen-v1:039",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Equine neurologic disease",
+      "prompt": "A young adult horse develops asymmetric neurologic deficits and focal muscle atrophy. Spinal cord lesions consist of irregular hemorrhagic necrotic foci with mixed inflammation but no vasculitis. Which agent is the most common cause of the syndrome?",
+      "options": [
+        "Equine herpesvirus 1",
+        "West Nile virus",
+        "Sarcocystis neurona",
+        "Listeria monocytogenes"
+      ],
+      "correctIndex": 2,
+      "explanation": "S. neurona is the most common agent of EPM. Asymmetric neurologic deficits and inflammatory hemorrhagic necrosis without characteristic vasculitis favor EPM over EHV-1.",
+      "source": "Lecture 68 · slide(s) 21;34 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:040": {
+      "key": "pathogen-v1:040",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · CNS parasite migration",
+      "prompt": "Which combinations of host, parasite and lesion distribution are consistent with the lecture?",
+      "options": [
+        "Cat — Cuterebra — unilateral cerebral hemorrhage and necrosis",
+        "Sheep — Oestrus ovis — possible penetration through ethmoid bone",
+        "Cattle — Hypoderma bovis — migration into epidural fat",
+        "Horse — Parelaphostrongylus tenuis — usual definitive host",
+        "Dog — Toxocara canis — possible aberrant CNS larval migration"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Cuterebra, Oestrus and Hypoderma have different migration routes and host associations. Toxocara can migrate aberrantly in dogs. Horses are not the usual definitive host of P. tenuis.",
+      "source": "Lecture 68 · slide(s) 38–40 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:041": {
+      "key": "pathogen-v1:041",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Spinal cord ischemia",
+      "prompt": "A large-breed dog suddenly develops spinal deficits. Histology shows fibrocartilaginous material within spinal cord vessels. Which lesion mechanism is most likely?",
+      "options": [
+        "External compression by extruded intervertebral disc material",
+        "Immune-mediated perivascular granuloma formation",
+        "Ascending infectious inflammation from vertebral bone",
+        "Vascular occlusion by fibrocartilaginous emboli"
+      ],
+      "correctIndex": 3,
+      "explanation": "FCE produces acute spinal cord infarction through vascular occlusion by fibrocartilage. Intervertebral disc disease typically causes direct compression or secondary ischemia rather than intravascular fibrocartilage as its defining lesion.",
+      "source": "Lecture 68 · slide(s) 42–43 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:042": {
+      "key": "pathogen-v1:042",
+      "custom": true,
+      "lecture": "68",
+      "sourceSection": "Pathogen mastery · Necrotizing encephalitides",
+      "prompt": "Which findings support necrotizing leukoencephalitis rather than necrotizing meningoencephalitis in a small-breed dog?",
+      "options": [
+        "Periventricular cerebral white matter cavitation",
+        "Brainstem involvement",
+        "Relative sparing of cerebral cortex and meninges",
+        "Predominant cerebral cortical and meningeal involvement",
+        "Glial scarring in affected white matter"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "NLE preferentially affects white matter and brainstem with cavitation and glial scarring, while NME affects cerebral cortex and meninges and generally spares brainstem and cerebellum.",
+      "source": "Lecture 68 · slide(s) 44 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:043": {
+      "key": "pathogen-v1:043",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Embolic pneumonia",
+      "prompt": "Which primary lesions could generate septic emboli that reach the pulmonary circulation?",
+      "options": [
+        "Right-sided vegetative endocarditis",
+        "Hepatic abscess rupturing into the caudal vena cava",
+        "Omphalophlebitis",
+        "Isolated left-sided valvular vegetation without a shunt",
+        "Jugular thrombophlebitis"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Venous sources and right-sided cardiac lesions can deliver septic emboli to the pulmonary vascular bed. Left-sided vegetations generally embolize into systemic arterial circulation.",
+      "source": "Lecture 57 · slide(s) 19;56:19 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "pathogen-v1:044": {
+      "key": "pathogen-v1:044",
+      "custom": true,
+      "lecture": "57",
+      "sourceSection": "Pathogen mastery · Pulmonary injury",
+      "prompt": "Which findings favor chronic interstitial injury over uncomplicated suppurative bronchopneumonia?",
+      "options": [
+        "Alveolar wall fibrosis",
+        "Diffuse failure of lungs to collapse",
+        "Mucopurulent material expressed from bronchi as the dominant lesion",
+        "Rubbery lung consistency",
+        "Predominantly cranioventral purulent airway consolidation"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Persistent interstitial injury leads to alveolar-wall fibrosis with noncollapsing rubbery lungs. Purulent airway exudate and cranioventral consolidation favor suppurative bronchopneumonia.",
+      "source": "Lecture 57 · slide(s) 16–17;59 (original practice question)",
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "needsFigure": false
     }
   }
 }
