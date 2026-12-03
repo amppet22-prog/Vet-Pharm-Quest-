@@ -1126,6 +1126,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <button class="full" id="vpqToxDashboardBtn">☣️ Toxicology Atlas</button></details>
 <details class="vpq-shift-options"><summary>🔬 Pathology, Clinical Pathology &amp; Skills</summary>
 <p class="tiny">Explore lecture/exam-linked atlases, gross lesions, histology, microscope references, flashcards and cases. Filters are set inside their learning centers.</p>
+<button type="button" class="full accent" data-pfinal="home">🎓 Pathology Final Mode</button>
 <button type="button" class="full" data-vpq-study-room="necropsy">🔬 Necropsy · Pathology atlas &amp; flashcards</button>
 <button type="button" class="full" data-vpq-study-room="clinpath">🩸 Clinical Pathology · CBC, chemistry, UA &amp; microscopy</button>
 <button type="button" class="full" data-vpq-study-room="imaging">🩻 Diagnostic Imaging · Radiology practice</button>
@@ -1414,7 +1415,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pathology-exam2-clinical-questions.js?v=20261119-balanced-24"></script>
 <script src="pathology-foundations-lectures5-8.js?v=20261118-lectures5to8-v1"></script>
 <script src="pathology-mcq-bank-center.js?v=20261120-foundation-direct-navigation-v7"></script>
-<script src="necropsy-handbook.js?v=20261128-rich-learn"></script>
+<script src="necropsy-handbook.js?v=20261128-rich-learn"></script><script src="pathology-final-mode.js?v=20261202-phase1"></script>
 <script src="pathology-exam3-urinary-lectures.js?v=20261119-urinary31to35-v1"></script>
 <script src="pathology-exam3-urinary-atlas.js?v=20261119-urinary-atlas-v1"></script>
 <script src="pathology-exam3-hepatic-lectures.js?v=20261119-hepatic36to40-v1"></script>
@@ -1825,7 +1826,7 @@ $('roomnav').innerHTML=
  (roomBackStack.length?'<button type="button" data-room-back="1">↩ Previous room</button>':'<button type="button" disabled>↩ Previous room</button>')+
  '<span class="vpq-room-nav-label">Hospital rooms</span>'+
  orderedRooms.map(k=>'<button type="button" data-room="'+k+'" class="'+(k===activeRoom?'active':'')+'"'+(k===activeRoom?' aria-current="page"':'')+'>'+roomIcons[k]+' '+ROOMS[k].name.split(' & ')[0]+'</button>').join('')+
- (activeRoom==='necropsy'?'<button type="button" data-path-foundations="1" style="background:#eaf3ff;border-color:#a5c8e8">📘 General Pathology · Exams 1–2</button>':'');
+ (activeRoom==='necropsy'?'<button type="button" data-path-foundations="1" style="background:#eaf3ff;border-color:#a5c8e8">📘 General Pathology · Exams 1–2</button><button type="button" data-pfinal="home" style="background:#e4f5e9;border-color:#84b99a">🎓 Pathology Final Mode</button>':'');
 // Keep the current destination visible inside the horizontally scrollable hospital map.
 // This only scrolls the room chips, never the entire page or the room itself.
 const vpqRoomNav=$('roomnav'),vpqSelectedRoom=vpqRoomNav.querySelector('button[aria-current="page"]');
@@ -5158,7 +5159,7 @@ document.head.appendChild(vpqToxStyle);
  function openDirectory(){
   showModal('🗺️ Clinic Guide · Departments & Features',
     '<p>Use the room navigation to walk between departments, or select one here. <b>Available</b> features are separate from <b>Coming Soon</b> previews.</p>'+
-    '<div class="vpqGuideCards">'+directory.map(([title,body,room])=>'<section><h3>'+h(title)+'</h3><p>'+h(body)+'</p>'+(room?'<button data-vpqguide-room="'+h(room)+'">Go to '+h(room==='isolation'?'One Health':room)+'</button>':'<small>Preview / planned feature</small>')+'</section>').join('')+'</div>'+
+    '<button data-pfinal="home" class="full accent">🎓 Pathology Final Mode</button><div class="vpqGuideCards">'+directory.map(([title,body,room])=>'<section><h3>'+h(title)+'</h3><p>'+h(body)+'</p>'+(room?'<button data-vpqguide-room="'+h(room)+'">Go to '+h(room==='isolation'?'One Health':room)+'</button>':'<small>Preview / planned feature</small>')+'</section>').join('')+'</div>'+
     '<div class="buttonrow"><button data-vpqguide="quick">🎮 How to play</button><button data-vpqguide="studio">🎨 Reception Studio</button><button data-vpqguide="tox">☣️ Toxicology Atlas</button></div>'+
     '<p class="tiny">GitHub Pages is the current game site. Saves remain in your browser unless you export and restore them.</p>');
  }
@@ -5718,6 +5719,7 @@ window.VPQ_PATH_EXAM7?.init({body:$('modalBody'),showModal});
 window.VPQ_MASTER_DISEASE_LIBRARY?.init({body:$('modalBody'),showModal});
 window.VPQ_PATH_FOUNDATIONS?.init({body:$('modalBody'),showModal});window.VPQ_PATH_EXAM2_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:(typeof masterQuestion==='function'?masterQuestion:undefined)});
 window.VPQ_NECROPSY_HANDBOOK?.init({body:$('modalBody'),showModal});
+window.VPQ_PATH_FINAL?.init({body:$('modalBody'),showModal,state,persist});
 window.VPQ_NECROPSY_QUIZ?.init({body:$('modalBody'),showModal});
 window.VPQ_CLINPATH_MASTER?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion,studyRewardInfo});
 window.VPQ_CLINPATH_REFERENCE_HUB.init({body:$('modalBody'),showModal,openCases});
