@@ -921,6 +921,59 @@
       },
       "updated": "2026-12-03T01:58:45.557Z",
       "approvedBy": "amppet22-prog"
+    },
+    "drill-loc-kidney-pelvis": {
+      "title": "Where is it? Lesion centred on the renal pelvis and medulla",
+      "photos": [],
+      "photo": null,
+      "text": {
+        "title": "Where is it? Lesion centred on the renal pelvis and medulla",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Fever, stranguria, bloody cloudy urine. ",
+        "gross": " One kidney has pus in a dilated pelvis, a necrotic crest and grey-red RADIAL STREAKS running from the medulla to the capsule; the ureter is thick and purulent.",
+        "histo": "Suppurative pyelitis and tubulointerstitial nephritis with bacteria in collecting ducts.",
+        "morph": "Kidney: pyelonephritis, suppurative, acute, unilateral, with papillary necrosis",
+        "mechanism": "PELVIS → MEDULLA → cortex = infection came UP the urinary tract (vesicoureteral reflux). Female + recent calving + catheter/bladder infection fits.",
+        "tests": "Urine culture; check bladder and ureters.",
+        "species": "5-year-old dairy cow, recently calved",
+        "options": [
+          {
+            "name": "Ascending pyelonephritis",
+            "supports": "Pelvis/medullary streak pattern, cow, urinary signs",
+            "against": "—",
+            "hist": "Neutrophils in collecting ducts and pelvis",
+            "role": "best"
+          },
+          {
+            "name": "Embolic nephritis",
+            "supports": "Bacterial kidney disease",
+            "against": "Random CORTICAL foci, not pelvic",
+            "hist": "Glomerular microabscesses",
+            "role": "less"
+          },
+          {
+            "name": "Papillary necrosis from NSAIDs",
+            "supports": "Crest necrosis",
+            "against": "Sterile; no pus in pelvis and ureter",
+            "hist": "Coagulative necrosis of inner medulla",
+            "role": "less"
+          },
+          {
+            "name": "Renal lymphoma",
+            "supports": "Cattle get renal lymphoma",
+            "against": "Bulging white masses, not pus in the pelvis",
+            "hist": "Neoplastic lymphocytes",
+            "role": "less"
+          }
+        ],
+        "best": "Ascending pyelonephritis"
+      },
+      "updated": "2026-12-03T02:50:13.110Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
