@@ -2,6 +2,38 @@
   "version": 1,
   "status": "Partial first-pass lecture inventory; original source text indexed, image and objective reconciliation pending.",
   "lectures": {
+    "31": {
+      "title": "Urinary tract introduction",
+      "pages": 39,
+      "concepts": [
+        "Renal functions: filtration/reabsorption/secretion/excretion",
+        "Electrolyte and protein conservation",
+        "Erythropoietin and vitamin D activation",
+        "RAAS sequence and ADH",
+        "Gross renal architecture by species",
+        "Capsule and corticomedullary ratio",
+        "Normal mature feline cortical lipid",
+        "Renal corpuscle and filtration determinants",
+        "Tubular segments (image-dependent)",
+        "Interstitium and prostaglandins",
+        "Vasa recta and countercurrent exchange",
+        "Four portals of entry",
+        "Glomerular barrier injury and protein loss",
+        "Antithrombin loss and hypercoagulability",
+        "Tubular basement membrane and repair",
+        "Ischemic vs nephrotoxic tubular injury",
+        "Tubulorrhexis",
+        "Glycogenic tubular degeneration",
+        "Hemosiderin/ferritin deposition",
+        "Tubulointerstitial nephritis acute vs chronic",
+        "Renal hemorrhage and thrombosis",
+        "Infarction mechanism and wedge shape",
+        "Acute/subacute/chronic infarct progression",
+        "Histology of infarct repair",
+        "Renal defense barriers"
+      ],
+      "status": "First-pass source text extraction; blanks and image-only material pending"
+    },
     "32": {
       "title": "Renal glomeruli and tubules",
       "pages": 39,
@@ -8716,6 +8748,149 @@
       "lesion": "Secondary lymphangiectasia; prominent white finger-like projections",
       "why": "Space-occupying mucosal disease obstructs lymph flow; protein loss",
       "depth": "Detailed"
+    },
+    {
+      "id": "L31-30-1",
+      "lecture": 31,
+      "slide": 30,
+      "agent": "Leptospira spp.",
+      "host": "Species dependent",
+      "site": "Renal tubules/interstitium",
+      "lesion": "Pale swollen kidney with gray-tan mottling; chronic pitting and fibrous streaks",
+      "why": "Listed etiologies; morphology applies to inflammatory pattern, not unique agent",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-30-2",
+      "lecture": 31,
+      "slide": 30,
+      "agent": "Escherichia coli",
+      "host": "Species dependent",
+      "site": "Renal tubules/interstitium",
+      "lesion": "Pale swollen kidney with gray-tan mottling; chronic pitting and fibrous streaks",
+      "why": "Listed etiologies; morphology applies to inflammatory pattern, not unique agent",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-30-3",
+      "lecture": 31,
+      "slide": 30,
+      "agent": "Adenovirus (unspecified)",
+      "host": "Species dependent",
+      "site": "Renal tubules/interstitium",
+      "lesion": "Pale swollen kidney with gray-tan mottling; chronic pitting and fibrous streaks",
+      "why": "Listed etiologies; morphology applies to inflammatory pattern, not unique agent",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-30-4",
+      "lecture": 31,
+      "slide": 30,
+      "agent": "Equine arteritis virus",
+      "host": "Species dependent",
+      "site": "Renal tubules/interstitium",
+      "lesion": "Pale swollen kidney with gray-tan mottling; chronic pitting and fibrous streaks",
+      "why": "Listed etiologies; morphology applies to inflammatory pattern, not unique agent",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-30-5",
+      "lecture": 31,
+      "slide": 30,
+      "agent": "Porcine reproductive and respiratory syndrome virus",
+      "host": "Species dependent",
+      "site": "Renal tubules/interstitium",
+      "lesion": "Pale swollen kidney with gray-tan mottling; chronic pitting and fibrous streaks",
+      "why": "Listed etiologies; morphology applies to inflammatory pattern, not unique agent",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-31-6",
+      "lecture": 31,
+      "slide": 31,
+      "agent": "Classical swine fever virus",
+      "host": "Pig",
+      "site": "Renal cortex",
+      "lesion": "Petechial hemorrhage",
+      "why": "Systemic viremia/septicemia; not agent-specific",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-31-7",
+      "lecture": 31,
+      "slide": 31,
+      "agent": "African swine fever virus",
+      "host": "Pig",
+      "site": "Renal cortex",
+      "lesion": "Petechial hemorrhage",
+      "why": "Systemic viremia/septicemia; not agent-specific",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-31-8",
+      "lecture": 31,
+      "slide": 31,
+      "agent": "Erysipelothrix rhusiopathiae (erysipelas named)",
+      "host": "Pig",
+      "site": "Renal cortex",
+      "lesion": "Petechial hemorrhage",
+      "why": "Systemic viremia/septicemia; not agent-specific",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-31-9",
+      "lecture": 31,
+      "slide": 31,
+      "agent": "Streptococcus spp.",
+      "host": "Pig",
+      "site": "Renal cortex",
+      "lesion": "Petechial hemorrhage",
+      "why": "Systemic viremia/septicemia; not agent-specific",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-31-10",
+      "lecture": 31,
+      "slide": 31,
+      "agent": "Salmonella spp.",
+      "host": "Pig",
+      "site": "Renal cortex",
+      "lesion": "Petechial hemorrhage",
+      "why": "Systemic viremia/septicemia; not agent-specific",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-31-11",
+      "lecture": 31,
+      "slide": 31,
+      "agent": "Canid herpesvirus 1 (neonatal herpesvirus named)",
+      "host": "Neonatal puppy",
+      "site": "Renal cortex, tubules and vessels",
+      "lesion": "Ecchymotic hemorrhage with multifocal tubular and vascular necrosis",
+      "why": "Diagnostic association in neonatal viremia",
+      "depth": "Detailed"
+    },
+    {
+      "id": "L31-32-12",
+      "lecture": 31,
+      "slide": 32,
+      "agent": "Dirofilaria immitis (dirofilariasis named)",
+      "host": "Dog",
+      "site": "Renal vasculature",
+      "lesion": "Infarction association",
+      "why": "Parasitic endarteritis listed among causes of renal infarction",
+      "depth": "Group"
+    },
+    {
+      "id": "L31-32-13",
+      "lecture": 31,
+      "slide": 32,
+      "agent": "Strongylus spp. (strongylosis named)",
+      "host": "Horse",
+      "site": "Renal vasculature",
+      "lesion": "Infarction association",
+      "why": "Parasitic endarteritis listed among causes of renal infarction",
+      "depth": "Group"
     }
   ],
   "notes": [
@@ -8732,6 +8907,7 @@
     "L67/69/70/71/74 indexed. L67 slides 41–43 marked FYI. L69 and L74 post-closing slides retained. L71 epidermal layer count and Langerhans description, photosensitization terminology need reconciliation. L70 endocrine and aganglionosis objective details not present in reviewed slide text. L74 some text corrupted; no invented replacements. Thyroid/eye/ear cross-system content retained pending final eligibility check. No images copied.",
     "L56/58/75/76 indexed. L76 includes reproductive viral material despite L77 abortion lecture exclusion; exact topic-level final eligibility requires review. L76 BVD and border disease objectives lack dedicated slides; BoHV-4 attribution and streptococcal habitat generalization flagged. L75 TVT behavior wording and blood-testis barrier wording require reconciliation. No images copied.",
     "L36/37/40 indexed; no individually named infectious organisms in these texts. L36 bilirubin pre/posthepatic classification wording inconsistent; ruminant cause blank, verify recap before scoring. L40 species blanks for hyperplasia, adenoma, hepatoblastoma and mucocele association pending. L37 clotting factor wording requires reconciliation. No photos copied.",
-    "L60/61/66 indexed. L60 classical swine fever tonsil caption requires image inspection; acquired megaesophagus/achalasia wording and tonsillar neoplasia claim require reconciliation. L61 parietal B12 wording and gastric ulcer generalizations flagged. L66 ileus/displacement objective detail gaps. Disease-name organism expansions marked explicitly. No photos copied."
+    "L60/61/66 indexed. L60 classical swine fever tonsil caption requires image inspection; acquired megaesophagus/achalasia wording and tonsillar neoplasia claim require reconciliation. L61 parietal B12 wording and gastric ulcer generalizations flagged. L66 ileus/displacement objective detail gaps. Disease-name organism expansions marked explicitly. No photos copied.",
+    "L31 indexed. Species architecture and normal ratio wording retained as course concepts pending annotated/visual verification. Acute infarct color and subacute rim blanks not assigned scored answers. No photographs copied."
   ]
 }
