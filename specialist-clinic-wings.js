@@ -109,7 +109,7 @@ const data={
   {x:60,y:34,w:8.5,h:15,walk:64,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
   {x:68,y:34,w:9,h:15,walk:72,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
   {x:76,y:34,w:10,h:15,walk:82,label:'Fecal Diagnostics',hint:'Sample collection and diagnostic handling practice',action:'vpqClassicSamples'},
-  {x:39,y:50,w:11,h:15,walk:44,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqClassicSmear'},
+  {x:39,y:50,w:11,h:15,walk:44,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
   {x:61,y:50,w:11,h:15,walk:66,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
   {x:5,y:26,w:13,h:7,walk:11,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
  ],
