@@ -7256,6 +7256,22 @@ window.VPQ_ROOM_STAFF_BRIDGE=Object.freeze({
    if(!q||attempt.assisted||attempt.grade!=='best'||!q.choices.some(c=>c.id===attempt.choiceId&&c.grade==='best'))return {xp:0,coins:0,reason:'not-independent'};
    return masterQuestion('arcade',q.id,true,window.VPQArcadeEngine.TIERS[q.difficulty||'Applied'].xp);
   },
+  claimMechanism(scenarioId,drugId,target){
+   const api=window.VPQMechanismBattles,s=api?.scenarios.find(x=>x.id===scenarioId);
+   if(!s||!api.resolve(s,drugId,target)?.damage)return {xp:0,coins:0,reason:'incorrect'};
+   return masterQuestion('arcade','mechanism:'+s.id+':'+drugId,true,({Basic:5,Applied:10,Advanced:20})[s.difficulty]||10);
+  },
+  claimMatch(drugId,kind,answer){
+   const d=window.VPQDrugMatchContent?.drugs.find(x=>x.id===drugId);
+   if(!d||!['group','mechanism','indication','safety','reverse'].includes(kind)||answer!==(kind==='reverse'?d.name:d[kind]))return {xp:0,coins:0,reason:'incorrect'};
+   return masterQuestion('arcade','match:'+d.id+':'+(kind==='reverse'?'mechanism':kind),true,kind==='group'?5:10);
+  },
+  claimCabinet(cabinetId,questionId,answer){
+   const q=window.VPQCabinetContent?.[cabinetId]?.find(x=>x.id===questionId);
+   if(!q||!q.choices.some(c=>c.correct&&c.text===answer))return {xp:0,coins:0,reason:'incorrect'};
+   return masterQuestion('arcade',q.id,true,({Basic:5,Applied:10,Advanced:20})[q.difficulty]||10);
+  },
+  mastered:id=>!!state.rewardLedger?.['arcade:'+id],
   totals:()=>({xp:Number(state.xp)||0,coins:Number(state.coins)||0,progress:studyRewardInfo().progress})
  };
  const hub=window.VPQ_ROYAL_ARCADE?.install({changeRoom,showModal,closeModal,rewards:arcadeRewards});
