@@ -53,10 +53,10 @@
         "4"
       ],
       "options": [
-        "Internal bleeding is excluded",
-        "The spleen doubles RBC mass",
-        "Whole-blood loss may initially preserve PCV/TP until fluid shifts",
-        "Only hemolysis can lower PCV"
+        "Normal values exclude significant bleeding",
+        "The bleeding is too slow to show yet",
+        "Whole-blood loss has not equilibrated yet",
+        "Hemolysis will lower PCV within hours"
       ],
       "correct": 2,
       "photo": ""

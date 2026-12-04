@@ -480,12 +480,12 @@ function skills(){
   T('t1','Best collection method for an ulcerated, exudative skin lesion?','Impression smear (consider biopsy underneath)',['Impression smear (consider biopsy underneath)','Starfish prep','CSF tap','Rivalta test'],'L41 slide 12.'),
   T('t2','Ear canal sample — how do you put the swab on the slide?','Roll it',['Roll it','Wipe it','Press hard','Dab'],'L41 slide 14.'),
   T('t3','Patient platelets 15,000/µL with a splenic mass. FNA?','Not recommended — bleeding risk',['Not recommended — bleeding risk','Yes, with a larger needle','Yes, heat fix after','Only with aspiration technique'],'L41 slide 7.'),
-  T('t4','How do you send slides to the lab?','Rigid holder, pencil labels, some unstained, away from formalin',['Rigid holder, pencil labels, some unstained, away from formalin','Cardboard with formalin jar','Marker labels, all stained','Heat fixed in a bag'],'L41 slide 22.'),
+  T('t4','How do you send slides to the lab?','Rigid holder, pencil labels, away from formalin',['Rigid holder, pencil labels, away from formalin','Same box as the formalin biopsy','Marker labels, all slides stained','Heat-fixed slides in a zip bag'],'L41 slide 22.'),
   T('t5','Lipoma slide in clinic — how do you stain it?','Drop of methylene blue + coverslip, no fixative',['Drop of methylene blue + coverslip, no fixative','Full Diff-Quik with fixative','Heat fix then Gram stain','Formalin then stain'],'Case 8.'),
   T('t6','Mast cell tumor FNA — what do many clinicians give first?','An antihistamine',['An antihistamine','A NSAID','Heparin','Nothing ever'],'Case 2.'),
   T('t7','Which needle technique gives fewer RBCs for a vascular organ?','Non-aspiration (woodpecker)',['Non-aspiration (woodpecker)','Strong prolonged aspiration','Starfish','Scrape'],'L41 slide 10.'),
   T('t8','Fluid for cytology and culture goes in…','EDTA (cytology) + red top (micro)',['EDTA (cytology) + red top (micro)','Heparin only','Formalin','Citrate only'],'L44 slide 4.'),
-  T('t9','Where is the diagnostic region of a blood smear?','The monolayer near the feathered edge',['The monolayer near the feathered edge','The thick body','The label end','Anywhere'],'L41 slide 23.'),
+  T('t9','Where is the diagnostic region of a blood smear?','Monolayer near the feathered edge',['Monolayer near the feathered edge','The thick body near the drop','The very tip of the feathered edge','The center of the smear'],'L41 slide 23.'),
   T('t10','Why examine ALL slides?','Organisms and tumor cells can be on only one slide',['Organisms and tumor cells can be on only one slide','The first slide is always non-diagnostic','To use up stain','Labs require it'],'Your Blastomyces example.')]};
  const groups={cell,infl,cat,bugs,fluid,art,tech,extra:{title:'Extra review',icon:'📚',items:[]}};
  for(const it of (window.VPQ_CYTOLOGY_EXTRA?.items?.()||[])){const k=it.id.startsWith('cy:extra-')?'extra':it.skill;(groups[k]||groups.extra).items.push(it)}
