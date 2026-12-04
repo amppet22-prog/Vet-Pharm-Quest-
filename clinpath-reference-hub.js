@@ -26,6 +26,7 @@ const route={
   rounds:()=>window.VPQ_CLINPATH_DIAGNOSTIC_ROUNDS?.home?.(),
   learn:()=>lectures(),
   oldlectures:()=>window.VPQ_CLINPATH_GUIDED?.legacy?.(),
+  ownerreview:()=>window.VPQ_CLINPATH_OWNER_REVIEW?.open?.(),
   cases:()=>api?.openCases?.('Clinical Pathology'),
   referral:()=>window.VPQ_CLINPATH_REFERRAL_LIBRARY?.home?.(),
   interactive:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.menu?.(),
@@ -91,7 +92,7 @@ function open(only){
   tile('stationbank','📋','Station question bank (all)','Your 76 class questions across every station.')+
   tile('idlab','🎯','Identify-It Lab (all)','Every photo quiz in one place, including the Blood Smear Lab\'s smear decisions and real-or-artifact quizzes.')+
   tile('rounds','🧫','Laboratory simulations','Specimen → instrument → artifact → next step.')))+
- '<details style="font-size:12px;margin-top:6px;color:#5d6d84"><summary>Owner editing</summary><p><button type="button" data-cph-nav="editor">✏️ Edit Microscope Atlas</button> <button type="button" data-cph-nav="cells">🩸 Edit Blood Cell Reference</button> <button type="button" data-cph-nav="newcell">➕ Add New Cell</button> Drafts save privately; publishing needs owner access.</p></details>');
+ '<details style="font-size:12px;margin-top:6px;color:#5d6d84"><summary>Owner editing</summary><p>'+(window.VPQ_CLINPATH_OWNER_REVIEW?'<button type="button" data-cph-nav="ownerreview" style="font-weight:800">🛡 Owner Review ('+window.VPQ_CLINPATH_OWNER_REVIEW.count()+' to review)</button> ':'')+'<button type="button" data-cph-nav="editor">✏️ Edit Microscope Atlas</button> <button type="button" data-cph-nav="cells">🩸 Edit Blood Cell Reference</button> <button type="button" data-cph-nav="newcell">➕ Add New Cell</button> Drafts save privately; publishing needs owner access.</p></details>');
 }
 
 /* "All lectures" — owner choice: the older lecture pages merge into the exam units; this one list replaces them.
@@ -152,5 +153,5 @@ function init(context){if(api)return;api=context;context.body.addEventListener('
  const go=route[control.dataset.cphNav];if(go){event.preventDefault();go()}
 });
  try{if(typeof MutationObserver!=='undefined')new MutationObserver(()=>addNavBar()).observe(context.body,{childList:true})}catch(e){}}
-return Object.freeze({init,open:()=>open(),openSection,openScope,lectures:()=>lectures()});
+return Object.freeze({init,open:()=>open(),openSection,openScope,lectures:()=>lectures(),show:(t,h)=>api?.showModal?.(t,h)});
 })();

@@ -141,7 +141,7 @@ Sections 1–14 above still apply. These items extend them and apply to every su
 - Edits keep the ID, images, answer mapping, formatting, exam memberships and source. Publishing updates every location that uses that canonical record.
 - Ordinary content management must never require editing raw JSON or GitHub files.
 
-**Owner Review queue (planned)**
+**Owner Review queue** (Clin Path: built Dec 2026 in `clinpath-owner-review.js`; open it from Start Here → Owner editing)
 - An owner-only list of every ⚠ caution and every unconfirmed item.
 - Open, edit (in the existing editor) and mark each one complete.
 - Completed items leave the queue and lose the ⚠ for players.

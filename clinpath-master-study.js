@@ -2798,5 +2798,7 @@ function init(context){
  }
  });
 }
-return Object.freeze({init,home,all,markCytology});
+/* Owner Review hook: open the existing editor for one card by ID. */
+function editById(id){editTarget=id;return edit(false)}
+return Object.freeze({init,home,all,markCytology,editById});
 })();
