@@ -71,7 +71,7 @@ This file sets the standard. It does not mean every existing module already meet
 - **After writing,** list anything you couldn't confirm. Mark it with ⚠ so it shows up in the Owner Review queue, instead of guessing.
 
 ## Known gaps (Dec 2026, not yet meeting this standard)
-- **Rationale depth:** Clin Path Exam 3 and Exam 4 explanations were rewritten to the standard above (Dec 4 2026). Exam 1, Exam 2 and the Final still have mostly one-line rationales. Case-step questions inside the units don't yet show the reference-interval box.
+- **Rationale depth:** Clin Path Exam 1–4 explanations were rewritten to the standard above (Dec 4 2026). The Final unit and the case-step questions inside the units still have shorter rationales. Case-step questions inside the units don't yet show the reference-interval box.
 - **Case titles:** some case titles reveal the diagnosis (see `docs/CLINICAL_CASE_STANDARDS.md`).
 - **Difficulty tags:** difficulty level is not yet tagged on most records.
 - **Owner Review queue:** built for Clin Path (`clinpath-owner-review.js`). It doesn't yet pick up ⚠ badges written inside lesson body text (only cases, quick checks, practice items and Master Study cards). Other subjects don't have one yet.
