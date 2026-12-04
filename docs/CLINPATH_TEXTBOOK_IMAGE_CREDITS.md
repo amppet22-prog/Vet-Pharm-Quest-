@@ -111,3 +111,7 @@ Stored in `clinpath-course-photos/textbook/sharkey-radin/`; owner-provided textb
 | fig6-3.jpg | 6-3 | Calcium carbonate crystals, normal horse urine | Referral case 27.7 |
 | fig7-4.jpg | 7-4 | Reactive lymphocyte, bovine blood | Identify-It species bank |
 | fig7-7.jpg | 7-7 | Neutrophil, lymphocyte and elliptocytes, alpaca blood | Identify-It species bank |
+
+## eClinPath Case 1 2026 (Cornell University) — stored copies
+
+`clinpath-course-photos/eclinpath/case-1-2026/fig1.jpg, fig2.jpg, fig3.jpg, fig5.jpg` — figures 1, 2, 3 and 5 of https://eclinpath.com/case-1-2026/2/ (Kate Marciano, resident; edited by Tracy Stokol; photos credited to Tracy Stokol). Licensed CC BY-NC-SA 4.0 (credit eClinPath.com and Cornell University; non-commercial; share-alike). Saved and uploaded by the owner. Used in referral case 12.4 (written in our own words) and two Identify-It neoplasia cards. Figures 4, 6 and 7 were not used.

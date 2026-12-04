@@ -142173,6 +142173,232 @@
       "title": "Normal neutrophil, lymphocyte and elliptical erythrocytes in alpaca blood",
       "description": "Figure caption (paraphrased) from the source textbook.",
       "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2026/fig1.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2026/fig1.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2026/fig1.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "dog"
+      ],
+      "bodySystem": [
+        "hematopoietic"
+      ],
+      "organ": [],
+      "disease": [
+        "Acute leukemia, unclassified (lineage-negative)"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [
+        "CP15"
+      ],
+      "exam": [
+        2
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2026 (Feb 2026) — Kate Marciano (resident), edited by Tracy Stokol; figure photos credited to Tracy Stokol"
+      ],
+      "tags": [
+        "eClinPath",
+        "labeled (arrows)",
+        "neoplasia",
+        "leukemia"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 12.4 · Q1"
+        }
+      ],
+      "title": "Peripheral blood: expanded uniform population of intermediate-to-large cells (arrows), smudged cell (arrowhead)",
+      "description": "Interpretation per the eClinPath figure page (paraphrased).",
+      "sampleType": "peripheral blood",
+      "magnification": "20x objective",
+      "stain": "modified Wright",
+      "sourceUrl": "https://eclinpath.com/case-1-2026/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "DC_Feb2026_Fig1-labeled-600x481.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2026/fig2.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2026/fig2.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2026/fig2.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "dog"
+      ],
+      "bodySystem": [
+        "hematopoietic"
+      ],
+      "organ": [],
+      "disease": [
+        "Acute leukemia, unclassified (lineage-negative)"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [
+        "CP15"
+      ],
+      "exam": [
+        2
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2026 (Feb 2026) — Kate Marciano (resident), edited by Tracy Stokol; figure photos credited to Tracy Stokol"
+      ],
+      "tags": [
+        "eClinPath",
+        "labeled (arrows)",
+        "neoplasia",
+        "leukemia"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 12.4 · Q2"
+        },
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:ecx-blood"
+        }
+      ],
+      "title": "Peripheral blood: atypical intermediate-to-large cells (arrow) vs small lymphocyte (arrowhead)",
+      "description": "Interpretation per the eClinPath figure page (paraphrased).",
+      "sampleType": "peripheral blood",
+      "magnification": "50x objective",
+      "stain": "modified Wright",
+      "sourceUrl": "https://eclinpath.com/case-1-2026/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "DC_Feb2026_Fig2-labeled.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2026/fig3.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2026/fig3.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2026/fig3.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "dog"
+      ],
+      "bodySystem": [
+        "hematopoietic",
+        "lymphatic"
+      ],
+      "organ": [
+        "lymph node"
+      ],
+      "disease": [
+        "Acute leukemia, unclassified (lineage-negative)"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [
+        "CP15"
+      ],
+      "exam": [
+        2
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2026 (Feb 2026) — Kate Marciano (resident), edited by Tracy Stokol; figure photos credited to Tracy Stokol"
+      ],
+      "tags": [
+        "eClinPath",
+        "labeled (arrows)",
+        "neoplasia",
+        "leukemia"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 12.4 · Q4"
+        }
+      ],
+      "title": "Prescapular lymph node aspirate: uniform intermediate-to-large cells; cytoplasmic tails (arrows)",
+      "description": "Interpretation per the eClinPath figure page (paraphrased).",
+      "sampleType": "lymph node aspirate",
+      "magnification": "20x objective",
+      "stain": "rapid stain",
+      "sourceUrl": "https://eclinpath.com/case-1-2026/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "DC_Feb2026_Fig3-labeled.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2026/fig5.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2026/fig5.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2026/fig5.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "dog"
+      ],
+      "bodySystem": [
+        "hematopoietic",
+        "lymphatic"
+      ],
+      "organ": [
+        "lymph node"
+      ],
+      "disease": [
+        "Acute leukemia, unclassified (lineage-negative)"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [
+        "CP15"
+      ],
+      "exam": [
+        2
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2026 (Feb 2026) — Kate Marciano (resident), edited by Tracy Stokol; figure photos credited to Tracy Stokol"
+      ],
+      "tags": [
+        "eClinPath",
+        "labeled (arrows)",
+        "neoplasia",
+        "leukemia"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 12.4 · Q5"
+        },
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:ecx-mitosis"
+        }
+      ],
+      "title": "Prescapular lymph node aspirate: mitotic figure (long arrow), small lymphocyte (short arrow), plasma cell (arrowhead)",
+      "description": "Interpretation per the eClinPath figure page (paraphrased).",
+      "sampleType": "lymph node aspirate",
+      "magnification": "100x objective",
+      "stain": "rapid stain",
+      "sourceUrl": "https://eclinpath.com/case-1-2026/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "DC_Feb2026_Fig5_labeled-600x481.jpg"
     }
   }
 }
