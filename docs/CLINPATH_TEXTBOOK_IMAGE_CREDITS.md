@@ -49,6 +49,41 @@ These files are in `clinpath-course-photos/hematology/species/`.
 
 The same folder also has lecture images from CP12, Leukocytes (Harvey, LMU 2026). These are `rabbit-het.jpg`, `rabbit-eos.jpg` (slide 12), `bird-het-eos.jpg` (slide 13) and `tortoise-het-eos-thromb.jpg` (slide 14). The cattle/camelid panels are eClinPath images (CC BY-NC-SA). They are linked from eclinpath.com rather than copied.
 
-## Cian F, Monti P. *Differential Diagnosis in Small Animal Cytology: The Skin and Subcutis*
+## Cian F, Monti P. *Differential Diagnosis in Small Animal Cytology: The Skin and Subcutis*. Wallingford: CABI; 2019.
 
-Permission received; no images added yet.
+The owner has the publisher's permission for non-commercial study use. Every card shows the credit. The bank is Identify-It → "Skin & subcutis cytology (textbook atlas)" (`clinpath-id-lab-skin.js`), and the photos are in `clinpath-course-photos/cytology/skin/`. Each photo is the figure cropped from the page, with no other edits. Figures credited to other contributors ("Courtesy of …") were not used.
+
+| File | Figure | Caption (shortened) |
+|---|---|---|
+| f6_2.jpg | 6.2 | Dog. Non-degenerate neutrophils. |
+| f6_3.jpg | 6.3 | Dog. Degenerate neutrophils displaying moderate to marked karyolysis. They occasionally contain phagocytosed b |
+| f6_6.jpg | 6.6 | Dog. Small cluster of epitheliod macrophages. Fungal pyogranulomatous inflammation. |
+| f6_7.jpg | 6.7 | Dog. Fungal granulomatous inflammation The multinucleated cell on the right side of the photomicro- graph is a |
+| f6_8.jpg | 6.8 | Dog. Eosinophilic inflammation. Eosinophilic granules are round. |
+| f6_9.jpg | 6.9 | Cat. Eosinophilic inflammation. Eosinophilic granules are rod shaped and often seen in the background. |
+| f6_18.jpg | 6.18 | Dog. Macrophages containing elongate pale basophilic structures compatible with cotton fibres. Foreign-body re |
+| f6_21.jpg | 6.21 | Dog. Pemphigus foliaceus. A small group of acantholytic cells is seen in the centre of the photograph. Neutrop |
+| f7_2.jpg | 7.2 | Dog. Inflamed follicular cyst. Anucleated squames, cholesterol crystals admixed with macrophages and a few neu |
+| f7_6.jpg | 7.6 | Dog. Haemorrhage. Vacuolated macrophages containing rhomboid haematoidin crystals. |
+| f7_11.jpg | 7.11 | Dog. Calcinosis. Mineral salts in the background admixed with rare macrophages. |
+| f8_3.jpg | 8.3 | Cat. Well-differentiated SCC. |
+| f8_5.jpg | 8.5 | Dog. SCC. Tadpole squamous epithelial cell. |
+| f8_8.jpg | 8.8 | Dog. Trichoblastoma. Uniform cuboidal epithelial cells. They show the typical arrangement in palisades. Cells  |
+| f8_18.jpg | 8.18 | Dog. Sebaceous adenoma. Mature sebocytes arranged in a cohesive cluster. |
+| f8_21.jpg | 8.21 | Dog. Perianal gland adenoma. Mature hepatoid gland cells in a cohesive uniform cluster. |
+| f8_30.jpg | 8.30 | Dog. Anal sac adenocarcinoma. Neoplastic cells are arranged in cohesive clusters. |
+| f9_2.jpg | 9.2 | Dog. Fibrosarcoma. Individualized, well-differentiated and slender spindle cells. |
+| f9_10.jpg | 9.10 | Dog. Perivascular wall tumour. Neoplastic cells are arranged along linear streaming capillaries. |
+| f9_17.jpg | 9.17 | Dog. Haemangiosarcoma. Neoplastic cells show marked anisokaryosis, prominent and multiple nucleoli and atypica |
+| f9_23.jpg | 9.23 | Dog. Histiocytic sarcoma. Neoplastic cells show marked anisokaryosis, binucleation and atypical mitoses. |
+| f9_31.jpg | 9.31 | Dog. Melanoma. |
+| f9_32.jpg | 9.32 | Dog. Amelanotic melanoma. Most neoplastic cells do not contain melanin granules. Cytological features of atypi |
+| f10_1.jpg | 10.1 | Dog. Mast cell tumour. Granulated mast cells and eosinophils. |
+| f10_3.jpg | 10.3 | Dog. Mast cell tumour. Mast cells are poorly granulated and show moderate anisokaryosis, binucleation and mito |
+| f10_6.jpg | 10.6 | Cat. Mast cell tumour. |
+| f10_9.jpg | 10.9 | Dog. Cutaneous histiocytoma. |
+| f10_11.jpg | 10.11 | Dog. Regressing cutaneous histiocytoma. Small lymphocytes admixed with histiocytes. |
+| f10_12.jpg | 10.12 | Dog. Plasma cell tumour. |
+| f10_18.jpg | 10.18 | Dog. TVT. Note the clear punctate vacuoles arranged in an orderly manner around the cytoplasm borders. |
+| f10_20.jpg | 10.20 | Dog. Cutaneous lymphoma. Pleomorphic, intermediate to large lymphoid cells. |
+
