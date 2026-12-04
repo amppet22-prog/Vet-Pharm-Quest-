@@ -2,6 +2,24 @@
 
 These instructions apply across the repository. Read them **before** changing code, art assets, scene layouts, gameplay, or save data. The default branch is the source of truth. For redesign history and specific pitfalls also read [Illustrated Room Rendering — Migration and Debugging Notes](docs/ILLUSTRATED_ROOM_RENDERING_MIGRATION_NOTES.md).
 
+## Purpose (overarching rule)
+
+Vet Pharm Quest is a free, student-centered veterinary study game. It supplements coursework, builds clinical reasoning, and prepares students for course exams and the NAVLE. **Educational accuracy, accessibility, consistent study features, clinical relevance and preserving student progress come before decorative changes, unnecessary rebuilding or gamification.**
+
+### Standards index — read the files that match your task
+
+| Task | Read |
+|---|---|
+| Any lesson, question, quick check or explanation | `docs/CONTENT_STANDARDS.md` (sources: lectures first, ⚠ only when sources disagree; distractors; difficulty; exam scope) |
+| Flashcards, Master Study, question editors | `docs/FLASHCARD_STUDY_REQUIREMENTS.md` (§1–15) and `docs/OWNER_PUBLISHING_STANDARD.md` |
+| Patient or differential-diagnosis cases | `docs/CLINICAL_CASE_STANDARDS.md` |
+| Photos, atlases, image credits and permissions | `docs/ATLAS_IMAGE_STANDARDS.md` and `docs/CLINPATH_TEXTBOOK_IMAGE_CREDITS.md` |
+| Rooms, art, avatars, customization, UI | this file, `docs/ART_UI_STANDARDS.md` and the room docs it lists |
+| Arcade and battles | `docs/ARCADE_STANDARDS.md` |
+| Workflow, verification and merging | `docs/DEV_QA_STANDARDS.md` |
+
+Each standards file says what is required. Its "Known gaps" list says what the game doesn't meet yet. A documented rule is not proof that a feature is implemented.
+
 ## Mission and non-negotiables
 
 Vet Pharm Quest is a veterinary learning game with illustrated hospital/barn rooms, activities, clickable stations, movement, pet companions, fixed-place customization, progression, and cloud saves. Changes should make the game more coherent **without** sacrificing existing functionality or the owner's ability to customize it.
