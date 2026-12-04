@@ -1754,7 +1754,7 @@ function award(xp,coins){state.xp+=xp;state.coins+=coins;persist();updateHUD()}
 // Existing case completion rewards remain separate and unchanged.
 const STUDY_XP_PER_NEW_MASTERED=10,STUDY_XP_PER_COIN_MILESTONE=100,STUDY_MILESTONE_COINS=10;
 function masterQuestion(namespace,id,correct,arcadeXP){
- const rewardXP=namespace==='pathology-final-mcq'&&/^jeopardy-v[12]:/.test(id)&&[5,20,30,40,50].includes(arcadeXP)?arcadeXP:namespace==='arcade'&&[5,10,20].includes(arcadeXP)?arcadeXP:STUDY_XP_PER_NEW_MASTERED;
+ const rewardXP=namespace==='pathology-final-mcq'&&/^jeopardy-v[12]:/.test(id)&&[5,20,30,40,50,60,80,100].includes(arcadeXP)?arcadeXP:namespace==='arcade'&&[5,10,20].includes(arcadeXP)?arcadeXP:STUDY_XP_PER_NEW_MASTERED;
  if(!correct||typeof namespace!=='string'||typeof id!=='string'||!namespace||!id)return {xp:0,coins:0,reason:'incorrect'};
  if(!state.rewardLedger||typeof state.rewardLedger!=='object'||Array.isArray(state.rewardLedger))state.rewardLedger={};
  const key=namespace+':'+id;
