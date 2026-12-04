@@ -142399,6 +142399,223 @@
       "sourceUrl": "https://eclinpath.com/case-1-2026/2/",
       "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
       "originalFilename": "DC_Feb2026_Fig5_labeled-600x481.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2025/fig2.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2025/fig2.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2025/fig2.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "endocrine"
+      ],
+      "organ": [
+        "parathyroid gland (ectopic, thoracic inlet)"
+      ],
+      "disease": [
+        "Primary hyperparathyroidism"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [
+        "Parathyroid adenoma"
+      ],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [],
+      "exam": [
+        4
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2025 (Feb 2025) — Tracy Stokol; case from Nemo Farm Animal Clinic, Cornell University Hospital for Animals"
+      ],
+      "tags": [
+        "eClinPath",
+        "hypercalcemia",
+        "endocrine tumor",
+        "unlabeled"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 37.4 · Q3"
+        }
+      ],
+      "title": "Thoracic inlet mass aspirate: dense packets of uniform epithelial cells in a bloody background (endocrine pattern)",
+      "description": "Interpretation per the eClinPath case explanation (paraphrased).",
+      "sampleType": "fine-needle aspirate (direct smear)",
+      "magnification": "20x objective",
+      "sourceUrl": "https://eclinpath.com/case-1-2025/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Figure-2_20x-COM.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2025/fig3.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2025/fig3.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2025/fig3.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "endocrine"
+      ],
+      "organ": [
+        "parathyroid gland (ectopic, thoracic inlet)"
+      ],
+      "disease": [
+        "Primary hyperparathyroidism"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [
+        "Parathyroid adenoma"
+      ],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [],
+      "exam": [
+        4
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2025 (Feb 2025) — Tracy Stokol; case from Nemo Farm Animal Clinic, Cornell University Hospital for Animals"
+      ],
+      "tags": [
+        "eClinPath",
+        "hypercalcemia",
+        "endocrine tumor",
+        "unlabeled"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 37.4 · Q4"
+        }
+      ],
+      "title": "Thoracic inlet mass aspirate: uniform cuboidal endocrine-type cells in packets",
+      "description": "Interpretation per the eClinPath case explanation (paraphrased).",
+      "sampleType": "fine-needle aspirate (direct smear)",
+      "magnification": "50x objective",
+      "sourceUrl": "https://eclinpath.com/case-1-2025/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Figure-3_50x-COM-1.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2025/fig4.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2025/fig4.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2025/fig4.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "endocrine"
+      ],
+      "organ": [
+        "parathyroid gland (ectopic, thoracic inlet)"
+      ],
+      "disease": [
+        "Primary hyperparathyroidism"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [
+        "Parathyroid adenoma"
+      ],
+      "etiology": [],
+      "photoType": "cytology",
+      "lecture": [],
+      "exam": [
+        4
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2025 (Feb 2025) — Tracy Stokol; case from Nemo Farm Animal Clinic, Cornell University Hospital for Animals"
+      ],
+      "tags": [
+        "eClinPath",
+        "hypercalcemia",
+        "endocrine tumor",
+        "unlabeled"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 37.4 · Q5"
+        }
+      ],
+      "title": "Thoracic inlet mass aspirate: uniform epithelial cells with hemosiderin-laden macrophages",
+      "description": "Interpretation per the eClinPath case explanation (paraphrased).",
+      "sampleType": "fine-needle aspirate (direct smear)",
+      "magnification": "100x objective",
+      "sourceUrl": "https://eclinpath.com/case-1-2025/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Figure-4_100x-COM.jpg"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-1-2025/fig5.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-1-2025/fig5.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-1-2025/fig5.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "endocrine"
+      ],
+      "organ": [
+        "parathyroid gland (ectopic, thoracic inlet)"
+      ],
+      "disease": [
+        "Primary hyperparathyroidism"
+      ],
+      "diseaseProcess": [
+        "neoplasia"
+      ],
+      "morphologicDiagnosis": [
+        "Parathyroid adenoma"
+      ],
+      "etiology": [],
+      "photoType": "histology",
+      "lecture": [],
+      "exam": [
+        4
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), Case 1 2025 (Feb 2025) — Tracy Stokol; case from Nemo Farm Animal Clinic, Cornell University Hospital for Animals"
+      ],
+      "tags": [
+        "eClinPath",
+        "hypercalcemia",
+        "endocrine tumor",
+        "labeled (arrows)"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 37.4 · Q8"
+        }
+      ],
+      "title": "Parathyroid adenoma, thoracic inlet: pseudoencapsulated mass with hemosiderophages (arrow) and ectatic vessels (arrowheads)",
+      "description": "Interpretation per the eClinPath case explanation (paraphrased).",
+      "sampleType": "excised mass (formalin-fixed, paraffin-embedded)",
+      "magnification": "4x objective",
+      "sourceUrl": "https://eclinpath.com/case-1-2025/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Figure-5_COM-HE_4x.jpg",
+      "stain": "H&E"
     }
   }
 }
