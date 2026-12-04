@@ -17,7 +17,7 @@ function photoStore(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}cat
 function updatePhoto(id,image){const state=photoStore();if(image)state[id]=image;else delete state[id];try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
 function modal(title,body){ui?.showModal(title,'<div class="vpq-path-pastel">'+body+'</div>')}
 function start(api,chosen='all'){
- ui=api;starredOnly=false;filter=chosen==='all'?conditionLecture:String(chosen);if(chosen!=='all')conditionLecture=String(chosen);caseExam=groupForLecture(conditionLecture)?.id||'7';roundsOnly=false;practiceMode='all';menu();
+ ui=api;caseStyle='all';starredOnly=false;drillMode='';shuffledIds=[];filter=chosen==='all'?conditionLecture:String(chosen);if(chosen!=='all')conditionLecture=String(chosen);caseExam=groupForLecture(conditionLecture)?.id||'7';roundsOnly=false;practiceMode='all';menu();
  const owner=window.VPQ_NECROPSY_OWNER_PUBLISH;
  owner?.load?.().then(()=>{
   if(ui===api&&ui.body.querySelector('[data-pathdiff-filter]')&&!ui.body.querySelector('[data-necro-create-submit]'))menu();
@@ -25,7 +25,7 @@ function start(api,chosen='all'){
 }
 function shuffleArray(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function caseSequence(){
- const filtered=libraryCases().filter(x=>caseStyle==='all'||(caseStyle==='staged'?!!x.stagedId:!x.stagedId)).filter(x=>starredOnly?caseStars.has(String(x.id)):drillMode?(x.drill||[]).includes(drillMode):((!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(practiceMode==='all'||practiceMode==='DDx'&&x.sourceType!=='SBA'||practiceMode==='clinical'&&!x.sourceType)&&(filter==='all'||x.lecture===filter)));
+ const filtered=libraryCases().filter(x=>starredOnly||caseStyle==='all'||(caseStyle==='staged'?!!x.stagedId:!x.stagedId)).filter(x=>starredOnly?caseStars.has(String(x.id)):drillMode?(x.drill||[]).includes(drillMode):((!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(practiceMode==='all'||practiceMode==='DDx'&&x.sourceType!=='SBA'||practiceMode==='clinical'&&!x.sourceType)&&(filter==='all'||x.lecture===filter)));
  // Start in a randomized order, rather than showing cases in source/best-first order.
  // Keep that order stable while reviewing an individual session.
  const ids=filtered.map(x=>x.id),existing=new Set(shuffledIds);
@@ -34,7 +34,7 @@ function caseSequence(){
  const order=new Map(shuffledIds.map((id,i)=>[id,i]));
  return filtered.sort((a,b)=>(order.get(a.id)??Infinity)-(order.get(b.id)??Infinity));
 }
-function shuffleCases(){shuffledIds=shuffleArray(allCases().filter(x=>drillMode?(x.drill||[]).includes(drillMode):((!roundsOnly||!!x.sourceCaseId)&&caseInExam(x)&&(filter==='all'||x.lecture===filter))).map(x=>x.id));current=null;phase=0;leading=-1;grossLeading=-1;shortlist=[];leadHint=false;caseReward=null;optionOrder=[];return menu();}
+function shuffleCases(){shuffledIds=shuffleArray(caseSequence().map(x=>x.id));current=null;phase=0;leading=-1;grossLeading=-1;shortlist=[];leadHint=false;caseReward=null;optionOrder=[];return menu();}
 function prepareCase(id){const staged=libraryCases().find(x=>x.id===id&&x.stagedId);if(staged)return window.VPQ_PATH_FINAL?.openStagedCase(staged.stagedId);current=id;morphDraft='';extraAnswer=-1;extraOpen=false;extraAnswer=-1;extraOpen=false;phase=0;leading=-1;grossLeading=-1;leadHint=false;shortlist=[];caseReward=null;const found=allCases().find(x=>x.id===id);optionOrder=shuffleArray((found?.options||[]).map((_,i)=>i));return view();}
 function caseDisplay(x){return {...x,...(window.VPQ_NECROPSY_OWNER_PUBLISH?.getText?.('case',x.id)||{})}}
 function signalment(x){
@@ -891,9 +891,9 @@ function init(api){
  reader.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,780/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const ok=updatePhoto(d.pathdiffPhoto,c.toDataURL('image/jpeg',0.67));if(ok)view();else modal('Image too large','<p>Browser storage is full. Please resize the image and try again.</p><button data-pathdiff-list="1">Return to cases</button>')};img.src=String(reader.result)};reader.readAsDataURL(file);
  },true);
 }
-function openCase(id){starredOnly=false;const found=allCases().find(x=>x.id===id);if(found){conditionLecture=String(found.lecture);selectedExam=groupForLecture(found.lecture)?.id||'7';caseExam=selectedExam;filter=conditionLecture;practiceMode='all';roundsOnly=false;shuffledIds=[];return prepareCase(id)}return menu()}
+function openCase(id){starredOnly=false;caseStyle='all';drillMode='';const found=libraryCases().find(x=>x.id===id);if(found){conditionLecture=String(found.lecture);selectedExam=groupForLecture(found.lecture)?.id||'7';caseExam=selectedExam;filter=conditionLecture;practiceMode='all';roundsOnly=false;shuffledIds=[];return prepareCase(id)}return menu()}
 function draftPhoto(id){return photoStore()[id]||''}
 function draftText(id){return {}}
-function openStagedLibrary(api){ui=api;caseStyle='staged';starredOnly=false;drillMode='';filter='all';caseExam='all';practiceMode='all';roundsOnly=false;shuffledIds=[];return menu()}
+function openStagedLibrary(api){ui=api;caseStyle='all';starredOnly=false;drillMode='';filter='all';caseExam='all';practiceMode='all';roundsOnly=false;shuffledIds=[];return menu()}
 return {init,start,cases:data,openCase,openStagedLibrary,openExam7Rounds:(lecture)=>openExam7Rounds(lecture),exam7Matches,draftPhoto,draftText,openConditionInventory:conditionIndex,openLectureFlashcards:(api,lecture)=>{ui=api;conditionLecture=String(lecture);startFlash('lecture')},showConditions:(lecture)=>{if(lecture)conditionLecture=String(lecture);conditionIndex()}};
 })();
