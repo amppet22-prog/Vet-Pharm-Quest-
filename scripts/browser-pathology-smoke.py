@@ -112,6 +112,25 @@ try:
         assert driver.execute_script("""
           return !!document.querySelector('[data-pathfound-visual="' + arguments[0] + '"]');
         """, lecture), "Foundations lesson lost its visual practice link"
+    driver.execute_script("""
+      window.VPQ_PATH_MCQ_CENTER.open(undefined, '60');
+      document.querySelector('[data-pathmcq-openone="gi6-l60-ascites-pressure"]').click();
+    """)
+    wait.until(lambda _: driver.execute_script("""
+      const photo = document.querySelector('#modalBody img[src$="/ascites-dog.jpg"]');
+      return photo?.complete && photo.naturalWidth > 0;
+    """))
+    driver.execute_script("""
+      [...document.querySelectorAll('[data-pathmcq-answer]')].find(
+        button => button.textContent.includes('Increased hydrostatic pressure')
+      ).click();
+    """)
+    assert "Systemic venous congestion" in driver.find_element(By.ID, "modalBody").text
+    assert driver.execute_script("""
+      return window.VPQ_PATH_EXAM6_INDEX_LINKS.links(
+        '60', 'Ascites, fat necrosis and peritonitis'
+      ).some(link => link.title === 'Peritonitis');
+    """), "Lecture 60 peritoneal objective lost its atlas link"
     driver.execute_script("document.querySelector('#closeModal').click()")
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
