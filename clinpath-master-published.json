@@ -171,6 +171,27 @@
       ],
       "correct": 0,
       "photo": ""
+    },
+    "e3-h08": {
+      "id": "e3-h08",
+      "topic": "Exam 3 · Liver & muscle enzymes",
+      "q": "A horse has CK 2,800 and AST 900 at 12 h after a trailer accident. Expected at 72 h?",
+      "back": "",
+      "why": "Horse AST T½ 7–8 days. Can give clues to chronicity as well.",
+      "source": "L21 (Parsley)",
+      "exams": [
+        "3"
+      ],
+      "options": [
+        "CK much lower; AST still increased",
+        "Both normal",
+        "CK higher; AST normal",
+        "Both unchanged",
+        "Pathology lecture LMU"
+      ],
+      "correct": 0,
+      "photo": "",
+      "skill": "liver"
     }
   }
 }
