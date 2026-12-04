@@ -1147,6 +1147,91 @@
       },
       "updated": "2026-12-04T08:38:56.428Z",
       "approvedBy": "amppet22-prog"
+    },
+    "r75-seminoma": {
+      "title": "Cryptorchid dog with bulging pale testicular mass",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/r75-seminoma-1796377659752-0.jpg",
+          "source": "",
+          "credit": "02161, TESTICLE submitted by READ.",
+          "caption": "Canine testical",
+          "comparisonLabel": "",
+          "type": "gross",
+          "external": false,
+          "lectures": [
+            "75"
+          ],
+          "systems": [
+            "Male reproduction"
+          ],
+          "conditionId": "r75-seminoma"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/r75-seminoma-1796377659752-0.jpg",
+        "source": "",
+        "credit": "02161, TESTICLE submitted by READ.",
+        "caption": "Canine testical",
+        "comparisonLabel": "",
+        "type": "gross",
+        "external": false,
+        "lectures": [
+          "75"
+        ],
+        "systems": [
+          "Male reproduction"
+        ],
+        "conditionId": "r75-seminoma"
+      },
+      "text": {
+        "title": "Cryptorchid dog with bulging pale testicular mass",
+        "age": "",
+        "speciesName": "Canine",
+        "breed": "Mixed ",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "An older dog with an abdominally retained testis has a pale soft solid testicular mass that bulges when the tunica is cut. No feminization or symmetric alopecia is evident.",
+        "gross": "Solid soft pale gray-white testicular enlargement, bulging cut surface, unlike small yellow greasy interstitial nodules.",
+        "histo": "Sheets or lobules of large uniform-to-pleomorphic germ cells with vesicular nuclei and prominent nucleoli, divided by delicate fibrous septa, often with lymphocytes.",
+        "morph": "Testis: germ-cell neoplasm (seminoma)",
+        "mechanism": "Neoplastic germ cells expand testicular parenchyma. Cryptorchidism predisposes to certain testicular neoplasms and retained heat impairs spermatogenesis.",
+        "tests": "Testicular histopathology and inspection of both testes; evaluate regional nodes if malignant behavior suspected.",
+        "species": "Older cryptorchid male dog",
+        "options": [
+          {
+            "name": "Testicular seminoma",
+            "supports": "Species, gross distribution and microscopic pattern collectively provide the strongest diagnosis.",
+            "against": "Definitive etiology and behavior require appropriate sampling and confirmatory testing.",
+            "hist": "Sheets or lobules of large uniform-to-pleomorphic germ cells with vesicular nuclei and prominent nucleoli, divided by delicate fibrous septa, often with lymphocytes.",
+            "role": "best"
+          },
+          {
+            "name": "Sertoli cell tumor",
+            "supports": "Can arise in a cryptorchid testis and expand it.",
+            "against": "Endocrine feminization and tubular neoplastic Sertoli cell pattern favor this tumor.",
+            "hist": "Palisading Sertoli-like cells arranged in tubules/cords.",
+            "role": "less"
+          },
+          {
+            "name": "Leydig interstitial-cell tumor",
+            "supports": "Older dogs may have circumscribed testicular nodules.",
+            "against": "Often smaller soft yellow greasy nodule rather than bulging white germ-cell mass.",
+            "hist": "Polyhedral eosinophilic/vacuolated interstitial cells.",
+            "role": "less"
+          },
+          {
+            "name": "Testicular lymphoma",
+            "supports": "Pale soft infiltrative testicular mass can mimic seminoma.",
+            "against": "Lymphoid cell phenotype and infiltrative diffuse architecture distinguish lymphoma.",
+            "hist": "Sheets of atypical lymphocytes replacing tissue.",
+            "role": "less"
+          }
+        ],
+        "best": "Testicular seminoma"
+      },
+      "updated": "2026-12-04T09:47:42.534Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
