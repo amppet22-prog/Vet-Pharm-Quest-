@@ -3867,6 +3867,351 @@
       "explanation": "Vascular wall injury promotes thrombosis and impaired perfusion.",
       "category": "jeopardy",
       "difficulty": "Advanced"
+    },
+    "jeopardy-v2:pem-pattern": {
+      "key": "jeopardy-v2:pem-pattern",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16, 29–30 · original question",
+      "prompt": "A sheep has cerebral cortical malacia. Microscopy identifies necrosis of gray matter with relative preservation of underlying white matter. Which term most specifically identifies the affected tissue and process?",
+      "options": [
+        "Leukoencephalomalacia",
+        "Polioencephalomalacia",
+        "Granulomatous encephalitis",
+        "Cerebellar hypoplasia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Polio- denotes gray matter, and malacia denotes tissue softening associated with necrosis. Leukoencephalomalacia affects white matter.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:hepatic-remodeling": {
+      "key": "jeopardy-v2:hepatic-remodeling",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 34–35 · original question",
+      "prompt": "A chronically damaged liver contains regenerating hepatocellular nodules separated by fibrous tissue, with loss of normal hepatic parenchyma and distortion of lobular architecture. Which lesion integrates all three processes?",
+      "options": [
+        "Nodular hyperplasia",
+        "Chronic passive congestion",
+        "Cirrhosis",
+        "Multifocal hepatic abscessation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cirrhosis combines nodular regeneration, atrophy and fibrosis. Nodular hyperplasia does not necessarily entail diffuse fibrotic remodeling.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:peripheral-nerve-neoplasia": {
+      "key": "jeopardy-v2:peripheral-nerve-neoplasia",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question",
+      "prompt": "Schwannoma, neurofibroma and perineurioma are differential diagnoses for a mass arising from a peripheral nerve. Which broad neoplastic category links them?",
+      "options": [
+        "Peripheral nerve sheath tumors",
+        "Neuroendocrine tumors",
+        "Lymphoid tumors",
+        "Meningothelial tumors"
+      ],
+      "correctIndex": 0,
+      "explanation": "These neoplasms are associated with constituents of peripheral nerve sheaths. Specific classification requires histopathologic assessment.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:calf-palate-case": {
+      "key": "jeopardy-v2:calf-palate-case",
+      "custom": true,
+      "lecture": "60",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Course practice PDF · GI pp. 23–24 · original question",
+      "prompt": "A newborn calf has milk emerging from its nostrils during feeding. Examination reveals a cleft in the hard palate. Which organ system is particularly vulnerable to secondary aspiration injury?",
+      "options": [
+        "Urinary system",
+        "Integumentary system",
+        "Endocrine system",
+        "Respiratory system"
+      ],
+      "correctIndex": 3,
+      "explanation": "An oral-nasal communication permits milk to enter the respiratory tract, risking aspiration bronchopneumonia.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:bvd-etiology": {
+      "key": "jeopardy-v2:bvd-etiology",
+      "custom": true,
+      "lecture": "67",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 9–10 · original question",
+      "prompt": "Bovine viral diarrhea virus infection during fetal development is associated with which congenital neurologic lesion in the course?",
+      "options": [
+        "Cerebral hematoma",
+        "Cerebellar hypoplasia",
+        "Spinal cord lymphoma",
+        "Cerebral abscess"
+      ],
+      "correctIndex": 1,
+      "explanation": "The supplied course case associates fetal BVDV infection with cerebellar hypoplasia.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:renal-pigment-mechanism": {
+      "key": "jeopardy-v2:renal-pigment-mechanism",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question",
+      "prompt": "A goat with confirmed copper-associated intravascular hemolysis has bilateral dark kidneys and pigment-mediated tubular epithelial injury. What renal process best fits?",
+      "options": [
+        "Hemoglobinuric nephrosis",
+        "Suppurative pyelonephritis",
+        "Immune-mediated glomerulonephritis",
+        "Hydronephrosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Intravascular hemolysis releases hemoglobin, which can injure renal tubular epithelium. The course identifies hemoglobinuric nephrosis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:myocardial-differential": {
+      "key": "jeopardy-v2:myocardial-differential",
+      "custom": true,
+      "lecture": "53",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 32–35 · original question",
+      "prompt": "A cow has pale myocardial lesions. Histology reveals dense collagen replacing lost cardiomyocytes, without a neoplastic lymphoid infiltrate. Which process best fits?",
+      "options": [
+        "Myocardial lymphoma",
+        "Myocardial edema",
+        "Myocardial fibrosis",
+        "Myocardial lipidosis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Replacement collagen indicates fibrosis. Lymphoma is an important gross differential in cattle, but requires evidence of neoplastic lymphoid infiltration.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:hepatic-tumor-contrast": {
+      "key": "jeopardy-v2:hepatic-tumor-contrast",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29; reasoning extension · original question",
+      "prompt": "Which neoplasm arises from hepatocytes rather than biliary epithelium?",
+      "options": [
+        "Cholangiocarcinoma",
+        "Hepatocellular carcinoma",
+        "Biliary adenoma",
+        "Biliary cystadenoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hepatocellular carcinoma arises from hepatocytes; the other choices are biliary epithelial neoplasms.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:cardiac-case": {
+      "key": "jeopardy-v2:cardiac-case",
+      "custom": true,
+      "lecture": "50",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 22–25 · original question",
+      "prompt": "A calf has a persistent communication between the two atria at the site of a normal fetal opening. Which developmental structure failed to close?",
+      "options": [
+        "Ductus arteriosus",
+        "Ductus venosus",
+        "Foramen ovale",
+        "Umbilical vein"
+      ],
+      "correctIndex": 2,
+      "explanation": "The foramen ovale is the fetal interatrial communication; the ductus arteriosus connects the pulmonary artery and aorta.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:haemonchus-etiology": {
+      "key": "jeopardy-v2:haemonchus-etiology",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · GI pp. 5–8 · original question",
+      "prompt": "Haemonchus contortus feeds on blood in which compartment of a sheep's stomach?",
+      "options": [
+        "Rumen",
+        "Reticulum",
+        "Omasum",
+        "Abomasum"
+      ],
+      "correctIndex": 3,
+      "explanation": "Adult Haemonchus contortus inhabit the abomasum and consume blood, leading to anemia and protein loss.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:cardiac-hardware-etiology": {
+      "key": "jeopardy-v2:cardiac-hardware-etiology",
+      "custom": true,
+      "lecture": "53",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 30–31 · original question",
+      "prompt": "Which stomach compartment is penetrated by a foreign body in classic bovine hardware disease?",
+      "options": [
+        "Reticulum",
+        "Rumen",
+        "Omasum",
+        "Abomasum"
+      ],
+      "correctIndex": 0,
+      "explanation": "A sharp foreign body may penetrate the reticulum and extend toward the pericardium, producing traumatic reticuloperitonitis and potentially pericarditis.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:gi-bleeding-case": {
+      "key": "jeopardy-v2:gi-bleeding-case",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Course practice PDF · GI pp. 5–8 · original question",
+      "prompt": "A sheep with heavy abomasal nematodiasis has markedly pale mucous membranes. Which hematologic abnormality best explains the pallor in the supplied case?",
+      "options": [
+        "Thrombocytosis",
+        "Anemia",
+        "Neutrophilia",
+        "Eosinophilia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Blood feeding by abomasal nematodes produces erythrocyte loss and anemia.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:neuro-focal-case": {
+      "key": "jeopardy-v2:neuro-focal-case",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 7–8 · original question",
+      "prompt": "An older cat has one discrete mass attached to the leptomeninges. Which lesion distribution term is most appropriate?",
+      "options": [
+        "Diffuse",
+        "Multifocal",
+        "Focal",
+        "Multifocal to coalescing"
+      ],
+      "correctIndex": 2,
+      "explanation": "A single discrete lesion is focal. This question asks for the distribution rather than the tumor diagnosis.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:renal-morph-case": {
+      "key": "jeopardy-v2:renal-morph-case",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question",
+      "prompt": "One kidney in a goat has a markedly dilated renal pelvis while the opposite kidney is unaffected. Which primary lesion is represented?",
+      "options": [
+        "Hydronephrosis",
+        "Renal aplasia",
+        "Polycystic kidney disease",
+        "Renal cortical infarction"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hydronephrosis denotes dilation of the renal collecting system; persistent obstruction may lead to parenchymal atrophy.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:renal-pulpy-etiology": {
+      "key": "jeopardy-v2:renal-pulpy-etiology",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 13–14 · original question",
+      "prompt": "Which bacterial toxinotype is associated with pulpy kidney disease in sheep in the course review?",
+      "options": [
+        "Clostridium perfringens type A",
+        "Clostridium perfringens type B",
+        "Clostridium perfringens type C",
+        "Clostridium perfringens type D"
+      ],
+      "correctIndex": 3,
+      "explanation": "The course associates pulpy kidney disease (enterotoxemia) with C. perfringens type D. Renal autolysis and gross appearance should not be used as definitive etiologic confirmation.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
     }
   }
 }
