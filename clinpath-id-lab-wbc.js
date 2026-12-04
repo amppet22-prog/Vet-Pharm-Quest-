@@ -79,4 +79,9 @@ B.platelets={title:'Platelets',icon:'🟣',src:'CP17 Lab Evaluation of Hemostasi
   I(P,'ckcs','ckcs-macro','Macrothrombocytopenia (Cavalier King Charles Spaniel)','Fewer, giant platelets (arrow) in a healthy dog.','Inherited (β1-tubulin mutation); no bleeding — don\'t treat as IMT.','Few but giant platelets in a healthy Cavalier are…','Hereditary macrothrombocytopenia',['Hereditary macrothrombocytopenia','IMT needing prednisone','DIC','Anaplasma platys']),
   I(P,'thrombocytosis','thrombocytosis-ida','Thrombocytosis with iron deficiency','Many platelets among hypochromic RBCs.','Iron deficiency (chronic blood loss) → reactive thrombocytosis.','Thrombocytosis + hypochromic microcytic RBCs suggest…','Chronic blood loss / iron deficiency',['Chronic blood loss / iron deficiency','IMT','DIC','Lead toxicity']),
   X('aplatys-ecp','infectious-agents-blood/A-platys-592.jpg','Anaplasma platys (eClinPath)','Morula within a dog platelet.','Thrombocytopenic dog; cyclic thrombocytopenia.','Anaplasma platys causes…','Infectious cyclic thrombocytopenia in dogs',['Infectious cyclic thrombocytopenia in dogs','Hemolytic anemia in cattle','Granulocytic anaplasmosis in horses','Lymphocytosis'])]};
+
+/* Local backups: if eClinPath stops serving a photo, show the matching lecture photo and credit it instead. */
+const FB={'aphago-horse':'wbc/anaplasma-phago','morula-dog':'wbc/ehrlichia-canis','aplatys-ecp':'plt/aplatys-wg'};
+const FBC='Backup photo (eClinPath did not load): CP12/CP17 lecture slides (Harvey), LMU CVM 733 2026 — may be a different patient or species than named.';
+Object.values(B).forEach(b=>(b.items||[]).forEach(it=>{const k=String(it.id).replace(/^ecp:/,'');if(String(it.id).startsWith('ecp:')&&FB[k]&&!it.fb){it.fb='hematology/'+FB[k]+'.jpg';it.fbc=FBC}}));
 })();
