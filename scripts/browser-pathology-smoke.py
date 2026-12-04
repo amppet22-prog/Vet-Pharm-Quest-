@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Automated local-browser smoke test; no user account or cloud state is touched."""
+from __future__ import annotations
+import os
+import time
+from pathlib import Path
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+
+BASE = os.getenv("VPQ_TEST_URL", "http://127.0.0.1:8765/")
+OUT = Path(os.getenv("VPQ_SHOT_DIR", "artifacts/game-visual-smoke"))
+OUT.mkdir(parents=True, exist_ok=True)
+opts = Options()
+opts.add_argument("--headless=new")
+opts.add_argument("--no-sandbox")
+opts.add_argument("--disable-dev-shm-usage")
+opts.add_argument("--disable-background-networking")
+opts.add_argument("--window-size=1440,900")
+opts.add_argument("--force-device-scale-factor=1")
+opts.add_argument("--disable-gpu")
+opts.add_argument("--disable-features=Translate")
+driver = webdriver.Chrome(options=opts)
+wait = WebDriverWait(driver, 25)
+
+def room():
+    return driver.execute_script("return document.querySelector('#stage')?.dataset?.room || ''")
+
+def travel(target):
+    driver.execute_script("""
+      const button=document.querySelector('#roomnav [data-room="'+arguments[0]+'"]');
+      if(!button)throw new Error('Missing room navigation: '+arguments[0]);
+      button.click();
+    """, target)
+    wait.until(lambda _: room() == target)
+
+def shot(label):
+    time.sleep(0.45)
+    driver.save_screenshot(str(OUT / (label + ".png")))
+
+try:
+    driver.get(BASE + "?vpq_enter=1&room=reception")
+    wait.until(lambda _: driver.execute_script("return !!window.VPQ_PATH_FINAL?.open && !!document.querySelector(\'#roomnav button[data-room=study]\')"))
+    # Test actual Final Mode destinations and the unified staged case renderer.
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=pathhome]')"))
+    for action, expected in (("visual","Visual Study Guides"),("minihome","Lecture Mini-Exams"),("pathhome","Pathogen mastery"),("sharedphotos","Shared pathology photograph library"),("comparehome","Comparative visual practice"),("mockhome","Final exam rehearsal"),("remedhome","Adaptive remediation"),("recaphome","Course review"),("inventory","Lecture knowledge inventory")):
+        driver.execute_script("document.querySelector('[data-pfinal='+arguments[0]+']').click()",action)
+        wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
+        driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
+    driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
+    driver.execute_script("""const s=document.querySelector('[data-pathdiff-case-style]');s.value='staged';s.dispatchEvent(new Event('change',{bubbles:true}));""")
+    assert driver.execute_script("return document.querySelectorAll('[data-pathdiff-open]').length===14"), "Staged case filter missing cases"
+    driver.execute_script("""[...document.querySelectorAll('[data-pathdiff-open]')].find(b=>b.dataset.pathdiffOpen==='dd2:foal-lung').click()""")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=zoom] img')"))
+    wait.until(lambda _: driver.execute_script("const i=document.querySelector('[data-pfinal=zoom] img');return i.complete&&i.naturalWidth>0"))
+    for _ in range(4):
+        driver.execute_script("""const b=document.querySelector('[data-pfinal^="answer:"]');if(!b)throw Error('Missing case answer');b.click();const submit=document.querySelector('[data-pfinal=submitmulti]');if(submit)submit.click();""")
+        wait.until(lambda _: driver.execute_script("const b=document.querySelector('[data-pfinal=next]');return b&&!b.disabled"))
+        driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
+    assert "Session complete" in driver.find_element(By.ID,"modalBody").text
+    assert driver.execute_script("return !!document.querySelector('[data-pfinal^=\"dd:\"]')"), "Next staged case missing"
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    print("Pathology activity navigation, case filter, image loading and progression passed")
+finally:
+    driver.quit()
