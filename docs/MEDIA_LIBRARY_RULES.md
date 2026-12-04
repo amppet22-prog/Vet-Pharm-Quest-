@@ -6,7 +6,7 @@ The owner requested a game-wide, searchable educational photograph reference ban
 
 - `media-library/catalog.json` is the shared versioned catalog on GitHub main.
 - Existing image files remain at their existing repository paths. Do not move, rename, delete, or duplicate them merely to organize the catalog.
-- Future owner-only in-game photo reference interface should read this catalog; it is not yet implemented.
+- Open Settings & Support → Owner Administration → Master Photo Reference Bank. The catalog loads when the owner opens it.
 - Follow `docs/ATLAS_IMAGE_STANDARDS.md` and existing course source/credit standards. This catalog does not grant image reuse permission. Preserve original attribution and documented reuse terms.
 
 ## Catalog contract (schemaVersion 1)
@@ -53,7 +53,7 @@ Do not block ongoing course development to complete the entire inventory. Do not
 
 ## Owner interface boundary
 
-The eventual owner-only interface is a searchable thumbnail reference bank, with tags, enlarged image previews, source/path and usage information. Reuse existing authenticated owner controls; do not introduce authentication or cloud-save changes for this catalog. Hiding a UI is not data security: this repository and its published catalog/photos may be publicly accessible. Do not store private information or credentials here. Owner UI and editing are not implemented by this document.
+The owner-only interface is a searchable thumbnail reference bank, with tags, enlarged image previews, source/path and usage information. Reuse existing authenticated owner controls; do not introduce authentication or cloud-save changes for this catalog. Hiding a UI is not data security: this repository and its published catalog/photos may be publicly accessible. Do not store private information or credentials here. The editor checks game owner membership, verifies the GitHub owner before writes, and publishes metadata to the same catalog using the latest file SHA.
 
 ## Initial scope
 
@@ -66,3 +66,21 @@ The seed catalog registers existing pathology final question image associations.
 - `lecture`/`exam` are filled only for photos whose documented source is a course lecture; textbook (Campbell & Grant; Cian & Monti) and eClinPath photos leave them empty.
 - `usedIn` lists every Identify-It card id, with `"role": "backup photo"` where the photo is the local fallback for an eClinPath-linked card.
 - Still to register: the cytology unit (`clinpath-course-photos/cytology/img`, `/q`), the Exam 2/4 unit figures, and urinalysis figures not in Identify-It.
+
+
+## Owner workflow and verification checklist
+
+- [x] Browse and enlarge photos, search metadata and associations, copy IDs and paths, and filter by course, room, lecture, exam, type and review state. Counts by course and body system include an unspecified category.
+- [x] Add metadata for an existing repository path or edit a record. The editor preserves unknown fields and the stable ID. Save a browser draft or publish with the existing owner vault or a GitHub owner token. The writer reads the latest main catalog, merges independent fields and stops on conflicting changes to the same field. Reopen the latest record before reconciling a conflict.
+- [x] Include imaging modality, projection, positioning, anatomical region and pattern; pathology distribution, chronicity and severity; and clinical pathology sample, cell type, stain and magnification. Preserve Noah’s Archive credit, individual contributor and use restrictions when supplied.
+- [x] Inventory pass: matched the existing necropsy publisher, lecture atlas photo captions, diagnostic imaging publisher, normal radiographic anatomy activities and individual cytology practice items. The original 305 records and all their associations were preserved. Clinical Pathology includes the existing Exotics Identify-It records. Caption and case associations remain subject to diagnostic review, especially when a case contains comparison images.
+- [x] Local verifier checks stable IDs, JSON key uniqueness, canonical paths, file existence and metadata types. Run `python3 scripts/verify-photo-bank.py` to list existing files with identical bytes. Do not remove them automatically.
+- [x] Chromium with simulated account and GitHub responses: guest denial, owner access, search, course/review filters, thumbnails, enlarged photographs, saved drafts, wrong GitHub identity, concurrent field conflict, independent contributor preservation, publish/reopen and logout. Tested 1440, 768 and 360 pixel viewports. Game build and collection/older-save checks passed locally.
+- [ ] Production owner credential and cross-device confirmation. The catalog is public on Pages; management uses authenticated owner permissions.
+- [ ] Incremental inventory continues for unused or undocumented images and remaining Clinical Pathology figures. One Health microscope images and Pharmacology clinical references include off-site links. Surgery and Clinical Skills include schematics and teaching models. Register a photo for these areas or Large Animal Medicine when a local file and an actual activity or source establish that relationship. Keep future Noah’s Archive accessions linked to their contributor and original description.
+- [ ] Audit individual diagnostic labels, rights and cross-course reuse before assigning images to new graded activities.
+
+Developers can search the single catalog directly, for example:
+```sh
+jq -r '.photos[] | select(any(.source[]?; contains("Noah"))) | [.id, .path, .contributor] | @tsv' media-library/catalog.json
+```

@@ -1,0 +1,10 @@
+.vpq-photo-bank { box-sizing:border-box;width:min(96vw,1000px);max-height:90vh;overflow:auto;background:#fcfbfd;color:#263b4e;border:2px solid #a99aba;border-radius:16px;padding:clamp(12px,3vw,28px);overflow-wrap:anywhere }
+.vpq-photo-bank::backdrop {background:#23263996}
+.vpq-photo-bank header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vpq-photo-bank .bank-fields,.vpq-photo-bank .bank-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin:12px 0}
+.vpq-photo-bank label,.vpq-photo-bank strong,.vpq-photo-bank small {display:block}
+.vpq-photo-bank input,.vpq-photo-bank textarea,.vpq-photo-bank select {box-sizing:border-box;width:100%;padding:8px;min-height:42px;font:inherit}
+.vpq-photo-bank button {min-height:42px;padding:8px;margin:3px}
+.vpq-photo-bank .bank-grid button {background:#f4f1f7;text-align:left;overflow:hidden}
+.vpq-photo-bank .bank-grid img {display:block;width:100%;height:135px;object-fit:contain;background:#e7e6ea}
+.vpq-photo-bank .bank-preview {display:block;width:100%;max-height:72vh;object-fit:contain}
