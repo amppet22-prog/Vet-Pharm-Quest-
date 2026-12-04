@@ -1,2 +1,3 @@
-Royal Arcade approved-source sprite crop pack
-Copy assets/arcade/bosses/ to the same repository path. Existing IDs preserved; proposed IDs require registry review. No new artwork generated. Original alpha retained, transparent padding added. Names for adrenal, bladder, mixed parasite provisional. CELL03 shield requires review. Alternate source sheets retained unchanged outside pack. No production install performed.
+Vet Pharm Quest photo import pack
+59 embedded images from the supplied 96-page PDF; original pixel dimensions preserved; JPEG quality 94 for smaller upload.
+Upload this ZIP to the developer working on GitHub. Copy the media-library/imports/noah-dec04 folder to the same repository-relative location. Merge the photos object in catalog-import.json into the current media-library/catalog.json; NEVER replace the master catalog. Search by accession, path and image content before adding. Review uncertain views and verify credits, permissions and course membership before student-facing use. The Davis-Thompson images are separate from Noah’s Arkive. This package does not publish any questions.

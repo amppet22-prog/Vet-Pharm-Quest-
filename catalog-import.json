@@ -1,0 +1,2857 @@
+{
+  "schemaVersion": 1,
+  "photos": {
+    "photo:media-library/imports/noah-dec04/na-p001.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p001.jpg",
+      "path": "media-library/imports/noah-dec04/na-p001.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Renal"
+      ],
+      "organ": [
+        "KIDNEY"
+      ],
+      "disease": [
+        "HYDRONEPHROSIS HYDROURETER"
+      ],
+      "diseaseProcess": [
+        "Degeneration",
+        "ATROPHY"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00020, HYDRONEPHROSIS HYDROURETER, submitted by LEATHERS."
+      ],
+      "tags": [
+        "F00020"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HYDRONEPHROSIS HYDROURETER",
+      "contributor": "LEATHERS",
+      "institution": "",
+      "accessionNumber": "F00020",
+      "relatedGroup": "F00020",
+      "sourcePages": [
+        1
+      ],
+      "imagePage": 1,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Species \nCANINE \nBody System \nRenal \nOrgan \nKIDNEY \nMorphologic process \nDegeneration \nGeneral Pathology \nATROPHY \nRecommended citation \nF00020, HYDRONEPHROSIS HYDROURETER, submitted by LEATHERS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p002.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p002.jpg",
+      "path": "media-library/imports/noah-dec04/na-p002.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Nervous"
+      ],
+      "organ": [
+        "BRAIN"
+      ],
+      "disease": [
+        "BRAIN, THROMBOTIC ENCEPHALOPATHY"
+      ],
+      "diseaseProcess": [
+        "THROMBUS, thrombi/EMBOLUS, emboli"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "HISTOPHILUS SOMNI"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00021, BRAIN, THROMBOTIC ENCEPHALOPATHY, submitted by LEATHERS."
+      ],
+      "tags": [
+        "F00021"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "BRAIN, THROMBOTIC ENCEPHALOPATHY",
+      "contributor": "LEATHERS",
+      "institution": "Washington State University",
+      "accessionNumber": "F00021",
+      "relatedGroup": "F00021",
+      "sourcePages": [
+        2,
+        3
+      ],
+      "imagePage": 2,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00021 \nFrame \n21 \nSpecies \nBOVINE \nBody System \nNervous \n\nOrgan \nBRAIN \nGeneral Pathology \nTHROMBUS, thrombi/EMBOLUS, emboli \nCause \nHISTOPHILUS SOMNI \nCollection \nrum \nContributor \nLEATHERS \nInstitution \nWashington State University \nOpen full image \nRecommended citation \nF00021, BRAIN, THROMBOTIC ENCEPHALOPATHY, submitted by LEATHERS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p004.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p004.jpg",
+      "path": "media-library/imports/noah-dec04/na-p004.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "RABBIT"
+      ],
+      "bodySystem": [
+        "Integumentary"
+      ],
+      "organ": [
+        "EAR"
+      ],
+      "disease": [
+        "DIFFUSE PROLIFERATIVE AND HYPERKERATOTIC OTITIS EXTERNA"
+      ],
+      "diseaseProcess": [
+        "Inflammation",
+        "SEROUS/PURULENT, SUPPURATIVE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "PSOROPTES CUNICULI"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive"
+      ],
+      "tags": [
+        "F00022"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "DIFFUSE PROLIFERATIVE AND HYPERKERATOTIC OTITIS EXTERNA",
+      "contributor": "LEATHERS",
+      "institution": "Washington State University",
+      "accessionNumber": "F00022",
+      "relatedGroup": "F00022",
+      "sourcePages": [
+        4,
+        5
+      ],
+      "imagePage": 4,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00022 \nFrame \n22 \nSpecies \nRABBIT \nBody System \n\nIntegumentary \nOrgan \nEAR \nMorphologic process \nInflammation \nGeneral Pathology \nSEROUS/PURULENT, SUPPURATIVE \nCause \nPSOROPTES CUNICULI \nCollection \nexo \nContributor \nLEATHERS \nInstitution \nWashington State University \nKeywords \nCANKER \nComments \nThis condition is extremely pruritic and each ear may contain literally thousands of mites. There is often \na secondary bacterial infection and a foul smell in severe cases."
+    },
+    "photo:media-library/imports/noah-dec04/na-p006.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p006.jpg",
+      "path": "media-library/imports/noah-dec04/na-p006.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "METASTATIC NASAL ADENOCARCINOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00025, METASTATIC NASAL ADENOCARCINOMA, submitted by LEATHERS."
+      ],
+      "tags": [
+        "F00025"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "METASTATIC NASAL ADENOCARCINOMA",
+      "contributor": "LEATHERS",
+      "institution": "Washington State University",
+      "accessionNumber": "F00025",
+      "relatedGroup": "F00025",
+      "sourcePages": [
+        6,
+        7,
+        8
+      ],
+      "imagePage": 6,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00025 \nFrame \n25 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nLIVER \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR \nCollection \ncan \nContributor \nLEATHERS \nInstitution \nWashington State University \nOpen full image \nRecommended citation \n\nF00025, METASTATIC NASAL ADENOCARCINOMA, submitted by LEATHERS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p008.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p008.jpg",
+      "path": "media-library/imports/noah-dec04/na-p008.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "UMBILICUS"
+      ],
+      "disease": [
+        "UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED"
+      ],
+      "diseaseProcess": [
+        "THROMBUS, thrombi"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00026, UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED, submitted by LEATHERS."
+      ],
+      "tags": [
+        "F00026"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED",
+      "contributor": "LEATHERS",
+      "institution": "Washington State University",
+      "accessionNumber": "F00026",
+      "relatedGroup": "F00026",
+      "sourcePages": [
+        8,
+        9
+      ],
+      "imagePage": 8,
+      "description": "Closed arteries",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00026 \nFrame \n26 \nSpecies \nBOVINE \n\nBody System \nCardiac \nOrgan \nUMBILICUS \nGeneral Pathology \nTHROMBUS, thrombi \nCollection \nrum \nContributor \nLEATHERS \nInstitution \nWashington State University \nOpen full image \nRecommended citation \nF00026, UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED, submitted by LEATHERS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p010.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p010.jpg",
+      "path": "media-library/imports/noah-dec04/na-p010.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "UMBILICUS"
+      ],
+      "disease": [
+        "UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED"
+      ],
+      "diseaseProcess": [
+        "THROMBUS, thrombi"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00026, UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED, submitted by LEATHERS."
+      ],
+      "tags": [
+        "F00026"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED",
+      "contributor": "LEATHERS",
+      "institution": "Washington State University",
+      "accessionNumber": null,
+      "relatedGroup": "F00026",
+      "sourcePages": [
+        8,
+        9
+      ],
+      "imagePage": 10,
+      "description": "Open arteries; related view, accession of this view not independently supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00026 \nFrame \n26 \nSpecies \nBOVINE \n\nBody System \nCardiac \nOrgan \nUMBILICUS \nGeneral Pathology \nTHROMBUS, thrombi \nCollection \nrum \nContributor \nLEATHERS \nInstitution \nWashington State University \nOpen full image \nRecommended citation \nF00026, UMBILICAL ARTERIES SEPTIC OMPHALITIS ARTERIES CLOSED, submitted by LEATHERS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p011.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p011.jpg",
+      "path": "media-library/imports/noah-dec04/na-p011.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Nervous"
+      ],
+      "organ": [
+        "CEREBELLUM"
+      ],
+      "disease": [
+        "CEREBELLAR ABSCESS"
+      ],
+      "diseaseProcess": [
+        "Inflammation",
+        "PURULENT, SUPPURATIVE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00030, CEREBELLAR ABSCESS, submitted by LEATHERS."
+      ],
+      "tags": [
+        "F00030"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "CEREBELLAR ABSCESS",
+      "contributor": "LEATHERS",
+      "institution": "Washington State University",
+      "accessionNumber": "F00030",
+      "relatedGroup": "F00030",
+      "sourcePages": [
+        11,
+        12
+      ],
+      "imagePage": 11,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00030 \nFrame \n30 \nSpecies \nBOVINE \nBody System \nNervous \n\nOrgan \nCEREBELLUM \nMorphologic process \nInflammation \nGeneral Pathology \nPURULENT, SUPPURATIVE \nCollection \nrum \nContributor \nLEATHERS \nInstitution \nWashington State University \nOpen full image \nRecommended citation \nF00030, CEREBELLAR ABSCESS, submitted by LEATHERS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p013.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p013.jpg",
+      "path": "media-library/imports/noah-dec04/na-p013.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "DIFFUSE HEPATOCELLULAR LIPIDOSIS"
+      ],
+      "diseaseProcess": [
+        "FATTY CHANGE, STEATOSIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "DIABETES MELLITUS"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00051, DIFFUSE HEPATOCELLULAR LIPIDOSIS, submitted by CHEVILLE."
+      ],
+      "tags": [
+        "F00051"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "DIFFUSE HEPATOCELLULAR LIPIDOSIS",
+      "contributor": "CHEVILLE",
+      "institution": "National Animal Disease Center",
+      "accessionNumber": "F00051",
+      "relatedGroup": "F00051",
+      "sourcePages": [
+        13,
+        14
+      ],
+      "imagePage": 13,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00051 \nFrame \n51 \nSpecies \nCANINE \nBody System \n\nGastrointestinal \nOrgan \nLIVER \nGeneral Pathology \nFATTY CHANGE, STEATOSIS \nCause \nDIABETES MELLITUS \nCollection \ncan \nContributor \nCHEVILLE \nInstitution \nNational Animal Disease Center \nKeywords \nMETABOLIC SYNDROME, FATTY DEGENERATION \nComments \nThere are many causes forms of this condition, which are generally either metabolic or toxic, but two that \nshould be always considered are diabetes mellitus and hyperadrenocorticism. Certain breeds with \nhyperlipidemic syndromes, like Miniature Schnauzers, may also flood their livers woth so much fat they \nmay appear grossly lipemic. Livers with abundant fat are also prone to fracture. \nOpen full image \nRecommended citation \nF00051, DIFFUSE HEPATOCELLULAR LIPIDOSIS, submitted by CHEVILLE."
+    },
+    "photo:media-library/imports/noah-dec04/na-p015.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p015.jpg",
+      "path": "media-library/imports/noah-dec04/na-p015.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH UREMIC ULCERS"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "COAGULATIVE NECROSIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00053, STOMACH UREMIC ULCERS, submitted by CHEVILLE."
+      ],
+      "tags": [
+        "F00053"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "STOMACH UREMIC ULCERS",
+      "contributor": "CHEVILLE",
+      "institution": "National Animal Disease Center",
+      "accessionNumber": "F00053",
+      "relatedGroup": "F00053",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "imagePage": 15,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00053 \nFrame \n53 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nSTOMACH \nMorphologic process \nNecrosis \nGeneral Pathology \nCOAGULATIVE NECROSIS \nCollection \ncan \nContributor \nCHEVILLE \nInstitution \nNational Animal Disease Center \nOpen full image \nRecommended citation \nF00053, STOMACH UREMIC ULCERS, submitted by CHEVILLE."
+    },
+    "photo:media-library/imports/noah-dec04/na-p017.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p017.jpg",
+      "path": "media-library/imports/noah-dec04/na-p017.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE"
+      ],
+      "disease": [
+        "INTESTINE BROWN BOWEL SYNDROME LIPOFUSCINOSIS"
+      ],
+      "diseaseProcess": [
+        "LIPOFUSCIN, ceroid"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00058, INTESTINE BROWN BOWEL SYNDROME LIPOFUSCINOSIS, submitted by CHEVILLE."
+      ],
+      "tags": [
+        "F00058"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "INTESTINE BROWN BOWEL SYNDROME LIPOFUSCINOSIS",
+      "contributor": "CHEVILLE",
+      "institution": "National Animal Disease Center",
+      "accessionNumber": "F00058",
+      "relatedGroup": "F00058",
+      "sourcePages": [
+        17,
+        18
+      ],
+      "imagePage": 17,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00058 \nFrame \n58 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nINTESTINE \nGeneral Pathology \nLIPOFUSCIN, ceroid \nCollection \ncan \nContributor \nCHEVILLE \nInstitution \nNational Animal Disease Center \nOpen full image \nRecommended citation \nF00058, INTESTINE BROWN BOWEL SYNDROME LIPOFUSCINOSIS, submitted by CHEVILLE."
+    },
+    "photo:media-library/imports/noah-dec04/na-p019.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p019.jpg",
+      "path": "media-library/imports/noah-dec04/na-p019.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-SMALL"
+      ],
+      "disease": [
+        "DIFFUSE GRANULOMATOUS ENTERITIS"
+      ],
+      "diseaseProcess": [
+        "Inflammation",
+        "GRANULOMATOUS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00066, DIFFUSE GRANULOMATOUS ENTERITIS, submitted by GROSS."
+      ],
+      "tags": [
+        "F00066"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "DIFFUSE GRANULOMATOUS ENTERITIS",
+      "contributor": "GROSS",
+      "institution": "University of Florida",
+      "accessionNumber": "F00066",
+      "relatedGroup": "F00066",
+      "sourcePages": [
+        19,
+        20
+      ],
+      "imagePage": 19,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00066 \nFrame \n66 \nSpecies \nEQUINE \nBody System \nGastrointestinal \n\nOrgan \nINTESTINE-SMALL \nMorphologic process \nInflammation \nGeneral Pathology \nGRANULOMATOUS \nCollection \nequ \nContributor \nGROSS \nInstitution \nUniversity of Florida \nOpen full image \nRecommended citation \nF00066, DIFFUSE GRANULOMATOUS ENTERITIS, submitted by GROSS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p021.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p021.jpg",
+      "path": "media-library/imports/noah-dec04/na-p021.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "GALL BLADDER"
+      ],
+      "disease": [
+        "DIFFUSE GALLBLADDER EDEMA"
+      ],
+      "diseaseProcess": [
+        "EDEMA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "SALMONELLA DUBLIN"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00087, DIFFUSE GALLBLADDER EDEMA, submitted by ANDERSON."
+      ],
+      "tags": [
+        "F00087"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "DIFFUSE GALLBLADDER EDEMA",
+      "contributor": "ANDERSON",
+      "institution": "University of Idaho",
+      "accessionNumber": "F00087",
+      "relatedGroup": "F00087",
+      "sourcePages": [
+        21,
+        22
+      ],
+      "imagePage": 21,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00087 \nFrame \n87 \nSpecies \nBOVINE \nBody System \nGastrointestinal \nOrgan \nGALL BLADDER \n\nGeneral Pathology \nEDEMA \nCause \nSALMONELLA DUBLIN \nCollection \nrum \nContributor \nANDERSON \nInstitution \nUniversity of Idaho \nComments \nGallbladder edema is a common finding in cases of S. dublin in cattle. The gallbladder itself is common \ninfected across species in salmonellosis and should be cultured consistently when this disease is \nsuspected. The cause of the edema in this organ is likely due to the production of endotoxin by \nsalmonellae - endotoxin results in endothelial damage. The resulting leakage of fluid as well as \nmultifocal thrombosis of vessels in all layers predisposes to severe edema in this organ. \nOpen full image \nRecommended citation \nF00087, DIFFUSE GALLBLADDER EDEMA, submitted by ANDERSON."
+    },
+    "photo:media-library/imports/noah-dec04/na-p023.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p023.jpg",
+      "path": "media-library/imports/noah-dec04/na-p023.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "OVINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "FOCALLY EXTENSIVE NECROTIZING HEPATITIS"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "COAGULATIVE NECROSIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "CLOSTRIDIUM NOVYI"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00088, FOCALLY EXTENSIVE NECROTIZING HEPATITIS, submitted by ANDERSON."
+      ],
+      "tags": [
+        "F00088"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "FOCALLY EXTENSIVE NECROTIZING HEPATITIS",
+      "contributor": "ANDERSON",
+      "institution": "University of Idaho",
+      "accessionNumber": "F00088",
+      "relatedGroup": "F00088",
+      "sourcePages": [
+        23,
+        24
+      ],
+      "imagePage": 23,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00088 \nFrame \n88 \nSpecies \nOVINE \nBody System \nGastrointestinal \nOrgan \nLIVER \nMorphologic process \nNecrosis \nGeneral Pathology \nCOAGULATIVE NECROSIS \n\nCause \nCLOSTRIDIUM NOVYI \nCollection \nrum \nContributor \nANDERSON \nInstitution \nUniversity of Idaho \nKeywords \nBLACK DISEASE \nComments \nBlack disease is the result of the diffuse distribution of Clostridium novyi in health and disease. These \nbacteria, which are commonly distributed throughout the liver in health, proliferate in areas of ischemia \nresulting from migration of large numbers of immature Fasciola hepatica flukes (on their way to the bile \nducts). Cytolytic exotoxins liberated by the proliferating bacilli result in area of coagulative necrosis. In \nBlack disease, the areas of necrosis are multifocal, while in a close counterpart , bacillary \nhemoglobinuria, (caused by C. hemolyticum) areas of necrosis are often solitary, but more focally \nextensive. \nOpen full image \nRecommended citation \nF00088, FOCALLY EXTENSIVE NECROTIZING HEPATITIS, submitted by ANDERSON."
+    },
+    "photo:media-library/imports/noah-dec04/na-p025.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p025.jpg",
+      "path": "media-library/imports/noah-dec04/na-p025.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "OVINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-COLON"
+      ],
+      "disease": [
+        "COLON-SPIRAL TRICHURIASIS"
+      ],
+      "diseaseProcess": [
+        "AGENT /HYPEREMIA, CONGESTION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00091, COLON-SPIRAL TRICHURIASIS, submitted by ANDERSON."
+      ],
+      "tags": [
+        "F00091"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "COLON-SPIRAL TRICHURIASIS",
+      "contributor": "ANDERSON",
+      "institution": "University of Idaho",
+      "accessionNumber": "F00091",
+      "relatedGroup": "F00091",
+      "sourcePages": [
+        25,
+        26
+      ],
+      "imagePage": 25,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00091 \nFrame \n91 \nSpecies \nOVINE \nBody System \nGastrointestinal \nOrgan \n\nINTESTINE-COLON \nGeneral Pathology \nAGENT /HYPEREMIA, CONGESTION \nCollection \nrum \nContributor \nANDERSON \nInstitution \nUniversity of Idaho \nOpen full image \nRecommended citation \nF00091, COLON-SPIRAL TRICHURIASIS, submitted by ANDERSON."
+    },
+    "photo:media-library/imports/noah-dec04/na-p027.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p027.jpg",
+      "path": "media-library/imports/noah-dec04/na-p027.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "OVINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER KETOSIS FATTY LIVER PREGNANCY TOXEMIA ABDOMEN"
+      ],
+      "diseaseProcess": [
+        "FATTY CHANGE, STEATOSIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00098, LIVER KETOSIS FATTY LIVER PREGNANCY TOXEMIA ABDOMEN, submitted by ANDERSON."
+      ],
+      "tags": [
+        "F00098"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER KETOSIS FATTY LIVER PREGNANCY TOXEMIA ABDOMEN",
+      "contributor": "ANDERSON",
+      "institution": "University of Idaho",
+      "accessionNumber": "F00098",
+      "relatedGroup": "F00098",
+      "sourcePages": [
+        27,
+        28
+      ],
+      "imagePage": 27,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00098 \nFrame \n98 \nSpecies \nOVINE \nBody System \n\nGastrointestinal \nOrgan \nLIVER \nGeneral Pathology \nFATTY CHANGE, STEATOSIS \nCollection \nrum \nContributor \nANDERSON \nInstitution \nUniversity of Idaho \nOpen full image \nRecommended citation \nF00098, LIVER KETOSIS FATTY LIVER PREGNANCY TOXEMIA ABDOMEN, submitted by ANDERSON."
+    },
+    "photo:media-library/imports/noah-dec04/na-p029.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p029.jpg",
+      "path": "media-library/imports/noah-dec04/na-p029.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER NODULAR REGENERATION HYPERPLASIA"
+      ],
+      "diseaseProcess": [
+        "Hyperplasia",
+        "HEALING BY REPLACEMENT"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00113, LIVER NODULAR REGENERATION HYPERPLASIA, submitted by METRO."
+      ],
+      "tags": [
+        "F00113"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER NODULAR REGENERATION HYPERPLASIA",
+      "contributor": "METRO",
+      "institution": "The Ohio State University",
+      "accessionNumber": "F00113",
+      "relatedGroup": "F00113",
+      "sourcePages": [
+        29,
+        30
+      ],
+      "imagePage": 29,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00113 \nFrame \n113 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nLIVER \nMorphologic process \nHyperplasia \nGeneral Pathology \nHEALING BY REPLACEMENT \nCollection \ncan \nContributor \nMETRO \nInstitution \nThe Ohio State University \nOpen full image \nRecommended citation \nF00113, LIVER NODULAR REGENERATION HYPERPLASIA, submitted by METRO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p031.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p031.jpg",
+      "path": "media-library/imports/noah-dec04/na-p031.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "PANCREAS"
+      ],
+      "disease": [
+        "PANCREAS NODULAR EXOCRINE HYPERPLASIA"
+      ],
+      "diseaseProcess": [
+        "Hyperplasia",
+        "HYPERPLASIA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00119, PANCREAS NODULAR EXOCRINE HYPERPLASIA, submitted by METRO."
+      ],
+      "tags": [
+        "F00119"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "PANCREAS NODULAR EXOCRINE HYPERPLASIA",
+      "contributor": "METRO",
+      "institution": "The Ohio State University",
+      "accessionNumber": "F00119",
+      "relatedGroup": "F00119",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "imagePage": 31,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00119 \nFrame \n119 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nPANCREAS \nMorphologic process \nHyperplasia \nGeneral Pathology \nHYPERPLASIA \nCollection \ncan \nContributor \nMETRO \nInstitution \nThe Ohio State University \nOpen full image \nRecommended citation \nF00119, PANCREAS NODULAR EXOCRINE HYPERPLASIA, submitted by METRO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p033.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p033.jpg",
+      "path": "media-library/imports/noah-dec04/na-p033.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "FELINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "ESOPHAGUS"
+      ],
+      "disease": [
+        "ESOPHAGUS NORMAL HERRINGBONE PATTERN"
+      ],
+      "diseaseProcess": [
+        "Normal",
+        "NORMAL"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00132, ESOPHAGUS NORMAL HERRINGBONE PATTERN, submitted by METRO."
+      ],
+      "tags": [
+        "F00132"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "ESOPHAGUS NORMAL HERRINGBONE PATTERN",
+      "contributor": "METRO",
+      "institution": "The Ohio State University",
+      "accessionNumber": "F00132",
+      "relatedGroup": "F00132",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "imagePage": 33,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00132 \nFrame \n132 \nSpecies \nFELINE \nBody System \nGastrointestinal \n\nOrgan \nESOPHAGUS \nMorphologic process \nNormal \nGeneral Pathology \nNORMAL \nCollection \nfel \nContributor \nMETRO \nInstitution \nThe Ohio State University \nOpen full image \nRecommended citation \nF00132, ESOPHAGUS NORMAL HERRINGBONE PATTERN, submitted by METRO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p035.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p035.jpg",
+      "path": "media-library/imports/noah-dec04/na-p035.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER ATROPHY NODULAR REGENERATION"
+      ],
+      "diseaseProcess": [
+        "Degeneration",
+        "ATROPHY/HEALING BY REPLACEMENT"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00134, LIVER ATROPHY NODULAR REGENERATION, submitted by METRO."
+      ],
+      "tags": [
+        "F00134"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER ATROPHY NODULAR REGENERATION",
+      "contributor": "METRO",
+      "institution": "The Ohio State University",
+      "accessionNumber": "F00134",
+      "relatedGroup": "F00134",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "imagePage": 35,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00134 \nFrame \n134 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nLIVER \nMorphologic process \nDegeneration \nGeneral Pathology \nATROPHY/HEALING BY REPLACEMENT \nCollection \ncan \nContributor \nMETRO \nInstitution \nThe Ohio State University \nOpen full image \nRecommended citation \nF00134, LIVER ATROPHY NODULAR REGENERATION, submitted by METRO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p037.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p037.jpg",
+      "path": "media-library/imports/noah-dec04/na-p037.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-SMALL"
+      ],
+      "disease": [
+        "DUODENUM PSEUDO-ULCERS"
+      ],
+      "diseaseProcess": [
+        "Normal",
+        "NORMAL"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00135, DUODENUM PSEUDO-ULCERS, submitted by METRO."
+      ],
+      "tags": [
+        "F00135"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "DUODENUM PSEUDO-ULCERS",
+      "contributor": "METRO",
+      "institution": "The Ohio State University",
+      "accessionNumber": "F00135",
+      "relatedGroup": "F00135",
+      "sourcePages": [
+        37,
+        38
+      ],
+      "imagePage": 37,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00135 \nFrame \n135 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nINTESTINE-SMALL \nMorphologic process \nNormal \nGeneral Pathology \nNORMAL \nCollection \ncan \nContributor \nMETRO \nInstitution \nThe Ohio State University \nOpen full image \nRecommended citation \nF00135, DUODENUM PSEUDO-ULCERS, submitted by METRO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p039.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p039.jpg",
+      "path": "media-library/imports/noah-dec04/na-p039.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER BILE DUCT CARCINOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00142, LIVER BILE DUCT CARCINOMA, submitted by WRIGHT."
+      ],
+      "tags": [
+        "F00142"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "LIVER BILE DUCT CARCINOMA",
+      "contributor": "WRIGHT",
+      "institution": "North Carolina State University",
+      "accessionNumber": null,
+      "relatedGroup": "F00142",
+      "sourcePages": [
+        39,
+        40,
+        41
+      ],
+      "imagePage": 39,
+      "description": "Related whole-organ view; individual accession not supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00142 \nFrame \n142 \nSpecies \nCANINE \nBody System \nGastrointestinal \nOrgan \nLIVER \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR \nCollection \n\ncan \nContributor \nWRIGHT \nInstitution \nNorth Carolina State University \nOpen full image \nRecommended citation \nF00142, LIVER BILE DUCT CARCINOMA, submitted by WRIGHT."
+    },
+    "photo:media-library/imports/noah-dec04/na-p040.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p040.jpg",
+      "path": "media-library/imports/noah-dec04/na-p040.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER BILE DUCT CARCINOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00142, LIVER BILE DUCT CARCINOMA, submitted by WRIGHT."
+      ],
+      "tags": [
+        "F00142"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "LIVER BILE DUCT CARCINOMA",
+      "contributor": "WRIGHT",
+      "institution": "North Carolina State University",
+      "accessionNumber": "F00142",
+      "relatedGroup": "F00142",
+      "sourcePages": [
+        39,
+        40,
+        41
+      ],
+      "imagePage": 40,
+      "description": "Cut section",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00142 \nFrame \n142 \nSpecies \nCANINE \nBody System \nGastrointestinal \nOrgan \nLIVER \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR \nCollection \n\ncan \nContributor \nWRIGHT \nInstitution \nNorth Carolina State University \nOpen full image \nRecommended citation \nF00142, LIVER BILE DUCT CARCINOMA, submitted by WRIGHT."
+    },
+    "photo:media-library/imports/noah-dec04/na-p041.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p041.jpg",
+      "path": "media-library/imports/noah-dec04/na-p041.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "SPLEEN"
+      ],
+      "disease": [
+        "SPLEEN METASTATIC BILE DUCT CARCINOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00146, SPLEEN METASTATIC BILE DUCT CARCINOMA, submitted by WRIGHT."
+      ],
+      "tags": [
+        "F00146"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "SPLEEN METASTATIC BILE DUCT CARCINOMA",
+      "contributor": "WRIGHT",
+      "institution": "North Carolina State University",
+      "accessionNumber": "F00146",
+      "relatedGroup": "F00146",
+      "sourcePages": [
+        42
+      ],
+      "imagePage": 41,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00146 \nFrame \n146 \nSpecies \nCANINE \nBody System \nGastrointestinal \nOrgan \nSPLEEN \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR \nCollection \ncan \nContributor \nWRIGHT \nInstitution \nNorth Carolina State University \nOpen full image \nRecommended citation \nF00146, SPLEEN METASTATIC BILE DUCT CARCINOMA, submitted by WRIGHT."
+    },
+    "photo:media-library/imports/noah-dec04/na-p043.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p043.jpg",
+      "path": "media-library/imports/noah-dec04/na-p043.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS"
+      ],
+      "diseaseProcess": [
+        "Hyperplasia",
+        "HYPERPLASIA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "TRICHOSTRONGYLUS AXEI"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00166, GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS, submitted by WRIGHT."
+      ],
+      "tags": [
+        "F00166"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS",
+      "contributor": "WRIGHT",
+      "institution": "North Carolina State University",
+      "accessionNumber": null,
+      "relatedGroup": "F00166",
+      "sourcePages": [
+        44,
+        45
+      ],
+      "imagePage": 43,
+      "description": "Related wider view; individual accession not supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00166 \nFrame \n166 \nSpecies \nEQUINE \nBody System \n\nGastrointestinal \nOrgan \nSTOMACH \nMorphologic process \nHyperplasia \nGeneral Pathology \nHYPERPLASIA \nCause \nTRICHOSTRONGYLUS AXEI \nCollection \nequ \nContributor \nWRIGHT \nInstitution \nNorth Carolina State University \nComments \nT. axei is a common parasite of the ox - horse infections often occur when horses and cattle are pastured \ntogether or horses inhabit pasture previously occupied by cattle. The lesion is primarily that of mucosal \nhyperplasia; minimal inflammation is present in affected tissue. Also note that numerous gastric bots \n(Gasterophilus intestinalis) are attached to the squamous portion of the stomach. \nOpen full image \nRecommended citation \nF00166, GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS, submitted \nby WRIGHT."
+    },
+    "photo:media-library/imports/noah-dec04/na-p044.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p044.jpg",
+      "path": "media-library/imports/noah-dec04/na-p044.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS"
+      ],
+      "diseaseProcess": [
+        "Hyperplasia",
+        "HYPERPLASIA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "TRICHOSTRONGYLUS AXEI"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00166, GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS, submitted by WRIGHT."
+      ],
+      "tags": [
+        "F00166"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS",
+      "contributor": "WRIGHT",
+      "institution": "North Carolina State University",
+      "accessionNumber": "F00166",
+      "relatedGroup": "F00166",
+      "sourcePages": [
+        44,
+        45
+      ],
+      "imagePage": 44,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00166 \nFrame \n166 \nSpecies \nEQUINE \nBody System \n\nGastrointestinal \nOrgan \nSTOMACH \nMorphologic process \nHyperplasia \nGeneral Pathology \nHYPERPLASIA \nCause \nTRICHOSTRONGYLUS AXEI \nCollection \nequ \nContributor \nWRIGHT \nInstitution \nNorth Carolina State University \nComments \nT. axei is a common parasite of the ox - horse infections often occur when horses and cattle are pastured \ntogether or horses inhabit pasture previously occupied by cattle. The lesion is primarily that of mucosal \nhyperplasia; minimal inflammation is present in affected tissue. Also note that numerous gastric bots \n(Gasterophilus intestinalis) are attached to the squamous portion of the stomach. \nOpen full image \nRecommended citation \nF00166, GASTRIC MUCOSAL HYPERPLASIA AND HYPERTROPHY; TRICHOSTRONGYLIASIS, submitted \nby WRIGHT."
+    },
+    "photo:media-library/imports/noah-dec04/na-p046.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p046.jpg",
+      "path": "media-library/imports/noah-dec04/na-p046.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "COAGULATIVE NECROSIS/RUPTURE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00191, STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM, submitted by READ."
+      ],
+      "tags": [
+        "F00191"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": null,
+      "relatedGroup": "F00191",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "imagePage": 46,
+      "description": "Related wider view; individual accession not supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00191 \nFrame \n191 \nSpecies \nEQUINE \nBody System \n\nGastrointestinal \nOrgan \nSTOMACH \nMorphologic process \nNecrosis \nGeneral Pathology \nCOAGULATIVE NECROSIS/RUPTURE \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00191, STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p047.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p047.jpg",
+      "path": "media-library/imports/noah-dec04/na-p047.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "COAGULATIVE NECROSIS/RUPTURE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00191, STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM, submitted by READ."
+      ],
+      "tags": [
+        "F00191"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00191",
+      "relatedGroup": "F00191",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "imagePage": 47,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00191 \nFrame \n191 \nSpecies \nEQUINE \nBody System \n\nGastrointestinal \nOrgan \nSTOMACH \nMorphologic process \nNecrosis \nGeneral Pathology \nCOAGULATIVE NECROSIS/RUPTURE \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00191, STOMACH ULCERATION PERFORATION AND RUPTURE DUODENUM, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p049.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p049.jpg",
+      "path": "media-library/imports/noah-dec04/na-p049.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-SMALL"
+      ],
+      "disease": [
+        "SEGMENTAL CATARRHAL ENTERITIS"
+      ],
+      "diseaseProcess": [
+        "AGENT"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "PARASCARIS EQUOREE"
+      ],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00197, SEGMENTAL CATARRHAL ENTERITIS, submitted by READ."
+      ],
+      "tags": [
+        "F00197"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "SEGMENTAL CATARRHAL ENTERITIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00197",
+      "relatedGroup": "F00197",
+      "sourcePages": [
+        49,
+        50
+      ],
+      "imagePage": 49,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00197 \nFrame \n197 \nSpecies \nEQUINE \nBody System \nGastrointestinal \n\nOrgan \nINTESTINE-SMALL \nGeneral Pathology \nAGENT \nCause \nPARASCARIS EQUOREE \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nComments \nSevere ascarid infection have a sort of sweet smell when the intestine is opened. \nOpen full image \nRecommended citation \nF00197, SEGMENTAL CATARRHAL ENTERITIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p051.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p051.jpg",
+      "path": "media-library/imports/noah-dec04/na-p051.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "TONGUE"
+      ],
+      "disease": [
+        "TONGUE NORMAL NEONATAL HYPERKERATOSIS"
+      ],
+      "diseaseProcess": [
+        "Hyperplasia",
+        "NORMAL/HYPERPLASIA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00199, TONGUE NORMAL NEONATAL HYPERKERATOSIS, submitted by READ."
+      ],
+      "tags": [
+        "F00199"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "TONGUE NORMAL NEONATAL HYPERKERATOSIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": null,
+      "relatedGroup": "F00199",
+      "sourcePages": [
+        52,
+        53
+      ],
+      "imagePage": 51,
+      "description": "Nearby view; association uncertain, review before use",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00199 \nFrame \n199 \nSpecies \nEQUINE \nBody System \nGastrointestinal \n\nOrgan \nTONGUE \nMorphologic process \nHyperplasia \nGeneral Pathology \nNORMAL/HYPERPLASIA \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00199, TONGUE NORMAL NEONATAL HYPERKERATOSIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p052.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p052.jpg",
+      "path": "media-library/imports/noah-dec04/na-p052.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "TONGUE"
+      ],
+      "disease": [
+        "TONGUE NORMAL NEONATAL HYPERKERATOSIS"
+      ],
+      "diseaseProcess": [
+        "Hyperplasia",
+        "NORMAL/HYPERPLASIA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00199, TONGUE NORMAL NEONATAL HYPERKERATOSIS, submitted by READ."
+      ],
+      "tags": [
+        "F00199"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "TONGUE NORMAL NEONATAL HYPERKERATOSIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00199",
+      "relatedGroup": "F00199",
+      "sourcePages": [
+        52,
+        53
+      ],
+      "imagePage": 52,
+      "description": "Source labels normal/hyperplasia; review before question use",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00199 \nFrame \n199 \nSpecies \nEQUINE \nBody System \nGastrointestinal \n\nOrgan \nTONGUE \nMorphologic process \nHyperplasia \nGeneral Pathology \nNORMAL/HYPERPLASIA \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00199, TONGUE NORMAL NEONATAL HYPERKERATOSIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p054.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p054.jpg",
+      "path": "media-library/imports/noah-dec04/na-p054.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "FELINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER IDIOPATHIC FATTY LIVER SYNDROME"
+      ],
+      "diseaseProcess": [
+        "FATTY CHANGE, STEATOSIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00222, LIVER IDIOPATHIC FATTY LIVER SYNDROME, submitted by GROSS."
+      ],
+      "tags": [
+        "F00222"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER IDIOPATHIC FATTY LIVER SYNDROME",
+      "contributor": "GROSS",
+      "institution": "University of Florida",
+      "accessionNumber": "F00222",
+      "relatedGroup": "F00222",
+      "sourcePages": [
+        54,
+        55
+      ],
+      "imagePage": 54,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00222 \nFrame \n222 \nSpecies \nFELINE \n\nBody System \nGastrointestinal \nOrgan \nLIVER \nGeneral Pathology \nFATTY CHANGE, STEATOSIS \nCollection \nfel \nContributor \nGROSS \nInstitution \nUniversity of Florida \nOpen full image \nRecommended citation \nF00222, LIVER IDIOPATHIC FATTY LIVER SYNDROME, submitted by GROSS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p056.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p056.jpg",
+      "path": "media-library/imports/noah-dec04/na-p056.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER HEPATIC CYST HEPATOCELLULAR CARCINOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR/CYSTIC"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00249, LIVER HEPATIC CYST HEPATOCELLULAR CARCINOMA, submitted by SUNDBERG."
+      ],
+      "tags": [
+        "F00249"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER HEPATIC CYST HEPATOCELLULAR CARCINOMA",
+      "contributor": "SUNDBERG",
+      "institution": "University of Illinois",
+      "accessionNumber": "F00249",
+      "relatedGroup": "F00249",
+      "sourcePages": [
+        56,
+        57,
+        58
+      ],
+      "imagePage": 56,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00249 \nFrame \n249 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nLIVER \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR/CYSTIC \nCollection \ncan \nContributor \nSUNDBERG \nInstitution \nUniversity of Illinois \nOpen full image \nRecommended citation \n\nF00249, LIVER HEPATIC CYST HEPATOCELLULAR CARCINOMA, submitted by SUNDBERG."
+    },
+    "photo:media-library/imports/noah-dec04/na-p058.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p058.jpg",
+      "path": "media-library/imports/noah-dec04/na-p058.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "PANCREAS"
+      ],
+      "disease": [
+        "PANCREAS ADENOCARCINOMA NODULAR PANNICULITIS"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR/FATTY CHANGE, STEATOSIS NECROSIS, STEATITIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00250, PANCREAS ADENOCARCINOMA NODULAR PANNICULITIS, submitted by SUNDBERG."
+      ],
+      "tags": [
+        "F00250"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "PANCREAS ADENOCARCINOMA NODULAR PANNICULITIS",
+      "contributor": "SUNDBERG",
+      "institution": "University of Illinois",
+      "accessionNumber": "F00250",
+      "relatedGroup": "F00250",
+      "sourcePages": [
+        58,
+        59
+      ],
+      "imagePage": 58,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00250 \nFrame \n250 \nSpecies \nCANINE \n\nBody System \nGastrointestinal \nOrgan \nPANCREAS \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR/FATTY CHANGE, STEATOSIS NECROSIS, STEATITIS \nCollection \ncan \nContributor \nSUNDBERG \nInstitution \nUniversity of Illinois \nOpen full image \nRecommended citation \nF00250, PANCREAS ADENOCARCINOMA NODULAR PANNICULITIS, submitted by SUNDBERG."
+    },
+    "photo:media-library/imports/noah-dec04/na-p060.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p060.jpg",
+      "path": "media-library/imports/noah-dec04/na-p060.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "MESENTERY"
+      ],
+      "disease": [
+        "MESENTERY NECROTIZING STEATITIS NODULAR PANNICULITIS"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "FATTY CHANGE, STEATOSIS NECROSIS, STEATITIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00251, MESENTERY NECROTIZING STEATITIS NODULAR PANNICULITIS, submitted by SUNDBERG."
+      ],
+      "tags": [
+        "F00251"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "MESENTERY NECROTIZING STEATITIS NODULAR PANNICULITIS",
+      "contributor": "SUNDBERG",
+      "institution": "University of Illinois",
+      "accessionNumber": "F00251",
+      "relatedGroup": "F00251",
+      "sourcePages": [
+        60,
+        61
+      ],
+      "imagePage": 60,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00251 \nFrame \n251 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nMESENTERY \nMorphologic process \nNecrosis \nGeneral Pathology \nFATTY CHANGE, STEATOSIS NECROSIS, STEATITIS \nCollection \ncan \nContributor \nSUNDBERG \nInstitution \nUniversity of Illinois \nOpen full image \nRecommended citation \nF00251, MESENTERY NECROTIZING STEATITIS NODULAR PANNICULITIS, submitted by SUNDBERG."
+    },
+    "photo:media-library/imports/noah-dec04/na-p062.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p062.jpg",
+      "path": "media-library/imports/noah-dec04/na-p062.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER CIRRHOSIS NODULAR REGENERATION"
+      ],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00254, LIVER CIRRHOSIS NODULAR REGENERATION, submitted by SUNDBERG."
+      ],
+      "tags": [
+        "F00254"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER CIRRHOSIS NODULAR REGENERATION",
+      "contributor": "SUNDBERG",
+      "institution": "University of Illinois",
+      "accessionNumber": "F00254",
+      "relatedGroup": "F00254",
+      "sourcePages": [
+        62,
+        63
+      ],
+      "imagePage": 62,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00254 \nFrame \n254 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nLIVER \nGeneral Pathology \n[N/A] \nCollection \ncan \nContributor \nSUNDBERG \nInstitution \nUniversity of Illinois \nOpen full image \nRecommended citation \nF00254, LIVER CIRRHOSIS NODULAR REGENERATION, submitted by SUNDBERG."
+    },
+    "photo:media-library/imports/noah-dec04/na-p064.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p064.jpg",
+      "path": "media-library/imports/noah-dec04/na-p064.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE"
+      ],
+      "disease": [
+        "INTESTINE PARVOVIRAL ENTERITIS"
+      ],
+      "diseaseProcess": [
+        "HYPEREMIA, CONGESTION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00264, INTESTINE PARVOVIRAL ENTERITIS, submitted by SUNDBERG."
+      ],
+      "tags": [
+        "F00264"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "INTESTINE PARVOVIRAL ENTERITIS",
+      "contributor": "SUNDBERG",
+      "institution": "University of Illinois",
+      "accessionNumber": "F00264",
+      "relatedGroup": "F00264",
+      "sourcePages": [
+        64,
+        65,
+        66
+      ],
+      "imagePage": 64,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00264 \nFrame \n264 \nSpecies \nCANINE \nBody System \nGastrointestinal \n\nOrgan \nINTESTINE \nGeneral Pathology \nHYPEREMIA, CONGESTION \nCollection \ncan \nContributor \nSUNDBERG \nInstitution \nUniversity of Illinois \nOpen full image \nRecommended citation \n\nF00264, INTESTINE PARVOVIRAL ENTERITIS, submitted by SUNDBERG."
+    },
+    "photo:media-library/imports/noah-dec04/na-p066.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p066.jpg",
+      "path": "media-library/imports/noah-dec04/na-p066.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "ESOPHAGUS"
+      ],
+      "disease": [
+        "ESOPHAGUS LINEAR ULCERS EROSIONS CHOKE"
+      ],
+      "diseaseProcess": [
+        "ULCER, ULCERATION/EROSION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00284, ESOPHAGUS LINEAR ULCERS EROSIONS CHOKE, submitted by READ."
+      ],
+      "tags": [
+        "F00284"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "ESOPHAGUS LINEAR ULCERS EROSIONS CHOKE",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00284",
+      "relatedGroup": "F00284",
+      "sourcePages": [
+        66,
+        67
+      ],
+      "imagePage": 66,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00284 \nFrame \n284 \nSpecies \nEQUINE \nBody System \nGastrointestinal \nOrgan \n\nESOPHAGUS \nGeneral Pathology \nULCER, ULCERATION/EROSION \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00284, ESOPHAGUS LINEAR ULCERS EROSIONS CHOKE, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p067.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p067.jpg",
+      "path": "media-library/imports/noah-dec04/na-p067.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "LIVER"
+      ],
+      "disease": [
+        "LIVER HEPATIC LIPIDOSIS"
+      ],
+      "diseaseProcess": [
+        "FATTY CHANGE, STEATOSIS"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00291, LIVER HEPATIC LIPIDOSIS, submitted by READ."
+      ],
+      "tags": [
+        "F00291"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "LIVER HEPATIC LIPIDOSIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00291",
+      "relatedGroup": "F00291",
+      "sourcePages": [
+        67,
+        68
+      ],
+      "imagePage": 67,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \n\nF00291 \nFrame \n291 \nSpecies \nCANINE \nBody System \nGastrointestinal \nOrgan \nLIVER \nGeneral Pathology \nFATTY CHANGE, STEATOSIS \nCollection \ncan \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00291, LIVER HEPATIC LIPIDOSIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p069.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p069.jpg",
+      "path": "media-library/imports/noah-dec04/na-p069.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-SMALL"
+      ],
+      "disease": [
+        "INTESTINE-SMALL INFARCTION STRONGYLOSIS"
+      ],
+      "diseaseProcess": [
+        "INFARCT"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00294, INTESTINE-SMALL INFARCTION STRONGYLOSIS, submitted by READ."
+      ],
+      "tags": [
+        "F00294"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "INTESTINE-SMALL INFARCTION STRONGYLOSIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00294",
+      "relatedGroup": "F00294",
+      "sourcePages": [
+        69,
+        70
+      ],
+      "imagePage": 69,
+      "description": "May illustrate infarction without asserting etiology from appearance",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00294 \nFrame \n294 \nSpecies \nEQUINE \n\nBody System \nGastrointestinal \nOrgan \nINTESTINE-SMALL \nGeneral Pathology \nINFARCT \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00294, INTESTINE-SMALL INFARCTION STRONGYLOSIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p071.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p071.jpg",
+      "path": "media-library/imports/noah-dec04/na-p071.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-CECUM"
+      ],
+      "disease": [
+        "CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS"
+      ],
+      "diseaseProcess": [
+        "Inflammation",
+        "FIBRINOUS/ULCER, ULCERATION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00295, CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS, submitted by READ."
+      ],
+      "tags": [
+        "F00295"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": null,
+      "relatedGroup": "F00295",
+      "sourcePages": [
+        71,
+        72,
+        73
+      ],
+      "imagePage": 71,
+      "description": "Related wider view; individual accession not supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00295 \nFrame \n295 \nSpecies \nEQUINE \nBody System \n\nGastrointestinal \nOrgan \nINTESTINE-CECUM \nMorphologic process \nInflammation \nGeneral Pathology \nFIBRINOUS/ULCER, ULCERATION \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00295, CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p072.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p072.jpg",
+      "path": "media-library/imports/noah-dec04/na-p072.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "INTESTINE-CECUM"
+      ],
+      "disease": [
+        "CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS"
+      ],
+      "diseaseProcess": [
+        "Inflammation",
+        "FIBRINOUS/ULCER, ULCERATION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00295, CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS, submitted by READ."
+      ],
+      "tags": [
+        "F00295"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00295",
+      "relatedGroup": "F00295",
+      "sourcePages": [
+        71,
+        72,
+        73
+      ],
+      "imagePage": 72,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00295 \nFrame \n295 \nSpecies \nEQUINE \nBody System \n\nGastrointestinal \nOrgan \nINTESTINE-CECUM \nMorphologic process \nInflammation \nGeneral Pathology \nFIBRINOUS/ULCER, ULCERATION \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00295, CECUM PSEUDOMEMBRANOUS ULCERATIVE TYPHLITIS SALMONELLOSIS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p074.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p074.jpg",
+      "path": "media-library/imports/noah-dec04/na-p074.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "ABOMASUM"
+      ],
+      "disease": [
+        "ABOMASUM LYMPHOSARCOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00305, ABOMASUM LYMPHOSARCOMA, submitted by READ."
+      ],
+      "tags": [
+        "F00305"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "ABOMASUM LYMPHOSARCOMA",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": null,
+      "relatedGroup": "F00305",
+      "sourcePages": [
+        74,
+        75,
+        76
+      ],
+      "imagePage": 74,
+      "description": "Related surface view; individual accession not supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00305 \nFrame \n305 \nSpecies \nBOVINE \nBody System \n\nGastrointestinal \nOrgan \nABOMASUM \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR \nCollection \nrum \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00305, ABOMASUM LYMPHOSARCOMA, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p075.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p075.jpg",
+      "path": "media-library/imports/noah-dec04/na-p075.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "ABOMASUM"
+      ],
+      "disease": [
+        "ABOMASUM LYMPHOSARCOMA"
+      ],
+      "diseaseProcess": [
+        "Neoplasia",
+        "NEOPLASIA, NEOPLASM, TUMOR"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00305, ABOMASUM LYMPHOSARCOMA, submitted by READ."
+      ],
+      "tags": [
+        "F00305"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "ABOMASUM LYMPHOSARCOMA",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00305",
+      "relatedGroup": "F00305",
+      "sourcePages": [
+        74,
+        75,
+        76
+      ],
+      "imagePage": 75,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00305 \nFrame \n305 \nSpecies \nBOVINE \nBody System \n\nGastrointestinal \nOrgan \nABOMASUM \nMorphologic process \nNeoplasia \nGeneral Pathology \nNEOPLASIA, NEOPLASM, TUMOR \nCollection \nrum \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00305, ABOMASUM LYMPHOSARCOMA, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p077.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p077.jpg",
+      "path": "media-library/imports/noah-dec04/na-p077.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH GASTRIC RUPTURE"
+      ],
+      "diseaseProcess": [
+        "RUPTURE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00309, STOMACH GASTRIC RUPTURE, submitted by READ."
+      ],
+      "tags": [
+        "F00309"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "STOMACH GASTRIC RUPTURE",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00309",
+      "relatedGroup": "F00309",
+      "sourcePages": [
+        77,
+        78,
+        79
+      ],
+      "imagePage": 77,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00309 \nFrame \n309 \nSpecies \n\nEQUINE \nBody System \nGastrointestinal \nOrgan \nSTOMACH \nGeneral Pathology \nRUPTURE \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \n\nF00309, STOMACH GASTRIC RUPTURE, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p079.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p079.jpg",
+      "path": "media-library/imports/noah-dec04/na-p079.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH GASTRIC RUPTURE"
+      ],
+      "diseaseProcess": [
+        "RUPTURE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00309, STOMACH GASTRIC RUPTURE, submitted by READ."
+      ],
+      "tags": [
+        "F00309"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "STOMACH GASTRIC RUPTURE",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": null,
+      "relatedGroup": "F00309",
+      "sourcePages": [
+        77,
+        78,
+        79
+      ],
+      "imagePage": 79,
+      "description": "Related complete mural rupture view; individual accession not supplied",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00309 \nFrame \n309 \nSpecies \n\nEQUINE \nBody System \nGastrointestinal \nOrgan \nSTOMACH \nGeneral Pathology \nRUPTURE \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \n\nF00309, STOMACH GASTRIC RUPTURE, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p080.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p080.jpg",
+      "path": "media-library/imports/noah-dec04/na-p080.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH GASTRIC RUPTURE-SEROSA"
+      ],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive"
+      ],
+      "tags": [
+        "F00310"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "STOMACH GASTRIC RUPTURE-SEROSA",
+      "contributor": "",
+      "institution": "",
+      "accessionNumber": "F00310",
+      "relatedGroup": "F00309",
+      "sourcePages": [
+        80
+      ],
+      "imagePage": 80,
+      "description": "Related gastric rupture series F00309",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00310"
+    },
+    "photo:media-library/imports/noah-dec04/na-p081.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p081.jpg",
+      "path": "media-library/imports/noah-dec04/na-p081.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "EQUINE"
+      ],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "STOMACH"
+      ],
+      "disease": [
+        "STOMACH HEALING GASTROPHILUS"
+      ],
+      "diseaseProcess": [
+        "ULCER, ULCERATION/SCAR (CHRONIC)"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00313, STOMACH HEALING GASTROPHILUS, submitted by READ."
+      ],
+      "tags": [
+        "F00313"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "STOMACH HEALING GASTROPHILUS",
+      "contributor": "READ",
+      "institution": "Texas A&M University",
+      "accessionNumber": "F00313",
+      "relatedGroup": "F00313",
+      "sourcePages": [
+        81,
+        82
+      ],
+      "imagePage": 81,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00313 \nFrame \n313 \nSpecies \nEQUINE \n\nBody System \nGastrointestinal \nOrgan \nSTOMACH \nGeneral Pathology \nULCER, ULCERATION/SCAR (CHRONIC)  \nCollection \nequ \nContributor \nREAD \nInstitution \nTexas A&M University \nOpen full image \nRecommended citation \nF00313, STOMACH HEALING GASTROPHILUS, submitted by READ."
+    },
+    "photo:media-library/imports/noah-dec04/na-p083.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p083.jpg",
+      "path": "media-library/imports/noah-dec04/na-p083.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART WHITE MUSCLE DISEASE"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "COAGULATIVE NECROSIS/MINERALIZATION, CALCIFICATION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00064, HEART WHITE MUSCLE DISEASE, submitted by GROSS."
+      ],
+      "tags": [
+        "F00064"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HEART WHITE MUSCLE DISEASE",
+      "contributor": "GROSS",
+      "institution": "University of Florida",
+      "accessionNumber": "F00064",
+      "relatedGroup": "F00064",
+      "sourcePages": [
+        83,
+        84
+      ],
+      "imagePage": 83,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00064 \nFrame \n64 \nSpecies \nBOVINE \n\nBody System \nCardiac \nOrgan \nHEART \nMorphologic process \nNecrosis \nGeneral Pathology \nCOAGULATIVE NECROSIS/MINERALIZATION, CALCIFICATION \nCollection \nrum \nContributor \nGROSS \nInstitution \nUniversity of Florida \nOpen full image \nRecommended citation \nF00064, HEART WHITE MUSCLE DISEASE, submitted by GROSS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p085.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p085.jpg",
+      "path": "media-library/imports/noah-dec04/na-p085.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "BOVINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART WHITE MUSCLE DISEASE SELENIUM DEFICIENCY"
+      ],
+      "diseaseProcess": [
+        "Necrosis",
+        "COAGULATIVE NECROSIS/MINERALIZATION, CALCIFICATION"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00092, HEART WHITE MUSCLE DISEASE SELENIUM DEFICIENCY, submitted by ANDERSON."
+      ],
+      "tags": [
+        "F00092"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HEART WHITE MUSCLE DISEASE SELENIUM DEFICIENCY",
+      "contributor": "ANDERSON",
+      "institution": "University of Idaho",
+      "accessionNumber": "F00092",
+      "relatedGroup": "F00092",
+      "sourcePages": [
+        85,
+        86
+      ],
+      "imagePage": 85,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00092 \nFrame \n92 \nSpecies \nBOVINE \nBody System \nCardiac \n\nOrgan \nHEART \nMorphologic process \nNecrosis \nGeneral Pathology \nCOAGULATIVE NECROSIS/MINERALIZATION, CALCIFICATION \nCollection \nrum \nContributor \nANDERSON \nInstitution \nUniversity of Idaho \nOpen full image \nRecommended citation \nF00092, HEART WHITE MUSCLE DISEASE SELENIUM DEFICIENCY, submitted by ANDERSON."
+    },
+    "photo:media-library/imports/noah-dec04/na-p087.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p087.jpg",
+      "path": "media-library/imports/noah-dec04/na-p087.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART JET LESIONS"
+      ],
+      "diseaseProcess": [
+        "PROLIFERATIVE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00136, HEART JET LESIONS, submitted by METRO."
+      ],
+      "tags": [
+        "F00136"
+      ],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "HEART JET LESIONS",
+      "contributor": "METRO",
+      "institution": "The Ohio State University",
+      "accessionNumber": "F00136",
+      "relatedGroup": "F00136",
+      "sourcePages": [
+        87,
+        88
+      ],
+      "imagePage": 87,
+      "description": "Jet lesion; owner speculation about infection is not confirmed",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00136 \nFrame \n136 \nSpecies \nCANINE \nBody System \nCardiac \n\nOrgan \nHEART \nGeneral Pathology \nPROLIFERATIVE \nCollection \ncan \nContributor \nMETRO \nInstitution \nThe Ohio State University \nOpen full image \nRecommended citation \nF00136, HEART JET LESIONS, submitted by METRO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p089.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p089.jpg",
+      "path": "media-library/imports/noah-dec04/na-p089.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "PORCINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART VEGETATIVE VALVULAR ENDOCARDITIS ERYSIPELOTHRIX spp LUNG"
+      ],
+      "diseaseProcess": [
+        "THROMBUS, thrombi"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00338, HEART VEGETATIVE VALVULAR ENDOCARDITIS ERYSIPELOTHRIX spp LUNG, submitted by NIYO."
+      ],
+      "tags": [
+        "F00338"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HEART VEGETATIVE VALVULAR ENDOCARDITIS ERYSIPELOTHRIX spp LUNG",
+      "contributor": "NIYO",
+      "institution": "Iowa State University",
+      "accessionNumber": "F00338",
+      "relatedGroup": "F00338",
+      "sourcePages": [
+        89,
+        90
+      ],
+      "imagePage": 89,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00338 \nFrame \n338 \nSpecies \nPORCINE \nBody System \n\nCardiac \nOrgan \nHEART \nGeneral Pathology \nTHROMBUS, thrombi \nCollection \npor \nContributor \nNIYO \nInstitution \nIowa State University \nOpen full image \nRecommended citation \nF00338, HEART VEGETATIVE VALVULAR ENDOCARDITIS ERYSIPELOTHRIX spp LUNG, submitted by \nNIYO."
+    },
+    "photo:media-library/imports/noah-dec04/na-p091.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p091.jpg",
+      "path": "media-library/imports/noah-dec04/na-p091.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART RIGHT SIDED CARDIOMEGALY CARTILAGINOUS METAPLASIA"
+      ],
+      "diseaseProcess": [
+        "METAPLASIA"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00365, HEART RIGHT SIDED CARDIOMEGALY CARTILAGINOUS METAPLASIA, submitted by BOOSINGER."
+      ],
+      "tags": [
+        "F00365"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HEART RIGHT SIDED CARDIOMEGALY CARTILAGINOUS METAPLASIA",
+      "contributor": "BOOSINGER",
+      "institution": "Auburn University",
+      "accessionNumber": "F00365",
+      "relatedGroup": "F00365",
+      "sourcePages": [
+        91,
+        92
+      ],
+      "imagePage": 91,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00365 \nFrame \n365 \nSpecies \nCANINE \nBody System \nCardiac \nOrgan \n\nHEART \nGeneral Pathology \nMETAPLASIA \nCollection \ncan \nContributor \nBOOSINGER \nInstitution \nAuburn University \nOpen full image \nRecommended citation \nF00365, HEART RIGHT SIDED CARDIOMEGALY CARTILAGINOUS METAPLASIA, submitted by \nBOOSINGER."
+    },
+    "photo:media-library/imports/noah-dec04/na-p092.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p092.jpg",
+      "path": "media-library/imports/noah-dec04/na-p092.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "CANINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART TRICUSPID VALVULAR DYSPLASIA"
+      ],
+      "diseaseProcess": [
+        "Dysplasia",
+        "DYSPLASIA, dysplastic"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00481, HEART TRICUSPID VALVULAR DYSPLASIA, submitted by GROSS."
+      ],
+      "tags": [
+        "F00481"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HEART TRICUSPID VALVULAR DYSPLASIA",
+      "contributor": "GROSS",
+      "institution": "University of Florida",
+      "accessionNumber": "F00481",
+      "relatedGroup": "F00481",
+      "sourcePages": [
+        92,
+        93
+      ],
+      "imagePage": 92,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00481 \nFrame \n481 \nSpecies \nCANINE \nBody System \nCardiac \nOrgan \nHEART \nMorphologic process \nDysplasia \nGeneral Pathology \nDYSPLASIA, dysplastic \nCollection \ncan \nContributor \nGROSS \nInstitution \nUniversity of Florida \nOpen full image \nRecommended citation \nF00481, HEART TRICUSPID VALVULAR DYSPLASIA, submitted by GROSS."
+    },
+    "photo:media-library/imports/noah-dec04/na-p094.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/na-p094.jpg",
+      "path": "media-library/imports/noah-dec04/na-p094.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [
+        "FELINE"
+      ],
+      "bodySystem": [
+        "Cardiac"
+      ],
+      "organ": [
+        "HEART"
+      ],
+      "disease": [
+        "HEART ENDOCARDIAL FIBROELASTOSIS"
+      ],
+      "diseaseProcess": [
+        "PROLIFERATIVE"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Noah’s Arkive",
+        "F00745, HEART ENDOCARDIAL FIBROELASTOSIS, submitted by MOORE."
+      ],
+      "tags": [
+        "F00745"
+      ],
+      "verification": "owner-identified",
+      "usedIn": [],
+      "title": "HEART ENDOCARDIAL FIBROELASTOSIS",
+      "contributor": "MOORE",
+      "institution": "Angell Memorial Animal Hospital",
+      "accessionNumber": "F00745",
+      "relatedGroup": "F00745",
+      "sourcePages": [
+        94,
+        95
+      ],
+      "imagePage": 94,
+      "description": "",
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "sourceMetadata": "Image \nF00745 \nFrame \n745 \nSpecies \nFELINE \nBody System \n\nCardiac \nOrgan \nHEART \nGeneral Pathology \nPROLIFERATIVE \nCollection \nfel \nContributor \nMOORE \nInstitution \nAngell Memorial Animal Hospital \nOpen full image \nRecommended citation \nF00745, HEART ENDOCARDIAL FIBROELASTOSIS, submitted by MOORE."
+    },
+    "photo:media-library/imports/noah-dec04/dt-p095-1.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/dt-p095-1.jpg",
+      "path": "media-library/imports/noah-dec04/dt-p095-1.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "Intestine"
+      ],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Davis-Thompson Foundation diagnostic exercise"
+      ],
+      "sourceUrl": "https://davisthompsonfoundation.org/diagnostic-exercise/",
+      "tags": [],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "Mesenteric lymphadenomegaly and necrotizing enteritis",
+      "imagePage": 95,
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "description": "Exact case identification, source page and reuse terms require review. Do not infer that all end-of-document images represent one case.",
+      "relatedGroup": "dt-enteritis"
+    },
+    "photo:media-library/imports/noah-dec04/dt-p096-1.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/dt-p096-1.jpg",
+      "path": "media-library/imports/noah-dec04/dt-p096-1.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "Intestine"
+      ],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "histology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Davis-Thompson Foundation diagnostic exercise"
+      ],
+      "sourceUrl": "https://davisthompsonfoundation.org/diagnostic-exercise/",
+      "tags": [],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "Figure 2: necrotizing fibrinous enteritis with villus blunting",
+      "imagePage": 96,
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "description": "Exact case identification, source page and reuse terms require review. Do not infer that all end-of-document images represent one case.",
+      "relatedGroup": "dt-enteritis"
+    },
+    "photo:media-library/imports/noah-dec04/dt-p096-2.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/dt-p096-2.jpg",
+      "path": "media-library/imports/noah-dec04/dt-p096-2.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [
+        "Gastrointestinal"
+      ],
+      "organ": [
+        "Intestine"
+      ],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "histology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Davis-Thompson Foundation diagnostic exercise"
+      ],
+      "sourceUrl": "https://davisthompsonfoundation.org/diagnostic-exercise/",
+      "tags": [],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "Figure 3: intestinal crypt dilation and epithelial attenuation",
+      "imagePage": 96,
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "description": "Exact case identification, source page and reuse terms require review. Do not infer that all end-of-document images represent one case.",
+      "relatedGroup": "dt-enteritis"
+    },
+    "photo:media-library/imports/noah-dec04/dt-p096-3.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/dt-p096-3.jpg",
+      "path": "media-library/imports/noah-dec04/dt-p096-3.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "gross pathology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Davis-Thompson Foundation diagnostic exercise"
+      ],
+      "sourceUrl": "https://davisthompsonfoundation.org/diagnostic-exercise/",
+      "tags": [],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "Unlabeled gross specimen",
+      "imagePage": 96,
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "description": "Exact case identification, source page and reuse terms require review. Do not infer that all end-of-document images represent one case.",
+      "relatedGroup": null
+    },
+    "photo:media-library/imports/noah-dec04/dt-p096-4.jpg": {
+      "id": "photo:media-library/imports/noah-dec04/dt-p096-4.jpg",
+      "path": "media-library/imports/noah-dec04/dt-p096-4.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "histology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Davis-Thompson Foundation diagnostic exercise"
+      ],
+      "sourceUrl": "https://davisthompsonfoundation.org/diagnostic-exercise/",
+      "tags": [],
+      "verification": "needs-review",
+      "usedIn": [],
+      "title": "Unlabeled histology",
+      "imagePage": 96,
+      "sourceDocument": "New vet pharm quest  (3).pdf",
+      "description": "Exact case identification, source page and reuse terms require review. Do not infer that all end-of-document images represent one case.",
+      "relatedGroup": null
+    }
+  }
+}
