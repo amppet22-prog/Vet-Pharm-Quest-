@@ -278,7 +278,7 @@ const done=!!state.submitted;
 const selected=chosen();
 return '<section class="refbox refguided"><h3>🩺 Differential diagnosis · Select and rank</h3>'+
 '<p>Like the Pathology Differential Center: choose your plausible causes, rank them, and mark one as the <b>★ leading diagnosis</b>. Nothing is graded or revealed until you submit.</p>'+
-'<div class="refhintbox"><b>Step 1:</b> Select exactly three plausible causes. <b>Step 2:</b> Use ↑ / ↓ to rank them from most to least likely. <b>Step 3:</b> Mark your leading diagnosis with ☆ Lead. <b>Step 4:</b> Submit to compare the evidence.</div>'+
+'<div class="refhintbox"><b>Step 1:</b> Select <b>every</b> plausible cause (no set number). <b>Step 2:</b> Use ↑ / ↓ to rank them from most to least likely. <b>Step 3:</b> Mark your leading diagnosis with ☆ Lead. <b>Step 4:</b> Submit to compare the evidence.</div>'+
 (validationMessage?'<p class="refvalidation" role="alert">'+h(validationMessage)+'</p>':'')+
 '<div class="refoptions">'+candidates.map(c=>{
 const active=state.selected.includes(c.id),lead=state.lead===c.id;
@@ -357,10 +357,10 @@ if(n.hasAttribute('data-ref-iq-retry')){state.interpret=state.interpret||{};dele
 if(n.hasAttribute('data-ref-advanced-submit')){state.advancedSubmitted=true;save();return render()}
 if(n.hasAttribute('data-ref-advanced-compare')){state.advancedSubmitted=true;state.advancedComparison=true;save();return render()}
 
-if(n.hasAttribute('data-ref-toggle')&&!state.submitted){validationMessage='';const id=attr('data-ref-toggle');const pos=state.selected.indexOf(id);if(pos>=0){state.selected.splice(pos,1);if(state.lead===id)state.lead=''}else if(state.selected.length<3){state.selected.push(id)}else {validationMessage='You already have three choices. Deselect one before choosing another.';return render()}save();return render()}
-if(n.hasAttribute('data-ref-lead')&&!state.submitted){validationMessage='';const id=attr('data-ref-lead');if(!state.selected.includes(id)){if(state.selected.length>=3){validationMessage='Select this diagnosis as one of your three before marking it as the lead.';return render()}state.selected.push(id)}state.lead=id;save();return render()}
+if(n.hasAttribute('data-ref-toggle')&&!state.submitted){validationMessage='';const id=attr('data-ref-toggle');const pos=state.selected.indexOf(id);if(pos>=0){state.selected.splice(pos,1);if(state.lead===id)state.lead=''}else{state.selected.push(id)}save();return render()}
+if(n.hasAttribute('data-ref-lead')&&!state.submitted){validationMessage='';const id=attr('data-ref-lead');if(!state.selected.includes(id)){state.selected.push(id)}state.lead=id;const at=state.selected.indexOf(id);if(at>0){state.selected.splice(at,1);state.selected.unshift(id)}save();return render()}
 if((n.hasAttribute('data-ref-up')||n.hasAttribute('data-ref-down'))&&!state.submitted){const id=attr(n.hasAttribute('data-ref-up')?'data-ref-up':'data-ref-down'),a=state.selected.indexOf(id),b=a+(n.hasAttribute('data-ref-up')?-1:1);if(a>=0&&b>=0&&b<state.selected.length){[state.selected[a],state.selected[b]]=[state.selected[b],state.selected[a]];save();render()}return}
-if(n.hasAttribute('data-ref-guided-submit')){if(state.selected.length!==3||!state.lead||!state.selected.includes(state.lead)){validationMessage='Select exactly three differentials and mark one as ★ Lead before submitting.';return render()}if(state.selected[0]!==state.lead){validationMessage='Move your ★ leading diagnosis to rank #1 with the ↑ button before submitting.';return render()}validationMessage='';state.submitted=true;save();return render()}
+if(n.hasAttribute('data-ref-guided-submit')){if(!state.selected.length||!state.lead||!state.selected.includes(state.lead)){validationMessage='Select every plausible differential and mark one as ★ Lead before submitting.';return render()}if(state.selected[0]!==state.lead){validationMessage='Move your ★ leading diagnosis to rank #1 with the ↑ button before submitting.';return render()}validationMessage='';state.submitted=true;save();return render()}
 if(n.hasAttribute('data-ref-back'))return home();
 if(n.hasAttribute('data-ref-legacy'))return window.VPQ_REFERRAL_MODAL.legacy();
 if(n.hasAttribute('data-ref-reset')){if(!confirm('Restart and clear the guided shortlist and advanced notes?'))return;state=fresh();validationMessage='';save();return render()}
