@@ -161,6 +161,22 @@ try:
       for (const image of images) image.loading = 'eager';
       return images.length === 4 && images.every(image => image.complete && image.naturalWidth > 0);
     """))
+    # Course coverage includes lectures outside the final. Exercise each Learn First button.
+    missing = driver.execute_script(r"""
+      const missing = [];
+      for (let number = 1; number <= 79; number++) {
+        window.VPQ_PATH_MCQ_CENTER.coverage();
+        const link = document.querySelector('[data-pathmcq-learn="' + number + '"]');
+        if (link) link.click();
+        const title = document.querySelector('#modalTitle')?.textContent || '';
+        const matches = title.match(/(?:L|· )(\d+) ·/);
+        if (!link || Number(matches?.[1]) !== number || !document.querySelector('#modalBody details')) {
+          missing.push(number);
+        }
+      }
+      return missing;
+    """)
+    assert not missing, f"Learn First did not reach the numbered lesson for {missing}"
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
     driver.quit()
