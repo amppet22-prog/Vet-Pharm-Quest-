@@ -1069,6 +1069,20 @@
           ],
           "systems": [],
           "conditionId": "supp-path-07"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/supp-path-07-1796373534560-0.jpg",
+          "source": "",
+          "credit": "Todays veterinary practice",
+          "caption": "Mare and foal from case",
+          "comparisonLabel": "",
+          "type": "clinical",
+          "external": false,
+          "lectures": [
+            "75"
+          ],
+          "systems": [],
+          "conditionId": "supp-path-07"
         }
       ],
       "photo": {
@@ -1131,7 +1145,7 @@
         ],
         "best": "Periparturient hemoabdomen attributed to uterine artery rupture"
       },
-      "updated": "2026-12-04T08:37:41.934Z",
+      "updated": "2026-12-04T08:38:56.428Z",
       "approvedBy": "amppet22-prog"
     }
   },
