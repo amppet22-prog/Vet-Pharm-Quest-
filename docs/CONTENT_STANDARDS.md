@@ -61,9 +61,9 @@ This file sets the standard. It does not mean every existing module already meet
 
 ## 6. Before writing / after writing
 - **Before writing,** state which lecture pages, slides or textbook figures you are using.
-- **After writing,** list anything you couldn't confirm. Put it in the Owner Review queue (when built) instead of guessing.
+- **After writing,** list anything you couldn't confirm. Mark it with ⚠ so it shows up in the Owner Review queue, instead of guessing.
 
 ## Known gaps (Dec 2026, not yet meeting this standard)
 - **Case titles:** some case titles reveal the diagnosis (see `docs/CLINICAL_CASE_STANDARDS.md`).
 - **Difficulty tags:** difficulty level is not yet tagged on most records.
-- **Owner Review queue:** the queue for ⚠ items is planned, not built.
+- **Owner Review queue:** built for Clin Path (`clinpath-owner-review.js`). It doesn't yet pick up ⚠ badges written inside lesson body text (only cases, quick checks, practice items and Master Study cards). Other subjects don't have one yet.
