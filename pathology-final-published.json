@@ -217,7 +217,9 @@
       "source": "Lecture 61 · slide 33 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/acidosis-rumen-ph.jpg",
+      "referenceOnly": true
     },
     "pathogen-v1:012": {
       "key": "pathogen-v1:012",
@@ -678,7 +680,8 @@
       "source": "Lecture 68 · slide(s) 13 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-9-1795001236015-0.jpg"
     },
     "pathogen-v1:033": {
       "key": "pathogen-v1:033",
