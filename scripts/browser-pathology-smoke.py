@@ -62,6 +62,21 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
     assert "Session complete" in driver.find_element(By.ID,"modalBody").text
     assert driver.execute_script("return !!document.querySelector('[data-pfinal^=\"dd:\"]')"), "Next staged case missing"
+    # Jeopardy stars use canonical mastery records and survive board navigation.
+    driver.execute_script("window.VPQ_PATH_FINAL.open();document.querySelector('[data-pfinal=jphome]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('.pj-board') && !!document.querySelector('[data-pfinal=jprandom]:not(:disabled)')"))
+    assert "What & Where Am I?" in driver.find_element(By.ID,"modalBody").text
+    driver.execute_script("document.querySelector('[data-pfinal=jprandom]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=jpstar]')"))
+    driver.execute_script("document.querySelector('[data-pfinal=jpstar]').click()")
+    assert "Starred" in driver.find_element(By.CSS_SELECTOR,"[data-pfinal=jpstar]").text
+    driver.execute_script("document.querySelector('[data-pfinal=jphome]').click()")
+    wait.until(lambda _: " (1)" in driver.find_element(By.CSS_SELECTOR,"[data-pfinal=jpstars]").text)
+    driver.execute_script("document.querySelector('[data-pfinal=jpstars]').click()")
+    assert "1 saved questions" in driver.find_element(By.ID,"modalBody").text
+    driver.execute_script("document.querySelector('[data-pfinal^=jpstarpractice]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=star]')"))
+    assert "Starred" in driver.find_element(By.CSS_SELECTOR,"[data-pfinal=star]").text
     # Test owner draft editor with blank slots and multi-answer remapping, without publishing.
     driver.execute_script("window.VPQ_PATH_FINAL.open()")
     driver.execute_script("document.querySelector('[data-pfinal=new]').click()")

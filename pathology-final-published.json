@@ -2011,15 +2011,15 @@
       "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 3–4 · original question",
       "prompt": "A canine kidney has numerous merging 1–2 mm red cortical surface foci. In this acute severe case, choose the most precise morphologic description.",
       "options": [
-        "Diffuse chronic renal congestion",
-        "Focal acute renal hematoma",
-        "Multifocal chronic renal fibrosis",
-        "Multifocal to coalescing severe acute renal petechial hemorrhage"
+        "Kidney: multifocal to coalescing severe acute renal petechial hemorrhage",
+        "Kidney: multifocal to coalescing severe acute renal ecchymotic hemorrhage",
+        "Kidney: diffuse severe acute renal petechial hemorrhage",
+        "Kidney: multifocal to coalescing severe chronic renal petechial hemorrhage"
       ],
-      "correctIndex": 3,
-      "explanation": "Pinpoint hemorrhages are petechiae; merging foci are multifocal to coalescing.",
+      "correctIndex": 0,
+      "explanation": "Pinpoint 1–2 mm hemorrhages are petechiae rather than larger ecchymoses. Merging discrete foci support multifocal to coalescing rather than diffuse distribution. Acute and severe are supplied by the case.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Applied"
     },
     "jeopardy-v1:hepatic-mass": {
       "key": "jeopardy-v1:hepatic-mass",
@@ -2054,7 +2054,7 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 400,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question · Related teaching photograph: L38 slide 19 (not the original case)",
       "prompt": "A bovid has a large thick-walled hepatic cavity filled with opaque yellow necrotic material. Which diagnosis best identifies the primary lesion rather than the adjacent reaction?",
       "options": [
         "Diffuse hepatitis",
@@ -2065,7 +2065,9 @@
       "correctIndex": 1,
       "explanation": "The encapsulated collection of purulent necrotic debris supports an abscess; adjacent hepatitis is secondary.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/feedlot-abscess.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:concentric": {
       "key": "jeopardy-v1:concentric",
@@ -2160,7 +2162,7 @@
       "jeopardyCategory": "Etiology",
       "jeopardyPoints": 300,
       "sourceSection": "Etiology",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 30–31 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 30–31 · original question · Related teaching photograph: L52 slide 30 (not the original case)",
       "prompt": "A cow has diffuse fibrin covering the epicardium and pericardium. What route of injury is characteristic of hardware disease?",
       "options": [
         "Ascending urinary infection",
@@ -2171,7 +2173,9 @@
       "correctIndex": 1,
       "explanation": "A penetrating reticular foreign body can traverse the diaphragm and introduce inflammation into the pericardial sac.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/trp-pericarditis-opened.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:cardiac-lymphoma": {
       "key": "jeopardy-v1:cardiac-lymphoma",
@@ -2237,18 +2241,20 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 300,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 13–14 · original question",
-      "prompt": "A bovine abomasum has scattered red circular defects with depressed centers and some raised pale rims. The supplied case is moderate and acute to subacute. Which diagnosis is best?",
+      "source": "Course practice PDF · GI pp. 13–14 · original question · Related teaching photograph: L61 slide 15 (not the original case)",
+      "prompt": "A bovine abomasum has scattered red circular defects with depressed centers and some raised pale rims. Histology confirms loss through the basement membrane. The supplied case is moderate and acute to subacute. Which diagnosis is best?",
       "options": [
-        "Abomasum: multifocal moderate acute to subacute ulcers",
-        "Abomasum: diffuse severe chronic fibrosis",
-        "Abomasum: focal mild acute hematoma",
-        "Abomasum: diffuse chronic proliferative enteritis"
+        "Abomasum: multifocal moderate acute to subacute ulceration",
+        "Abomasum: multifocal moderate acute to subacute erosion",
+        "Abomasum: diffuse moderate acute to subacute ulceration",
+        "Abomasum: multifocal moderate chronic ulceration"
       ],
       "correctIndex": 0,
-      "explanation": "The depressed mucosal defects and reactive rims support ulcers of differing ages.",
+      "explanation": "The depressed defects are described as ulcers in the course case. Scattered lesions are multifocal, not diffuse; the stated age is acute to subacute. Erosion is more superficial than ulceration. Gross appearance alone may not establish depth.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/abomasal-ulcers.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:haemonchus": {
       "key": "jeopardy-v1:haemonchus",
@@ -2615,17 +2621,17 @@
       "jeopardyPoints": 400,
       "sourceSection": "Describe",
       "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question",
-      "prompt": "A goat with confirmed hemolytic copper toxicosis has both kidneys diffusely black-red. Which morphology statement includes the paired-organ distribution required by the course?",
+      "prompt": "A goat with confirmed hemolytic copper toxicosis has both kidneys diffusely black-red. The course assessment is severe and acute. Which morphology statement includes the paired-organ distribution required by the course?",
       "options": [
-        "Kidney: hemoglobinuric nephrosis, focal, mild, chronic",
-        "Kidneys: interstitial nephritis, bilateral, multifocal, chronic",
-        "Kidney: cortical hemorrhage, unilateral, severe, acute",
-        "Kidneys: hemoglobinuric nephrosis, bilateral, diffuse, severe, acute"
+        "Kidneys: hemoglobinuric nephrosis, bilateral, diffuse, severe, acute",
+        "Kidney: hemoglobinuric nephrosis, unilateral, diffuse, severe, acute",
+        "Kidneys: hemoglobinuric nephrosis, bilateral, multifocal, severe, acute",
+        "Kidneys: hemoglobinuric nephrosis, bilateral, diffuse, severe, chronic"
       ],
-      "correctIndex": 3,
-      "explanation": "The instructor emphasizes bilateral or unilateral distribution for paired organs. The confirmed hemolytic context supports hemoglobinuric nephrosis.",
+      "correctIndex": 0,
+      "explanation": "Both kidneys are affected, so bilateral is required. Uniform discoloration supports diffuse rather than multifocal distribution. Hemolysis produces filtered hemoglobin and tubular injury. Severity and chronicity are supplied in the revised stem.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:cirrhotic-triad": {
       "key": "jeopardy-v2:cirrhotic-triad",
@@ -2867,14 +2873,14 @@
       "prompt": "A pig's epicardial surface is diffusely covered by fibrin. The course identifies the process as severe and acute. Choose the correct diagnosis.",
       "options": [
         "Epicardium: fibrinous epicarditis, diffuse, severe, acute",
-        "Myocardium: suppurative myocarditis, focal, mild, chronic",
-        "Endocardium: fibrosing endocarditis, multifocal, moderate, chronic",
-        "Pericardium: granulomatous pericarditis, focal, severe, chronic"
+        "Epicardium: fibrinous epicarditis, multifocal, severe, acute",
+        "Epicardium: fibrinosuppurative epicarditis, diffuse, severe, acute",
+        "Epicardium: fibrinous epicarditis, diffuse, severe, chronic"
       ],
       "correctIndex": 0,
-      "explanation": "Fibrin on the outer cardiac surface is epicarditis, not myocardial or valvular inflammation.",
+      "explanation": "**Why this is correct:** Fibrin on the epicardial surface supports fibrinous epicarditis. The stem explicitly supplies diffuse distribution, severe intensity and acute chronicity.\n\n**Why not the alternatives:** Multifocal means multiple discrete foci rather than diffuse involvement. Fibrinosuppurative inflammation additionally requires a suppurative (neutrophil-rich) component, which is not described. Chronic contradicts the supplied acute assessment.\n\n**Clinical relevance:** Fibrin alone does not reliably establish lesion age or severity; those assessments are provided in this question.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:pig-bacterial": {
       "key": "jeopardy-v2:pig-bacterial",
@@ -3423,15 +3429,15 @@
       "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 38–39 · original question",
       "prompt": "A turkey has severe chronic inflammation characterized by merging raised crusted nodules on nonfeathered head and neck skin. Which morphology statement best fits?",
       "options": [
-        "Diffuse acute ulcerative dermatitis",
-        "Multifocal to coalescing severe chronic proliferative dermatitis",
-        "Focal acute hemorrhagic dermatitis",
-        "Diffuse chronic subcutaneous edema"
+        "Skin: proliferative dermatitis, multifocal to coalescing, severe, chronic",
+        "Skin: proliferative dermatitis, multifocal, severe, chronic",
+        "Skin: ulcerative dermatitis, multifocal to coalescing, severe, chronic",
+        "Skin: proliferative dermatitis, multifocal to coalescing, severe, acute"
       ],
-      "correctIndex": 1,
-      "explanation": "The raised proliferative lesions and crusting support proliferative dermatitis; the course includes dermatophytosis as a differential.",
+      "correctIndex": 0,
+      "explanation": "Raised nodules support proliferative change; merging foci indicate coalescence. Ulceration would require surface tissue loss. Chronicity is supplied.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:brain-mass-effect": {
       "key": "jeopardy-v2:brain-mass-effect",
@@ -3776,15 +3782,15 @@
       "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question",
       "prompt": "A bull has diffuse severe acute fibrinosuppurative inflammation of the tricuspid valve. Which morphologic diagnosis fits?",
       "options": [
-        "Tricuspid valve: fibrosing endocarditis, diffuse, chronic, severe",
         "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, acute, severe",
-        "Tricuspid valve: granulomatous endocarditis, multifocal, chronic, severe",
-        "Tricuspid valve: hemorrhagic endocarditis, focal, acute, moderate"
+        "Tricuspid valve: fibrinous endocarditis, diffuse, acute, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, multifocal, acute, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, chronic, severe"
       ],
-      "correctIndex": 1,
-      "explanation": "The valve is the anatomic site, fibrinosuppurative endocarditis the process and modifier, followed by distribution, chronicity and severity.",
+      "correctIndex": 0,
+      "explanation": "Fibrinosuppurative includes both fibrin and neutrophilic exudate, unlike fibrinous alone. Distribution is diffuse and age acute as supplied.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:cardiac-failure-mech": {
       "key": "jeopardy-v2:cardiac-failure-mech",
@@ -3911,15 +3917,15 @@
       "source": "Course practice PDF · GI pp. 25–26 · original question",
       "prompt": "A puppy has segmental small intestinal hemorrhage and crypt necrosis with severe subacute inflammation. Which morphologic diagnosis best fits?",
       "options": [
-        "Small intestine: granulomatous enteritis, diffuse, chronic, severe",
-        "Small intestine: catarrhal enteritis, segmental, acute, mild",
         "Small intestine: necrohemorrhagic enteritis, segmental, subacute, severe",
-        "Small intestine: proliferative enteritis, diffuse, chronic, moderate"
+        "Small intestine: hemorrhagic enteritis, segmental, subacute, severe",
+        "Small intestine: necrohemorrhagic enteritis, diffuse, subacute, severe",
+        "Small intestine: necrohemorrhagic enteritis, segmental, chronic, severe"
       ],
-      "correctIndex": 2,
-      "explanation": "Crypt necrosis and hemorrhage justify necrohemorrhagic as the modifier.",
+      "correctIndex": 0,
+      "explanation": "Both hemorrhage and crypt necrosis must be represented. Hemorrhagic alone omits necrosis; diffuse and chronic contradict the supplied segmental and subacute descriptions.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:gi-sheep-md": {
       "key": "jeopardy-v2:gi-sheep-md",
@@ -4048,14 +4054,14 @@
       "prompt": "An ovine cerebrum has multifocal severe acute necrosis restricted to cortical gray matter. Which morphologic diagnosis fits?",
       "options": [
         "Cerebrum: polioencephalomalacia, multifocal, acute, severe",
-        "Cerebrum: leukoencephalomalacia, diffuse, acute, severe",
-        "Cerebrum: granulomatous encephalitis, multifocal, chronic, severe",
-        "Cerebrum: lymphocytic meningitis, diffuse, chronic, moderate"
+        "Cerebrum: leukoencephalomalacia, multifocal, acute, severe",
+        "Cerebrum: polioencephalomalacia, diffuse, acute, severe",
+        "Cerebrum: polioencephalomalacia, multifocal, chronic, severe"
       ],
       "correctIndex": 0,
-      "explanation": "Polioencephalomalacia denotes necrosis and softening of gray matter; leukoencephalomalacia affects white matter.",
+      "explanation": "Polio refers to gray matter, leuko to white matter. Malacia denotes necrosis of CNS tissue. Multifocal and acute are supplied by the stem.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:neuro-vascular-ddx": {
       "key": "jeopardy-v2:neuro-vascular-ddx",
@@ -4825,6 +4831,163 @@
         "answers": [
           "Listeria monocytogenes",
           "L monocytogenes"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:hydronephrosis-location": {
+      "key": "jeopardy-v3:hydronephrosis-location",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "Which two regions of renal parenchyma undergo pressure atrophy during persistent hydronephrosis?",
+      "options": [
+        "Renal cortex and medulla",
+        "Renal pelvis and ureter",
+        "Glomerular capsule and urethra",
+        "Renal capsule and perirenal fat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Persistent pelvic distention compresses both cortex and medulla; the pelvis is the dilated collecting compartment, not the parenchyma undergoing pressure atrophy.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "renal cortex and medulla",
+          "cortex and medulla",
+          "medulla and cortex"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:parvo-location": {
+      "key": "jeopardy-v3:parvo-location",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · GI pp. 25–26 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "In canine parvoviral enteritis, which intestinal epithelial compartment is the primary site of viral cytopathic injury?",
+      "options": [
+        "Proliferating crypt epithelium",
+        "Mature villus-tip epithelium",
+        "Submucosal vascular endothelium",
+        "Outer longitudinal smooth muscle"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parvovirus targets rapidly dividing crypt epithelial cells. Loss of epithelial renewal produces secondary villus collapse and barrier failure.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "crypt epithelium",
+          "intestinal crypt epithelium",
+          "crypt epithelial cells",
+          "crypt enterocytes",
+          "crypts of lieberkuhn"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:congestion-location": {
+      "key": "jeopardy-v3:congestion-location",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 40–41 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "In chronic passive hepatic congestion, which lobular region is particularly vulnerable to hypoxic injury?",
+      "options": [
+        "Centrilobular region",
+        "Periportal region",
+        "Portal tract connective tissue",
+        "Bile duct lumen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zone 3 surrounds central veins and is furthest from the incoming oxygenated blood supply; venous congestion further compromises oxygen delivery.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "centrilobular",
+          "centrilobular region",
+          "zone 3",
+          "periacinar zone 3",
+          "pericentral region"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:haemonchus-location": {
+      "key": "jeopardy-v3:haemonchus-location",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · GI pp. 5–8 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "Which gastric compartment is the principal predilection site of Haemonchus contortus in sheep?",
+      "options": [
+        "Abomasum",
+        "Omasum",
+        "Reticulum",
+        "Rumen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Haemonchus contortus is a blood-feeding abomasal nematode. The forestomachs are not its principal site.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "abomasum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:listeria-location": {
+      "key": "jeopardy-v3:listeria-location",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "Anatomic location",
+      "source": "Lecture 68 · slide(s) 10–13 (original practice question) · Derived location practice; lecture alignment inherited",
+      "prompt": "A sheep has asymmetric cranial nerve deficits and inflammatory microabscesses associated with listeriosis. Which major neuroanatomic region is classically affected?",
+      "options": [
+        "Brainstem",
+        "Cerebral cortex",
+        "Cerebellar vermis",
+        "Lumbar spinal cord"
+      ],
+      "correctIndex": 0,
+      "explanation": "Listerial rhombencephalitis preferentially affects the brainstem, explaining asymmetric cranial nerve dysfunction. The clinical pattern alone does not confirm etiology.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "brainstem",
+          "brain stem",
+          "rhombencephalon"
         ],
         "unordered": false
       }
