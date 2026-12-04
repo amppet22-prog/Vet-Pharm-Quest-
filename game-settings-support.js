@@ -13,6 +13,9 @@ var btn=document.createElement("button");
 btn.type="button";btn.id="vpqSupportOpen";btn.className="mini";btn.textContent="⚙️ Settings & Support";
 var help=document.getElementById("helpBtn");
 if(help)help.insertAdjacentElement("afterend",btn);else hud.appendChild(btn);
+var resourceBtn=document.createElement("button");
+resourceBtn.type="button";resourceBtn.id="vpqResourcesOpen";resourceBtn.className="mini";resourceBtn.textContent="📚 Learning Resources";resourceBtn.title="Additional veterinary learning resources";
+btn.insertAdjacentElement("beforebegin",resourceBtn);
 var d=document.createElement("dialog");d.className="vpq-support-dialog";d.id="vpqSupportDialog";
 d.setAttribute("aria-label","Vet Pharm Quest Settings & Support");
 d.innerHTML=[
@@ -46,6 +49,7 @@ function selectTab(name){
  d.querySelectorAll("[data-vpq-panel]").forEach(function(p){p.hidden=p.dataset.vpqPanel!==name});
 }
 btn.addEventListener("click",function(){selectTab("about");d.showModal()});
+resourceBtn.addEventListener("click",function(){selectTab("resources");d.showModal()});
 d.addEventListener("click",function(e){var t=e.target.closest("[data-vpq-tab]");if(t){selectTab(t.dataset.vpqTab);if(t.dataset.vpqTab==="inbox")refreshInbox()}if(e.target.closest("[data-vpq-close]"))d.close()});
 function getReport(){
  var type=document.getElementById("vpq-support-type").value;
