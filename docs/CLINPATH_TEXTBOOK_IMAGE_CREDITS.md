@@ -96,3 +96,18 @@ The owner has the publisher's permission for non-commercial study use. Every car
 | urinalysis/UA-p47-000.jpg | Figure from JVIM 2024;38:370 (open access), shown in L27–28 Urinalysis (Swan), slide 47 |
 
 Not used (slide credits another person; needs permission first): `exam1/mycoplasma-haemominutum.jpg` ("Courtesy of Janet Foley"), `exam2/lad-dog-blood.jpg` ("Photo – KL Zimmerman"). Both are tagged in `media-library/catalog.json`.
+
+## Sharkey & Radin, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010)
+
+Stored in `clinpath-course-photos/textbook/sharkey-radin/`; owner-provided textbook used with permission for non-commercial study, credited on every use. No figure in the book carries a "courtesy of" credit.
+
+| File | Fig. | Caption (paraphrased) | Used in |
+|---|---|---|---|
+| fig3-1.jpg | 3-1 | Lipemic vs normal serum | Referral cases 2.4, 3.2 |
+| fig2-6.jpg | 2-6 | RBC agglutination not dispersed by saline (dog) | Referral cases 2.2, 9.1, 27.8 |
+| fig2-7.jpg | 2-7 | Heinz bodies (miniature mare) | Referral cases 5.3, 8.3, 9.3 |
+| fig4-3.jpg | 4-3 | Neoplastic plasma cells in bone marrow | Referral case 3.4 |
+| fig7-6.jpg | 7-6 | Granular casts (dog urine) | Referral case 27.5 |
+| fig6-3.jpg | 6-3 | Calcium carbonate crystals, normal horse urine | Referral case 27.7 |
+| fig7-4.jpg | 7-4 | Reactive lymphocyte, bovine blood | Identify-It species bank |
+| fig7-7.jpg | 7-7 | Neutrophil, lymphocyte and elliptocytes, alpaca blood | Identify-It species bank |

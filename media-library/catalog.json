@@ -2814,6 +2814,16 @@
         {
           "file": "clinpath-exam3-unit.js",
           "questionId": "e3-s05"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 27.9",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 28.3",
+          "role": "case photo"
         }
       ],
       "title": "Calcium oxalate dihydrate",
@@ -2897,6 +2907,11 @@
         {
           "file": "clinpath-id-lab.js",
           "questionId": "ua:caoxm1"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 27.9",
+          "role": "case photo"
         }
       ],
       "title": "Calcium oxalate monohydrate",
@@ -3386,6 +3401,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:shift",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 8.2",
+          "role": "case photo"
         }
       ],
       "title": "Polychromasia",
@@ -3482,6 +3502,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:hypo-dog",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 7.1",
+          "role": "case photo"
         }
       ],
       "title": "Hypochromic erythrocytes (iron deficiency)",
@@ -3530,6 +3555,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:roul-cat",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 12.3",
+          "role": "case photo"
         }
       ],
       "title": "Rouleaux",
@@ -3767,6 +3797,21 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:sph-wet",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 2.2",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 9.1",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 27.8",
+          "role": "case photo"
         }
       ],
       "title": "Spherocytes",
@@ -4089,6 +4134,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:schis-dic",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 9.5",
+          "role": "case photo"
         }
       ],
       "title": "Fragmentation — DIC in a dog with heartworms",
@@ -4142,6 +4192,21 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:zinc",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 5.3",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 5.5",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 6.3",
+          "role": "case photo"
         }
       ],
       "title": "Eccentrocytes (with a pyknocyte)",
@@ -4797,6 +4862,11 @@
         {
           "file": "clinpath-id-lab-rbc.js",
           "questionId": "rbc:lead"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 6.2",
+          "role": "case photo"
         }
       ],
       "title": "Lead toxicity pattern (dog)",
@@ -4845,6 +4915,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:hj-dog",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 6.4",
+          "role": "case photo"
         }
       ],
       "title": "Howell-Jolly body",
@@ -4942,6 +5017,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:hb-nmb",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 5.5",
+          "role": "case photo"
         }
       ],
       "title": "Heinz bodies (new methylene blue)",
@@ -4993,6 +5073,21 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:hb-maple",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 5.1",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 7.4",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 29.8",
+          "role": "case photo"
         }
       ],
       "title": "Heinz bodies in cat RBCs (NMB)",
@@ -5042,6 +5137,11 @@
           "file": "clinpath-id-lab-eclinpath.js",
           "questionId": "ecp:stip-calf",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 9.4",
+          "role": "case photo"
         }
       ],
       "title": "Basophilic stippling",
@@ -7157,6 +7257,11 @@
         {
           "file": "clinpath-id-lab-wbc.js",
           "questionId": "wbc:bandtox"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 16.2",
+          "role": "case photo"
         }
       ],
       "title": "Toxic band neutrophil",
@@ -7200,6 +7305,21 @@
         {
           "file": "clinpath-id-lab-wbc.js",
           "questionId": "wbc:leftshift"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 2.5",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 16.2",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 32.3",
+          "role": "case photo"
         }
       ],
       "title": "Toxic left shift (band + metamyelocyte)",
@@ -7856,6 +7976,11 @@
           "file": "clinpath-id-lab-wbc.js",
           "questionId": "ecp:morula-dog",
           "role": "backup photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 8.1",
+          "role": "case photo"
         }
       ],
       "title": "Ehrlichia canis morula in a monocyte",
@@ -8478,6 +8603,11 @@
         {
           "file": "clinpath-id-lab-wbc.js",
           "questionId": "plt:thrombocytosis"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 7.1",
+          "role": "case photo"
         }
       ],
       "title": "Thrombocytosis with iron deficiency",
@@ -9456,6 +9586,11 @@
         {
           "file": "clinpath-id-lab-neo.js",
           "questionId": "neo:m2"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 10.4",
+          "role": "case photo"
         }
       ],
       "title": "Acute myeloblastic leukemia (AML-M2) — cat marrow (Wright-Giemsa)",
@@ -12556,6 +12691,11 @@
         {
           "file": "clinpath-exam1-unit.js",
           "questionId": "e1-rbc04"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 2.3",
+          "role": "case photo"
         }
       ],
       "reuseTerms": "CC BY-NC-SA 4.0 (eClinPath, Cornell University); credit required",
@@ -134794,6 +134934,11 @@
         {
           "file": "clinpath-exam2-unit.js",
           "questionId": "lesson figure"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 16.1",
+          "role": "case photo"
         }
       ],
       "id": "photo:clinpath-course-photos/exam2/toxic-dohle-bodies.jpg",
@@ -138187,6 +138332,11 @@
         {
           "file": "clinpath-exam1-unit.js",
           "questionId": "e1-m08"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 4.2",
+          "role": "case photo"
         }
       ],
       "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
@@ -138830,6 +138980,11 @@
         {
           "file": "clinpath-exam1-unit.js",
           "questionId": "lesson figure"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 3.4",
+          "role": "case photo"
         }
       ],
       "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
@@ -138898,6 +139053,11 @@
         {
           "file": "clinpath-exam1-unit.js",
           "questionId": "lesson figure"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 3.3",
+          "role": "case photo"
         }
       ],
       "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
@@ -141292,6 +141452,16 @@
         {
           "file": "clinpath-id-lab-lecture-extra.js",
           "questionId": "lx:mhf"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 2.3",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 7.5",
+          "role": "case photo"
         }
       ],
       "title": "Mycoplasma haemofelis (cat)",
@@ -141688,6 +141858,321 @@
       ],
       "title": "Hematuria vs normal urine",
       "reuseTerms": "CC BY-NC-SA 4.0 (eClinPath, Cornell University); credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig3-1.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig3-1.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig3-1.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "photograph",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 3-1"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 2.4",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 3.2",
+          "role": "case photo"
+        }
+      ],
+      "title": "Lipemic serum (left) vs normal serum (right)",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig2-6.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig2-6.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig2-6.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "dog"
+      ],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "blood smear",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 2-6"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 2.2",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 9.1",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 27.8",
+          "role": "case photo"
+        }
+      ],
+      "title": "RBC agglutination that does not disperse with saline — dog (Boxer)",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig2-7.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig2-7.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig2-7.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "blood smear",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 2-7"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 5.3",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 8.3",
+          "role": "case photo"
+        },
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 9.3",
+          "role": "case photo"
+        }
+      ],
+      "title": "Heinz bodies in erythrocytes — horse (miniature mare); Wright-Giemsa 1000x",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig4-3.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig4-3.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig4-3.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "bone marrow cytology",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 4-3"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 3.4",
+          "role": "case photo"
+        }
+      ],
+      "title": "Bone marrow aspirate with numerous neoplastic plasma cells",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig7-6.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig7-6.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig7-6.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "dog"
+      ],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "urine sediment",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 7-6"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 27.5",
+          "role": "case photo"
+        }
+      ],
+      "title": "Granular casts in canine urine",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig6-3.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig6-3.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig6-3.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "urine sediment",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 6-3"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 27.7",
+          "role": "case photo"
+        }
+      ],
+      "title": "Normal equine urine with calcium carbonate crystals",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig7-4.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig7-4.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig7-4.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "cattle"
+      ],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "blood smear",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 7-4"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-species.js",
+          "questionId": "sp:cow-reactive-lymph"
+        }
+      ],
+      "title": "Reactive lymphocyte in bovine blood",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
+    },
+    "photo:clinpath-course-photos/textbook/sharkey-radin/fig7-7.jpg": {
+      "id": "photo:clinpath-course-photos/textbook/sharkey-radin/fig7-7.jpg",
+      "path": "clinpath-course-photos/textbook/sharkey-radin/fig7-7.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "alpaca"
+      ],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": "blood smear",
+      "lecture": [],
+      "exam": [],
+      "source": [
+        "Sharkey LC & Radin MJ, Manual of Veterinary Clinical Chemistry: A Case Study Approach (Teton NewMedia, 2010), Fig. 7-7"
+      ],
+      "tags": [
+        "textbook",
+        "Sharkey & Radin"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-species.js",
+          "questionId": "sp:alpaca-blood"
+        }
+      ],
+      "title": "Normal neutrophil, lymphocyte and elliptical erythrocytes in alpaca blood",
+      "description": "Figure caption (paraphrased) from the source textbook.",
+      "reuseTerms": "Textbook figure used with permission for non-commercial study; credit required"
     }
   }
 }
