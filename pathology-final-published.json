@@ -3246,6 +3246,627 @@
       "explanation": "An expansile intracranial mass can compress adjacent brain despite a relatively discrete interface.",
       "category": "jeopardy",
       "difficulty": "Applied"
+    },
+    "jeopardy-v2:renal-distribution": {
+      "key": "jeopardy-v2:renal-distribution",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question",
+      "prompt": "Only the left kidney is affected by hydronephrosis. Which distribution descriptor specifies the involvement of this paired organ?",
+      "options": [
+        "Bilateral",
+        "Diffuse",
+        "Unilateral",
+        "Multifocal"
+      ],
+      "correctIndex": 2,
+      "explanation": "Unilateral specifies one member of a paired organ. Diffuse and multifocal describe distribution within tissue.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:hepatic-abscess-id": {
+      "key": "jeopardy-v2:hepatic-abscess-id",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question",
+      "prompt": "A bovine liver contains a large cavity with thick opaque yellow material enclosed by an organized capsule. Which lesion best integrates these features?",
+      "options": [
+        "Hepatic abscess",
+        "Hepatic hematoma",
+        "Hepatic infarct",
+        "Biliary retention cyst"
+      ],
+      "correctIndex": 0,
+      "explanation": "An encapsulated collection of purulent necrotic material supports an abscess.",
+      "category": "jeopardy",
+      "difficulty": "Applied"
+    },
+    "jeopardy-v2:renal-pigment": {
+      "key": "jeopardy-v2:renal-pigment",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question",
+      "prompt": "A goat develops intravascular hemolysis and dark kidneys after consuming a mineral supplement formulated for another species. Which mineral excess matches the course case?",
+      "options": [
+        "Zinc",
+        "Selenium",
+        "Iron",
+        "Copper"
+      ],
+      "correctIndex": 3,
+      "explanation": "The course identifies copper toxicity with hemolysis and hemoglobinuric nephrosis.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:hepatic-virus": {
+      "key": "jeopardy-v2:hepatic-virus",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 36–37 · original question",
+      "prompt": "A dog has a friable liver and centrilobular hepatocellular necrosis. Which viral agent is a classic differential in the course?",
+      "options": [
+        "Canine distemper virus",
+        "Canine adenovirus type 1",
+        "Canine parvovirus type 2",
+        "Canine herpesvirus type 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Canine adenovirus 1 causes infectious canine hepatitis. The lesion pattern is not sufficient to confirm the agent.",
+      "category": "jeopardy",
+      "difficulty": "Applied"
+    },
+    "jeopardy-v2:renal-paired": {
+      "key": "jeopardy-v2:renal-paired",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question",
+      "prompt": "A goat has longstanding unilateral hydronephrosis with marked cortical and medullary atrophy. Which functional consequence is expected in the affected kidney?",
+      "options": [
+        "Increased functioning nephron mass",
+        "Increased urine concentration capacity",
+        "Reduced functioning renal parenchyma",
+        "Increased glomerular filtration capacity"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pressure-associated atrophy reduces functioning parenchyma. The contralateral kidney may preserve overall renal function.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:hepatic-tumor-origin": {
+      "key": "jeopardy-v2:hepatic-tumor-origin",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29 · original question",
+      "prompt": "Which cell type gives rise to hepatocellular carcinoma?",
+      "options": [
+        "Hepatocyte",
+        "Cholangiocyte",
+        "Vascular endothelial cell",
+        "Hepatic stellate cell"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hepatocellular carcinoma is a malignant epithelial tumor of hepatocytes.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:hepatic-mass-evidence": {
+      "key": "jeopardy-v2:hepatic-mass-evidence",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29; reasoning extension · original question",
+      "prompt": "A solitary expansile liver mass is suspected to be hepatocellular carcinoma. Which finding would most directly support that lineage?",
+      "options": [
+        "Fibrous capsule visible on gross examination",
+        "Red-tan color on cut section",
+        "Large diameter in a single lobe",
+        "Histologic evidence of malignant hepatocytic differentiation"
+      ],
+      "correctIndex": 3,
+      "explanation": "Gross features support a differential; histology establishes tumor architecture and differentiation.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:cardiac-pulmonic": {
+      "key": "jeopardy-v2:cardiac-pulmonic",
+      "custom": true,
+      "lecture": "50",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 28–29 · original question",
+      "prompt": "A congenital narrowing is located at the right ventricular outflow tract near the pulmonary valve. What is the lesion?",
+      "options": [
+        "Subaortic stenosis",
+        "Pulmonic stenosis",
+        "Mitral stenosis",
+        "Tricuspid stenosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "The location at the pulmonary outflow identifies pulmonic stenosis.",
+      "category": "jeopardy",
+      "difficulty": "Applied"
+    },
+    "jeopardy-v2:cardiac-fibrin-age": {
+      "key": "jeopardy-v2:cardiac-fibrin-age",
+      "custom": true,
+      "lecture": "53",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 30–31; Jeopardy fibrin organization review · original question",
+      "prompt": "If extensive fibrinous pericarditis persists and organizes, which chronic lesion may follow?",
+      "options": [
+        "Myocardial hypoplasia",
+        "Valvular aplasia",
+        "Fibrous pericardial adhesions",
+        "Patent ductus arteriosus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Organization of persistent fibrin by fibroblasts and vessels can produce fibrous adhesions.",
+      "category": "jeopardy",
+      "difficulty": "Applied"
+    },
+    "jeopardy-v2:cardiac-lymph-lineage": {
+      "key": "jeopardy-v2:cardiac-lymph-lineage",
+      "custom": true,
+      "lecture": "53",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 32–33 · original question",
+      "prompt": "Which cell lineage defines lymphoma involving the bovine heart?",
+      "options": [
+        "Lymphoid cells",
+        "Cardiomyocytes",
+        "Endothelial cells",
+        "Fibroblasts"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lymphoma is a neoplasm of lymphoid cells, regardless of affected organ.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:cardiac-valve-process": {
+      "key": "jeopardy-v2:cardiac-valve-process",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 20–21 · original question",
+      "prompt": "The cardiac valve surface bears rough friable red-tan nodules. Which term describes the surface texture?",
+      "options": [
+        "Smooth",
+        "Glassy",
+        "Translucent",
+        "Roughened"
+      ],
+      "correctIndex": 3,
+      "explanation": "Roughened is a direct descriptive feature; friability describes consistency.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:cardiac-tricuspid-md": {
+      "key": "jeopardy-v2:cardiac-tricuspid-md",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question",
+      "prompt": "A bull has diffuse severe acute fibrinosuppurative inflammation of the tricuspid valve. Which morphologic diagnosis fits?",
+      "options": [
+        "Tricuspid valve: fibrosing endocarditis, diffuse, chronic, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, acute, severe",
+        "Tricuspid valve: granulomatous endocarditis, multifocal, chronic, severe",
+        "Tricuspid valve: hemorrhagic endocarditis, focal, acute, moderate"
+      ],
+      "correctIndex": 1,
+      "explanation": "The valve is the anatomic site, fibrinosuppurative endocarditis the process and modifier, followed by distribution, chronicity and severity.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:cardiac-failure-mech": {
+      "key": "jeopardy-v2:cardiac-failure-mech",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 18–19 · original question",
+      "prompt": "Right-sided cardiac failure leads to hepatic passive congestion. Which pressure change drives this lesion?",
+      "options": [
+        "Reduced portal venous pressure",
+        "Reduced systemic venous pressure",
+        "Increased systemic venous pressure",
+        "Increased plasma oncotic pressure"
+      ],
+      "correctIndex": 2,
+      "explanation": "Impaired right-sided cardiac function elevates systemic venous pressure, producing congestion.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:gi-fibrin-id": {
+      "key": "jeopardy-v2:gi-fibrin-id",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · GI pp. 15–16 · original question",
+      "prompt": "A loosely adherent yellow stringy exudate coats the intestinal mucosa. Which component is emphasized in this course specimen?",
+      "options": [
+        "Fibrin",
+        "Amyloid",
+        "Keratin",
+        "Melanin"
+      ],
+      "correctIndex": 0,
+      "explanation": "The supplied specimen demonstrates fibrinous enteritis.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:gi-anemia": {
+      "key": "jeopardy-v2:gi-anemia",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Course practice PDF · GI pp. 5–8 · original question",
+      "prompt": "Blood-feeding abomasal nematodes remove erythrocytes from a sheep. Which systemic abnormality directly follows substantial erythrocyte loss?",
+      "options": [
+        "Polycythemia",
+        "Hyperalbuminemia",
+        "Hypercalcemia",
+        "Anemia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Loss of circulating erythrocytes produces anemia, which may manifest as pallor.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:gi-abomasal-lineage": {
+      "key": "jeopardy-v2:gi-abomasal-lineage",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · GI pp. 11–12 · original question",
+      "prompt": "The abomasum is infiltrated by neoplastic lymphoid cells. What broad neoplastic diagnosis fits?",
+      "options": [
+        "Adenocarcinoma",
+        "Lymphoma",
+        "Leiomyosarcoma",
+        "Fibrosarcoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lymphoid lineage defines lymphoma, not an epithelial or mesenchymal tumor.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:gi-parvo-md": {
+      "key": "jeopardy-v2:gi-parvo-md",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · GI pp. 25–26 · original question",
+      "prompt": "A puppy has segmental small intestinal hemorrhage and crypt necrosis with severe subacute inflammation. Which morphologic diagnosis best fits?",
+      "options": [
+        "Small intestine: granulomatous enteritis, diffuse, chronic, severe",
+        "Small intestine: catarrhal enteritis, segmental, acute, mild",
+        "Small intestine: necrohemorrhagic enteritis, segmental, subacute, severe",
+        "Small intestine: proliferative enteritis, diffuse, chronic, moderate"
+      ],
+      "correctIndex": 2,
+      "explanation": "Crypt necrosis and hemorrhage justify necrohemorrhagic as the modifier.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:gi-sheep-md": {
+      "key": "jeopardy-v2:gi-sheep-md",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · GI pp. 9–10 · original question",
+      "prompt": "A sheep has multifocal merging dark red mucosal lesions and confirmed severe acute hemorrhagic inflammation. Which morphologic diagnosis fits?",
+      "options": [
+        "Small intestine: hemorrhagic enteritis, multifocal to coalescing, acute, severe",
+        "Small intestine: fibrinous enteritis, locally extensive, acute, moderate",
+        "Small intestine: granulomatous enteritis, multifocal, chronic, severe",
+        "Small intestine: lymphocytic enteritis, diffuse, chronic, moderate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hemorrhagic enteritis describes the inflammatory process with hemorrhage; multifocal to coalescing describes the distribution.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:gi-cleft-id": {
+      "key": "jeopardy-v2:gi-cleft-id",
+      "custom": true,
+      "lecture": "60",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · GI pp. 23–24 · original question",
+      "prompt": "A calf has an abnormal communication between the oral and nasal cavities due to failure of palatal fusion. Which term describes this lesion?",
+      "options": [
+        "Brachygnathism",
+        "Prognathism",
+        "Microglossia",
+        "Palatoschisis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Palatoschisis is cleft palate. Brachygnathism concerns jaw length.",
+      "category": "jeopardy",
+      "difficulty": "Applied"
+    },
+    "jeopardy-v2:neuro-meninges": {
+      "key": "jeopardy-v2:neuro-meninges",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 11–12 · original question",
+      "prompt": "Inflammation is centered on the coverings of the brain rather than its parenchyma. What is the lesion called?",
+      "options": [
+        "Encephalitis",
+        "Meningitis",
+        "Myelitis",
+        "Neuritis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Meningitis affects meninges; encephalitis affects brain parenchyma.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:neuro-tumor-lineage": {
+      "key": "jeopardy-v2:neuro-tumor-lineage",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 3–6 · original question",
+      "prompt": "Hemangiosarcoma is a malignant neoplasm of which cell lineage?",
+      "options": [
+        "Meningothelial cells",
+        "Melanocytes",
+        "Vascular endothelial cells",
+        "Lymphoid cells"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hemangiosarcoma arises from vascular endothelial lineage.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:neuro-pem-md": {
+      "key": "jeopardy-v2:neuro-pem-md",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question",
+      "prompt": "An ovine cerebrum has multifocal severe acute necrosis restricted to cortical gray matter. Which morphologic diagnosis fits?",
+      "options": [
+        "Cerebrum: polioencephalomalacia, multifocal, acute, severe",
+        "Cerebrum: leukoencephalomalacia, diffuse, acute, severe",
+        "Cerebrum: granulomatous encephalitis, multifocal, chronic, severe",
+        "Cerebrum: lymphocytic meningitis, diffuse, chronic, moderate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Polioencephalomalacia denotes necrosis and softening of gray matter; leukoencephalomalacia affects white matter.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:neuro-vascular-ddx": {
+      "key": "jeopardy-v2:neuro-vascular-ddx",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 19–20 · original question",
+      "prompt": "A dog's cerebral vessels contain invading fungal hyphae on special staining. Which fungal genus is highlighted by the course as a classic angioinvasive differential?",
+      "options": [
+        "Malassezia",
+        "Microsporum",
+        "Trichophyton",
+        "Aspergillus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Aspergillus is a classic angioinvasive fungus. Morphology and additional testing are needed to identify the organism.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:neuro-hypoplasia-etiol": {
+      "key": "jeopardy-v2:neuro-hypoplasia-etiol",
+      "custom": true,
+      "lecture": "67",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 9–10 · original question",
+      "prompt": "A calf is born with a small cerebellum. The lesion is attributed to fetal BVDV infection. Which interpretation best describes the timing of injury?",
+      "options": [
+        "Acquired degeneration in adulthood",
+        "Disruption of prenatal cerebellar development",
+        "Acute postnatal traumatic hemorrhage",
+        "Chronic postnatal compressive atrophy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Congenital cerebellar hypoplasia reflects disrupted development before birth.",
+      "category": "jeopardy",
+      "difficulty": "Applied"
+    },
+    "jeopardy-v2:neuro-mass-ddx": {
+      "key": "jeopardy-v2:neuro-mass-ddx",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 3–6 · original question",
+      "prompt": "A canine brain contains multiple black-red nodules. Melanoma and hemangiosarcoma are considered. Which finding favors hemangiosarcoma?",
+      "options": [
+        "Dark pigment on gross examination",
+        "Multifocal distribution of nodules",
+        "Atypical cells lining irregular blood-filled channels",
+        "A history of neurologic dysfunction"
+      ],
+      "correctIndex": 2,
+      "explanation": "Malignant vascular channel formation supports endothelial lineage; dark color and multifocality are nonspecific.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
+    },
+    "jeopardy-v2:skin-nodule-description": {
+      "key": "jeopardy-v2:skin-nodule-description",
+      "custom": true,
+      "lecture": "73",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 34–35 · original question",
+      "prompt": "Several discrete raised tan nodules are present on an equine muzzle. Which term describes their distribution?",
+      "options": [
+        "Multifocal",
+        "Diffuse",
+        "Linear",
+        "Focal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Several separated lesions are multifocal.",
+      "category": "jeopardy",
+      "difficulty": "Basic"
+    },
+    "jeopardy-v2:neuro-vascular-sequela": {
+      "key": "jeopardy-v2:neuro-vascular-sequela",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 19–20 · original question",
+      "prompt": "Angioinvasive fungi damage cerebral vascular endothelium. Which local vascular complication most directly predisposes to cerebral infarction?",
+      "options": [
+        "Arterial aplasia",
+        "Venous hyperplasia",
+        "Vascular metaplasia",
+        "Thrombosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vascular wall injury promotes thrombosis and impaired perfusion.",
+      "category": "jeopardy",
+      "difficulty": "Advanced"
     }
   }
 }
