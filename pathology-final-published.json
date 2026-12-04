@@ -3373,15 +3373,15 @@
       "jeopardyPoints": 100,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29 · original question",
-      "prompt": "Which cell type gives rise to hepatocellular carcinoma?",
+      "prompt": "An older dog has a solitary liver mass. Histology shows expansile trabeculae of atypical polygonal cells resembling hepatocytes, rather than glands lined by biliary epithelium. Which neoplasm is most consistent?",
       "options": [
-        "Hepatocyte",
-        "Cholangiocyte",
-        "Vascular endothelial cell",
-        "Hepatic stellate cell"
+        "Hepatocellular carcinoma",
+        "Cholangiocarcinoma",
+        "Hepatic hemangiosarcoma",
+        "Hepatic lymphoma"
       ],
       "correctIndex": 0,
-      "explanation": "Hepatocellular carcinoma is a malignant epithelial tumor of hepatocytes.",
+      "explanation": "Trabecular architecture and hepatocytic differentiation favor hepatocellular carcinoma. Cholangiocarcinoma forms biliary-type glands, hemangiosarcoma forms irregular vascular channels, and lymphoma consists of neoplastic lymphoid cells.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -4212,6 +4212,156 @@
       "explanation": "The course associates pulpy kidney disease (enterotoxemia) with C. perfringens type D. Renal autolysis and gross appearance should not be used as definitive etiologic confirmation.",
       "category": "jeopardy",
       "difficulty": "Basic"
+    },
+    "jeopardy-v2:visual-ovine-lung": {
+      "key": "jeopardy-v2:visual-ovine-lung",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Lecture 58 · slide 7 (original practice question) · Jeopardy visual reasoning variant; existing course figure",
+      "prompt": "An adult sheep has progressive respiratory disease. Inspect the gross pulmonary lesion. Histology identifies neoplastic epithelial cells forming acinar and papillary structures. Which neoplasm is most consistent?",
+      "options": [
+        "Pulmonary adenocarcinoma",
+        "Pulmonary lymphoma",
+        "Pulmonary hemangiosarcoma",
+        "Pulmonary fibrosarcoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ovine pulmonary adenocarcinoma is associated with Jaagsiekte sheep retrovirus. Neoplastic respiratory epithelial proliferation distinguishes it from lymphoid, vascular and fibroblastic tumors.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/jaagsiekte.jpg",
+      "needsFigure": true
+    },
+    "jeopardy-v2:visual-bovine-uterus": {
+      "key": "jeopardy-v2:visual-bovine-uterus",
+      "custom": true,
+      "lecture": "76",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Lecture 76 · slide 47 (original practice question) · Jeopardy visual reasoning variant; existing course figure",
+      "prompt": "A mature cow has large soft white-tan uterine masses. Histology identifies a diffuse infiltrate of atypical lymphoid cells. Which tumor best fits the gross and microscopic findings?",
+      "options": [
+        "Uterine leiomyosarcoma",
+        "Uterine adenocarcinoma",
+        "Uterine lymphoma",
+        "Uterine hemangiosarcoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lymphoid infiltration establishes lymphoma. The uterus is a recognized predilection site for enzootic bovine lymphoma associated with bovine leukemia virus.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/bovine-lymphoma.jpg",
+      "needsFigure": true
+    },
+    "jeopardy-v2:visual-embolic-lung": {
+      "key": "jeopardy-v2:visual-embolic-lung",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Lecture 56 · slide 19 (original practice question) · Jeopardy visual reasoning variant; existing course figure",
+      "prompt": "A cow with hepatic abscessation develops the illustrated pulmonary lesions. Which mechanism links the primary hepatic disease and the pulmonary lesions?",
+      "options": [
+        "Aspiration of ruminal contents",
+        "Hematogenous spread of septic emboli",
+        "Inhalation of fungal conidia",
+        "Extension from infected pleural tissue"
+      ],
+      "correctIndex": 1,
+      "explanation": "Infected thrombi associated with hepatic abscesses can enter the venous circulation and lodge in pulmonary vessels, causing embolic pneumonia and abscessation.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/embolic-1.jpg",
+      "needsFigure": true
+    },
+    "jeopardy-v2:visual-wooden-tongue": {
+      "key": "jeopardy-v2:visual-wooden-tongue",
+      "custom": true,
+      "lecture": "60",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Lecture 60 · slide 13 (original practice question) · Jeopardy visual reasoning variant; existing course figure",
+      "prompt": "An adult cow has a firm enlarged tongue with the illustrated cut surface. Histology reveals pyogranulomatous inflammation and fibrosis. Which organism best fits the lesion?",
+      "options": [
+        "Actinomyces bovis",
+        "Fusobacterium necrophorum",
+        "Trueperella pyogenes",
+        "Actinobacillus lignieresii"
+      ],
+      "correctIndex": 3,
+      "explanation": "Actinobacillus lignieresii causes wooden tongue following invasion of lingual soft tissue. Actinomyces bovis is more associated with mandibular or maxillary osteomyelitis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L60/wooden-tongue-cut.jpg",
+      "needsFigure": true
+    },
+    "jeopardy-v2:visual-marbled-lung": {
+      "key": "jeopardy-v2:visual-marbled-lung",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Lecture 57 · slide(s) 12–19 (original practice question) · Jeopardy visual reasoning variant; existing course figure",
+      "prompt": "Inspect the calf lung. The lesion is cranioventral, with expanded yellow interlobular septa and fibrinous pleural exudate. Which pulmonary inflammatory pattern is most consistent?",
+      "options": [
+        "Fibrinous bronchopneumonia",
+        "Granulomatous interstitial pneumonia",
+        "Embolic suppurative pneumonia",
+        "Lymphocytic interstitial pneumonia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cranioventral consolidation with septal fibrin and pleural exudation favors fibrinous bronchopneumonia. Embolic pneumonia is typically distributed around randomly affected vessels.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/fibrinous-bp-marbling.jpg",
+      "needsFigure": true
+    },
+    "jeopardy-v2:visual-listeria": {
+      "key": "jeopardy-v2:visual-listeria",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Lecture 68 · slide(s) 10–13 (original practice question) · Jeopardy visual reasoning variant; existing course figure",
+      "prompt": "A sheep has asymmetric cranial nerve deficits. The illustrated brainstem histologic lesion includes inflammatory microabscesses. Which pathogen best fits the neuroanatomic distribution?",
+      "options": [
+        "Clostridium perfringens type D",
+        "Listeria monocytogenes",
+        "Caprine arthritis encephalitis virus",
+        "Histophilus somni"
+      ],
+      "correctIndex": 1,
+      "explanation": "Listeriosis characteristically produces brainstem microabscesses following ascending infection along cranial nerves, especially the trigeminal nerve. Type D enterotoxemia instead produces vascular injury and may cause symmetric malacia.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/listeria-histo.jpg",
+      "needsFigure": true
     }
   }
 }
