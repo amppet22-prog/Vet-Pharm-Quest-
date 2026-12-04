@@ -13,5 +13,78 @@ for(const [n,title,prompt,options,correctIndex,explanation,citation] of items){
  section.practiceQuestions.push({id,prompt,options,correctIndex,explanation,source:'Instructor '+citation+' · '+title});
  added++;
 }
+const packetCases = [
+  [
+    "61",
+    "Acute gastric ulceration",
+    {
+      "id": "gi-practice-case-1",
+      "prompt": "The gastric mucosa in this dog has multiple sunken defects with red margins. Which gross description best captures their distribution and character?",
+      "options": [
+        "Multifocal to coalescing mucosal ulceration",
+        "Diffuse thickening of otherwise intact folds",
+        "Segmental full-thickness gastric infarction",
+        "Solitary transmural perforation with serositis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Areas of mucosal loss are separated by intact mucosa, with adjacent foci merging in places. The key describes acute to subacute ulcers. The gross panel does not establish their cause or show a perforation.",
+      "source": "GI practice packet, case 1, pages 3–4.",
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/practice-canine-stomach.jpg",
+      "figureCaption": "GI practice packet, case 1, page 3. Opened canine stomach. Inspect the mucosal surface.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "61",
+    "Acute gastric ulceration",
+    {
+      "id": "gi-practice-case-5",
+      "prompt": "Several circular defects are visible in this bovine abomasum. Which feature supports mucosal ulceration over congestion alone?",
+      "options": [
+        "Dark red discoloration between intact folds",
+        "Reddening confined to prominent vessels",
+        "Depressed centers with distinct mucosal margins",
+        "Diffuse reddening with a smooth luminal surface"
+      ],
+      "correctIndex": 2,
+      "explanation": "The depressions indicate a loss of tissue. Their discrete margins and multifocal distribution support ulcerative abomasitis. The packet key describes an acute to subacute process and reports no tissue contraction.",
+      "source": "GI practice packet, case 5, pages 13–14.",
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/practice-bovine-abomasum.jpg",
+      "figureCaption": "GI practice packet, case 5, page 13. Opened bovine abomasum. Compare the centers and margins of the circular foci.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "65",
+    "Haemonchus contortus abomasal parasitism",
+    {
+      "id": "gi-practice-case-2",
+      "prompt": "The specimen is from a sheep with red nematodes in the abomasal contents. Which sequence best explains the intestinal pallor and gelatinous mesenteric fat in this case?",
+      "options": [
+        "Bile duct obstruction produces cholestasis and icteric fat",
+        "Blood-feeding abomasal parasites produce anemia and protein loss",
+        "Arterial occlusion produces a segmental hemorrhagic infarct",
+        "Mucosal invasion produces fibrinonecrotic colitis and tenesmus"
+      ],
+      "correctIndex": 1,
+      "explanation": "The packet identifies Haemonchus contortus. Blood feeding accounts for erythrocyte and plasma protein loss. The gross key describes anemia and serous atrophy of fat. Protein loss can also contribute to edema. The intestinal specimen alone cannot identify the parasite.",
+      "source": "GI practice packet, case 2, pages 5–8.",
+      "courseReferenceImage": "pathology-course-photos/exam6/L65/practice-ovine-intestine.jpg",
+      "figureCaption": "GI practice packet, case 2, page 5. Ovine small intestine and mesentery. The abomasal findings are supplied in the question.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ]
+];
+for(const [lecture,title,question] of packetCases){
+ const section=lessons[lecture]?.sections?.find(s=>s.diseaseAtlas && s.title===title);
+ if(!section){unmatched.push(question.id);continue}
+ if(!section.practiceQuestions.some(q=>q.id===question.id)){
+  section.practiceQuestions.push(question);
+  added++;
+ }
+}
 window.VPQ_PATH_EXAM6_MCQ_AUDIT={added,unmatched,scope:'Structured course-linked questions only; not a full objective-by-objective validation'};
 })();

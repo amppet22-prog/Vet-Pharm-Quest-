@@ -74,14 +74,17 @@ try:
     assert driver.execute_script("return document.querySelector('#pf-ed-multi').checked&&document.querySelectorAll('[data-pf-key]:checked').length===2"), "Select-all draft did not reopen"
     # The cited source figure is still unverified. A related specimen remains
     # visible for study but must not make this imported question scoreable.
-    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '69')")
-    driver.execute_script("""
-      document.querySelector('[data-pathmcq-openone="l69-upload-004"]').click();
-    """)
+    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '67')")
+    selector = '[data-pathmcq-openone="l67-upload-031"]'
+    while not driver.find_elements(By.CSS_SELECTOR, selector):
+        more = driver.find_element(By.CSS_SELECTOR, '[data-pathmcq-page="1"]')
+        assert more.is_enabled(), "Unverified reference question missing"
+        driver.execute_script("arguments[0].click()", more)
+    driver.execute_script("document.querySelector(arguments[0]).click()", selector)
     assert driver.execute_script("""
       const choices = [...document.querySelectorAll('[data-pathmcq-answer]')];
       return choices.length > 1 && choices.every(choice => choice.disabled) &&
-        !!document.querySelector('#modalBody img[src$="/exam7-7-1795052285373-0.jpg"]');
+        !!document.querySelector('#modalBody img[src$="/csf-flow.jpg"]');
     """), "Unverified source figure was scoreable or its reference photo disappeared"
     driver.execute_script("""
       const answer = document.querySelector('[data-pathmcq-answer]');
@@ -103,20 +106,29 @@ try:
     assert driver.execute_script(
         "return !!document.querySelector('[data-pathmcq-next]')"
     ), "Verified figure question did not advance"
-    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.coverage(); document.querySelector('[data-pathmcq-learn=\"68\"]').click()")
-    captions = driver.find_elements(By.CSS_SELECTOR, "#modalBody figcaption")
-    assert sum("Lecture 68, slide" in c.get_attribute("textContent") for c in captions) >= 7
-    for number in (1, 8, 26, 30, 79, 84, 87):
-        driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '68')")
-        selector = f'[data-pathmcq-openone="l68-upload-{number:03}"]'
-        for _ in range(6):
-            if driver.find_elements(By.CSS_SELECTOR, selector):
-                break
-            driver.execute_script("document.querySelector('[data-pathmcq-page=\"1\"]').click()")
-        driver.execute_script("document.querySelector(arguments[0]).click()", selector)
-        wait.until(lambda _: driver.execute_script("const i=document.querySelector('#modalBody img');return i?.complete && i.naturalWidth > 0"))
-        driver.execute_script("document.querySelector('[data-pathmcq-answer]').click()")
-        assert "Lecture 68, CNS inflammatory conditions" in driver.find_element(By.CLASS_NAME, "pmcq-feedback").text
+    figure_sets = (
+        (61, "GI practice packet", ["gi-practice-case-1", "gi-practice-case-5"]),
+        (65, "GI practice packet", ["gi-practice-case-2"]),
+        (68, "Lecture 68, slide", [f"l68-upload-{n:03}" for n in (1, 8, 26, 30, 79, 84, 87)]),
+        (69, "Lecture 69, slide", [f"l69-upload-{n:03}" for n in (4, 16, 22, 58, 73, 75)]),
+    )
+    for lecture, caption, ids in figure_sets:
+        driver.execute_script("window.VPQ_PATH_MCQ_CENTER.coverage()")
+        driver.execute_script("document.querySelector(arguments[0]).click()", f'[data-pathmcq-learn="{lecture}"]')
+        captions = driver.find_elements(By.CSS_SELECTOR, "#modalBody figcaption")
+        assert sum(caption in c.get_attribute("textContent") for c in captions) >= len(ids)
+        for question_id in ids:
+            driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, arguments[0])", str(lecture))
+            selector = f'[data-pathmcq-openone="{question_id}"]'
+            while not driver.find_elements(By.CSS_SELECTOR, selector):
+                more = driver.find_element(By.CSS_SELECTOR, '[data-pathmcq-page="1"]')
+                assert more.is_enabled(), f"Missing question {question_id}"
+                driver.execute_script("arguments[0].click()", more)
+            driver.execute_script("document.querySelector(arguments[0]).click()", selector)
+            wait.until(lambda _: driver.execute_script("const i=document.querySelector('#modalBody img');return i?.complete && i.naturalWidth > 0"))
+            driver.execute_script("document.querySelector('[data-pathmcq-answer]').click()")
+            feedback = driver.find_element(By.CLASS_NAME, "pmcq-feedback").text
+            assert caption.split(",")[0] in feedback and "source-checked explanation is still needed" not in feedback
     for lecture, heading in ((8, "Cell Accumulations"), (9, "Morphologic vs Etiologic Diagnosis")):
         driver.execute_script("""
           window.VPQ_PATH_MCQ_CENTER.coverage();
