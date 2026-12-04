@@ -1923,7 +1923,7 @@
       "jeopardyCategory": "Sequelae",
       "jeopardyPoints": 300,
       "sourceSection": "Sequelae",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question · Related teaching photograph: L33 lecture PDF · slide/page 4 (not the original case)",
       "prompt": "A goat has unilateral dilation of the renal pelvis due to persistent obstruction. What secondary change is expected in the surrounding renal parenchyma?",
       "options": [
         "Cortical and medullary atrophy",
@@ -1942,7 +1942,9 @@
           "pressure atrophy of cortex and medulla"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/hydronephrosis.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:copper": {
       "key": "jeopardy-v1:copper",
@@ -1954,7 +1956,7 @@
       "jeopardyCategory": "Etiology",
       "jeopardyPoints": 400,
       "sourceSection": "Etiology",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question · Related teaching photograph: L32 lecture PDF · slide/page 24 (not the original case)",
       "prompt": "A goat has bilateral dark red-black kidneys and intravascular hemolysis following excessive dietary copper. Which mechanism connects the hemolysis to renal injury?",
       "options": [
         "Immune complex deposition in glomeruli",
@@ -1965,7 +1967,9 @@
       "correctIndex": 1,
       "explanation": "Copper-associated oxidative erythrocyte injury produces intravascular hemolysis and pigment-associated tubular injury.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/hemoglobin-casts.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:renal-cysts": {
       "key": "jeopardy-v1:renal-cysts",
@@ -2079,8 +2083,8 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 100,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 5–6 · original question",
-      "prompt": "A ventricular cross section has markedly thickened walls and a narrowed chamber lumen. Which adaptation best describes this configuration?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 5–6 · original question · Related teaching photograph: L6 lecture PDF · slide/page 8 (not the original case)",
+      "prompt": "Compare the three ventricular sections in the related teaching photograph. Which adaptation is represented by section 2, with thickened walls and a narrowed chamber lumen?",
       "options": [
         "Eccentric hypertrophy",
         "Myocardial atrophy",
@@ -2097,7 +2101,9 @@
           "concentric cardiac hypertrophy"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/cardiac-hypertrophy.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:tricuspid": {
       "key": "jeopardy-v1:tricuspid",
@@ -2139,7 +2145,7 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 300,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 9–11, 20–21 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 9–11, 20–21 · original question · Related teaching photograph: L51 lecture PDF · slide/page 33 (not the original case)",
       "prompt": "Which gross description favors infective valvular endocarditis rather than myxomatous valvular degeneration?",
       "options": [
         "Rough friable red-tan vegetations",
@@ -2150,7 +2156,9 @@
       "correctIndex": 0,
       "explanation": "Friable rough vegetations favor inflammation with fibrin and debris, while smooth shiny nodules favor endocardiosis.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/vve.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:hardware": {
       "key": "jeopardy-v1:hardware",
@@ -2329,7 +2337,7 @@
       "jeopardyCategory": "Sequelae",
       "jeopardyPoints": 200,
       "sourceSection": "Sequelae",
-      "source": "Course practice PDF · GI pp. 23–24 · original question",
+      "source": "Course practice PDF · GI pp. 23–24 · original question · Related teaching photograph: L59 lecture PDF · slide/page 29 (not the original case)",
       "prompt": "A newborn bovid has palatoschisis and difficulty swallowing milk. Which secondary pulmonary lesion is particularly likely?",
       "options": [
         "Metastatic pulmonary carcinoma",
@@ -2347,7 +2355,9 @@
           "aspiration pneumonia"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam6/L59/cleft-palate-gross.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:fat-necrosis": {
       "key": "jeopardy-v1:fat-necrosis",
@@ -2359,7 +2369,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 200,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · GI pp. 27–30 · original question",
+      "source": "Course practice PDF · GI pp. 27–30 · original question · Related teaching photograph: L5 lecture PDF · slide/page 27 (not the original case)",
       "prompt": "A Jersey cow has a large irregular firm yellow-tan mass within mesenteric fat. Histology confirms necrotic adipocytes rather than a neoplasm. What is the primary process?",
       "options": [
         "Mesenteric fat necrosis",
@@ -2377,7 +2387,9 @@
           "fat necrosis of the mesentery"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam1/L5/bovine-fat-necrosis.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:parvo": {
       "key": "jeopardy-v1:parvo",
@@ -2466,8 +2478,8 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 100,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 9–10 · original question",
-      "prompt": "A newborn calf has an abnormally small cerebellum due to incomplete development. What is this lesion called?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 9–10 · original question · Related teaching photograph: L6 lecture PDF · slide/page 14 (not the original case)",
+      "prompt": "Compare the two sagittal brain sections in the related teaching photograph. In a newborn calf with incomplete development of the affected region, what is the lesion called?",
       "options": [
         "Cerebellar hypoplasia",
         "Cerebellar hypertrophy",
@@ -2484,7 +2496,9 @@
           "hypoplasia of the cerebellum"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/cerebellar-hypoplasia.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:hemangio": {
       "key": "jeopardy-v1:hemangio",
@@ -2839,7 +2853,7 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 200,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 24–25 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 24–25 · original question · Related teaching photograph: L51 lecture PDF · slide/page 19 (not the original case)",
       "prompt": "At necropsy a patent fetal vessel connects the pulmonary artery and aorta. Which developmental abnormality is present?",
       "options": [
         "Persistent right aortic arch",
@@ -2857,7 +2871,9 @@
           "PDA"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/pda.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:pig-epicarditis": {
       "key": "jeopardy-v2:pig-epicarditis",
@@ -3960,7 +3976,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 300,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · GI pp. 23–24 · original question",
+      "source": "Course practice PDF · GI pp. 23–24 · original question · Related teaching photograph: L59 lecture PDF · slide/page 29 (not the original case)",
       "prompt": "A calf has an abnormal communication between the oral and nasal cavities due to failure of palatal fusion. Which term describes this lesion?",
       "options": [
         "Brachygnathism",
@@ -3978,7 +3994,9 @@
           "cleft palate"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam6/L59/cleft-palate-gross.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:neuro-meninges": {
       "key": "jeopardy-v2:neuro-meninges",
@@ -4363,7 +4381,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 400,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 5–8 · original question · Related teaching photograph: L32 lecture PDF · slide/page 24 (not the original case)",
       "prompt": "A goat with confirmed copper-associated intravascular hemolysis has bilateral dark kidneys and pigment-mediated tubular epithelial injury. What renal process best fits?",
       "options": [
         "Hemoglobinuric nephrosis",
@@ -4381,7 +4399,9 @@
           "haemoglobinuric nephrosis"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/hemoglobin-casts.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:myocardial-differential": {
       "key": "jeopardy-v2:myocardial-differential",
@@ -4845,7 +4865,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 300,
       "sourceSection": "Anatomic location",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question · Derived location practice; lecture alignment inherited",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question · Derived location practice; lecture alignment inherited · Related teaching photograph: L33 lecture PDF · slide/page 4 (not the original case)",
       "prompt": "Which two regions of renal parenchyma undergo pressure atrophy during persistent hydronephrosis?",
       "options": [
         "Renal cortex and medulla",
@@ -4864,7 +4884,9 @@
           "medulla and cortex"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/hydronephrosis.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v3:parvo-location": {
       "key": "jeopardy-v3:parvo-location",
