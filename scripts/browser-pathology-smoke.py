@@ -74,14 +74,14 @@ try:
     assert driver.execute_script("return document.querySelector('#pf-ed-multi').checked&&document.querySelectorAll('[data-pf-key]:checked').length===2"), "Select-all draft did not reopen"
     # The cited source figure is still unverified. A related specimen remains
     # visible for study but must not make this imported question scoreable.
-    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '67')")
+    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '68')")
     driver.execute_script("""
-      document.querySelector('[data-pathmcq-openone="l67-upload-010"]').click();
+      document.querySelector('[data-pathmcq-openone="l68-upload-001"]').click();
     """)
     assert driver.execute_script("""
       const choices = [...document.querySelectorAll('[data-pathmcq-answer]')];
       return choices.length > 1 && choices.every(choice => choice.disabled) &&
-        !!document.querySelector('#modalBody img[src$="/ventricles.jpg"]');
+        !!document.querySelector('#modalBody img[src$="/exam7-6-1795000207359-0.jpg"]');
     """), "Unverified source figure was scoreable or its reference photo disappeared"
     driver.execute_script("""
       const answer = document.querySelector('[data-pathmcq-answer]');
@@ -92,12 +92,12 @@ try:
     ), "Unverified figure question was scored"
     driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '67')")
     driver.execute_script("""
-      document.querySelector('[data-pathmcq-openone="l67-upload-007"]').click();
+      document.querySelector('[data-pathmcq-openone="l67-upload-010"]').click();
     """)
     assert driver.execute_script("""
       const choices = [...document.querySelectorAll('[data-pathmcq-answer]')];
       return choices.length > 1 && choices.every(choice => !choice.disabled) &&
-        !!document.querySelector('#modalBody img[src$="/cerebellum.jpg"]');
+        !!document.querySelector('#modalBody img[src$="/paired-transverse-sections.jpg"]');
     """), "Verified slide figure did not enter scored practice"
     driver.execute_script("document.querySelector('[data-pathmcq-answer]').click()")
     assert driver.execute_script(
