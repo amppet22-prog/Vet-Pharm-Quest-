@@ -102,5 +102,7 @@ function render(c,o){
  if(P.panels.length)h+='<h4>🧪 Ancillary testing</h4><div class="cpcgrid">'+P.panels.map((p,i)=>table(p,true)).join('')+'</div>';
  return h+'</div>';
 }
+/* Phone polish (Dec 2026): unit navigation buttons break between words, not inside them ("Previo|us"); table headers stay on one line. */
+try{if(!document.getElementById('vpq-cpchart-css')){const s=document.createElement('style');s.id='vpq-cpchart-css';s.textContent='#modalBody button[data-vpqe1],#modalBody button[data-vpqe2],#modalBody button[data-vpqe3],#modalBody button[data-vpqe4],#modalBody button[data-vpqcy],#modalBody button[data-vpqfin]{overflow-wrap:normal;word-break:keep-all}#modalBody .cpc th{white-space:nowrap}';document.head.appendChild(s)}}catch(e){}
 window.VPQ_CP_CHART={render,parse};
 })();
