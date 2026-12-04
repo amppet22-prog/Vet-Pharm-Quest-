@@ -162,7 +162,7 @@ try:
     driver.execute_script("document.querySelector('[data-royal-station=match]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-dm=start]')"))
     driver.execute_script("document.querySelector('[data-dm=mode][data-value=group]').click()")
-    driver.execute_script("document.querySelector('[data-dm=size][data-value=5]').click()")
+    driver.execute_script("document.querySelector('[data-dm=size][data-value=\"5\"]').click()")
     driver.execute_script("document.querySelector('[data-dm=start]').click()")
     for _ in range(5):
         before_xp = int(driver.find_element(By.ID, "xp").get_attribute("textContent"))
@@ -176,7 +176,7 @@ try:
     for cabinet in ("imaging","anatomy","outbreak"):
         driver.execute_script("document.querySelector('[data-royal-station='+arguments[0]+']').click()",cabinet)
         wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-cabinet-game=start]')"))
-        driver.execute_script("document.querySelector('[data-cabinet-game=size][data-value=5]').click()")
+        driver.execute_script("document.querySelector('[data-cabinet-game=size][data-value=\"5\"]').click()")
         driver.execute_script("document.querySelector('[data-cabinet-game=start]').click()")
         for _ in range(5):
             driver.execute_script("""const prompt=document.querySelector('.vpqQuestionPrompt').textContent;const q=window.VPQCabinetContent[arguments[0]].find(q=>q.prompt===prompt);const correct=q.choices.find(c=>c.correct).text;[...document.querySelectorAll('[data-cabinet-game=answer]')].find(b=>b.textContent.slice(3)===correct).click()""",cabinet)
