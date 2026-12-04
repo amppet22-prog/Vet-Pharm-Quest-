@@ -420,8 +420,8 @@ const GAMES={
  nrbc:{icon:'🔢',title:'Correct the WBC for nRBCs (CP13)',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('cp13-nrbc')},
  pct:{icon:'🐈',title:'Percentages mislead in the cat (CP14)',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('cp14-cat')},
  stress:{icon:'😬',title:'Stress or inflammation?',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-leukogram-trafficking')},
- dobie:{icon:'🐕',title:'Doberman · consumption of clotting components',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('doberman-consumption')},
- hemo:{icon:'🩸',title:'Deep bleeding · intrinsic pathway',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('hemophilia-pattern')},
+ dobie:{icon:'🐕',title:'Febrile Doberman with bleeding',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('doberman-consumption')},
+ hemo:{icon:'🩸',title:'Dog with deep bleeding',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('hemophilia-pattern')},
  atlaswbc:{icon:'🔬',title:'Microscope atlas · WBCs',desc:'Extra photos (credited).',go:()=>{window.VPQ_CLINPATH_VISUAL_ATLAS?.menu?.();tap('[data-cpv-group="WBC"]')}}
 };
 const PLAY={'e2-L01':['wbcn','atlaswbc'],'e2-L02':['stress'],'e2-L03':['wbcc','nrbc'],'e2-L04':['wbcc','smearc'],'e2-L05':['stress','pct','leuko'],'e2-L06':['wbcc','leuko'],'e2-L07':['pct','wbcn'],'e2-L08':['neo'],'e2-L09':['plt','pltread'],'e2-L10':['plt','coagsb'],'e2-L11':['cascade','coagsb'],'e2-L12':['coagwu','dobie','hemo']};

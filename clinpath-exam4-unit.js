@@ -455,7 +455,7 @@ const GAMES={
  acthref:{icon:'🧬',title:'ACTH stimulation reference',desc:'',go:()=>window.VPQ_DIAGNOSTIC_MASTER?.open?.('acth')},
  lddsref:{icon:'🧬',title:'LDDST reference',desc:'',go:()=>window.VPQ_DIAGNOSTIC_MASTER?.open?.('lddst')},
  clcalc:{icon:'🧮',title:'Corrected chloride calculation lab',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('corrected-chloride')},
- bghand:{icon:'💨',title:'Blood gas collection mistake',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-bloodgas-handling')},
+ bghand:{icon:'💨',title:'A surprising blood gas result',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-bloodgas-handling')},
  adtrend:{icon:'📉',title:'Adrenal electrolyte trends',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-adrenal-trend')},
  puzz:{icon:'🧾',title:'Report puzzles',desc:'Hyperkalemia, KBr artifact and more.',go:()=>window.VPQ_CLINPATH_REPORT_ACADEMY?.open?.('practice')}
 };
