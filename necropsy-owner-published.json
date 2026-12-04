@@ -1052,6 +1052,87 @@
       },
       "updated": "2026-12-03T02:53:16.286Z",
       "approvedBy": "amppet22-prog"
+    },
+    "supp-path-07": {
+      "title": "Supplemental case 07 — 17-year-old multiparous Thoroughbred mare",
+      "photos": [
+        {
+          "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/supp-path-07-1796373460250-0.jpg",
+          "source": "",
+          "credit": "Todays veterinary practice",
+          "caption": "Ultrasonograms taken 72 hours after delivery showing abdominal fluid, but less than was present at 30 minutes after delivery (arrowheads).",
+          "comparisonLabel": "",
+          "type": "clinical",
+          "external": false,
+          "lectures": [
+            "75"
+          ],
+          "systems": [],
+          "conditionId": "supp-path-07"
+        }
+      ],
+      "photo": {
+        "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/cases/supp-path-07-1796373460250-0.jpg",
+        "source": "",
+        "credit": "Todays veterinary practice",
+        "caption": "Ultrasonograms taken 72 hours after delivery showing abdominal fluid, but less than was present at 30 minutes after delivery (arrowheads).",
+        "comparisonLabel": "",
+        "type": "clinical",
+        "external": false,
+        "lectures": [
+          "75"
+        ],
+        "systems": [],
+        "conditionId": "supp-path-07"
+      },
+      "text": {
+        "title": "Supplemental case 07 — 17-year-old multiparous Thoroughbred mare",
+        "age": "",
+        "speciesName": "",
+        "breed": "",
+        "sex": "",
+        "reproductiveStatus": "",
+        "history": "Shortly after foaling, the mare becomes restless, occasionally watches the flank and repeatedly rises and lies down. Pale tacky mucosa and prolonged CRT. Bloodwork: PCV falls from 47% to 40% (RI 27–43%), TP from 7.6 to 6.8 g/dL (4.6–6.9).",
+        "gross": "Ultrasound reveals swirling heterogeneous abdominal fluid; abdominocentesis retrieves frank blood.",
+        "histo": "No tissue histology obtained in this surviving patient.",
+        "morph": "Abdominal cavity: hemoperitoneum",
+        "mechanism": "Vascular rupture after parturition can produce acute blood loss and broad ligament hematoma.",
+        "tests": "Serial PCV/TP, ultrasound, perfusion monitoring; broad ligament hematoma supports suspected source.",
+        "species": "17-year-old multiparous Thoroughbred mare",
+        "options": [
+          {
+            "name": "Periparturient hemoabdomen attributed to uterine artery rupture",
+            "supports": "Best matches the supplied evidence and source interpretation.",
+            "against": "Consider the stated limits of confirmation.",
+            "hist": "No tissue histology obtained in this surviving patient.",
+            "role": "best"
+          },
+          {
+            "name": "Uterine tear",
+            "supports": "A relevant alternative for this presentation or lesion.",
+            "against": "Consider after foaling; direct tear evidence is not reported.",
+            "hist": "Consider after foaling; direct tear evidence is not reported.",
+            "role": "less"
+          },
+          {
+            "name": "Primary gastrointestinal colic",
+            "supports": "A relevant alternative for this presentation or lesion.",
+            "against": "Does not explain frank abdominal blood as well.",
+            "hist": "Does not explain frank abdominal blood as well.",
+            "role": "less"
+          },
+          {
+            "name": "Postpartum metritis",
+            "supports": "A relevant alternative for this presentation or lesion.",
+            "against": "Would expect uterine inflammatory signs rather than primary acute blood loss.",
+            "hist": "Would expect uterine inflammatory signs rather than primary acute blood loss.",
+            "role": "less"
+          }
+        ],
+        "best": "Periparturient hemoabdomen attributed to uterine artery rupture"
+      },
+      "updated": "2026-12-04T08:37:41.934Z",
+      "approvedBy": "amppet22-prog"
     }
   },
   "specimens": {
