@@ -220,6 +220,27 @@
         "Cholestasis",
         "Osteosarcoma"
       ]
+    },
+    "e3-h04": {
+      "id": "e3-h04",
+      "topic": "Exam 3 · Liver & muscle enzymes",
+      "q": "Which enzyme does NOT come from the liver in a meaningful amount in horses?",
+      "back": "",
+      "why": "Horses have little hepatocellular ALT. SDH is more reliable.",
+      "source": "L21 (Parsley)",
+      "exams": [
+        "3"
+      ],
+      "options": [
+        "ALT",
+        "SDH",
+        "GGT",
+        "AST",
+        "Pathology lecture LMU"
+      ],
+      "correct": 0,
+      "photo": "",
+      "skill": "liver"
     }
   }
 }
