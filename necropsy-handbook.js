@@ -126,24 +126,38 @@ function exam6AtlasEntry(n,index){
  '<button data-npatlas="'+safe(n)+'">All L'+safe(n)+' diseases</button></div>');
  if(photos)photos.hydrate(api.body,n);
 }
-function lessonPhotoSlot(section){
+function lessonPhotoSlot(section,n){
+ if(!section.specimenId && !section.figs?.length && section.title){
+  return '<div data-np-photo-lecture="'+safe(n)+'" data-np-photo-title="'+safe(section.title.trim().toLowerCase())+'"></div>';
+ }
  return section.specimenId?'<div data-np-specimen-photos="'+safe(section.specimenId)+'"></div>':'';
 }
 async function fillLessonPhotos(root){
- const slots=[...root.querySelectorAll('[data-np-specimen-photos]')];
+ const slots=[...root.querySelectorAll('[data-np-specimen-photos],[data-np-photo-title]')];
  if(!slots.length)return;
  await window.VPQ_NECROPSY_ATLAS_LOADER?.load();
- const specimens=new Map((window.VPQ_PATH_EXAM7_DATA||[]).map(card=>[card.id,card]));
+ const specimens=new Map();
+ const titles=new Map();
+ for(const card of window.VPQ_PATH_EXAM7_DATA||[]){
+  specimens.set(card.id,card);
+  if(card.canonicalDuplicateOf||!card.publicLecturePhotos?.length||!card.title)continue;
+  const key=card.lecture+'|'+card.title.trim().toLowerCase();
+  titles.set(key,titles.has(key)?null:card);
+ }
+ const localAsset=url=>url.replace('https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/pathology-course-photos/','pathology-course-photos/');
+ const absolute=url=>new URL(localAsset(url),document.baseURI).href;
  for(const slot of slots){
   if(!slot.isConnected)continue;
-  const card=specimens.get(slot.dataset.npSpecimenPhotos);
-  const visibleImages=new Set([...slot.closest('details').querySelectorAll('img')].map(img=>img.src));
+  const card=slot.dataset.npSpecimenPhotos?specimens.get(slot.dataset.npSpecimenPhotos):
+   titles.get(slot.dataset.npPhotoLecture+'|'+slot.dataset.npPhotoTitle);
+  if(!card?.publicLecturePhotos?.length)continue;
+  const visibleImages=new Set([...slot.closest('details').querySelectorAll('img')].map(img=>absolute(img.src)));
   for(const photo of card?.publicLecturePhotos||[]){
-   if(!photo.asset||visibleImages.has(photo.asset))continue;
-   visibleImages.add(photo.asset);
+   if(!photo.asset||visibleImages.has(absolute(photo.asset)))continue;
+   visibleImages.add(absolute(photo.asset));
    const figure=document.createElement('figure');
    const link=document.createElement('a');
-   const asset=photo.asset.replace('https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/pathology-course-photos/','pathology-course-photos/');
+   const asset=localAsset(photo.asset);
    link.href=asset;
    link.target='_blank';
    link.rel='noopener noreferrer';
@@ -175,7 +189,7 @@ function exam6QuickLearn(n){
   (species?'<p><b>Species:</b> '+safe(species)+'</p>':'')+
   (gross?'<p><b>Recognize:</b> '+safe(gross)+'</p>':'')+
   (mechanism?'<p><b>Why:</b> '+safe(mechanism)+'</p>':'')+
-  lessonPhotoSlot(sec)+
+  lessonPhotoSlot(sec,n)+
   (distinction?'<p><b>Distinguish:</b> '+safe(distinction)+'</p>':'')+
   '<div class="np-gi-actions"><button data-npatlasentry="'+safe(n)+'" data-npatlasindex="'+index+'">🔬 Full Atlas · photos and histology</button></div></details>';
  }).join('');
@@ -225,9 +239,9 @@ function learnLecture(n){
   if(!checks.length)return '';
   return '<details class="np-edu-diagram"><summary><b>🔎 Lecture image checklist · '+checks.length+' reference'+(checks.length===1?'':'s')+'</b></summary>'+
    checks.map(x=>'<p><b>Original lecture slide '+safe(x.slides)+'</b> · '+safe(x.modality)+'</p><p><b>Identify:</b> '+safe(x.look)+'</p><p><b>Ask yourself:</b> '+safe(x.question)+'</p>').join('')+
-   '<small>Reference only: the professor\'s image is not included here unless an owner-published credited photo appears in the slots above.</small></details>';
+   '<small>Use these slide numbers to compare the original lecture figures with the credited study images.</small></details>';
  };
- const rows=l.sections.map((sec,i)=>'<details class="np-pat" '+(i===0?'open':'')+'><summary><b>'+safe(sec.title)+'</b> <small>slides '+safe(sec.slides)+'</small></summary>'+(photos?((sec.figs?.length||sec.lead)?'<details class="np-own-photo"><summary>📷 Add your own photo</summary>'+photos.card(n,i)+'</details>':photos.card(n,i)):'<p class="np-photo-warning">Image controls failed to load. Refresh the page to restore them.</p>')+lessonPhotoSlot(sec)+sourceImageGuide(sec)+diagram(i)+richSection(sec)+sec.points.map(p=>'<p class="np-learn-point">'+pointTag(p[2])+'<b>'+safe(p[0])+':</b> '+safe(p[1])+'</p>').join('')+(sec.figs?.length?'<div class="np-figs">'+sec.figs.map(f=>'<figure><a href="'+safe(f[0])+'" target="_blank" rel="noopener"><img loading="lazy" src="'+safe(f[0])+'" alt="'+safe(f[1])+'"></a><figcaption>'+safe(f[1])+'</figcaption></figure>').join('')+'</div>':'')+'</details>').join('');
+ const rows=l.sections.map((sec,i)=>'<details class="np-pat" '+(i===0?'open':'')+'><summary><b>'+safe(sec.title)+'</b> <small>slides '+safe(sec.slides)+'</small></summary>'+(photos?((sec.figs?.length||sec.lead)?'<details class="np-own-photo"><summary>📷 Add your own photo</summary>'+photos.card(n,i)+'</details>':photos.card(n,i)):'<p class="np-photo-warning">Image controls failed to load. Refresh the page to restore them.</p>')+lessonPhotoSlot(sec,n)+sourceImageGuide(sec)+diagram(i)+richSection(sec)+sec.points.map(p=>'<p class="np-learn-point">'+pointTag(p[2])+'<b>'+safe(p[0])+':</b> '+safe(p[1])+'</p>').join('')+(sec.figs?.length?'<div class="np-figs">'+sec.figs.map(f=>'<figure><a href="'+safe(f[0])+'" target="_blank" rel="noopener"><img loading="lazy" src="'+safe(f[0])+'" alt="'+safe(f[1])+'"></a><figcaption>'+safe(f[1])+'</figcaption></figure>').join('')+'</div>':'')+'</details>').join('');
  popup('📖 L'+n+' · Learn the Lecture',nav()+
  (photos?photos.style:'')+
  '<style>.np-pat{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.np-learn-point{margin:8px 0;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.np-lesson-photo{margin:10px 0;padding:10px;background:white;border:1px solid #cdd9e8;border-radius:12px;max-width:100%}.np-lesson-photo img{display:block;max-width:100%;width:100%;max-height:360px;object-fit:contain;background:#f4f6fb;border-radius:8px}.np-lesson-photo figcaption{font-size:12px;line-height:1.45;margin-top:7px}.np-lesson-photo figcaption p{margin:3px 0}.np-edu-diagram{margin:10px 0;padding:12px;border:1px solid #b9d6eb;background:#f3faff;border-radius:12px;font-size:13px}.np-edu-diagram p{margin:7px 0}.np-lead{margin:8px 0;padding:8px 10px;background:#fff7e8;border-left:4px solid #e0a64a;border-radius:8px;font-weight:700;line-height:1.45}.np-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}.np-tbl th{text-align:left;background:#f3eee6;padding:5px 6px;font-size:11.5px}.np-tbl td{border-top:1px solid #eee4d8;padding:5px 6px;vertical-align:top}.np-tbl td:first-child{min-width:92px;hyphens:none;overflow-wrap:normal}.np-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:8px 0}.np-figs figure{margin:0;background:#fff;border:1px solid #e3dccf;border-radius:10px;padding:6px}.np-figs img{display:block;width:100%;max-height:220px;object-fit:contain;background:#f6f3ee;border-radius:6px}.np-figs figcaption{font-size:11.5px;line-height:1.4;margin-top:4px}.np-own-photo{margin:6px 0;font-size:12px}.np-own-photo summary{cursor:pointer;color:#7b6a5c;font-weight:700}</style>'+(l.intro?'<div class="np-lead" style="font-weight:600">'+safe(l.intro)+'</div>':'')+

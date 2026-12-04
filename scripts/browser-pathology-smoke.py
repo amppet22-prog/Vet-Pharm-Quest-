@@ -152,6 +152,15 @@ try:
           return images.length === arguments[1].length && images.every((image, index) =>
             image.src.endsWith('/' + arguments[1][index]) && image.complete && image.naturalWidth > 0);
         """, section, filenames))
+    driver.execute_script("window.VPQ_NECROPSY_HANDBOOK.openLecture('33')")
+    wait.until(lambda _: driver.execute_script("""
+      const slot = document.querySelector('[data-np-photo-lecture="33"][data-np-photo-title="hydronephrosis"]');
+      if (!slot) return false;
+      slot.closest('details').open = true;
+      const images = [...slot.querySelectorAll('img')];
+      for (const image of images) image.loading = 'eager';
+      return images.length === 4 && images.every(image => image.complete && image.naturalWidth > 0);
+    """))
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
     driver.quit()
