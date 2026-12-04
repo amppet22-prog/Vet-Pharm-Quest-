@@ -35,6 +35,20 @@ Bank: Identify-It Lab → "Exotics: bird, reptile & small-mammal blood" (`clinpa
 | rab-het.jpg | 3.37 | Heterophil, rabbit |
 | rab-baso.jpg | 3.39 | Basophil, rabbit |
 
+### Also used in Identify-It → "Species compare" (`clinpath-id-lab-species.js`)
+
+These files are in `clinpath-course-photos/hematology/species/`.
+
+| File | Figure | Subject |
+|---|---|---|
+| gp-het.jpg | 3.28 | Heterophils + lymphocyte, guinea pig |
+| gp-baso.jpg | 3.29 | Basophil, heterophils, lymphocyte, guinea pig |
+| gp-eos.jpg | 3.30 | Eosinophil, guinea pig |
+| ferret-neut.jpg | 3.43 | Neutrophils + lymphocyte, ferret |
+| ferret-eos.jpg | 3.44 | Eosinophil + neutrophils, ferret |
+
+The same folder also has lecture images from CP12, Leukocytes (Harvey, LMU 2026). These are `rabbit-het.jpg`, `rabbit-eos.jpg` (slide 12), `bird-het-eos.jpg` (slide 13) and `tortoise-het-eos-thromb.jpg` (slide 14). The cattle/camelid panels are eClinPath images (CC BY-NC-SA). They are linked from eclinpath.com rather than copied.
+
 ## Cian F, Monti P. *Differential Diagnosis in Small Animal Cytology: The Skin and Subcutis*
 
 Permission received; no images added yet.
