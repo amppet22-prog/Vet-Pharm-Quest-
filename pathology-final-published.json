@@ -5151,6 +5151,1398 @@
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam3/L34/hydroureter.jpg",
       "referenceOnly": true
+    },
+    "jeopardy-v4:carcinoma-nests-1": {
+      "key": "jeopardy-v4:carcinoma-nests-1",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Neoplasia",
+      "source": "L26 lecture PDF · slide/page 6 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which broad lineage is supported by cohesive polygonal cell nests in this section?",
+      "options": [
+        "Epithelial",
+        "Mesenchymal",
+        "Round cell",
+        "Melanocytic"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cohesive epithelial nests support carcinoma; spindle fascicles or discrete round cells favor other lineages.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/carcinoma-nests.jpg",
+      "typedAnswer": {
+        "answers": [
+          "epithelial",
+          "epithelial neoplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:carcinoma-nests-2": {
+      "key": "jeopardy-v4:carcinoma-nests-2",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Neoplasia",
+      "source": "L26 lecture PDF · slide/page 6 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which additional observation most strongly supports malignant behavior in an epithelial proliferation?",
+      "options": [
+        "Destructive invasion into adjacent stroma",
+        "Increased epithelial thickness alone",
+        "A well-demarcated expansile border",
+        "Uniform epithelial maturation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Destructive invasion supports malignancy; thickness and expansion alone may occur in benign proliferations.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/carcinoma-nests.jpg"
+    },
+    "jeopardy-v4:acute-infarct-red-1": {
+      "key": "jeopardy-v4:acute-infarct-red-1",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Renal vascular injury",
+      "source": "L31 lecture PDF · slide/page 35 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which distribution best describes the dark lesion extending from the renal capsule into deeper parenchyma?",
+      "options": [
+        "Focal wedge-shaped",
+        "Diffuse cortical",
+        "Multifocal punctate",
+        "Linear medullary"
+      ],
+      "correctIndex": 0,
+      "explanation": "The wedge follows a vascular territory and favors infarction.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/acute-infarct-red.jpg",
+      "typedAnswer": {
+        "answers": [
+          "wedge shaped",
+          "focal wedge shaped"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:acute-infarct-red-2": {
+      "key": "jeopardy-v4:acute-infarct-red-2",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Renal vascular injury",
+      "source": "L31 lecture PDF · slide/page 35 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "If the injured renal tissue heals by fibrosis, what gross finding is expected?",
+      "options": [
+        "Depressed cortical scar",
+        "Expansile cortical cyst",
+        "Diffuse medullary hypertrophy",
+        "Raised purulent cortical cavity"
+      ],
+      "correctIndex": 0,
+      "explanation": "Infarcted renal tissue is replaced by contracting fibrous scar.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/acute-infarct-red.jpg"
+    },
+    "jeopardy-v4:end-stage-kidneys-1": {
+      "key": "jeopardy-v4:end-stage-kidneys-1",
+      "custom": true,
+      "lecture": "35",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Chronic renal injury",
+      "source": "L35 lecture PDF · slide/page 13 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which process best explains the small, pale, pitted kidneys shown?",
+      "options": [
+        "Chronic parenchymal loss and fibrosis",
+        "Acute diffuse tubular swelling",
+        "Acute passive venous congestion",
+        "Diffuse compensatory hypertrophy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic nephron loss and fibrosis cause contraction and irregular scarring.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam3/L35/end-stage-kidneys.jpg"
+    },
+    "jeopardy-v4:end-stage-kidneys-2": {
+      "key": "jeopardy-v4:end-stage-kidneys-2",
+      "custom": true,
+      "lecture": "35",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Chronic renal injury",
+      "source": "L35 lecture PDF · slide/page 13 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which functional changes may accompany advanced bilateral chronic renal disease? Select all that apply.",
+      "options": [
+        "Reduced filtration",
+        "Impaired urine concentration",
+        "Reduced erythropoietin production",
+        "Increased functional nephron mass"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Functional nephron loss impairs filtration and concentration; erythropoietin production may also decline.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L35/end-stage-kidneys.jpg"
+    },
+    "jeopardy-v4:necrotizing-pancreatitis-1": {
+      "key": "jeopardy-v4:necrotizing-pancreatitis-1",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Pancreatic injury",
+      "source": "L41 lecture PDF · slide/page 27 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The pancreas is red and swollen. Histology confirms acinar necrosis and adjacent fat necrosis. Which diagnosis integrates these findings?",
+      "options": [
+        "Necrotizing pancreatitis",
+        "Chronic pancreatic atrophy",
+        "Pancreatic nodular hyperplasia",
+        "Pancreatic duct ectasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acinar necrosis with adjacent fat necrosis supports necrotizing pancreatitis; redness alone is nonspecific.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/necrotizing-pancreatitis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "necrotizing pancreatitis",
+          "acute necrotizing pancreatitis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:necrotizing-pancreatitis-2": {
+      "key": "jeopardy-v4:necrotizing-pancreatitis-2",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Pancreatic injury",
+      "source": "L41 lecture PDF · slide/page 27 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which mechanism explains chalky deposits that may develop in adjacent fat?",
+      "options": [
+        "Fatty acid release and calcium soap formation",
+        "Bilirubin precipitation within adipocytes",
+        "Glycogen storage in peripancreatic fat",
+        "Collagen mineralization without adipocyte injury"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lipase-mediated fat injury releases fatty acids that bind calcium, producing saponification.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/necrotizing-pancreatitis.jpg"
+    },
+    "jeopardy-v4:adrenalitis-atrophy-1": {
+      "key": "jeopardy-v4:adrenalitis-atrophy-1",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Adrenal pathology",
+      "source": "L42 lecture PDF · slide/page 11 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which adrenal compartment is thinned and replaced by inflammatory cells?",
+      "options": [
+        "Adrenal cortex",
+        "Adrenal medulla",
+        "Adrenal capsule",
+        "Periadrenal adipose tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "The cortex is the affected compartment in the course example of lymphoplasmacytic adrenalitis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/adrenalitis-atrophy.jpg",
+      "typedAnswer": {
+        "answers": [
+          "adrenal cortex",
+          "cortex"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:adrenalitis-atrophy-2": {
+      "key": "jeopardy-v4:adrenalitis-atrophy-2",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Adrenal pathology",
+      "source": "L42 lecture PDF · slide/page 11 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "If bilateral cortical destruction is sufficiently extensive, which endocrine deficiency is most consistent?",
+      "options": [
+        "Primary hypoadrenocorticism",
+        "Pituitary-dependent hyperadrenocorticism",
+        "Primary hyperaldosteronism",
+        "Catecholamine excess"
+      ],
+      "correctIndex": 0,
+      "explanation": "Loss of adrenal cortex can impair glucocorticoid and mineralocorticoid production; catecholamines originate in medullary cells.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/adrenalitis-atrophy.jpg"
+    },
+    "jeopardy-v4:hyperplasia-vs-lymphoma-1": {
+      "key": "jeopardy-v4:hyperplasia-vs-lymphoma-1",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Lymph node pathology",
+      "source": "L45 lecture PDF · slide/page 11 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Compare the two lymph node sections. Which observation favors lymphoma in panel B rather than reactive hyperplasia?",
+      "options": [
+        "Loss of normal follicular architecture",
+        "Preservation of distinct secondary follicles",
+        "Expansion of organized germinal centers",
+        "A mixed population within intact follicles"
+      ],
+      "correctIndex": 0,
+      "explanation": "Effacement supports lymphoma; reactive nodes often retain follicles. Architecture alone is not always definitive.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/hyperplasia-vs-lymphoma.jpg"
+    },
+    "jeopardy-v4:hyperplasia-vs-lymphoma-2": {
+      "key": "jeopardy-v4:hyperplasia-vs-lymphoma-2",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Lymph node pathology",
+      "source": "L45 lecture PDF · slide/page 11 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which findings would strengthen the lymphoma interpretation in panel B? Select all that apply.",
+      "options": [
+        "Monomorphic atypical lymphoid population",
+        "Effacement by proliferating lymphoid cells",
+        "Supporting immunophenotypic findings",
+        "Enlargement of the node alone"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Cell morphology, architecture and immunophenotype support classification; size alone is insufficient.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/hyperplasia-vs-lymphoma.jpg"
+    },
+    "jeopardy-v4:nuclear-rowing-1": {
+      "key": "jeopardy-v4:nuclear-rowing-1",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Muscle regeneration",
+      "source": "L46 lecture PDF · slide/page 13 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "What reparative change is suggested by the aligned nuclei within the indicated skeletal muscle fiber?",
+      "options": [
+        "Myofiber regeneration",
+        "Myofiber mineralization",
+        "Myofiber fatty infiltration",
+        "Myofiber coagulative necrosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nuclear rowing is characteristic of regenerating myofibers in the appropriate context.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/nuclear-rowing.jpg",
+      "typedAnswer": {
+        "answers": [
+          "myofiber regeneration",
+          "muscle regeneration"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:nuclear-rowing-2": {
+      "key": "jeopardy-v4:nuclear-rowing-2",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Muscle regeneration",
+      "source": "L46 lecture PDF · slide/page 13 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which condition most favors successful skeletal muscle regeneration rather than scar formation?",
+      "options": [
+        "Preserved basal lamina and viable satellite cells",
+        "Destruction of the supporting scaffold",
+        "Extensive persistent ischemia",
+        "Loss of local regenerative cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Viable satellite cells and an intact scaffold support regeneration; extensive structural loss favors fibrosis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/nuclear-rowing.jpg"
+    },
+    "jeopardy-v4:malignant-edema-1": {
+      "key": "jeopardy-v4:malignant-edema-1",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Clostridial myonecrosis",
+      "source": "L47 lecture PDF · slide/page 4 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The muscle has dark hemorrhagic necrosis; gas is detected on section. Which description best integrates the findings?",
+      "options": [
+        "Necrohemorrhagic myositis with gas",
+        "Fibrosing myositis with mineralization",
+        "Lymphocytic myositis with atrophy",
+        "Suppurative myositis without necrosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hemorrhage, necrosis and gas raise concern for clostridial disease without identifying the organism.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/malignant-edema.jpg"
+    },
+    "jeopardy-v4:malignant-edema-2": {
+      "key": "jeopardy-v4:malignant-edema-2",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Clostridial myonecrosis",
+      "source": "L47 lecture PDF · slide/page 4 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "What best distinguishes wound-associated malignant edema from blackleg when gross lesions overlap?",
+      "options": [
+        "Exposure history and organism-specific testing",
+        "Dark color of the muscle alone",
+        "Presence of gas alone",
+        "Presence of hemorrhage alone"
+      ],
+      "correctIndex": 0,
+      "explanation": "History and microbiologic confirmation distinguish overlapping clostridial lesions.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/malignant-edema.jpg"
+    },
+    "jeopardy-v4:rickets-physis-1": {
+      "key": "jeopardy-v4:rickets-physis-1",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Bone mineralization",
+      "source": "L49 lecture PDF · slide/page 6 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which anatomic region is conspicuously widened and irregular in these growing bones?",
+      "options": [
+        "Physis",
+        "Articular cartilage surface",
+        "Periosteal surface",
+        "Diaphyseal medullary cavity"
+      ],
+      "correctIndex": 0,
+      "explanation": "The growth plate is widened in rickets because mineralization of growth cartilage is impaired.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/rickets-physis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "physis",
+          "growth plate"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:rickets-physis-2": {
+      "key": "jeopardy-v4:rickets-physis-2",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Bone mineralization",
+      "source": "L49 lecture PDF · slide/page 6 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which mechanism best explains the widened growth cartilage?",
+      "options": [
+        "Failure of growth cartilage mineralization",
+        "Excessive growth cartilage mineralization",
+        "Primary loss of mature articular cartilage",
+        "Accelerated closure of the growth plate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rickets affects mineralization at open growth plates.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/rickets-physis.jpg"
+    },
+    "jeopardy-v4:dcm-sections-1": {
+      "key": "jeopardy-v4:dcm-sections-1",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cardiomyopathy",
+      "source": "L51 lecture PDF · slide/page 8 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which geometric change predominates in these serial cardiac sections?",
+      "options": [
+        "Ventricular dilation with relatively thin walls",
+        "Ventricular narrowing with thick walls",
+        "Isolated valvular thickening",
+        "Diffuse pericardial thickening"
+      ],
+      "correctIndex": 0,
+      "explanation": "Large ventricular lumens with relatively thin walls support a dilated configuration.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/dcm-sections.jpg"
+    },
+    "jeopardy-v4:dcm-sections-2": {
+      "key": "jeopardy-v4:dcm-sections-2",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cardiomyopathy",
+      "source": "L51 lecture PDF · slide/page 8 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "If the configuration reflects primary dilated cardiomyopathy, which functional disturbance is expected?",
+      "options": [
+        "Impaired systolic contraction",
+        "Isolated aortic valvular obstruction",
+        "Primary failure of septation",
+        "Increased intrinsic ventricular contractility"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dilated cardiomyopathy is characterized by systolic dysfunction; geometry alone does not establish cause.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/dcm-sections.jpg"
+    },
+    "jeopardy-v4:vsd-high-1": {
+      "key": "jeopardy-v4:vsd-high-1",
+      "custom": true,
+      "lecture": "52",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Congenital cardiac pathology",
+      "source": "L52 lecture PDF · slide/page 6 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "A probe passes through an opening in the wall separating the ventricles. Name the defect.",
+      "options": [
+        "Ventricular septal defect",
+        "Atrial septal defect",
+        "Patent ductus arteriosus",
+        "Patent foramen ovale"
+      ],
+      "correctIndex": 0,
+      "explanation": "The opening is in the interventricular septum.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/vsd-high.jpg",
+      "typedAnswer": {
+        "answers": [
+          "ventricular septal defect",
+          "vsd"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:vsd-high-2": {
+      "key": "jeopardy-v4:vsd-high-2",
+      "custom": true,
+      "lecture": "52",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Congenital cardiac pathology",
+      "source": "L52 lecture PDF · slide/page 6 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Assuming left ventricular pressure exceeds right ventricular pressure, which shunt direction is expected through this defect?",
+      "options": [
+        "Left ventricle to right ventricle",
+        "Right ventricle to left ventricle",
+        "Left atrium to right atrium",
+        "Pulmonary artery to aorta"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blood follows the pressure gradient; severe pulmonary hypertension can change the direction.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/vsd-high.jpg"
+    },
+    "jeopardy-v4:type2-hyperplasia-1": {
+      "key": "jeopardy-v4:type2-hyperplasia-1",
+      "custom": true,
+      "lecture": "54",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Alveolar repair",
+      "source": "L54 lecture PDF · slide/page 36 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which cuboidal alveolar cell population is proliferating after injury at the arrows?",
+      "options": [
+        "Type II pneumocytes",
+        "Type I pneumocytes",
+        "Bronchial goblet cells",
+        "Pulmonary vascular endothelial cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Type II pneumocytes proliferate in response to alveolar injury.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L54/type2-hyperplasia.jpg",
+      "typedAnswer": {
+        "answers": [
+          "type ii pneumocytes",
+          "type 2 pneumocytes"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:type2-hyperplasia-2": {
+      "key": "jeopardy-v4:type2-hyperplasia-2",
+      "custom": true,
+      "lecture": "54",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Alveolar repair",
+      "source": "L54 lecture PDF · slide/page 36 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which functions of the indicated cells are relevant to recovery? Select all that apply.",
+      "options": [
+        "Production of surfactant",
+        "Replacement of damaged alveolar epithelium",
+        "Differentiation into type I pneumocytes",
+        "Production of airway cartilage"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Type II cells produce surfactant and act as progenitors for alveolar epithelial repair.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L54/type2-hyperplasia.jpg"
+    },
+    "jeopardy-v4:chylothorax-1": {
+      "key": "jeopardy-v4:chylothorax-1",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Pleural effusions",
+      "source": "L56 lecture PDF · slide/page 7 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The thorax contains opaque milky fluid. Which finding best supports chylous rather than purulent effusion?",
+      "options": [
+        "Pleural fluid triglycerides exceeding serum",
+        "Degenerate neutrophils with intracellular bacteria",
+        "Fluid packed with intact erythrocytes",
+        "Low fluid protein with few nucleated cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fluid triglyceride concentration greater than serum supports chyle; appearance alone is insufficient.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/chylothorax.jpg"
+    },
+    "jeopardy-v4:chylothorax-2": {
+      "key": "jeopardy-v4:chylothorax-2",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "Pleural effusions",
+      "source": "L56 lecture PDF · slide/page 7 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "If fluid analysis confirms a triglyceride-rich lymphatic effusion, what is the lesion called?",
+      "options": [
+        "Chylothorax",
+        "Pyothorax",
+        "Hemothorax",
+        "Hydrothorax"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chylothorax is chyle in the pleural cavity.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/chylothorax.jpg",
+      "typedAnswer": {
+        "answers": [
+          "chylothorax"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:fog-fever-1": {
+      "key": "jeopardy-v4:fog-fever-1",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Interstitial lung disease",
+      "source": "Lecture 57 · slide(s) 41–44 (original practice question) · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The lungs are diffusely pale, heavy and poorly collapsed. Which pattern best fits this course specimen?",
+      "options": [
+        "Interstitial pneumonia",
+        "Cranioventral suppurative bronchopneumonia",
+        "Multifocal embolic pneumonia",
+        "Focal granulomatous pneumonia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Diffuse failure of collapse and heavy lungs favor an interstitial pattern.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/fog-fever.jpg"
+    },
+    "jeopardy-v4:fog-fever-2": {
+      "key": "jeopardy-v4:fog-fever-2",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Interstitial lung disease",
+      "source": "Lecture 57 · slide(s) 41–44 (original practice question) · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "An adult cow develops acute respiratory distress after transfer to lush pasture. Which disease fits the illustrated pattern?",
+      "options": [
+        "Acute bovine pulmonary edema and emphysema",
+        "Enzootic calf bronchopneumonia",
+        "Chronic pulmonary abscessation",
+        "Contagious bovine pleuropneumonia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Exposure and diffuse edema/emphysema support fog fever; the image alone cannot establish cause.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/fog-fever.jpg",
+      "typedAnswer": {
+        "answers": [
+          "fog fever",
+          "acute bovine pulmonary edema and emphysema",
+          "abpee"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:metastatic-hsa-1": {
+      "key": "jeopardy-v4:metastatic-hsa-1",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Pulmonary metastasis",
+      "source": "L58 lecture PDF · slide/page 8 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which distribution describes numerous separate dark red pulmonary nodules?",
+      "options": [
+        "Multifocal",
+        "Diffuse",
+        "Focal",
+        "Locally extensive"
+      ],
+      "correctIndex": 0,
+      "explanation": "Separate nodules across the lung are multifocal.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/metastatic-hsa.jpg",
+      "typedAnswer": {
+        "answers": [
+          "multifocal"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:metastatic-hsa-2": {
+      "key": "jeopardy-v4:metastatic-hsa-2",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Pulmonary metastasis",
+      "source": "L58 lecture PDF · slide/page 8 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "If microscopy confirms malignant endothelial cells forming irregular blood-filled channels, which neoplasm is favored?",
+      "options": [
+        "Hemangiosarcoma",
+        "Pulmonary adenocarcinoma",
+        "Melanoma",
+        "Lymphoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Malignant vascular channel formation supports hemangiosarcoma; dark nodules alone do not establish lineage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/metastatic-hsa.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hemangiosarcoma",
+          "haemangiosarcoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:pig-ulcer-pars-esophagea-1": {
+      "key": "jeopardy-v4:pig-ulcer-pars-esophagea-1",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Porcine gastric ulcer",
+      "source": "L61 lecture PDF · slide/page 17 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which gastric region surrounding the esophageal opening is the characteristic ulcer site in this pig?",
+      "options": [
+        "Pars esophagea",
+        "Fundic glandular mucosa",
+        "Pyloric glandular mucosa",
+        "Cardiac glandular mucosa"
+      ],
+      "correctIndex": 0,
+      "explanation": "The pars esophagea is nonglandular squamous mucosa.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/pig-ulcer-pars-esophagea.jpg",
+      "typedAnswer": {
+        "answers": [
+          "pars esophagea",
+          "pars oesophagea"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:pig-ulcer-pars-esophagea-2": {
+      "key": "jeopardy-v4:pig-ulcer-pars-esophagea-2",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Porcine gastric ulcer",
+      "source": "L61 lecture PDF · slide/page 17 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which complication follows erosion into a large vessel at this ulcer site?",
+      "options": [
+        "Hemorrhage into the gastric lumen",
+        "Obstruction of the common bile duct",
+        "Pancreatic duct rupture",
+        "Diffuse intestinal lymphangiectasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ulceration may erode vessels, causing major luminal hemorrhage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/pig-ulcer-pars-esophagea.jpg"
+    },
+    "jeopardy-v4:edema-disease-colon-mesentery-1": {
+      "key": "jeopardy-v4:edema-disease-colon-mesentery-1",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Porcine edema disease",
+      "source": "L62 lecture PDF · slide/page 16 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Translucent gelatinous material expands the spiral colon mesentery. What process is favored?",
+      "options": [
+        "Edema",
+        "Fibrosis",
+        "Fat necrosis",
+        "Purulent inflammation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gelatinous translucent expansion favors edema rather than firm collagen, chalky fat or opaque pus.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L62/edema-disease-colon-mesentery.jpg",
+      "typedAnswer": {
+        "answers": [
+          "edema",
+          "oedema",
+          "mesenteric edema"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:edema-disease-colon-mesentery-2": {
+      "key": "jeopardy-v4:edema-disease-colon-mesentery-2",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Porcine edema disease",
+      "source": "L62 lecture PDF · slide/page 16 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "A recently weaned pig has the mesenteric lesion and swollen eyelids. Which mechanism links these findings in edema disease?",
+      "options": [
+        "Toxin-associated vascular endothelial injury",
+        "Primary glomerular albumin loss",
+        "Mechanical portal vein obstruction",
+        "Primary failure of hepatic albumin synthesis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Edema disease involves Shiga toxin-associated vascular injury.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L62/edema-disease-colon-mesentery.jpg"
+    },
+    "jeopardy-v4:boxer-colitis-macrophages-1": {
+      "key": "jeopardy-v4:boxer-colitis-macrophages-1",
+      "custom": true,
+      "lecture": "64",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Granulomatous colitis",
+      "source": "L64 lecture PDF · slide/page 8 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which inflammatory cell type predominates among the large foamy cells in this colonic section?",
+      "options": [
+        "Macrophages",
+        "Neutrophils",
+        "Eosinophils",
+        "Plasma cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Large foamy cytoplasm supports macrophages in this course example.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L64/boxer-colitis-macrophages.jpg",
+      "typedAnswer": {
+        "answers": [
+          "macrophages",
+          "histiocytes"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:boxer-colitis-macrophages-2": {
+      "key": "jeopardy-v4:boxer-colitis-macrophages-2",
+      "custom": true,
+      "lecture": "64",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Granulomatous colitis",
+      "source": "L64 lecture PDF · slide/page 8 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "A young Boxer has chronic colitis with mucosal infiltration by these cells. Which morphologic diagnosis is favored?",
+      "options": [
+        "Granulomatous colitis",
+        "Lymphoplasmacytic colitis",
+        "Eosinophilic colitis",
+        "Fibrinonecrotic colitis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Macrophage-rich inflammation favors granulomatous colitis; testing is required to identify an infectious cause.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L64/boxer-colitis-macrophages.jpg",
+      "typedAnswer": {
+        "answers": [
+          "granulomatous colitis",
+          "histiocytic ulcerative colitis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:coccidia-histo-1": {
+      "key": "jeopardy-v4:coccidia-histo-1",
+      "custom": true,
+      "lecture": "65",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Intestinal coccidiosis",
+      "source": "L65 lecture PDF · slide/page 10 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The arrowheads indicate parasite stages within which host compartment?",
+      "options": [
+        "Intestinal epithelial cells",
+        "Submucosal smooth muscle",
+        "Mesenteric lymphatic lumens",
+        "Serosal mesothelial cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "The course figure shows intracellular stages in enterocytes.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L65/coccidia-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "enterocytes",
+          "intestinal epithelium",
+          "intestinal epithelial cells"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:coccidia-histo-2": {
+      "key": "jeopardy-v4:coccidia-histo-2",
+      "custom": true,
+      "lecture": "65",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Intestinal coccidiosis",
+      "source": "L65 lecture PDF · slide/page 10 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which consequences can follow extensive epithelial destruction by coccidial replication? Select all that apply.",
+      "options": [
+        "Loss of mucosal barrier integrity",
+        "Reduced absorptive capacity",
+        "Hemorrhage in severe destructive disease",
+        "Increased intact absorptive surface"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Epithelial injury compromises barrier and absorption; severe lesions may hemorrhage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L65/coccidia-histo.jpg"
+    },
+    "jeopardy-v4:lymphangiectasia-1": {
+      "key": "jeopardy-v4:lymphangiectasia-1",
+      "custom": true,
+      "lecture": "66",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Intestinal lymphatic pathology",
+      "source": "L66 lecture PDF · slide/page 4 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The mucosal projections are conspicuously white. Histology confirms dilation of villous lymphatics. Name the lesion.",
+      "options": [
+        "Intestinal lymphangiectasia",
+        "Intestinal lymphangitis",
+        "Intestinal villous atrophy",
+        "Intestinal crypt hyperplasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lymphangiectasia denotes dilation of lymphatics, including villous lacteals.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L66/lymphangiectasia.jpg",
+      "typedAnswer": {
+        "answers": [
+          "intestinal lymphangiectasia",
+          "lymphangiectasia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:lymphangiectasia-2": {
+      "key": "jeopardy-v4:lymphangiectasia-2",
+      "custom": true,
+      "lecture": "66",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Intestinal lymphatic pathology",
+      "source": "L66 lecture PDF · slide/page 4 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which systemic alteration can result when these lymphatics leak protein-rich lymph into the lumen?",
+      "options": [
+        "Hypoalbuminemia from enteric protein loss",
+        "Hyperalbuminemia from increased absorption",
+        "Hyperglobulinemia from lymph retention alone",
+        "Polycythemia from increased erythropoietin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lymph leakage can cause protein-losing enteropathy and hypoalbuminemia.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L66/lymphangiectasia.jpg"
+    },
+    "jeopardy-v4:csf-flow-1": {
+      "key": "jeopardy-v4:csf-flow-1",
+      "custom": true,
+      "lecture": "67",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "CSF circulation",
+      "source": "L67 lecture PDF · slide/page 20 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Use the CSF flow diagram. If the cerebral aqueduct is completely obstructed, which spaces enlarge upstream? Select all that apply.",
+      "options": [
+        "Lateral ventricles",
+        "Third ventricle",
+        "Fourth ventricle",
+        "Spinal central canal"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1
+      ],
+      "explanation": "Lateral and third ventricles drain through the aqueduct to the fourth; blockage expands upstream spaces.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L67/csf-flow.jpg"
+    },
+    "jeopardy-v4:csf-flow-2": {
+      "key": "jeopardy-v4:csf-flow-2",
+      "custom": true,
+      "lecture": "67",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "CSF circulation",
+      "source": "L67 lecture PDF · slide/page 20 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which mechanism explains lateral and third ventricular enlargement with obstruction of the cerebral aqueduct?",
+      "options": [
+        "Noncommunicating hydrocephalus",
+        "Communicating hydrocephalus from impaired absorption",
+        "Hydrocephalus ex vacuo from tissue loss",
+        "Hydromyelia confined to the spinal canal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Obstruction within the ventricular system produces noncommunicating hydrocephalus.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L67/csf-flow.jpg",
+      "typedAnswer": {
+        "answers": [
+          "noncommunicating hydrocephalus",
+          "obstructive hydrocephalus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:pv-histo-1": {
+      "key": "jeopardy-v4:pv-histo-1",
+      "custom": true,
+      "lecture": "74",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Autoimmune skin pathology",
+      "source": "L74 lecture PDF · slide/page 12 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Where is the epidermal cleft located relative to the basal keratinocyte layer?",
+      "options": [
+        "Immediately suprabasilar",
+        "Within the stratum corneum",
+        "Below the basement membrane",
+        "Within the deep dermis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Basal cells remain attached to the basement membrane with a cleft immediately above.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L74/pv-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "suprabasilar",
+          "suprabasal"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:pv-histo-2": {
+      "key": "jeopardy-v4:pv-histo-2",
+      "custom": true,
+      "lecture": "74",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Autoimmune skin pathology",
+      "source": "L74 lecture PDF · slide/page 12 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which combination distinguishes this pemphigus vulgaris pattern from pemphigus foliaceus?",
+      "options": [
+        "Suprabasilar acantholysis with retained basal cells",
+        "Subcorneal acantholysis with superficial pustules",
+        "Subepidermal separation without acantholysis",
+        "Dermal vasculitis with ischemic epidermal loss"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vulgaris typically shows suprabasilar acantholysis; foliaceus tends toward superficial separation.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L74/pv-histo.jpg"
+    },
+    "jeopardy-v4:prolapse-1": {
+      "key": "jeopardy-v4:prolapse-1",
+      "custom": true,
+      "lecture": "76",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Reproductive vascular injury",
+      "source": "L76 lecture PDF · slide/page 12 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "The everted uterus is swollen and dark red. Which changes are consistent with compromised venous drainage?",
+      "options": [
+        "Congestion and edema",
+        "Atrophy and pallor",
+        "Diffuse mineralization and fibrosis",
+        "Nodular hyperplasia and lipidosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Venous outflow impairment increases hydrostatic pressure, promoting congestion and edema.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/prolapse.jpg"
+    },
+    "jeopardy-v4:prolapse-2": {
+      "key": "jeopardy-v4:prolapse-2",
+      "custom": true,
+      "lecture": "76",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Reproductive vascular injury",
+      "source": "L76 lecture PDF · slide/page 12 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which complications can follow prolonged exposure and vascular compromise? Select all that apply.",
+      "options": [
+        "Ischemic tissue necrosis",
+        "Surface contamination and inflammation",
+        "Hemorrhage from trauma",
+        "Improved perfusion from persistent constriction"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Exposure and impaired circulation predispose to trauma, infection and necrosis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/prolapse.jpg"
+    },
+    "jeopardy-v4:hod-1": {
+      "key": "jeopardy-v4:hod-1",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Metaphyseal disease",
+      "source": "L49 lecture PDF · slide/page 42 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Compare the radiograph and gross section. Which region contains the abnormal band indicated by arrows?",
+      "options": [
+        "Metaphysis adjacent to the physis",
+        "Diaphyseal midshaft",
+        "Articular epiphyseal surface",
+        "Medullary cavity at midshaft"
+      ],
+      "correctIndex": 0,
+      "explanation": "The characteristic band is metaphyseal and parallel to the growth plate.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/hod.jpg",
+      "typedAnswer": {
+        "answers": [
+          "metaphysis",
+          "distal metaphysis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:hod-2": {
+      "key": "jeopardy-v4:hod-2",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Metaphyseal disease",
+      "source": "L49 lecture PDF · slide/page 42 · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "A rapidly growing young dog has fever and painful distal radial metaphyses. Which diagnosis fits the paired images?",
+      "options": [
+        "Hypertrophic osteodystrophy",
+        "Panosteitis",
+        "Osteochondrosis dissecans",
+        "Fibrous osteodystrophy"
+      ],
+      "correctIndex": 0,
+      "explanation": "The metaphyseal band and clinical context favor hypertrophic osteodystrophy.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/hod.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hypertrophic osteodystrophy",
+          "hod",
+          "metaphyseal osteopathy"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:fibropapilloma-1": {
+      "key": "jeopardy-v4:fibropapilloma-1",
+      "custom": true,
+      "lecture": "75",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Male reproductive neoplasia",
+      "source": "Lecture 75 · slide 36 (original practice question) · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Which architecture describes the projecting multilobulated mass on the penile surface?",
+      "options": [
+        "Exophytic nodular proliferation",
+        "Diffuse flat mucosal discoloration",
+        "Focal depressed mucosal erosion",
+        "Linear submucosal hemorrhage"
+      ],
+      "correctIndex": 0,
+      "explanation": "The outward projecting lobules support proliferative rather than erosive architecture.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L75/fibropapilloma.jpg"
+    },
+    "jeopardy-v4:fibropapilloma-2": {
+      "key": "jeopardy-v4:fibropapilloma-2",
+      "custom": true,
+      "lecture": "75",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Male reproductive neoplasia",
+      "source": "Lecture 75 · slide 36 (original practice question) · Original practice based on existing course figure; applied reasoning added",
+      "prompt": "Histology confirms benign squamous epithelial proliferation over prominent fibrovascular stroma. Which diagnosis fits?",
+      "options": [
+        "Fibropapilloma",
+        "Squamous cell carcinoma",
+        "Fibrosarcoma",
+        "Hemangioma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fibropapilloma combines benign papillomatous epithelium and fibrous stroma.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L75/fibropapilloma.jpg",
+      "typedAnswer": {
+        "answers": [
+          "fibropapilloma",
+          "penile fibropapilloma"
+        ],
+        "unordered": false
+      }
     }
   }
 }
