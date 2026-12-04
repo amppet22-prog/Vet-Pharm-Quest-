@@ -102,16 +102,16 @@ const data={
  clinpath:[
   // Physical equipment hotspots match the approved 1672×941 laboratory artwork.
   // Existing actions are reused, including the clinical reference and patient cases.
-  {x:23,y:34,w:8,h:15,walk:27,label:'CBC / Hematology',hint:'CBC and chemistry learning hub',action:'advancedHybrid'},
-  {x:32,y:34,w:8.5,h:15,walk:36,label:'Chemistry / Biochemistry',hint:'CBC, chemistry and metabolic testing',action:'advancedHybrid'},
+  {x:23,y:34,w:8,h:15,walk:27,label:'CBC / Hematology',hint:'CBC: red cells, white cells, platelets and the smear',action:'vpqStationCBC'},
+  {x:32,y:34,w:8.5,h:15,walk:36,label:'Chemistry / Biochemistry',hint:'Kidney, liver, proteins, glucose and electrolytes',action:'vpqStationChem'},
   {x:41.5,y:34,w:8.5,h:15,walk:46,label:'Coagulation',hint:'PT, aPTT and hemostasis questions',action:'advancedCoag'},
   {x:51,y:34,w:8,h:15,walk:55,label:'Blood Gas',hint:'Blood gas and acid-base interpretation',action:'advancedGas'},
   {x:60,y:34,w:8.5,h:15,walk:64,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
-  {x:68,y:34,w:9,h:15,walk:72,label:'Specialty Assays',hint:'Explore clinical pathology tests, including endocrine assays',action:'advancedHybrid'},
+  {x:68,y:34,w:9,h:15,walk:72,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
   {x:76,y:34,w:10,h:15,walk:82,label:'Fecal Diagnostics',hint:'Sample collection and diagnostic handling practice',action:'vpqClassicSamples'},
-  {x:39,y:50,w:11,h:15,walk:44,label:'Microscopy',hint:'Microscope image identification and smear questions',action:'vpqClassicSmear'},
-  {x:61,y:50,w:11,h:15,walk:66,label:'Second Microscope',hint:'Microscope atlas and blood-smear identification',action:'vpqClinpathAtlas'},
-  {x:5,y:26,w:13,h:7,walk:11,label:'Case Files',hint:'Open existing Clinical Pathology referral cases',action:'advancedCases'}
+  {x:39,y:50,w:11,h:15,walk:44,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
+  {x:61,y:50,w:11,h:15,walk:66,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
+  {x:5,y:26,w:13,h:7,walk:11,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
  ],
  isolation:[
   // Targets follow the illustrated physical stations, not decorative floor space.
@@ -777,7 +777,7 @@ function refresh(){
  :'')+
  (room==='necropsy'?data.necropsy.filter(p=>necroHelp[p.action]).map(p=>'<button type="button" class="vpqNecroHelp" data-vpqnecro-help="'+p.action+'" style="left:'+Math.min(95,p.x+p.w-2)+'%;top:'+Math.max(3,p.y-3)+'%" title="About '+p.label+'" aria-label="What does '+p.label+' teach?">?</button>').join(''):'')+
  (room==='necropsy'?'<button type="button" class="vpqNecroGuide" data-vpqnecro-guide="1" title="What does each Necropsy station do?" aria-label="Necropsy room guide: what each station teaches">? What’s where</button>':'')+
- (room==='clinpath'?'<button type="button" class="vpqLearnShelfLink" data-vpqspecact="vpqClinpathGuided" title="Start here — what CBC, chemistry and each diagnostic test measures" aria-label="Beginner Clinical Pathology report-reading guide"></button><div class="vpqClinpathQuickLinks" role="group" aria-label="Clinical Pathology study and practice shortcuts"><div class="vpqQuickTitle">📚 STUDY &amp; REFERENCE</div><div class="vpqQuickTitle vpqPracticeTitle">🎯 PRACTICE</div><button type="button" data-vpqspecact="vpqClinpathGuided" title="Learn clinical pathology from the beginning">📖 Start Here</button><button type="button" data-vpqspecact="vpqClinpathAtlas" title="Visual microscope and urine morphology atlas">🔬 Microscope Atlas</button><button type="button" data-vpqspecact="vpqClinpathCellReference" title="Cell identification and morphology reference">🩸 Cell Recognition</button><button type="button" data-vpq-type="practice" data-vpqspecact="vpqClassicSmear" title="Blood smear identification quizzes">🎯 Smear Quizzes</button></div>':'');
+ (room==='clinpath'?'<button type="button" class="vpqLearnShelfLink" data-vpqspecact="vpqClinpathGuided" title="Study Library — lecture teaching" aria-label="Clinical Pathology Study Library"></button><div class="vpqClinpathQuickLinks" role="group" aria-label="Clinical Pathology study and practice shortcuts"><div class="vpqQuickTitle">📚 STUDY &amp; REFERENCE</div><div class="vpqQuickTitle vpqPracticeTitle">🎯 PRACTICE</div><button type="button" data-vpqspecact="vpqClinpathStartMap" title="Start Here: map of everything in Clinical Pathology">🧭 Start Here</button><button type="button" data-vpqspecact="vpqClinpathGuided" title="Study Library: lecture teaching (Learn This First)">📚 Study Library</button><button type="button" data-vpqspecact="vpqClinpathAtlas" title="Visual microscope and urine morphology atlas">🔬 Microscope Atlas</button><button type="button" data-vpqspecact="vpqClinpathCellReference" title="Photo Atlas: blood cells, urine sediment, artifacts">🔬 Photo Atlas</button><button type="button" data-vpq-type="practice" data-vpqspecact="vpqClassicSmear" title="Blood smear identification quizzes">🎯 Smear Quizzes</button></div>':'');
  div.addEventListener('click',e=>{
  const isoOverview=e.target.closest('[data-vpqisooverview]');if(isoOverview){e.preventDefault();e.stopPropagation();const showing=stage.classList.toggle('vpqIsoClearView');isoOverview.setAttribute('aria-pressed',String(showing));isoOverview.textContent=showing?'👁 Show Team':'👁 Room View';isoOverview.setAttribute('aria-label',showing?'Restore player and following companion visibility':'Show room overview without character obstruction');return}
  const isoChoose=e.target.closest('[data-vpqisopatient]');if(isoChoose){e.preventDefault();e.stopPropagation();isoPatientSelector();return}
@@ -803,9 +803,11 @@ function refresh(){
  const toolsButton=e.target.closest('[data-vpqsurgtools]');if(toolsButton){e.preventDefault();e.stopPropagation();return window.VPQ_SURGICAL_TOOL_LAB?.open?.()}
  const guide=e.target.closest('[data-vpqbench-guide]');if(guide){if(guide.dataset.vpqbenchGuide==='hybrid')return api.doAction('advancedHybrid');window.VPQ_CLINPATH_BENCH_GUIDES?.open?.(guide.dataset.vpqbenchGuide,api);return}const b=e.target.closest('[data-vpqspecact]');if(b){
  if(room==='clinpath'){
+  /* One Start Here (the map); the Study Library opens the lecture teaching. Report reading lives inside the map under Learn. */
+  if(b.dataset.vpqspecact==='vpqClinpathStartMap'){e.preventDefault();e.stopPropagation();return window.VPQ_CLINPATH_REFERENCE_HUB?.open?.()}
   if(b.dataset.vpqspecact==='vpqClinpathGuided'){
    e.preventDefault();e.stopPropagation();
-   return window.VPQ_CLINPATH_REPORT_ACADEMY?.open?.('start');
+   return window.VPQ_CLINPATH_GUIDED?.home?.();
   }
   const guideByAction={advancedCoag:'coag',advancedGas:'gas',advancedUrine:'urine',advancedCases:'cases',vpqClassicSmear:'microscopy'};
   const station=guideByAction[b.dataset.vpqspecact];

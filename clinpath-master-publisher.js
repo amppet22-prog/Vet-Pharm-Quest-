@@ -2,7 +2,7 @@
 window.VPQ_MASTER_PUBLISHER=(function(){
 'use strict';
 const OWNER='amppet22-prog',REPO='Vet-Pharm-Quest-',FILE='clinpath-master-published.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-let records={},ready=false,cyRecords={},ohRecords={},ohSessionRecords={};
+let records={},ready=false,cyRecords={},cyCaptions={},ohRecords={},ohSessionRecords={};
 const OHFILE='one-health-final-published.json';
 const CYFILE='clinpath-cytology-published.json';
 const validId=id=>/^[a-zA-Z0-9-]{2,90}$/.test(String(id||''));
@@ -13,10 +13,11 @@ async function load(){
  catch(e){console.warn('Master Study published questions unavailable; using built-in questions.',e)}
  ready=true;return records;
 }
-async function loadCytology(){try{const r=await fetch('./'+CYFILE+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const x=await r.json();if(x?.cards&&typeof x.cards==='object'&&!Array.isArray(x.cards))cyRecords=x.cards}}catch(e){console.warn('Cytology published questions unavailable',e)}return cyRecords}
+async function loadCytology(){try{const r=await fetch('./'+CYFILE+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const x=await r.json();if(x?.cards&&typeof x.cards==='object'&&!Array.isArray(x.cards))cyRecords=x.cards;if(x?.captions&&typeof x.captions==='object'&&!Array.isArray(x.captions))cyCaptions=x.captions}}catch(e){console.warn('Cytology published questions unavailable',e)}return cyRecords}
 async function loadOneHealth(){for(const url of ['https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'+OHFILE+'?v='+Date.now(),'./'+OHFILE+'?v='+Date.now()]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;const x=await r.json();if(x?.cards&&typeof x.cards==='object'&&!Array.isArray(x.cards)){ohRecords={...x.cards,...ohSessionRecords};break}}catch(e){console.warn('One Health published questions unavailable at source',e)}}return ohRecords}
 function oneHealth(){return ohRecords}
 function cytology(){return cyRecords}
+function cytologyCaptions(){return cyCaptions}
 function all(){return records}
 function isReady(){return ready}
 async function request(path,token,method,payload,allowMissing=false){
@@ -56,12 +57,30 @@ async function publish(token,item,progress=()=>{},target='master'){
  record.photo=photo;
  if(isOH){record.recallPrompt=String(item.recallPrompt||'').slice(0,5000);record.clinicalRelevance=String(item.clinicalRelevance||'').slice(0,12000);record.difficulty=[1,2,3,4].includes(Number(item.difficulty))?Number(item.difficulty):null;record.includePhoto=item.includePhoto!==false;record.disease=String(item.disease||'').slice(0,150);record.objective=String(item.objective||'').slice(0,150);record.lecture=String(item.lecture||'OH3 Final');record.type=options.length?'mc':'recall';record.answer=correct;record.supplemental=item.supplemental===true;record.classmate=item.classmate===true;}
 
- if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'');}
+ if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'')}else if(item.skill)record.skill=String(item.skill).slice(0,40);
+ if(Array.isArray(item.answers)){const ans=item.answers.filter(v=>typeof v==='string'&&options.includes(v)).slice(0,6);if(ans.length>1)record.answers=ans}
  parsed.cards[item.id]=record;
  progress('Publishing question updates to GitHub…');
  await request(file,token,'PUT',{message:'Publish '+(isOH?'One Health Final': 'Clinical Pathology Master Study')+' card '+item.id,content:enc(JSON.stringify(parsed,null,2)+'\n'),...(current?.sha?{sha:current.sha}:{}),branch:'main'});
  if(isOH){ohRecords[item.id]=record;ohSessionRecords[item.id]=record;}else if(isCy)cyRecords[item.id]=record;else{records[item.id]=record;ready=true;}
  return record;
 }
-return Object.freeze({load,all,isReady,publish,loadCytology,cytology,loadOneHealth,oneHealth});
+/* Owner-named cytology lesson photos: stored beside the cards in the cytology manifest. */
+async function publishCaption(token,file,caption,progress=()=>{}){
+ if(!token)throw Error('GitHub publishing token required.');
+ if(!/^img\/[A-Za-z0-9._-]{3,80}$/.test(String(file||'')))throw Error('Invalid photo reference.');
+ const text=String(caption||'').trim().slice(0,240);if(!text)throw Error('Caption is required.');
+ progress('Checking repository ownership…');
+ const profile=await request('https://api.github.com/user',token);
+ if(profile?.login?.toLowerCase()!==OWNER.toLowerCase())throw Error('Only the GitHub repository owner can publish.');
+ const current=await request(CYFILE,token,'GET',null,true);
+ const parsed=current?.content?JSON.parse(dec(current.content)):{version:1,cards:{}};
+ if(!parsed.cards||typeof parsed.cards!=='object'||Array.isArray(parsed.cards))throw Error('Published manifest is not valid.');
+ parsed.captions=parsed.captions&&typeof parsed.captions==='object'&&!Array.isArray(parsed.captions)?parsed.captions:{};
+ parsed.captions[file]=text;
+ progress('Publishing caption to GitHub…');
+ await request(CYFILE,token,'PUT',{message:'Publish cytology photo caption '+file,content:enc(JSON.stringify(parsed,null,2)+'\n'),...(current?.sha?{sha:current.sha}:{}),branch:'main'});
+ cyCaptions[file]=text;return text;
+}
+return Object.freeze({load,all,isReady,publish,loadCytology,cytology,cytologyCaptions,publishCaption,loadOneHealth,oneHealth});
 })();

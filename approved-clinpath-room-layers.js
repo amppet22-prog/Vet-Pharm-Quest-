@@ -44,7 +44,7 @@ css.textContent=[
  '#stage[data-room="clinpath"] #vpqSpecHits .vpqLearnShelfLink{display:none!important}'
 ].join('');
 document.head.appendChild(css);
-const mapBtn=document.createElement('button');mapBtn.className='vpqClinpathMapHotspot';mapBtn.type='button';mapBtn.textContent='Reference Map: Start Here';mapBtn.title='Start Here · Open Clinical Pathology Reference Map';mapBtn.setAttribute('aria-label','Start Here: Clinical Pathology Reference Map');
+const mapBtn=document.createElement('button');mapBtn.className='vpqClinpathMapHotspot';mapBtn.type='button';mapBtn.textContent='Start Here (map)';mapBtn.title='Start Here · map of everything in Clinical Pathology';mapBtn.setAttribute('aria-label','Start Here: Clinical Pathology map');
 const libraryBtn=document.createElement('button');libraryBtn.className='vpqClinpathMapHotspot';libraryBtn.type='button';libraryBtn.textContent='Study Library';libraryBtn.title='Study Library · Learn This First';libraryBtn.setAttribute('aria-label','Open Clinical Pathology Study Library');
 mapBtn.addEventListener('click',()=>window.VPQ_CLINPATH_REFERENCE_HUB?.open?.());
 libraryBtn.addEventListener('click',()=>window.VPQ_CLINPATH_GUIDED?.home?.());
