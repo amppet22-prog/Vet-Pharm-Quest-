@@ -115,3 +115,7 @@ Stored in `clinpath-course-photos/textbook/sharkey-radin/`; owner-provided textb
 ## eClinPath Case 1 2026 (Cornell University) — stored copies
 
 `clinpath-course-photos/eclinpath/case-1-2026/fig1.jpg, fig2.jpg, fig3.jpg, fig5.jpg` — figures 1, 2, 3 and 5 of https://eclinpath.com/case-1-2026/2/ (Kate Marciano, resident; edited by Tracy Stokol; photos credited to Tracy Stokol). Licensed CC BY-NC-SA 4.0 (credit eClinPath.com and Cornell University; non-commercial; share-alike). Saved and uploaded by the owner. Used in referral case 12.4 (written in our own words) and two Identify-It neoplasia cards. Figures 4, 6 and 7 were not used.
+
+## eClinPath Case 1 2025 (Cornell University) — stored copies
+
+`clinpath-course-photos/eclinpath/case-1-2025/fig2.jpg … fig5.jpg` — Figures 2–4 (unlabeled cytology, 20x/50x/100x) and Figure 5 (H&E 4x, labeled) of https://eclinpath.com/case-1-2025/ (Tracy Stokol; Nemo Farm Animal Clinic, Cornell). Licensed CC BY-NC-SA 4.0. Saved and uploaded by the owner. Used in referral case 37.4 (written in our own words). Figures 1, 6 and 7 and the chemistry table image were not used.
