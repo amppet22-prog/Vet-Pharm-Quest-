@@ -1,0 +1,10 @@
+/* Shared conservative typed-answer grading. */
+(function(root){
+'use strict';
+const normalize=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const key=(v,u)=>{const a=normalize(v).split(' ').filter(Boolean);return (u?a.sort():a).join(' ')};
+const distance=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=n}return p[b.length]};
+const protectedWords=['hyperplasia','hypoplasia','hypertrophy','atrophy','unilateral','bilateral','focal','multifocal','diffuse','acute','subacute','chronic','granulomatous','pyogranulomatous','suppurative','nonsuppurative','necrotic','necrotizing','adenoma','carcinoma','hypokalemia','hyperkalemia','hypocalcemia','hypercalcemia','hypoglycemia','hyperglycemia'];
+function grade(input,spec,other=[]){const a=key(input,spec?.unordered),answers=(spec?.answers||[]).map(v=>key(v,spec?.unordered)).filter(Boolean);if(!a||!answers.length)return {correct:false,kind:'empty'};if(answers.includes(a))return {correct:true,kind:'accepted'};const blocked=[...other,...protectedWords,...(spec.blocked||[])].map(v=>key(v,spec.unordered)).filter(v=>v&&!answers.includes(v));if(blocked.includes(a))return {correct:false,kind:'different-term'};if(spec.fuzzy===false)return {correct:false,kind:'review'};const near=v=>{const aa=a.split(' '),bb=v.split(' ');if(aa.length!==bb.length)return false;let edits=0;for(let i=0;i<aa.length;i++){const x=aa[i],y=bb[i];if(x===y)continue;if(Math.min(x.length,y.length)<5)return false;const prefix=y.match(/^(hyper|hypo|non|anti|uni|bi|multi)/);if(prefix&&!x.startsWith(prefix[0]))return false;if(x.length>=7&&y.startsWith(x)&&x.length>=Math.ceil(y.length*.65)){edits++;continue}const d=distance(x,y);if(d>(y.length>=10?2:1))return false;edits+=d}return edits>0&&edits<=2};return answers.some(near)&&!blocked.some(near)?{correct:true,kind:'spelling'}:{correct:false,kind:'review'}}
+root.VPQ_TYPED_ANSWER=Object.freeze({normalize,grade});
+})(typeof window!=='undefined'?window:globalThis);
