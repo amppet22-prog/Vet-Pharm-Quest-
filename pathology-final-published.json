@@ -1980,7 +1980,15 @@
       "correctIndex": 2,
       "explanation": "Multiple cystic cavities replacing parenchyma characterize polycystic kidney disease.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Polycystic kidney disease",
+          "polycystic renal disease",
+          "PKD"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:renal-petechiae": {
       "key": "jeopardy-v1:renal-petechiae",
@@ -2348,7 +2356,13 @@
       "correctIndex": 2,
       "explanation": "An extra-axial meningeal attachment and older feline signalment favor meningioma; histology is needed for confirmation.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Meningioma"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:pem": {
       "key": "jeopardy-v1:pem",
@@ -2394,7 +2408,14 @@
       "correctIndex": 0,
       "explanation": "Hypoplasia means incomplete development of an organ; the course associates this lesion in calves with BVDV.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Cerebellar hypoplasia",
+          "hypoplasia of the cerebellum"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:hemangio": {
       "key": "jeopardy-v1:hemangio",
@@ -2486,7 +2507,16 @@
       "correctIndex": 1,
       "explanation": "Aplasia indicates failure of development; atrophy implies reduction of previously developed tissue.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Renal aplasia",
+          "aplasia of kidney",
+          "kidney aplasia",
+          "renal agenesis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:renal-pig": {
       "key": "jeopardy-v2:renal-pig",
@@ -2693,7 +2723,14 @@
       "correctIndex": 2,
       "explanation": "The foramen ovale is an interatrial fetal opening; the ductus connects the pulmonary artery and aorta.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Patent foramen ovale",
+          "PFO"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:pda": {
       "key": "jeopardy-v2:pda",
@@ -2716,7 +2753,14 @@
       "correctIndex": 3,
       "explanation": "The ductus arteriosus connects fetal pulmonary and systemic arterial circulation; failure to close produces PDA.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Patent ductus arteriosus",
+          "PDA"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:pig-epicarditis": {
       "key": "jeopardy-v2:pig-epicarditis",
@@ -2946,7 +2990,16 @@
       "correctIndex": 1,
       "explanation": "Ulcers extend beyond superficial epithelial loss; depression and tissue loss support the lesion.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Gastric ulcers",
+          "gastric ulcer",
+          "stomach ulcers",
+          "stomach ulcer"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:oral-ulcer": {
       "key": "jeopardy-v2:oral-ulcer",
@@ -3061,7 +3114,14 @@
       "correctIndex": 2,
       "explanation": "A localized suppurative collection with liquefactive necrosis is an abscess; a conspicuous mature fibrous capsule may be absent in CNS lesions.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Cerebral abscess",
+          "brain abscess"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:brain-hemorrhage": {
       "key": "jeopardy-v2:brain-hemorrhage",
@@ -3153,7 +3213,13 @@
       "correctIndex": 2,
       "explanation": "A syrinx is a cavity within spinal cord parenchyma; hydromyelia denotes dilation of the central canal.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Syringomyelia"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:skin-spindle": {
       "key": "jeopardy-v2:skin-spindle",
@@ -3268,7 +3334,13 @@
       "correctIndex": 2,
       "explanation": "Unilateral specifies one member of a paired organ. Diffuse and multifocal describe distribution within tissue.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Unilateral"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hepatic-abscess-id": {
       "key": "jeopardy-v2:hepatic-abscess-id",
@@ -3383,7 +3455,14 @@
       "correctIndex": 0,
       "explanation": "Trabecular architecture and hepatocytic differentiation favor hepatocellular carcinoma. Cholangiocarcinoma forms biliary-type glands, hemangiosarcoma forms irregular vascular channels, and lymphoma consists of neoplastic lymphoid cells.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Hepatocellular carcinoma",
+          "HCC"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hepatic-mass-evidence": {
       "key": "jeopardy-v2:hepatic-mass-evidence",
@@ -3429,7 +3508,14 @@
       "correctIndex": 1,
       "explanation": "The location at the pulmonary outflow identifies pulmonic stenosis.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Pulmonic stenosis",
+          "pulmonary stenosis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:cardiac-fibrin-age": {
       "key": "jeopardy-v2:cardiac-fibrin-age",
@@ -3590,7 +3676,14 @@
       "correctIndex": 3,
       "explanation": "Loss of circulating erythrocytes produces anemia, which may manifest as pallor.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Anemia",
+          "anaemia"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:gi-abomasal-lineage": {
       "key": "jeopardy-v2:gi-abomasal-lineage",
@@ -3613,7 +3706,14 @@
       "correctIndex": 1,
       "explanation": "Lymphoid lineage defines lymphoma, not an epithelial or mesenchymal tumor.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Lymphoma",
+          "lymphosarcoma"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:gi-parvo-md": {
       "key": "jeopardy-v2:gi-parvo-md",
@@ -3682,7 +3782,14 @@
       "correctIndex": 3,
       "explanation": "Palatoschisis is cleft palate. Brachygnathism concerns jaw length.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Palatoschisis",
+          "cleft palate"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:neuro-meninges": {
       "key": "jeopardy-v2:neuro-meninges",
@@ -3705,7 +3812,13 @@
       "correctIndex": 1,
       "explanation": "Meningitis affects meninges; encephalitis affects brain parenchyma.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Meningitis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:neuro-tumor-lineage": {
       "key": "jeopardy-v2:neuro-tumor-lineage",
@@ -3728,7 +3841,15 @@
       "correctIndex": 2,
       "explanation": "Hemangiosarcoma arises from vascular endothelial lineage.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Vascular endothelial cells",
+          "endothelial cells",
+          "vascular endothelium"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:neuro-pem-md": {
       "key": "jeopardy-v2:neuro-pem-md",
@@ -3843,7 +3964,13 @@
       "correctIndex": 0,
       "explanation": "Several separated lesions are multifocal.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Multifocal"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:neuro-vascular-sequela": {
       "key": "jeopardy-v2:neuro-vascular-sequela",
@@ -3912,7 +4039,15 @@
       "correctIndex": 2,
       "explanation": "Cirrhosis combines nodular regeneration, atrophy and fibrosis. Nodular hyperplasia does not necessarily entail diffuse fibrotic remodeling.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Cirrhosis",
+          "hepatic cirrhosis",
+          "liver cirrhosis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:peripheral-nerve-neoplasia": {
       "key": "jeopardy-v2:peripheral-nerve-neoplasia",
@@ -4050,7 +4185,14 @@
       "correctIndex": 1,
       "explanation": "Hepatocellular carcinoma arises from hepatocytes; the other choices are biliary epithelial neoplasms.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Hepatocellular carcinoma",
+          "HCC"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:cardiac-case": {
       "key": "jeopardy-v2:cardiac-case",
@@ -4096,7 +4238,13 @@
       "correctIndex": 3,
       "explanation": "Adult Haemonchus contortus inhabit the abomasum and consume blood, leading to anemia and protein loss.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Abomasum"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:cardiac-hardware-etiology": {
       "key": "jeopardy-v2:cardiac-hardware-etiology",
@@ -4119,7 +4267,13 @@
       "correctIndex": 0,
       "explanation": "A sharp foreign body may penetrate the reticulum and extend toward the pericardium, producing traumatic reticuloperitonitis and potentially pericarditis.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Reticulum"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:gi-bleeding-case": {
       "key": "jeopardy-v2:gi-bleeding-case",
@@ -4165,7 +4319,13 @@
       "correctIndex": 2,
       "explanation": "A single discrete lesion is focal. This question asks for the distribution rather than the tumor diagnosis.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Focal"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:renal-morph-case": {
       "key": "jeopardy-v2:renal-morph-case",
@@ -4188,7 +4348,13 @@
       "correctIndex": 0,
       "explanation": "Hydronephrosis denotes dilation of the renal collecting system; persistent obstruction may lead to parenchymal atrophy.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Hydronephrosis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:renal-pulpy-etiology": {
       "key": "jeopardy-v2:renal-pulpy-etiology",
