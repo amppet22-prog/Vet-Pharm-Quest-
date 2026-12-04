@@ -39,6 +39,7 @@ This file sets the standard. It does not mean every existing module already meet
   - An explanatory tail is written "Answer — tail". The game hides the tail until the player answers, so both sides of the " — " must make sense on their own.
   - The part before the " — " must not be identical across two options.
 - **Rationale:** every question gets one. Explain why the answer is right and "Why not X" for close alternatives. Explanations should teach the mechanism, especially for students who answered wrong.
+  - **Minimum:** at least one complete explanatory sentence that says WHY the answer is right (the mechanism or the reasoning), not just a label, lecture number or slide reference. Add more whenever the question has values, distractors that need a "why not", or a clinical point.
   - Open with the answer in **bold**, then the mechanism.
   - When the stem quotes lab values, interpret the whole panel, not just the value being asked about. Flag clinically important findings even when the question doesn't ask about them (for example a low glucose in a liver case).
   - Bold each "Why not X?" and give a next step where it helps.
@@ -70,7 +71,7 @@ This file sets the standard. It does not mean every existing module already meet
 - **After writing,** list anything you couldn't confirm. Mark it with ⚠ so it shows up in the Owner Review queue, instead of guessing.
 
 ## Known gaps (Dec 2026, not yet meeting this standard)
-- **Rationale depth:** Clin Path Exam 3 explanations were rewritten to the standard above (Dec 4 2026). Exam 4, Exam 1, Exam 2 and the Final still have mostly one-line rationales. Case-step questions inside the units don't yet show the reference-interval box.
+- **Rationale depth:** Clin Path Exam 3 and Exam 4 explanations were rewritten to the standard above (Dec 4 2026). Exam 1, Exam 2 and the Final still have mostly one-line rationales. Case-step questions inside the units don't yet show the reference-interval box.
 - **Case titles:** some case titles reveal the diagnosis (see `docs/CLINICAL_CASE_STANDARDS.md`).
 - **Difficulty tags:** difficulty level is not yet tagged on most records.
 - **Owner Review queue:** built for Clin Path (`clinpath-owner-review.js`). It doesn't yet pick up ⚠ badges written inside lesson body text (only cases, quick checks, practice items and Master Study cards). Other subjects don't have one yet.

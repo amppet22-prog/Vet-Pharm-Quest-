@@ -2801,5 +2801,10 @@ function init(context){
 }
 /* Owner Review hook: open the existing editor for one card by ID. */
 function editById(id){editTarget=id;return edit(false)}
-return Object.freeze({init,home,all,markCytology,editById});
+/* Shared star: unit practice screens star the same canonical IDs as Master Study (same saved d.stars). */
+function isStarred(id){return !!data().stars[id]}
+function toggleStar(id){const d=data();d.stars[id]=!d.stars[id];if(!d.stars[id])delete d.stars[id];store(d);return !!d.stars[id]}
+function starButton(id){const on=isStarred(id);return '<button type="button" data-vpq-star="'+E(id)+'" aria-pressed="'+on+'" title="Star this question (also starred in Master Study)" style="'+(on?'background:#fff4cc;border-color:#e0b100;color:#7a5a00;font-weight:800':'')+'">'+(on?'★ Starred':'☆ Star')+'</button>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vpq-star]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const id=b.dataset.vpqStar,on=toggleStar(id);document.querySelectorAll('[data-vpq-star]').forEach(x=>{if(x.dataset.vpqStar===id)x.outerHTML=starButton(id)})},true);
+return Object.freeze({init,home,all,markCytology,editById,isStarred,toggleStar,starButton});
 })();
