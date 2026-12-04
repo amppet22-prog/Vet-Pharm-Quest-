@@ -7554,6 +7554,375 @@
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam4/L42/carcinoma-2.jpg",
       "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:muscle-dystrophic": {
+      "key": "jeopardy-v8:muscle-dystrophic",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Muscle injury",
+      "source": "L46 lecture PDF · slide/page 12 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Pale areas in skeletal muscle are confirmed histologically to contain necrotic fibers and calcium deposits. Serum calcium is within the species reference interval. Which mechanism best explains the local deposits?",
+      "options": [
+        "Dystrophic mineralization",
+        "Metastatic mineralization",
+        "Intracellular glycogen storage",
+        "Extracellular urate deposition"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Dystrophic mineralization** occurs in damaged or necrotic tissue even when systemic calcium is normal. Metastatic mineralization generally reflects abnormal systemic mineral balance and can affect previously viable tissues.",
+      "optionReasons": [
+        "Necrotic fibers provide a local substrate for calcium deposition.",
+        "Metastatic mineralization is linked to systemic mineral imbalance.",
+        "Glycogen is not a calcium deposit.",
+        "Urate is chemically distinct from calcium salts."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/necrosis-mineral.jpg",
+      "typedAnswer": {
+        "answers": [
+          "dystrophic mineralization",
+          "dystrophic calcification",
+          "dystrophic mineralisation"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:sarcocyst-myositis": {
+      "key": "jeopardy-v8:sarcocyst-myositis",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Muscle parasites",
+      "source": "L46 lecture PDF · slide/page 27 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A protozoal tissue cyst lies within a skeletal myofiber. Which additional histologic findings would most strongly support clinically important myositis associated with the cyst rather than incidental parasitism? Select all that apply.",
+      "options": [
+        "Necrosis of myofibers adjacent to affected cysts",
+        "Intact cysts without surrounding tissue reaction",
+        "Normal myofibers surrounding intact cysts",
+        "Inflammatory infiltrates centered on disrupted cysts"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "**Spatially associated inflammation and myofiber injury** support a pathogenic role. Intact sarcocysts may be incidental; finding an organism alone does not establish the cause of clinical disease.",
+      "optionReasons": [
+        "Adjacent necrosis supports local tissue injury.",
+        "A quiescent intact cyst may be incidental.",
+        "Normal neighboring fibers do not demonstrate myositis.",
+        "An inflammatory reaction around disrupted cysts supports association."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/sarcocystis-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:masticatory-fibrosis": {
+      "key": "jeopardy-v8:masticatory-fibrosis",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Immune-mediated muscle disease",
+      "source": "L47 lecture PDF · slide/page 28 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A dog with longstanding immune-mediated masticatory myositis has bilateral temporal muscle wasting and persistent difficulty opening its mouth. Which chronic tissue change most directly contributes to restricted jaw movement?",
+      "options": [
+        "Increased glycogen in otherwise normal muscle fibers",
+        "Compensatory hypertrophy of the affected temporal muscles",
+        "Replacement of damaged myofibers by contracting fibrous tissue",
+        "Reversible intracellular swelling of intact myofibers"
+      ],
+      "correctIndex": 2,
+      "explanation": "**Fibrosis following myofiber loss** can permanently limit muscle extensibility and jaw opening. Acute swelling can cause discomfort, but established fibrotic contracture explains persistent restriction in chronic disease.",
+      "optionReasons": [
+        "Glycogen storage does not explain this contracture.",
+        "Hypertrophy is inconsistent with the illustrated wasting.",
+        "Fibrosis reduces muscle extensibility.",
+        "Cell swelling is typically an acute injury response."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/masticatory-myositis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "fibrosis",
+          "muscle fibrosis",
+          "fibrotic contracture"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:joint-eburnation": {
+      "key": "jeopardy-v8:joint-eburnation",
+      "custom": true,
+      "lecture": "48",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Degenerative joint disease",
+      "source": "L48 lecture PDF · slide/page 27 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The joint surface contains a full-thickness articular cartilage defect with exposed underlying bone. Which additional change would specifically support established eburnation at that site?",
+      "options": [
+        "A synovial lining over an intact cartilage surface",
+        "A smooth polished subchondral bone surface",
+        "A thick layer of intact hyaline cartilage",
+        "A newly formed epiphyseal growth plate"
+      ],
+      "correctIndex": 1,
+      "explanation": "**Eburnation** is polishing and hardening of exposed subchondral bone after cartilage loss and repeated mechanical contact. Exposed bone alone indicates full-thickness cartilage loss, not necessarily established eburnation.",
+      "optionReasons": [
+        "Synovial lining is not evidence of eburnation.",
+        "Polished exposed bone is characteristic.",
+        "Intact cartilage precludes direct bone-on-bone contact at that site.",
+        "Growth plates are unrelated to adult articular surface wear."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L48/cartilage-ulcer.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:panosteitis-pattern": {
+      "key": "jeopardy-v8:panosteitis-pattern",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Skeletal pathology",
+      "source": "L49 lecture PDF · slide/page 43 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The radiograph of a young dog with shifting limb lameness shows increased opacity centered in the medullary cavity of a long-bone diaphysis. Which condition is most consistent with this combination?",
+      "options": [
+        "Panosteitis",
+        "Hypertrophic osteodystrophy",
+        "Osteochondrosis dissecans",
+        "Retained cartilage core"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Panosteitis** characteristically causes diaphyseal medullary opacity and shifting lameness in young dogs. Hypertrophic osteodystrophy predominantly affects metaphyses; osteochondrosis affects endochondral ossification near joints, and retained cartilage cores typically affect the metaphysis.",
+      "optionReasons": [
+        "The clinical pattern and diaphyseal medullary changes fit.",
+        "Metaphyseal lesions are more typical.",
+        "Articular or epiphyseal disease is more typical.",
+        "A retained cartilage core is a different developmental lesion."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/panosteitis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "panosteitis",
+          "eosinophilic panosteitis"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:auricle-tamponade": {
+      "key": "jeopardy-v8:auricle-tamponade",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cardiac neoplasia",
+      "source": "L51 lecture PDF · slide/page 39 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The hemorrhagic mass in the right auricle is confirmed as hemangiosarcoma. If it ruptures into the pericardial sac, which hemodynamic changes can occur with rapid accumulation of blood? Select all that apply.",
+      "options": [
+        "Reduced ventricular diastolic filling",
+        "Increased effective ventricular preload",
+        "Increased stroke volume from unrestricted filling",
+        "Increased intrapericardial pressure"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "**Acute cardiac tamponade** occurs when rising pericardial pressure restricts diastolic filling, lowering effective preload and stroke volume. A rapidly accumulating effusion may cause severe compromise even before the sac becomes very distended.",
+      "optionReasons": [
+        "External compression restricts diastolic filling.",
+        "Effective filling falls rather than rises.",
+        "Restricted filling reduces rather than increases stroke volume.",
+        "Blood accumulation can increase surrounding pressure."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/hsa-auricle.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:heart-base-paraganglioma": {
+      "key": "jeopardy-v8:heart-base-paraganglioma",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cardiac neoplasia",
+      "source": "L51 lecture PDF · slide/page 41 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A firm mass is centered at the heart base near the great vessels rather than the right auricle. Histology identifies nests of neuroendocrine cells associated with aortic body tissue. Which diagnosis is best supported?",
+      "options": [
+        "Primary myocardial lymphoma",
+        "Valvular myxomatous degeneration",
+        "Aortic body paraganglioma",
+        "Right auricular hemangiosarcoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "**Aortic body paraganglioma (chemodectoma)** arises from chemoreceptor tissue and is a classic heart-base tumor. Location helps narrow the differential, but histology establishes the lineage.",
+      "optionReasons": [
+        "Lymphoma is a lymphoid proliferation.",
+        "Myxomatous degeneration is a nonneoplastic valvular lesion.",
+        "Aortic body origin and neuroendocrine architecture fit.",
+        "Hemangiosarcoma is of vascular endothelial lineage."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/chemodectoma.jpg",
+      "typedAnswer": {
+        "answers": [
+          "chemodectoma",
+          "aortic body tumor",
+          "aortic body tumour",
+          "aortic body paraganglioma",
+          "paraganglioma"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:surfactant-cell": {
+      "key": "jeopardy-v8:surfactant-cell",
+      "custom": true,
+      "lecture": "54",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Alveolar anatomy",
+      "source": "L54 lecture PDF · slide/page 10 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Compare the flattened and cuboidal epithelial cells lining alveoli in the figure. Which cell type is primarily responsible for synthesizing and secreting pulmonary surfactant?",
+      "options": [
+        "Pulmonary capillary endothelial cell",
+        "Type II pneumocyte",
+        "Type I pneumocyte",
+        "Alveolar macrophage"
+      ],
+      "correctIndex": 1,
+      "explanation": "**Type II pneumocytes** produce surfactant and can proliferate during alveolar epithelial repair. Type I pneumocytes form most of the thin gas-exchange surface; macrophages participate in defense and endothelial cells line capillaries.",
+      "optionReasons": [
+        "Endothelial cells line the vascular compartment.",
+        "Type II cells synthesize surfactant.",
+        "Type I cells specialize in gas exchange.",
+        "Macrophages remove debris and microorganisms."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam5/L54/type1-type2-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "type ii pneumocyte",
+          "type 2 pneumocyte",
+          "type ii alveolar epithelial cell",
+          "type 2 alveolar epithelial cell"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:pulmonary-embolus-vq": {
+      "key": "jeopardy-v8:pulmonary-embolus-vq",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Pulmonary vascular pathology",
+      "source": "L56 lecture PDF · slide/page 17 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A thromboembolus obstructs a branch of the pulmonary artery. Ventilation continues in the corresponding alveoli. Which local ventilation-perfusion change is expected immediately?",
+      "options": [
+        "Increased ventilation relative to perfusion",
+        "Decreased ventilation relative to perfusion",
+        "Equal increases in ventilation and perfusion",
+        "Complete cessation of ventilation with preserved perfusion"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Ventilated but underperfused alveoli** have a high ventilation-perfusion ratio and contribute to physiologic dead space. A shunt instead involves perfusion without adequate ventilation.",
+      "optionReasons": [
+        "Blood flow falls while ventilation persists.",
+        "A low ratio would require relatively inadequate ventilation.",
+        "The obstruction reduces perfusion.",
+        "Absent ventilation with preserved perfusion describes a different mechanism."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/pte-artery.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v8:blastomyces-morphology": {
+      "key": "jeopardy-v8:blastomyces-morphology",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Fungal respiratory disease",
+      "source": "Lecture 57 · slide(s) 55–57 (original practice question); L57 lecture PDF · slide/page 56 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The section shows thick-walled yeast with broad-based budding in an inflammatory pulmonary lesion. Which fungal organism is most strongly supported by this morphology?",
+      "options": [
+        "Cryptococcus species",
+        "Histoplasma species",
+        "Coccidioides species",
+        "Blastomyces species"
+      ],
+      "correctIndex": 3,
+      "explanation": "**Blastomyces** characteristically forms thick-walled broad-based budding yeast in tissue. Cryptococcus often has a prominent capsule and narrow-based buds; Histoplasma typically consists of small intracellular yeast; Coccidioides forms spherules with endospores.",
+      "optionReasons": [
+        "A capsule and narrow-based budding favor Cryptococcus.",
+        "Small intracellular yeast favor Histoplasma.",
+        "Spherules with endospores favor Coccidioides.",
+        "Broad-based budding is a classic feature."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/blasto-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "blastomyces",
+          "blastomyces spp",
+          "blastomyces dermatitidis",
+          "blastomyces gilchristii"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
     }
   }
 }
