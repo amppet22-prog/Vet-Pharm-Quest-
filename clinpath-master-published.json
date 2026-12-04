@@ -192,6 +192,34 @@
       "correct": 0,
       "photo": "",
       "skill": "liver"
+    },
+    "e3-h06": {
+      "id": "e3-h06",
+      "topic": "Exam 3 · Liver & muscle enzymes",
+      "q": "Which can increase ALP in a dog? Select all that apply.",
+      "back": "",
+      "why": "Renal ALP doesn't reach serum in a meaningful amount; hemolysis isn't an ALP cause on the L21 list. \nKnow the ALP isotypes per species to help explain why this number could increase.",
+      "source": "L21 (Parsley)",
+      "exams": [
+        "3"
+      ],
+      "options": [
+        "Glucocorticoids",
+        "Growing puppy (bone)",
+        "Cholestasis",
+        "Osteosarcoma",
+        "Renal tubular injury",
+        "Hemolysis"
+      ],
+      "correct": 0,
+      "photo": "",
+      "skill": "liver",
+      "answers": [
+        "Glucocorticoids",
+        "Growing puppy (bone)",
+        "Cholestasis",
+        "Osteosarcoma"
+      ]
     }
   }
 }
