@@ -6543,6 +6543,291 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v6:hydropic-injury": {
+      "key": "jeopardy-v6:hydropic-injury",
+      "custom": true,
+      "lecture": "2",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cellular injury",
+      "source": "L2 lecture PDF · slide/page 24 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Swollen hepatocytes have pale, watery cytoplasm after a brief hypoxic insult. Which mechanism best explains this reversible change?",
+      "options": [
+        "Failure of ATP-dependent ion pumps",
+        "Increased lysosomal collagen synthesis",
+        "Excess mitochondrial ATP production",
+        "Activation of nuclear DNA fragmentation"
+      ],
+      "correctIndex": 0,
+      "explanation": "ATP depletion impairs sodium-potassium pumps, leading to intracellular sodium and water accumulation. DNA fragmentation instead favors apoptosis; collagen synthesis does not explain acute swelling.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L2/hydropic-liver-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:apoptosis-morphology": {
+      "key": "jeopardy-v6:apoptosis-morphology",
+      "custom": true,
+      "lecture": "5",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cellular injury",
+      "source": "L5 lecture PDF · slide/page 34 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Which feature of the illustrated isolated shrunken cell favors apoptosis over oncotic necrosis?",
+      "options": [
+        "Cell swelling and membrane rupture",
+        "Diffuse lysis of adjacent tissue",
+        "Extracellular accumulation of fibrin",
+        "Condensed chromatin and cell shrinkage"
+      ],
+      "correctIndex": 3,
+      "explanation": "Apoptotic cells shrink and develop condensed chromatin, often fragmenting into membrane-bound bodies. Swelling and membrane disruption favor necrotic injury; fibrin indicates a separate vascular/inflammatory process.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam1/L5/apoptotic-body.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:metaplasia-differential": {
+      "key": "jeopardy-v6:metaplasia-differential",
+      "custom": true,
+      "lecture": "7",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cellular adaptation",
+      "source": "L7 lecture PDF · slide/page 5 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The section shows replacement of one mature epithelial phenotype by mature squamous epithelium. Which interpretation best distinguishes this change from dysplasia?",
+      "options": [
+        "Invasive proliferation across a basement membrane",
+        "Increased number of the original mature cell type",
+        "Adaptive replacement of differentiated cell types",
+        "Disordered maturation with cellular atypia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Metaplasia is adaptive replacement of one mature cell phenotype by another. Dysplasia involves disordered maturation and atypia; invasion suggests malignancy; increased cell number of the same type is hyperplasia.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L7/metaplasia-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:amyloid-polarization": {
+      "key": "jeopardy-v6:amyloid-polarization",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Extracellular deposits",
+      "source": "L8 lecture PDF · slide/page 19 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The deposit in this Congo red-stained section shows characteristic apple-green birefringence under polarized light. What substance is supported?",
+      "options": [
+        "Glycogen",
+        "Amyloid",
+        "Hemosiderin",
+        "Melanin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Congo red positivity with characteristic birefringence supports amyloid, an extracellular fibrillar protein deposit. Hemosiderin is iron-containing pigment, melanin is endogenous pigment, and glycogen is a carbohydrate.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/amyloid-polarized.jpg",
+      "typedAnswer": {
+        "answers": [
+          "amyloid"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:neutrophil-margination": {
+      "key": "jeopardy-v6:neutrophil-margination",
+      "custom": true,
+      "lecture": "21",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Acute inflammation",
+      "source": "L21 lecture PDF · slide/page 22 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Neutrophils have shifted toward the vessel wall but remain within the vascular lumen. Which step of leukocyte recruitment is represented?",
+      "options": [
+        "Margination",
+        "Transmigration",
+        "Chemotaxis",
+        "Phagocytosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Margination is movement of leukocytes toward the endothelial surface, promoted by altered flow during inflammation. Transmigration crosses the endothelium, chemotaxis follows chemical gradients, and phagocytosis internalizes material.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L21/margination-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "margination",
+          "leukocyte margination"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:granulation-tissue-composition": {
+      "key": "jeopardy-v6:granulation-tissue-composition",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Tissue repair",
+      "source": "L22 lecture PDF · slide/page 40 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Which combination of structures in this healing wound supports granulation tissue rather than a mature scar? Select all that apply.",
+      "options": [
+        "Proliferating fibroblasts",
+        "Dense hypocellular mature collagen as the dominant finding",
+        "Sheets of neoplastic epithelial cells",
+        "Numerous newly formed capillaries"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Granulation tissue contains new vessels and active fibroblasts in a provisional matrix. Mature scars become collagen-rich and less cellular and vascular; neoplastic epithelial sheets are not a normal repair feature.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/granulation-tissue-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:proud-flesh-closure": {
+      "key": "jeopardy-v6:proud-flesh-closure",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Tissue repair",
+      "source": "L22 lecture PDF · slide/page 43 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The equine distal limb wound contains repair tissue extending above the surrounding skin. Which consequence most directly explains delayed wound closure?",
+      "options": [
+        "Immediate restoration of adnexal structures",
+        "Complete absence of wound vascularization",
+        "Impaired epithelial migration across the wound",
+        "Loss of all fibroblast proliferation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Exuberant granulation tissue protrudes above wound margins and interferes with epithelial migration. It contains fibroblasts and vessels; normal adnexal architecture is not immediately restored.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/proud-flesh-horse.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:granuloma-organization": {
+      "key": "jeopardy-v6:granuloma-organization",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Chronic inflammation",
+      "source": "L22 lecture PDF · slide/page 34 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A discrete inflammatory nodule contains epithelioid macrophages and multinucleated giant cells with a peripheral lymphocytic rim. Which inflammatory organization best fits?",
+      "options": [
+        "Lymphoid follicle",
+        "Granuloma",
+        "Simple neutrophilic abscess",
+        "Granulation tissue"
+      ],
+      "correctIndex": 1,
+      "explanation": "A granuloma is an organized macrophage-dominant inflammatory aggregate, sometimes containing giant cells and a lymphocytic rim. An abscess centers on suppuration, granulation tissue on fibrovascular repair, and a lymphoid follicle on lymphocytes.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/granuloma-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "granuloma",
+          "granulomatous inflammation"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:hemangioma-differential": {
+      "key": "jeopardy-v6:hemangioma-differential",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Neoplasia",
+      "source": "L27 lecture PDF · slide/page 16 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Well-formed blood-filled channels are lined by a single layer of bland flattened endothelial cells. The mass is circumscribed and noninvasive. Which diagnosis is best supported?",
+      "options": [
+        "Hemangioma",
+        "Hemangiosarcoma",
+        "Leiomyoma",
+        "Fibrosarcoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "A circumscribed proliferation of bland vascular channels supports hemangioma. Hemangiosarcoma more often shows infiltrative atypical endothelial proliferation; leiomyoma and fibrosarcoma arise from smooth muscle and fibroblastic lineages respectively.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/hemangioma-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hemangioma",
+          "haemangioma"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v6:histiocytic-atypia": {
+      "key": "jeopardy-v6:histiocytic-atypia",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Neoplasia",
+      "source": "L28 lecture PDF · slide/page 25 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The neoplastic cells vary substantially in nuclear size and overall cell size. Which terms describe these findings? Select all that apply.",
+      "options": [
+        "Anisocytosis",
+        "Hyperplasia",
+        "Metaplasia",
+        "Anisokaryosis"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Anisokaryosis is variation in nuclear size; anisocytosis is variation in cell size. Hyperplasia means increased cell number and metaplasia means replacement by another mature cell type. These morphologic criteria alone do not establish tumor lineage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/histiocytic-sarcoma-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
     }
   }
 }
