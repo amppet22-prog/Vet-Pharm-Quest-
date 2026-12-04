@@ -426,7 +426,7 @@ const GAMES={
  ex48:{icon:'🫘',title:'Azotemia exercise (L26)',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('renal-exercise-48')},
  ex49:{icon:'💧',title:'Concentrated urine (L26)',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('renal-exercise-49')},
  ex50:{icon:'➖',title:'Isosthenuria (L26)',desc:'Guided case.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('renal-exercise-50')},
- redu:{icon:'🔴',title:'Red urine and muscle damage',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-urine-red-discoloration')},
+ redu:{icon:'🔴',title:'Dog with dark urine after exercise',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-urine-red-discoloration')},
  trend:{icon:'📈',title:'Sediment and kidney recheck',desc:'Simulation.',go:()=>window.VPQ_CLINPATH_INTERACTIVE_CASES?.start?.('sim-renal-trend')}
 };
 const PLAY={'e3-L01':['chemtd','puzz'],'e3-L02':['chemtd','chem'],'e3-L03':['redu'],'e3-L04':['chem'],'e3-L05':['puzz','crys'],'e3-L06':['chem'],'e3-L07':['chem'],'e3-L08':['renal','ex48'],'e3-L09':['ex48','ex49','ex50','renal'],'e3-L10':['uasb'],'e3-L11':['uasb','redu'],'e3-L12':['crys','casts','ucells','trend']};

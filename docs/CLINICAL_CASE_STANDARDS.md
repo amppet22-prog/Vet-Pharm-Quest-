@@ -38,6 +38,6 @@ Reveal information progressively when that fits the case. Don't show the diagnos
 - **Leaving a case** returns to the Case Center. Retired lists stay in code as fallbacks but are not linked.
 
 ## Known gaps (Dec 2026)
-- **Diagnostic titles:** several older case titles still reveal the diagnosis (e.g. "Deep bleeding · intrinsic pathway pattern", "Original L34 · TgAA and falsely normal T4").
+- **Diagnostic titles:** Clin Path unit and guided-case titles were made neutral on Dec 4, 2026. Patient Rounds/ward and other subjects' case lists haven't been audited yet.
 - **Start and status options:** "Start Shuffled" and reviewed / in-progress status are not yet on every case set.
 - **Referral cases:** the referral simulated cases are planned for expansion.
