@@ -45,9 +45,10 @@ css.textContent=[
 ].join('');
 document.head.appendChild(css);
 const mapBtn=document.createElement('button');mapBtn.className='vpqClinpathMapHotspot';mapBtn.type='button';mapBtn.textContent='Start Here (map)';mapBtn.title='Start Here · map of everything in Clinical Pathology';mapBtn.setAttribute('aria-label','Start Here: Clinical Pathology map');
-const libraryBtn=document.createElement('button');libraryBtn.className='vpqClinpathMapHotspot';libraryBtn.type='button';libraryBtn.textContent='Study Library';libraryBtn.title='Study Library · Learn This First';libraryBtn.setAttribute('aria-label','Open Clinical Pathology Study Library');
+const libraryBtn=document.createElement('button');libraryBtn.className='vpqClinpathMapHotspot';libraryBtn.type='button';libraryBtn.textContent='All lectures';libraryBtn.title='All lectures · every lecture opens its lesson in the exam unit';libraryBtn.setAttribute('aria-label','Open the list of all Clinical Pathology lectures');
 mapBtn.addEventListener('click',()=>window.VPQ_CLINPATH_REFERENCE_HUB?.open?.());
-libraryBtn.addEventListener('click',()=>window.VPQ_CLINPATH_GUIDED?.home?.());
+/* Owner blueprint (2026-12-03): the old lecture pages merged into the exam units; this shelf sign now opens the one-list "All lectures". */
+libraryBtn.addEventListener('click',()=>{const h=window.VPQ_CLINPATH_REFERENCE_HUB;if(h?.lectures)return h.lectures();window.VPQ_CLINPATH_GUIDED?.home?.()});
 function layout(){
  const r=stage.getBoundingClientRect();
  if(!r.width||!r.height)return null;
