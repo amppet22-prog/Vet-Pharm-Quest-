@@ -1235,7 +1235,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-visual-anatomy.js?v=20261114-p52-v1"></script>
 <script src="pharm-exam2-pdf-practice.js?v=20261117-source14-revised"></script>
 <script src="pharm-exam2-diabetes-lecture10-11-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
-<script src="pharm-exam2-thyroid-lecture12-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
+<script src="pharm-exam2-thyroid-lecture12-user-mcq.js?v=20261204-q23-fix"></script>
 <script src="pharm-exam2-autonomic-lecture13-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-exam2-cardiovascular-lecture14-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-exam2-respiratory-lecture15-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
@@ -1243,6 +1243,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-gastrointestinal-lecture17-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-exam2-behavior-neurology-lectures18-20-user-mcq.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-exam2-patient-cases-uploaded.js?v=20261121-pharm-comprehensive-audit2"></script>
+<script src="pharm-drug-mastery.js?v=20261204-drug-mastery1"></script>
 <script src="multistep-clinical-rounds-v1.js?v=20261121-clinical-rounds8"></script>
 <script src="hospital-patient-journeys-20261121.js?v=20261121-hospital-flow8"></script>
 <script src="pharm-exam2-objective-cards.js?v=20261123-classib-iv-fix25"></script>
@@ -4305,6 +4306,7 @@ function actionForFocus(action,lec){
   btn('mastery','4 · 🎓 Assess','Independent mastery and tracked weak points.')+'</div>'+
   '<div class="vpqPharmFlowClinicalShortcut"><button type="button" data-vpqlfroute="clinical">🩺 START '+escapeHtml(focus)+' CLINICAL MULTIPLE-CHOICE PRACTICE →</button><small>4-choice questions · uploaded MCQs and patient applications · answers and explanations</small></div>'+
   '<div class="vpqPharmFlowCaseShortcut"><button data-vpqlfroute="case">🐾 START '+escapeHtml(focus)+' PATIENT CASES · NAVLE-STYLE →</button><small>47 uploaded patient scenarios in the shared Exam Room library</small></div>'+
+  '<div class="vpqPharmFlowClinicalShortcut"><button type="button" data-vpqlfdm="1">💊 DRUG MASTERY · FINAL — MOA, USE &amp; SIDE EFFECTS →</button><small>'+((window.VPQ_PHARM_DRUG_MASTERY?.drugs||[]).length)+' highlighted drugs, Exams 1 + 2 · sortable table and quiz</small></div>'+
   '<div class="vpqPharmFlowExamGroups"><b>📚 Professor Guides · Organized by exam</b><div class="vpqPharmFlowExamGrid">'+
   '<section><strong>Exam 1 · Lectures 1–9</strong><small>186 instructor-guide prompts, recall and personal cards</small><button type="button" data-vpqlfroute="exam1guide">📘 Open Exam 1 Professor Guide →</button></section>'+
   '<section><strong>Exam 2 · Lectures 10–20</strong><small>132 professor-derived objectives, WHY explanations and medication walkthroughs</small><div class="buttonrow"><button type="button" data-vpqlfroute="exam2objectives">📋 Instructor Objectives →</button><button type="button" data-vpqlfroute="exam2guide">★ Complete High-Yield Guide →</button></div></section>'+
@@ -4366,6 +4368,7 @@ function actionForFocus(action,lec){
   try{
    if(d.vpqlfroute!==undefined){if(d.vpqlflecture&&valid.has(d.vpqlflecture))menuState.focus=d.vpqlflecture;actionForFocus(d.vpqlfroute,d.vpqlflecture);return}
    if(d.vpqlfhome!==undefined){menuState.pending=null;showLearning();return}
+   if(d.vpqlfdm!==undefined){if(window.vpqOpenDrugMastery)window.vpqOpenDrugMastery(focusLecture());return}
    if(d.vpqlfstudio!==undefined){if(pending().length)saveSelection();master27.selected=selected();masteryMenu27();return}
    if(d.vpqlfexam2!==undefined){vpqPharmNextMenu();return}
    if(d.vpqlfsave!==undefined){saveSelection();return}
@@ -5230,6 +5233,7 @@ if(vpqPharmNext){
  for(const d of vpqPharmNext.drugs)if(!existingDrugIds.has(d.id))D.drugs.push(d);
  for(const q of vpqPharmNext.questions)if(!existingQuestionIds.has(q.id))D.study.push(q);
  for(const q of (window.VPQ_PHARM_EXAM2_PDF_PRACTICE||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
+ for(const q of (window.VPQ_PHARM_DRUG_MASTERY?.questions||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
 }
 const vpqExam2ObjectiveCards=window.VPQ_PHARM_EXAM2_OBJECTIVE_CARDS||[];
 function vpqExam2ObjectiveMenu(){
