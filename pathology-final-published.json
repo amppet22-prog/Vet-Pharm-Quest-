@@ -2867,14 +2867,14 @@
       "prompt": "A pig's epicardial surface is diffusely covered by fibrin. The course identifies the process as severe and acute. Choose the correct diagnosis.",
       "options": [
         "Epicardium: fibrinous epicarditis, diffuse, severe, acute",
-        "Myocardium: suppurative myocarditis, focal, mild, chronic",
-        "Endocardium: fibrosing endocarditis, multifocal, moderate, chronic",
-        "Pericardium: granulomatous pericarditis, focal, severe, chronic"
+        "Epicardium: fibrinous epicarditis, multifocal, severe, acute",
+        "Epicardium: fibrinosuppurative epicarditis, diffuse, severe, acute",
+        "Epicardium: fibrinous epicarditis, diffuse, severe, chronic"
       ],
       "correctIndex": 0,
-      "explanation": "Fibrin on the outer cardiac surface is epicarditis, not myocardial or valvular inflammation.",
+      "explanation": "**Why this is correct:** Fibrin on the epicardial surface supports fibrinous epicarditis. The stem explicitly supplies diffuse distribution, severe intensity and acute chronicity.\n\n**Why not the alternatives:** Multifocal means multiple discrete foci rather than diffuse involvement. Fibrinosuppurative inflammation additionally requires a suppurative (neutrophil-rich) component, which is not described. Chronic contradicts the supplied acute assessment.\n\n**Clinical relevance:** Fibrin alone does not reliably establish lesion age or severity; those assessments are provided in this question.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Applied"
     },
     "jeopardy-v2:pig-bacterial": {
       "key": "jeopardy-v2:pig-bacterial",
