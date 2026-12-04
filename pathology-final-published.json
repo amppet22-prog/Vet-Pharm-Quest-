@@ -2035,7 +2035,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 300,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29 · original question · Related teaching photograph: L40 lecture PDF · slide/page 8 (not the original case)",
       "prompt": "A canine left lateral liver lobe is expanded by a large solitary multilobulated tan-red mass. Which is the leading neoplastic differential in the course case, pending histology?",
       "options": [
         "Hepatocellular carcinoma",
@@ -2046,7 +2046,9 @@
       "correctIndex": 0,
       "explanation": "The course favors hepatocellular carcinoma for this expansile solitary hepatic mass. Gross appearance is not definitive in clinical practice; histology confirms lineage.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/hcc-massive.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:hepatic-abscess": {
       "key": "jeopardy-v1:hepatic-abscess",
@@ -2195,7 +2197,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 400,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 32–33 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 32–33 · original question · Related teaching photograph: L52 lecture PDF · slide/page 26 (not the original case)",
       "prompt": "An adult cow has diffuse pale myocardial infiltration. Histology shows neoplastic lymphoid cells. Which tumor best fits?",
       "options": [
         "Myocardial fibroma",
@@ -2214,7 +2216,9 @@
           "lymphoma"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/lymphoma-cow-epicardium.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:calf-pneumonia": {
       "key": "jeopardy-v1:calf-pneumonia",
@@ -2306,7 +2310,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 300,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · GI pp. 11–12 · original question",
+      "source": "Course practice PDF · GI pp. 11–12 · original question · Related teaching photograph: L28 lecture PDF · slide/page 14 (not the original case)",
       "prompt": "An adult cow has greatly thickened soft abomasal folds with white bulging tissue on section. Histology identifies neoplastic lymphoid cells. What is the diagnosis?",
       "options": [
         "Gastric adenocarcinoma",
@@ -2325,7 +2329,9 @@
           "lymphoma of the abomasum"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/bovine-lymphoma-abomasum.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:cleft": {
       "key": "jeopardy-v1:cleft",
@@ -2579,7 +2585,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 200,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 15–16 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 15–16 · original question · Related teaching photograph: L33 lecture PDF · slide/page 31 (not the original case)",
       "prompt": "At avian necropsy one renal chain is absent because it failed to develop. Which developmental lesion fits?",
       "options": [
         "Renal atrophy",
@@ -2599,7 +2605,9 @@
           "renal agenesis"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/renal-aplasia.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:renal-pig": {
       "key": "jeopardy-v2:renal-pig",
@@ -2611,7 +2619,7 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 500,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 17–18 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 17–18 · original question · Related teaching photograph: L34 lecture PDF · slide/page 20 (not the original case)",
       "prompt": "A pig has inflammation of the renal pelvis and parenchyma, dilation of the renal collecting system and a visibly dilated ureter. Which combination accounts for all three findings?",
       "options": [
         "Glomerulonephritis, renal cysts and ureteritis",
@@ -2622,7 +2630,9 @@
       "correctIndex": 2,
       "explanation": "Pyelonephritis involves pelvis and renal tissue; hydronephrosis and hydroureter identify dilation of the collecting system and ureter respectively.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/hydroureter.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:renal-bilateral": {
       "key": "jeopardy-v2:renal-bilateral",
@@ -2682,7 +2692,7 @@
       "jeopardyCategory": "Etiology",
       "jeopardyPoints": 500,
       "sourceSection": "Etiology",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 38–39 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 38–39 · original question · Related teaching photograph: L39 lecture PDF · slide/page 10 (not the original case)",
       "prompt": "An adult horse has chronic hepatic fibrosis and conspicuous hepatocellular megalocytosis. Which toxin is emphasized in this course case?",
       "options": [
         "Ionophore antibiotics",
@@ -2700,7 +2710,9 @@
           "pyrrolizidine alkaloid"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/megalocytosis.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:hepatic-congestion": {
       "key": "jeopardy-v2:hepatic-congestion",
@@ -2984,7 +2996,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 500,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 32–35 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 32–35 · original question · Related teaching photograph: L52 lecture PDF · slide/page 26 (not the original case)",
       "prompt": "Pale myocardium may represent fibrosis, necrosis, inflammation or lymphoma. Which histologic observation most specifically favors lymphoma?",
       "options": [
         "A monomorphic infiltrate of atypical lymphoid cells",
@@ -2995,7 +3007,9 @@
       "correctIndex": 0,
       "explanation": "A neoplastic lymphoid infiltrate favors lymphoma; collagen, myonecrosis and inflammatory cells support competing processes.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/lymphoma-cow-epicardium.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:haemonchus-edema": {
       "key": "jeopardy-v2:haemonchus-edema",
@@ -3200,7 +3214,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 500,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · GI pp. 11–12 · original question",
+      "source": "Course practice PDF · GI pp. 11–12 · original question · Related teaching photograph: L28 lecture PDF · slide/page 14 (not the original case)",
       "prompt": "An adult cow has massively thickened abomasal folds. Which additional observation most directly distinguishes lymphoma from simple mucosal hypertrophy?",
       "options": [
         "Infiltration by neoplastic lymphoid cells",
@@ -3211,7 +3225,9 @@
       "correctIndex": 0,
       "explanation": "Histologic identification of neoplastic lymphoid cells establishes lymphoma rather than nonneoplastic thickening.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/bovine-lymphoma-abomasum.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:schwannoma": {
       "key": "jeopardy-v2:schwannoma",
@@ -3666,7 +3682,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 500,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29; reasoning extension · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 28–29; reasoning extension · original question · Related teaching photograph: L40 lecture PDF · slide/page 8 (not the original case)",
       "prompt": "A solitary expansile liver mass is suspected to be hepatocellular carcinoma. Which finding would most directly support that lineage?",
       "options": [
         "Fibrous capsule visible on gross examination",
@@ -3677,7 +3693,9 @@
       "correctIndex": 3,
       "explanation": "Gross features support a differential; histology establishes tumor architecture and differentiation.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/hcc-massive.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:cardiac-pulmonic": {
       "key": "jeopardy-v2:cardiac-pulmonic",
@@ -4289,7 +4307,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 200,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question · Related teaching photograph: L70 lecture PDF · slide/page 22 (not the original case)",
       "prompt": "Schwannoma, neurofibroma and perineurioma are differential diagnoses for a mass arising from a peripheral nerve. Which broad neoplastic category links them?",
       "options": [
         "Peripheral nerve sheath tumors",
@@ -4309,7 +4327,9 @@
           "PNST"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam7/L70/schwannoma-gross.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:calf-palate-case": {
       "key": "jeopardy-v2:calf-palate-case",
@@ -5013,6 +5033,124 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v3:valve-degeneration": {
+      "key": "jeopardy-v3:valve-degeneration",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "L51 lecture PDF · slide/page 35 · Original visual practice based on existing course figure · Related teaching photograph: L51 lecture PDF · slide/page 35 (not the original case)",
+      "prompt": "Inspect the valve leaflets in the photograph. Which gross feature favors a degenerative valvular process over infective endocarditis?",
+      "options": [
+        "Smooth nodular leaflet thickening",
+        "Friable irregular surface vegetations",
+        "Ulcerated leaflets with adherent fibrin",
+        "Destructive leaflet defects with purulent exudate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Smooth nodular thickening supports myxomatous valvular degeneration. Friable vegetations, ulceration and destructive exudative changes favor inflammatory disease. Gross appearance guides the differential, but histology and culture may be necessary.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/endocardiosis.jpg",
+      "referenceOnly": true
+    },
+    "jeopardy-v3:hepatic-mass-evidence-sata": {
+      "key": "jeopardy-v3:hepatic-mass-evidence-sata",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "L40 lecture PDF · slide/page 8 · Original visual practice based on existing course figure · Related teaching photograph: L40 lecture PDF · slide/page 8 (not the original case)",
+      "prompt": "Inspect the large hepatic mass. Which additional findings would support a diagnosis of hepatocellular carcinoma rather than merely establish that a mass is present? Select all that apply.",
+      "options": [
+        "Neoplastic cells resembling hepatocytes",
+        "Trabecular arrangement of atypical hepatocytes",
+        "Destructive invasion by neoplastic hepatocytes",
+        "A solitary multilobulated gross mass alone"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Hepatocytic differentiation and trabecular architecture support lineage; destructive invasion supports malignancy. A solitary mass alone does not distinguish carcinoma from adenoma or other lesions.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/hcc-massive.jpg",
+      "referenceOnly": true
+    },
+    "jeopardy-v3:megalocyte-interpretation": {
+      "key": "jeopardy-v3:megalocyte-interpretation",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "L39 lecture PDF · slide/page 10 · Original visual practice based on existing course figure · Related teaching photograph: L39 lecture PDF · slide/page 10 (not the original case)",
+      "prompt": "In the hepatic histology photograph, the arrows identify unusually large hepatocytes. Which term best describes the conspicuous enlargement of both the cells and their nuclei?",
+      "options": [
+        "Megalocytosis",
+        "Hyperplasia",
+        "Hydropic degeneration",
+        "Multinucleated giant cell formation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Megalocytosis describes markedly enlarged cells and nuclei. Hyperplasia is increased cell number, hydropic degeneration is intracellular water accumulation, and multinucleation is not the defining feature here.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "megalocytosis",
+          "hepatocellular megalocytosis",
+          "hepatic megalocytosis"
+        ],
+        "unordered": false
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/megalocytosis.jpg",
+      "referenceOnly": true
+    },
+    "jeopardy-v3:urinary-obstruction-sata": {
+      "key": "jeopardy-v3:urinary-obstruction-sata",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "L34 lecture PDF · slide/page 20 · Original visual practice based on existing course figure · Related teaching photograph: L34 lecture PDF · slide/page 20 (not the original case)",
+      "prompt": "Inspect the urinary tract photograph. In persistent distal urinary obstruction, which structural changes can arise upstream? Select all that apply.",
+      "options": [
+        "Dilation of the ureter",
+        "Dilation of the renal collecting system",
+        "Pressure atrophy of renal parenchyma",
+        "Primary renal cortical hyperplasia"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Obstruction can cause hydroureter and hydronephrosis; prolonged pressure can thin renal parenchyma. Cortical hyperplasia is not the characteristic response to sustained collecting-system pressure.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/hydroureter.jpg",
+      "referenceOnly": true
     }
   }
 }
