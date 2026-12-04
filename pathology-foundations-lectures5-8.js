@@ -33,7 +33,7 @@ metaplasia:{title:'7 · Metaplasia, Dysplasia, Neoplasia',source:'Lecture 7, 35 
 ['Professor practice images','Slides 18–30 compare oral epithelial dysplasia, squamous cell carcinoma, gingival hyperplasia, gravid uterine hypertrophy, epidermal hyperplasia, cerebral atrophy, ileal growth, estrogen-associated vaginal hyperplasia, organ agenesis and hypoplasia.'],
 ['Transition to accumulations','Slides 31–34 introduce abnormal accumulation mechanisms and the lipid/glycogen/pigment/inclusion categories developed in the following uploaded deck.']
 ]},
-accumulations:{title:'Cell Accumulations · Title slide says Lecture 9',source:'Uploaded as “8. Cell accumulations”; slide title is “9. Cell Accumulations” (47 slides)',summary:'Recognize intracellular and extracellular deposits; distinguish pigmentation, mineralization, urate and lipid from glycogen.',sections:[
+accumulations:{title:'8 · Cell Accumulations',source:'Uploaded as “8. Cell accumulations”; slide title is “9. Cell Accumulations” (47 slides)',summary:'Recognize intracellular and extracellular deposits; distinguish pigmentation, mineralization, urate and lipid from glycogen.',sections:[
 ['Why cells accumulate material','The lecture groups abnormal metabolism/transport, failure of processing or protein folding, enzyme deficiency and indigestible exogenous material. Intracellular accumulation may be reversible or progress to injury.'],
 ['Lipid versus glycogen','Steatosis: crisp clear triglyceride vacuoles, often with displaced peripheral nuclei; liver may be yellow, swollen, soft, friable. Glycogen: cytoplasmic clearing with less distinct borders, usually without peripheralization of nuclei; steroid excess/diabetes/storage disease can contribute. Gross patterns may look alike.'],
 ['Melanin, lipofuscin and ceroid','Melanin dark pigment can be physiologic (e.g. melanosis); lipofuscin is an aging-associated residual/wear-and-tear pigment; ceroid is similar histologically but associated with diseased states such as vitamin E deficiency or lysosomal disorders.'],
@@ -46,7 +46,19 @@ accumulations:{title:'Cell Accumulations · Title slide says Lecture 9',source:'
 ['Carbon, tetracycline and pigment types','Carbon accumulates in lung/draining nodes after inhalation (anthracosis). Tetracyclines can stain developing teeth/bones. Hemoglobin, hemosiderin, hematoidin, hematin, bilirubin and porphyrin are distinct hematogenous pigments.'],
 ['Icterus mechanisms','Prehepatic hemolysis, hepatocellular handling defects and posthepatic cholestasis all affect bilirubin. Increased bilirubin in blood does not always yield clinically visible icterus.'],
 ['Specimen image practice','Lecturer images contrast steatosis and glycogen vacuolation, amyloid Congo red, calcium deposits, gout, cholesterol clefts, pigments and carbon. Name what is visible first, then propose cause with evidence.']
-]}};
+]},
+ morphology:{
+ title:'9 · Morphologic vs Etiologic Diagnosis',
+ source:'Pathology Lecture 9 · slides 2–15 and Practice Morphological Diagnoses',
+ summary:'Describe what you see, name the lesion process, then assign a cause only when the evidence supports one.',
+ sections:[
+ ['Gross description','Give the organ and exact site, then describe distribution, number, dimensions, shape, color, consistency and the relationship to surrounding tissue. Describe the lesion before interpreting it.'],
+ ['Morphologic diagnosis','Start with the organ and main process. Add a modifier, distribution, chronicity and severity as supported by the specimen and history. For example, fibrinous describes the exudate, while multifocal to coalescing describes the lesion distribution.'],
+ ['Distribution','Focal is a single site. Multifocal means separate sites. Multifocal to coalescing means multiple lesions merge in places. Locally extensive refers to one broad contiguous area, and diffuse means widespread involvement of the tissue under assessment.'],
+ ['Etiologic diagnosis','Name the cause when the lesion, history and ancillary findings support it. The same morphologic pattern can have several causes. Use the description and morphologic diagnosis to guide your differentials and sampling.'],
+ ['Practice the three steps','For the porcine lung exercise in the course practice packet, first describe the affected lung and visible material. Then add the exudate modifier to the supplied morphologic diagnosis. Decide separately whether the evidence supports a specific cause. Use Visual recognition practice for the existing examples.']
+ ]}
+};
 const questions=[
 ['death','A pale firm renal lesion retains tissue outlines but shows hypereosinophilic dead cells. Pattern?',['Coagulative','Liquefactive','Fibrinoid'],0,'Ischemic solid organs frequently develop coagulative necrosis with temporarily preserved architecture.','L5 pp. 13–14'],
 ['death','Yellow-white crumbly necrotic material is surrounded by macrophages and giant cells. Pattern?',['Caseous','Fat','Fibrinoid'],0,'Caseous necrosis produces granular, architecture-less material; specific agent needs confirmation.','L5 pp. 15–16'],

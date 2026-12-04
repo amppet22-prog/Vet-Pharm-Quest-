@@ -103,6 +103,15 @@ try:
     assert driver.execute_script(
         "return !!document.querySelector('[data-pathmcq-next]')"
     ), "Verified figure question did not advance"
+    for lecture, heading in ((8, "Cell Accumulations"), (9, "Morphologic vs Etiologic Diagnosis")):
+        driver.execute_script("""
+          window.VPQ_PATH_MCQ_CENTER.coverage();
+          document.querySelector('[data-pathmcq-learn="' + arguments[0] + '"]').click();
+        """, lecture)
+        wait.until(lambda _: heading in driver.find_element(By.ID, "modalBody").text)
+        assert driver.execute_script("""
+          return !!document.querySelector('[data-pathfound-visual="' + arguments[0] + '"]');
+        """, lecture), "Foundations lesson lost its visual practice link"
     driver.execute_script("document.querySelector('#closeModal').click()")
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
