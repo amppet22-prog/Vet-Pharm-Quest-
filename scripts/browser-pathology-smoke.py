@@ -107,6 +107,9 @@ try:
         "return !!document.querySelector('[data-pathmcq-next]')"
     ), "Verified figure question did not advance"
     figure_sets = (
+        (31, "Urinary practice packet", ["urinary-packet-1"]),
+        (32, "Urinary practice packet", ["urinary-packet-2"]),
+        (33, "Urinary practice packet", [f"urinary-packet-{n}" for n in (3, 4, 6, 7)]),
         (61, "GI practice packet", ["gi-practice-case-1", "gi-practice-case-5"]),
         (65, "GI practice packet", ["gi-practice-case-2"]),
         (68, "Lecture 68, slide", [f"l68-upload-{n:03}" for n in (1, 8, 26, 30, 79, 84, 87)]),

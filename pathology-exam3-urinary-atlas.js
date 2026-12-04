@@ -81,5 +81,139 @@ for(const [n,title,slides,species,gross,histo,why,mimics] of rows){
 const l=L[n];if(!l||l.sections.some(s=>s.title===title))continue;
 l.sections.push({title,slides,kind:'disease',group:(n==='31'?'Renal injury and normal variants':n==='32'?'Glomeruli, nephrotoxins and pigment nephrosis':n==='33'?'Pelvis, interstitium, neoplasia and malformations':n==='34'?'Lower urinary tract lesions': 'Renal failure and uremia'),conditionType:/(tox|drug|metal|copper|glycol|grape|cantharidin|bracken|vetch|vitamin)/i.test(title)?'Toxic/injury':/(carcinoma|lymphoma|adenoma|blastoma|papilloma|sarcoma|neoplas)/i.test(title)?'Neoplastic':/(infection|nephritis|cystitis|hemoglobinuria|FIP|herpes|Lyme|erysipelas)/i.test(title)?'Infectious/inflammatory':'Disease/lesion',points:[['Species and signalment',species],['Gross lesion',gross],['Histology',histo],['Pathogenesis — why',why],['Do not confuse with',mimics],['Slide source','Pathology lecture '+n+', slide(s) '+slides]],flashcards:[['What is the classic gross recognition pattern of '+title+'?',gross],['What histologic feature supports '+title+'?',histo],['Why does '+title+' develop?',why],['What is the key differential for '+title+'?',mimics]]});
 }
+const packetCases = [
+  [
+    "31",
+    "Vascular injury and renal infarction",
+    {
+      "id": "urinary-packet-1",
+      "prompt": "Which description of the renal lesions best fits this canine specimen?",
+      "options": [
+        "Multifocal to coalescing petechial hemorrhages",
+        "Segmental wedge-shaped cortical infarcts",
+        "Multifocal depressed fibrous scars",
+        "Radial pale streaks extending from the pelvis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Numerous small red foci cover the surface and merge in places. The distribution differs from a wedge-shaped arterial territory or radial inflammation extending from the pelvis. The photograph supports a morphologic diagnosis. Identifying a specific cause requires additional evidence.",
+      "source": "Urinary practice packet, case 1, pp. 3–4.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/urinary-practice-case-1.jpg",
+      "figureCaption": "Urinary practice packet, case 1, p. 3. Canine renal surface. Examine the size and distribution of the red foci.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "32",
+    "Hemoglobinuric nephrosis",
+    {
+      "id": "urinary-packet-2",
+      "prompt": "Both kidneys are dark red to black. The goat had a copper-associated hemolytic crisis. Which mechanism links that history to the renal lesion?",
+      "options": [
+        "Myoglobin filtered after skeletal muscle necrosis",
+        "Bilirubin accumulating after biliary obstruction",
+        "Hemoglobin filtered after intravascular erythrocyte destruction",
+        "Hemosiderin deposition in otherwise intact tubular cells"
+      ],
+      "correctIndex": 2,
+      "explanation": "Intravascular hemolysis releases hemoglobin. Once binding capacity is exceeded, filtered pigment can injure tubular epithelium and form casts. Dark kidneys alone cannot distinguish hemoglobin from myoglobin.",
+      "source": "Urinary practice packet, case 2, pp. 5–8.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/urinary-practice-case-2.jpg",
+      "figureCaption": "Urinary practice packet, case 2, p. 5. Paired goat kidneys, including a cut surface. Image credit: Cornell Veterinary Medicine.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "33",
+    "Hydronephrosis",
+    {
+      "id": "urinary-packet-3",
+      "prompt": "Which pairing best explains the difference between these two kidneys?",
+      "options": [
+        "Multiple renal cysts with intervening normal pelvis",
+        "Unilateral pelvic dilation with pressure atrophy of cortex and medulla",
+        "Diffuse cortical inflammation with compensatory medullary hypertrophy",
+        "Bilateral hypoplasia with preserved cortical thickness"
+      ],
+      "correctIndex": 1,
+      "explanation": "The expanded collecting space is continuous with the pelvis. Sustained pressure compresses and thins cortex and medulla. The other kidney provides a comparison. The specimen does not establish the cause of impaired drainage.",
+      "source": "Urinary practice packet, case 3, pp. 9–10.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/urinary-practice-case-3.jpg",
+      "figureCaption": "Urinary practice packet, case 3, p. 9. Paired sections of goat kidneys. Compare the collecting spaces and surrounding parenchyma.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "33",
+    "Polycystic kidney disease",
+    {
+      "id": "urinary-packet-4",
+      "prompt": "Which gross feature most strongly favors polycystic kidney disease in this ovine specimen?",
+      "options": [
+        "One enlarged central space continuous with the renal pelvis",
+        "Multiple pale solid nodules replacing the cortex",
+        "Multiple wedge-shaped defects extending inward from the capsule",
+        "Numerous separate cavities of varying sizes within the parenchyma"
+      ],
+      "correctIndex": 3,
+      "explanation": "Multiple distinct cavities occupy the renal parenchyma. Hydronephrosis expands the collecting system and compresses surrounding tissue. The photograph supports the cystic pattern but does not establish a mutation or inheritance pattern.",
+      "source": "Urinary practice packet, case 4, pp. 11–12.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/urinary-practice-case-4.jpg",
+      "figureCaption": "Urinary practice packet, case 4, p. 11. Ovine kidney in section. Follow the margins of the cavities.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "33",
+    "Renal aplasia and hypoplasia",
+    {
+      "id": "urinary-packet-6",
+      "prompt": "One renal chain is absent from its expected site. Which developmental lesion does the practice key identify?",
+      "options": [
+        "Renal hypoplasia",
+        "Renal aplasia",
+        "Renal dysplasia",
+        "Acquired renal atrophy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aplasia describes failure of the renal tissue to develop. Hypoplasia leaves a small formed organ, whereas acquired atrophy affects previously developed tissue. In an unfamiliar specimen, also look for ectopic tissue before concluding that a kidney is absent.",
+      "source": "Urinary practice packet, case 6, pp. 15–16.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/urinary-practice-case-6.jpg",
+      "figureCaption": "Urinary practice packet, case 6, p. 15. Avian pelvis viewed at necropsy. Compare the renal fossae on the two sides.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "33",
+    "Acute pyelonephritis",
+    {
+      "id": "urinary-packet-7",
+      "prompt": "The key identifies pyelonephritis in this pig. Which associated changes should be recorded when describing the collecting system?",
+      "options": [
+        "Renal infarction and cortical scarring",
+        "Parenchymal cysts and papillary necrosis",
+        "Pelvic dilation and ureteral dilation",
+        "Ureteral aplasia and compensatory hypertrophy"
+      ],
+      "correctIndex": 2,
+      "explanation": "The enlarged renal pelvis and ureter are hydronephrosis and hydroureter, respectively. Recording both distinguishes the collecting-system changes from the accompanying inflammation. The figure does not establish a particular obstructing lesion.",
+      "source": "Urinary practice packet, case 7, pp. 17–18.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/urinary-practice-case-7.jpg",
+      "figureCaption": "Urinary practice packet, case 7, p. 17. Porcine urinary tract specimen. Follow the ureter to the opened renal pelvis.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ]
+];
+for(const [lecture,title,question] of packetCases){
+ const section=L[lecture]?.sections.find(s=>s.title===title);
+ if(!section)continue;
+ section.practiceQuestions??=[];
+ if(!section.practiceQuestions.some(q=>q.id===question.id))section.practiceQuestions.push(question);
+}
 window.VPQ_PATH_EXAM3_URINARY_ATLAS_COUNT=rows.length;
 })();
