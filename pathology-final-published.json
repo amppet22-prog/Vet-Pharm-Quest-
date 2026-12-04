@@ -7923,6 +7923,386 @@
         "unordered": false
       },
       "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:praa-localization": {
+      "key": "jeopardy-v9:praa-localization",
+      "custom": true,
+      "lecture": "60",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Where Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L60 lecture PDF · slide/page 29 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A weaned puppy regurgitates solid food. A vascular ring constricts the esophagus at the heart base. Where does retained food cause dilation?",
+      "options": [
+        "Caudal to the ring",
+        "Cranial to the ring",
+        "Within the pylorus",
+        "Within the duodenum"
+      ],
+      "correctIndex": 1,
+      "explanation": "A persistent right aortic arch can obstruct esophageal passage, causing dilation proximal to the ring.",
+      "optionReasons": [
+        "Downstream of obstruction.",
+        "Correct: food accumulates proximally.",
+        "Not the obstructed structure.",
+        "Downstream of the stomach."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L60/praa-gross.jpg",
+      "typedAnswer": {
+        "answers": [
+          "cranial to the ring",
+          "cranial to the heart base",
+          "proximal esophagus"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:abomasal-perforation": {
+      "key": "jeopardy-v9:abomasal-perforation",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L61 lecture PDF · slide/page 15 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A bovine abomasal ulcer penetrates the entire wall. Which consequences can directly follow leakage of contents? Select all that apply.",
+      "options": [
+        "Localized fibrinous peritonitis",
+        "Primary glomerular amyloidosis",
+        "Diffuse septic peritonitis",
+        "Primary ruminal papillomatosis"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "Fibrin can contain contamination locally, or leakage can spread and cause diffuse septic peritonitis.",
+      "optionReasons": [
+        "Local containment is possible.",
+        "Not a direct consequence.",
+        "Contamination may spread.",
+        "Unrelated lesion."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L61/abomasal-ulcer-perforating.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:lawsonia-crypt": {
+      "key": "jeopardy-v9:lawsonia-crypt",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L62 lecture PDF · slide/page 33 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A growing pig has thickened ileal mucosa with crypt hyperplasia. Which organism best fits proliferative enteropathy?",
+      "options": [
+        "Salmonella enterica",
+        "Brachyspira hyodysenteriae",
+        "Lawsonia intracellularis",
+        "Clostridium perfringens"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lawsonia intracellularis infects crypt enterocytes and is associated with crypt epithelial proliferation.",
+      "optionReasons": [
+        "Necrotizing enterocolitis is more typical.",
+        "Mucohemorrhagic colitis is more typical.",
+        "Crypt proliferation is characteristic.",
+        "Toxin-associated necrosis is more typical."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L62/lawsonia-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "lawsonia intracellularis",
+          "lawsonia"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:rotavirus-villi": {
+      "key": "jeopardy-v9:rotavirus-villi",
+      "custom": true,
+      "lecture": "63",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L63 lecture PDF · slide/page 8 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A neonatal calf has diarrhea and shortened, fused villi. Which functional change follows loss of mature villus enterocytes?",
+      "options": [
+        "Increased absorptive surface area",
+        "Reduced nutrient and fluid absorption",
+        "Increased gastric acid secretion",
+        "Complete loss of colonic motility"
+      ],
+      "correctIndex": 1,
+      "explanation": "Malabsorption follows loss of mature absorptive cells; unabsorbed solutes contribute to osmotic diarrhea.",
+      "optionReasons": [
+        "Surface area decreases.",
+        "Absorptive capacity decreases.",
+        "Not a direct effect.",
+        "Not required."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam6/L63/rotavirus-villus-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "malabsorption",
+          "reduced absorption",
+          "decreased absorption"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:ehv-vascular": {
+      "key": "jeopardy-v9:ehv-vascular",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L68 lecture PDF · slide/page 21 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A horse with EHV-1 infection has spinal vascular inflammation and thrombosis. Which mechanism directly explains adjacent neural injury?",
+      "options": [
+        "Neuromuscular junction blockade",
+        "Selective peripheral demyelination",
+        "Congenital neural tube defect",
+        "Ischemia from impaired perfusion"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vascular injury and thrombosis impair perfusion and cause ischemic neural injury.",
+      "optionReasons": [
+        "Typical of botulism instead.",
+        "Lesion is central and vascular.",
+        "Disease is acquired.",
+        "Thrombi impair blood flow."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ehv1-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "ischemia",
+          "ischaemia",
+          "ischemic injury"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:salt-eosinophils": {
+      "key": "jeopardy-v9:salt-eosinophils",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L69 lecture PDF · slide/page 29 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A pig develops neurologic signs after water deprivation. Which inflammatory cell classically accumulates in cerebral perivascular spaces in salt toxicosis?",
+      "options": [
+        "Eosinophil",
+        "Basophil",
+        "Plasma cell",
+        "Mast cell"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eosinophilic meningoencephalitis is characteristic of porcine salt toxicosis, especially in earlier lesions.",
+      "optionReasons": [
+        "Classic infiltrate.",
+        "Not characteristic.",
+        "Not the classic early infiltrate.",
+        "Not characteristic."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L69/salt-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "eosinophil",
+          "eosinophils"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:furunculosis-keratin": {
+      "key": "jeopardy-v9:furunculosis-keratin",
+      "custom": true,
+      "lecture": "72",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L72 lecture PDF · slide/page 24 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A ruptured hair follicle releases keratin into the dermis. Why can inflammation persist after bacterial numbers decline?",
+      "options": [
+        "Immune tolerance to keratin",
+        "Foreign-body response to keratin",
+        "Loss of epidermal melanin",
+        "Reduced sebaceous secretion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Extruded keratin can provoke persistent foreign-body pyogranulomatous inflammation.",
+      "optionReasons": [
+        "Keratin can provoke inflammation.",
+        "Extruded keratin acts as foreign material.",
+        "Pigment loss is unrelated.",
+        "Does not explain the reaction."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L72/furunculosis-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "foreign body response",
+          "foreign body reaction",
+          "foreign-body inflammation"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:skin-erosion-depth": {
+      "key": "jeopardy-v9:skin-erosion-depth",
+      "custom": true,
+      "lecture": "71",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L71 lecture PDF · slide/page 20 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A superficial skin defect leaves the basement membrane intact. Which statements fit? Select all that apply.",
+      "options": [
+        "It is an erosion.",
+        "It necessarily extends into dermis.",
+        "It may heal without scarring.",
+        "It is a full-thickness ulcer."
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "An erosion is superficial epidermal loss; preserved basement membrane supports re-epithelialization without dermal scarring if deeper injury is absent.",
+      "optionReasons": [
+        "Correct morphology.",
+        "Dermal extension is not required.",
+        "Superficial injury can heal without scarring.",
+        "Ulcer involves complete epidermal loss."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L71/erosion.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:ram-epididymal": {
+      "key": "jeopardy-v9:ram-epididymal",
+      "custom": true,
+      "lecture": "75",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Where Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L75 lecture PDF · slide/page 20 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A breeding ram has enlarged epididymal tails. Which function is directly compromised by severe bilateral obstruction at this site?",
+      "options": [
+        "Leydig cell testosterone synthesis",
+        "Accessory gland fluid production",
+        "Storage and passage of mature sperm",
+        "Pituitary gonadotropin secretion"
+      ],
+      "correctIndex": 2,
+      "explanation": "The epididymal tail stores mature sperm and provides passage into the ductus deferens.",
+      "optionReasons": [
+        "Occurs in testis.",
+        "Separate glands.",
+        "Correct function.",
+        "Separate endocrine organ."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L75/ram-epididymis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "sperm storage and transport",
+          "sperm storage",
+          "storage of mature sperm"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v9:mastitis-necrosis": {
+      "key": "jeopardy-v9:mastitis-necrosis",
+      "custom": true,
+      "lecture": "76",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Visual pathology reasoning",
+      "source": "L76 lecture PDF · slide/page 40 · original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A cow with severe coliform mastitis has sharply demarcated nonviable mammary tissue. Which term describes this change without assuming a microscopic subtype?",
+      "options": [
+        "Hyperplasia",
+        "Metaplasia",
+        "Hypertrophy",
+        "Necrosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Necrosis is tissue or cell death in a living animal. Gross demarcation alone does not establish a histologic subtype.",
+      "optionReasons": [
+        "Increased cell number.",
+        "Change in differentiated cell type.",
+        "Increased cell size.",
+        "Nonviable tissue supports necrosis."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/coliform-mastitis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "necrosis",
+          "mammary necrosis",
+          "tissue necrosis"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
     }
   }
 }
