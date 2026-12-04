@@ -177,7 +177,7 @@
       "topic": "Exam 3 · Liver & muscle enzymes",
       "q": "A horse has CK 2,800 and AST 900 at 12 h after a trailer accident. Expected at 72 h?",
       "back": "",
-      "why": "Horse AST T½ 7–8 days. Can give clues to chronicity as well.",
+      "why": "**CK much lower, AST still increased.** After a single muscle injury both rise, but they clear at very different rates:\n• CK has a half-life of only hours, so it peaks early and falls within a day or two.\n• Equine AST has a half-life of about 7–8 days, so it stays high for a week or more.\n\n**Why not both normal?** AST can't clear in 3 days. **Why not CK higher?** With no ongoing damage, CK falls. **Why not both unchanged?** CK clears too fast. A persistently high CK would mean ongoing muscle damage.\n\n**Your note:** Can give clues to chronicity as well.",
       "source": "L21 (Parsley)",
       "exams": [
         "3"
@@ -186,8 +186,7 @@
         "CK much lower; AST still increased",
         "Both normal",
         "CK higher; AST normal",
-        "Both unchanged",
-        "Pathology lecture LMU"
+        "Both unchanged"
       ],
       "correct": 0,
       "photo": "",
@@ -198,7 +197,7 @@
       "topic": "Exam 3 · Liver & muscle enzymes",
       "q": "Which can increase ALP in a dog? Select all that apply.",
       "back": "",
-      "why": "Renal ALP doesn't reach serum in a meaningful amount; hemolysis isn't an ALP cause on the L21 list. \nKnow the ALP isotypes per species to help explain why this number could increase.",
+      "why": "The correct choices are **glucocorticoids, a growing puppy, cholestasis and osteosarcoma**. In dogs, the clinically important ALP sources are:\n• Liver: cholestasis induces production of the liver isoform.\n• Corticosteroid-induced isoform (dogs only): from exogenous steroids or Cushing's.\n• Bone isoform: active bone formation in young growing animals, or bone lysis/turnover with osteosarcoma.\n\n**Why not renal tubular injury?** Kidney ALP sits on the tubular brush border and is lost into urine, not into blood. **Why not hemolysis?** It isn't an ALP cause on the L21 list.\n\n**Your note:** Know the ALP isotypes per species to help explain why this number could increase.",
       "source": "L21 (Parsley)",
       "exams": [
         "3"
@@ -226,7 +225,7 @@
       "topic": "Exam 3 · Liver & muscle enzymes",
       "q": "Which enzyme does NOT come from the liver in a meaningful amount in horses?",
       "back": "",
-      "why": "Horses have little hepatocellular ALT. SDH is more reliable.",
+      "why": "**ALT.** Horses (and other large animals) have very little ALT in their hepatocytes, so ALT is not a useful liver marker in them. Use SDH (or GLDH) for hepatocellular injury and GGT for cholestasis.\n\n**Why not SDH?** SDH is the large-animal hepatocellular enzyme of choice. **Why not GGT?** GGT is the sensitive cholestatic enzyme in horses and cattle. **Why not AST?** AST does come from equine liver, but it is not specific because muscle also has a lot, so check CK.\n\n**Your note:** SDH is more reliable.",
       "source": "L21 (Parsley)",
       "exams": [
         "3"
