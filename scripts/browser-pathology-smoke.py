@@ -72,6 +72,37 @@ try:
     driver.execute_script("document.querySelector('[data-pfinal=home]').click();document.querySelector('[data-pfinal=drafts]').click()")
     driver.execute_script("document.querySelector('[data-pfinal^=\"draftopen:\"]').click()")
     assert driver.execute_script("return document.querySelector('#pf-ed-multi').checked&&document.querySelectorAll('[data-pf-key]:checked').length===2"), "Select-all draft did not reopen"
+    # The cited source figure is still unverified. A related specimen remains
+    # visible for study but must not make this imported question scoreable.
+    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '67')")
+    driver.execute_script("""
+      document.querySelector('[data-pathmcq-openone="l67-upload-010"]').click();
+    """)
+    assert driver.execute_script("""
+      const choices = [...document.querySelectorAll('[data-pathmcq-answer]')];
+      return choices.length > 1 && choices.every(choice => choice.disabled) &&
+        !!document.querySelector('#modalBody img[src$="/ventricles.jpg"]');
+    """), "Unverified source figure was scoreable or its reference photo disappeared"
+    driver.execute_script("""
+      const answer = document.querySelector('[data-pathmcq-answer]');
+      answer.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    """)
+    assert not driver.execute_script(
+        "return !!document.querySelector('[data-pathmcq-next]')"
+    ), "Unverified figure question was scored"
+    driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, '67')")
+    driver.execute_script("""
+      document.querySelector('[data-pathmcq-openone="l67-upload-007"]').click();
+    """)
+    assert driver.execute_script("""
+      const choices = [...document.querySelectorAll('[data-pathmcq-answer]')];
+      return choices.length > 1 && choices.every(choice => !choice.disabled) &&
+        !!document.querySelector('#modalBody img[src$="/cerebellum.jpg"]');
+    """), "Verified slide figure did not enter scored practice"
+    driver.execute_script("document.querySelector('[data-pathmcq-answer]').click()")
+    assert driver.execute_script(
+        "return !!document.querySelector('[data-pathmcq-next]')"
+    ), "Verified figure question did not advance"
     driver.execute_script("document.querySelector('#closeModal').click()")
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:

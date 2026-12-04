@@ -11,6 +11,8 @@ function getMissed(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catc
 function putMissed(id,wrong){const store=getMissed();if(wrong)store[id]=true;else delete store[id];try{localStorage.setItem(key,JSON.stringify(store))}catch(e){}}
 function lessons(){return window.VPQ_PATH_LECTURE_LEARN||{}}
 const referencePhotos={"l67-upload-007":"pathology-course-photos/exam7/L67/cerebellum.jpg","l67-upload-010":"pathology-course-photos/exam7/L67/ventricles.jpg","l67-upload-012":"pathology-course-photos/exam7/L67/cerebrum-section.jpg","l67-upload-019":"pathology-course-photos/exam7/L67/glial-scar.jpg","l67-upload-031":"pathology-course-photos/exam7/L67/csf-flow.jpg","l67-upload-035":"pathology-course-photos/exam7/L67/meninges-histo.jpg","l67-upload-058":"pathology-course-photos/exam7/L67/astrocytosis.jpg","l67-upload-061":"pathology-course-photos/exam7/L67/demyelination-diagram.jpg","l67-upload-066":"pathology-course-photos/exam7/L67/microgliosis.jpg","l67-upload-070":"pathology-course-photos/exam7/L67/meningitis.jpg","l67-upload-080":"pathology-course-photos/exam7/L67/cytotoxic-diagram.jpg","l67-upload-082":"pathology-course-photos/exam7/L67/vasogenic-diagram.jpg","l67-upload-085":"pathology-course-photos/exam7/L67/bbb-diagram.jpg","l68-upload-001":"necropsy-photos/specimens/exam7-6-1795000207359-0.jpg","l68-upload-008":"necropsy-photos/specimens/pathx-68-meningitis-1795063102655-0.jpg","l68-upload-026":"necropsy-photos/specimens/exam7-5-1795000997526-0.jpg","l68-upload-030":"necropsy-photos/specimens/pathx-68-9-1795001236015-0.jpg","l68-upload-079":"necropsy-photos/specimens/pathx-68-29-1795048128088-0.jpg","l68-upload-084":"necropsy-photos/specimens/pathx-68-34-1795049340479-0.jpg","l68-upload-087":"necropsy-photos/specimens/pathx-68-40-1795050210144-0.jpg","l69-upload-004":"necropsy-photos/specimens/exam7-7-1795052285373-0.jpg","l69-upload-016":"necropsy-photos/specimens/exam7-9-1795054612437-0.jpg","l69-upload-022":"necropsy-photos/specimens/specimen-custom-69-hydromyelia-1795063587146-0.jpg","l69-upload-058":"pathology-course-photos/exam7/L69/salt-histo.jpg","l69-upload-073":"necropsy-photos/specimens/pathx-69-32-1795075258574-0.jpg","l69-upload-075":"necropsy-photos/specimens/pathx-69-33-1795075623590-0.jpg"};
+// These assets were matched to the exact figure in the L67 teaching PDF.
+const verifiedCourseFigures=new Set(['l67-upload-007','l67-upload-058','l67-upload-066','l67-upload-070']);
 function collect(n){
  const seen=new Set(),items=[],l=lessons()[String(n)];
  for(const section of l?.sections||[])for(const q of section.practiceQuestions||[]){
@@ -18,9 +20,15 @@ function collect(n){
   const id=String(q.id||n+'-'+section.title+'-'+q.prompt);
   if(seen.has(id))continue;
   seen.add(id);
-  items.push({...q,...(!q.image&&!q.imageUrl&&!q.courseReferenceImage&&referencePhotos[id]?{courseReferenceImage:referencePhotos[id],referenceOnly:true}:{}),sourceSection:section.title,lecture:String(n),stableID:id});
+  const coursePhoto=!q.image&&!q.imageUrl&&!q.courseReferenceImage&&referencePhotos[id];
+  const verifiedCourseFigure=verifiedCourseFigures.has(id);
+  const photoFields=coursePhoto?{courseReferenceImage:coursePhoto,referenceOnly:!verifiedCourseFigure,verifiedImage:verifiedCourseFigure}:{};
+  items.push({...q,...photoFields,sourceSection:section.title,lecture:String(n),stableID:id});
  }
  return items;
+}
+function hasRequiredFigure(q){
+ return !q.needsFigure||(!q.referenceOnly&&q.verifiedImage===true&&Boolean(q.image||q.imageUrl||q.courseReferenceImage));
 }
 function totals(){
  const chapters=window.VPQ_NECROPSY_HANDBOOK?.chapters||[],titles=new Map(chapters.map(x=>[String(x[0]),x[1]]));
@@ -71,6 +79,7 @@ function shell(title,body){
 function menu(n){
  mode='browse';if(n!==undefined)lecture=String(n);
  const all=collect(lecture),wrong=getMissed(),visible=missedOnly?all.filter(q=>wrong[q.stableID]):all;
+ const ready=visible.filter(hasRequiredFigure).length;
  const pageCount=Math.max(1,Math.ceil(visible.length/25));
  browsePage=Math.min(Math.max(0,browsePage),pageCount-1);
  const slice=visible.slice(browsePage*25,(browsePage+1)*25);
@@ -78,9 +87,9 @@ function menu(n){
  '<div class="pmcq-intro"><b>Every original question in one place</b><p class="pmcq-note">Questions are read directly from lecture sections. This is separate from flip flashcards; original options, answer keys, question IDs and sources are preserved. The list shows all available structured MCQs, not only 15 cards.</p></div>'+
  '<label><b>Choose lecture</b><select data-pathmcq-select="1" style="width:100%;margin-top:5px;padding:9px">'+options()+'</select></label>'+
  '<div class="pmcq-results"><div>'+all.length+'<small> MCQs</small></div><div>'+(lessons()[lecture]?.sections?.length||0)+'<small> lesson sections</small></div><div>'+all.filter(q=>q.needsFigure).length+'<small> figure-dependent</small></div><div>'+all.filter(q=>wrong[q.stableID]).length+'<small> missed</small></div></div>'+
- '<div class="pmcq-controls"><button data-pathmcq-start="10" '+(!all.length?'disabled':'')+'>▶ Practice 10</button><button data-pathmcq-start="20" '+(!all.length?'disabled':'')+'>▶ Practice 20</button><button data-pathmcq-start="all" '+(!all.length?'disabled':'')+'>▶ All '+all.length+'</button><button data-pathmcq-missed="1">'+(missedOnly?'✓ Missed only':'Review missed')+'</button></div>'+
+ '<div class="pmcq-controls"><button data-pathmcq-start="10" '+(!ready?'disabled':'')+'>▶ Practice 10</button><button data-pathmcq-start="20" '+(!ready?'disabled':'')+'>▶ Practice 20</button><button data-pathmcq-start="all" '+(!ready?'disabled':'')+'>▶ All '+ready+'</button><button data-pathmcq-missed="1">'+(missedOnly?'✓ Missed only':'Review missed')+'</button></div>'+
  (visible.length?'<p class="pmcq-note">Browsing '+(browsePage*25+1)+'–'+Math.min(visible.length,(browsePage+1)*25)+' of '+visible.length+'. Select a question to practice it with immediate feedback.</p>':'<p class="pmcq-note">No '+(missedOnly?'missed ':'')+'MCQs are indexed for this lecture in the shared lesson data. This does not mean the entire lecture is missing; check the lecture coverage dashboard.</p>')+
- '<div class="pmcq-grid">'+slice.map((q,i)=>'<button class="pmcq-entry" data-pathmcq-openone="'+esc(q.stableID)+'"><b>Q'+(browsePage*25+i+1)+'. '+esc(q.prompt||q.question)+'</b><small>'+esc(q.sourceSection||'')+' · '+esc(q.source||'original lecture question')+(q.courseReferenceImage?' · Reference photo':q.needsFigure?' · ⚠ Figure needed':'')+'</small></button>').join('')+'</div>'+
+ '<div class="pmcq-grid">'+slice.map((q,i)=>'<button class="pmcq-entry" data-pathmcq-openone="'+esc(q.stableID)+'"><b>Q'+(browsePage*25+i+1)+'. '+esc(q.prompt||q.question)+'</b><small>'+'Lecture '+esc(lecture)+(q.courseReferenceImage?' · Reference photo':'')+(!hasRequiredFigure(q)?' · Original figure needed':'')+'</small></button>').join('')+'</div>'+
  '<div class="pmcq-controls"><button data-pathmcq-page="-1" '+(!browsePage?'disabled':'')+'>← Previous 25</button><span class="pmcq-note">Page '+(browsePage+1)+' of '+pageCount+'</span><button data-pathmcq-page="1" '+(browsePage+1>=pageCount?'disabled':'')+'>Next 25 →</button></div>');
 }
 function start(size='10',singleID){
@@ -88,7 +97,7 @@ function start(size='10',singleID){
  let eligible=all;
  if(missedOnly)eligible=all.filter(q=>wrong[q.stableID]);
  if(singleID)eligible=all.filter(q=>q.stableID===singleID);
- quiz=eligible.slice();
+ quiz=singleID?eligible:eligible.filter(hasRequiredFigure);
  if(!singleID)quiz=quiz.map(q=>({q,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.q);
  if(size!=='all'&&!singleID)quiz=quiz.slice(0,Math.max(1,Number(size)||10));
  // Shuffle options for EACH attempt without changing the authored answer key,
@@ -107,12 +116,15 @@ function renderQuestion(){
  if(index>=quiz.length){return endQuiz()}
  const q=quiz[index],selected=answers[q.stableID],done=selected!==undefined,correct=q.correctIndex;
  const answerDetail=String(q.explanation||q.why||q.rationale||'').trim();
+ const canAnswer=hasRequiredFigure(q);
+ const figure=q.courseReferenceImage||(q.verifiedImage===true&&(q.image||q.imageUrl));
  shell('🩺 Pathology · Clinical MCQ Practice',
  '<div class="pmcq-controls"><button data-pathmcq-return="1">← MCQ Bank</button><span class="pmcq-current">L'+esc(lecture)+' · '+(index+1)+' of '+quiz.length+'</span></div>'+
- '<div class="pmcq-intro"><small>'+esc(q.sourceSection||'Lecture question')+'</small><h3 style="font-size:17px;line-height:1.45;margin:8px 0">'+esc(q.prompt||q.question)+'</h3>'+
- (q.courseReferenceImage?'<a href="'+esc(q.courseReferenceImage)+'" target="_blank" rel="noopener noreferrer"><img style="display:block;max-width:100%;max-height:360px;object-fit:contain;margin:10px auto" src="'+esc(q.courseReferenceImage)+'" alt="Related course reference"></a><p class="pmcq-note">Related course reference; original slide equivalence not confirmed. Tap to enlarge.</p>':q.needsFigure?'<p class="pmcq-note">⚠ The original figure is still required. Check the source slide.</p>':'')+'</div>'+
- q.options.map((option,i)=>'<button class="pmcq-choice '+(done?(i===correct?'right':i===selected?'wrong':''):'')+'" data-pathmcq-answer="'+i+'" '+(done?'disabled':'')+'><span class="pmcq-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span></button>').join('')+
- (done?'<div class="pmcq-feedback"><b style="color:'+(selected===correct?'#25764c':'#ab5c20')+'">'+(selected===correct?'✅ Correct':'🟠 Review the answer')+'</b><p><b>Correct answer:</b> '+String.fromCharCode(65+correct)+'. '+esc(q.options[correct])+'</p>'+ (answerDetail?'<p>'+esc(answerDetail)+'</p>':'<p class="pmcq-note">This imported question includes the answer key but no separate rationale. A source-checked explanation is still needed.</p>')+'<small>'+esc(q.source||'Course question bank')+'</small></div>':'<p class="pmcq-note">Select an answer to reveal the key and explanation. Correct choices become green; an incorrect selected choice becomes orange.</p>')+
+ '<div class="pmcq-intro"><h3 style="font-size:17px;line-height:1.45;margin:8px 0">'+esc(q.prompt||q.question)+'</h3>'+
+ (figure?'<a href="'+esc(figure)+'" target="_blank" rel="noopener noreferrer"><img style="display:block;max-width:100%;max-height:360px;object-fit:contain;margin:10px auto" src="'+esc(figure)+'" alt="Course figure"></a><p class="pmcq-note">'+(q.referenceOnly?'Related course reference. ':'')+'Tap to enlarge.</p>':'')+
+ (!canAnswer?'<p class="pmcq-note">Open the original course figure to review this question. It is excluded from scored practice while the figure is unverified.</p><p class="pmcq-note">'+esc(q.source||'Lecture '+lecture)+'</p>':'')+'</div>'+
+ q.options.map((option,i)=>'<button class="pmcq-choice '+(done?(i===correct?'right':i===selected?'wrong':''):'')+'" data-pathmcq-answer="'+i+'" '+(done||!canAnswer?'disabled':'')+'><span class="pmcq-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span></button>').join('')+
+ (done?'<div class="pmcq-feedback"><b style="color:'+(selected===correct?'#25764c':'#ab5c20')+'">'+(selected===correct?'✅ Correct':'🟠 Review the answer')+'</b><p><b>Correct answer:</b> '+String.fromCharCode(65+correct)+'. '+esc(q.options[correct])+'</p>'+ (answerDetail?'<p>'+esc(answerDetail)+'</p>':'<p class="pmcq-note">This imported question includes the answer key but no separate rationale. A source-checked explanation is still needed.</p>')+'<small>'+esc([q.sourceSection,q.source||'Course question bank'].filter(Boolean).join(' · '))+'</small></div>':'<p class="pmcq-note">Select an answer to reveal the key and explanation. Correct choices become green; an incorrect selected choice becomes orange.</p>')+
  '<div class="pmcq-controls">'+(done?'<button data-pathmcq-next="1">'+(index+1<quiz.length?'Next question →':'View results →')+'</button>':'')+'<button data-pathmcq-return="1">← All lecture MCQs</button></div>');
 }
 function endQuiz(){
@@ -171,7 +183,7 @@ function init(api){
   if(d.pathmcqMissed!==undefined){missedOnly=!missedOnly;browsePage=0;return menu()}
   if(d.pathmcqPage!==undefined){browsePage+=Number(d.pathmcqPage);return menu()}
   if(d.pathmcqAnswer!==undefined&&mode==='quiz'){
-   const q=quiz[index];if(q&&answers[q.stableID]===undefined){
+   const q=quiz[index];if(q&&hasRequiredFigure(q)&&answers[q.stableID]===undefined){
     const picked=Number(d.pathmcqAnswer);if(picked<0||picked>=q.options.length)return;
     answers[q.stableID]=picked;putMissed(q.stableID,picked!==q.correctIndex);renderQuestion();
    }return;
