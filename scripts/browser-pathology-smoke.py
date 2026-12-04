@@ -62,6 +62,16 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
     assert "Session complete" in driver.find_element(By.ID,"modalBody").text
     assert driver.execute_script("return !!document.querySelector('[data-pfinal^=\"dd:\"]')"), "Next staged case missing"
+    # Test owner draft editor with blank slots and multi-answer remapping, without publishing.
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
+    driver.execute_script("document.querySelector('[data-pfinal=new]').click()")
+    wait.until(lambda _: driver.execute_script("return document.querySelectorAll('[data-pf-choice]').length===6"))
+    driver.execute_script("""document.querySelector('#pf-ed-prompt').value='QA pathology draft';document.querySelector('#pf-ed-source').value='QA only';const c=document.querySelectorAll('[data-pf-choice]');c[0].value='First';c[2].value='Third';c[4].value='Fifth';document.querySelector('#pf-ed-multi').click();const k=document.querySelectorAll('[data-pf-key]');k[0].checked=false;k[2].checked=true;k[4].checked=true;document.querySelector('[data-pfinal=draft]').click()""")
+    assert "Private draft saved" in driver.find_element(By.ID,"pf-ed-status").text
+    assert driver.execute_script("""const d=Object.values(JSON.parse(localStorage.getItem('vpq-path-final-drafts-v1'))).find(q=>q.prompt==='QA pathology draft');return JSON.stringify(d.options)==='["First","Third","Fifth"]'&&JSON.stringify(d.correctIndices)==='[1,2]'"""), "Draft answer remapping failed"
+    driver.execute_script("document.querySelector('[data-pfinal=home]').click();document.querySelector('[data-pfinal=drafts]').click()")
+    driver.execute_script("document.querySelector('[data-pfinal^=\"draftopen:\"]').click()")
+    assert driver.execute_script("return document.querySelector('#pf-ed-multi').checked&&document.querySelectorAll('[data-pf-key]:checked').length===2"), "Select-all draft did not reopen"
     driver.execute_script("document.querySelector('#closeModal').click()")
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
