@@ -191,7 +191,8 @@ try:
     driver.execute_script("document.querySelector('[data-royal-station=studio]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-studio=edit]')"))
     driver.execute_script("document.querySelector('[data-studio=edit]').click()")
-    driver.execute_script("(document.querySelector('[data-studio-field=prompt]')||document.querySelector('[data-studio-field=name]')).value+=' QA draft';document.querySelector('[data-studio=save]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-studio=save]') && !!document.querySelector('[data-studio-field=prompt],[data-studio-field=name],[data-studio-field=title]')"))
+    driver.execute_script("document.querySelector('[data-studio-field=prompt],[data-studio-field=name],[data-studio-field=title]').value+=' QA draft';document.querySelector('[data-studio=save]').click()")
     assert "Draft saved" in driver.find_element(By.CSS_SELECTOR,"[data-studio-status]").text
     driver.execute_script("document.querySelector('[data-studio=back]').click()")
     assert "QA draft" in driver.find_element(By.ID,"modalBody").text
