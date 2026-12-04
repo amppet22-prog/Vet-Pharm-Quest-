@@ -85,3 +85,8 @@ Developers can search the single catalog directly, for example:
 ```sh
 jq -r '.photos[] | select(any(.source[]?; contains("Noah"))) | [.id, .path, .contributor] | @tsv' media-library/catalog.json
 ```
+
+### Second inventory and release checks
+
+- Registered source-linked ultrasound lessons and practice, equine radiology and additional Clinical Pathology unit references. Equine imaging is searchable under Large Animal Medicine. Identify-It records carry their Clinical Pathology Lab room. Retained the incoming cytology registration from PR #204, including the author's captions, reviews and associations.
+- Tested registration of a new path, rejection of an already-registered path and return to room navigation after closing the bank. The GitHub build and independent Pathology test passed for the initial interface release. The broader walkable-room and room-gallery CI steps failed on that revision and also failed on the previous main revision. Production account and reward transactions remain untested.
