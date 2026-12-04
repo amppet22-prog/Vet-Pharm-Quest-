@@ -54,5 +54,13 @@ function init(ctx){api=ctx;if(!api?.body)return;api.body.addEventListener('click
  if(a.startsWith('learn-'))return learn(a.slice(6));if(a.startsWith('run-'))return run(a.slice(4));
  if(a==='prev'){R.at=Math.max(0,R.at-1);return show()}if(a==='next'){R.at=Math.min(R.list.length-1,R.at+1);return show()}
  if(a==='reveal'){R.rev[R.at]=1;const q=R.list[R.at];award(q.id,true);save(s=>{s.done=s.done||{};s.done[q.id]=1});return show()}})}
-window.VPQ_STATION_BANK=Object.freeze({init,open,count:DATA.questions.length});
+/* Master Study feed (owner request): the station questions are the canonical records; Master Study shows the same ids
+   under this bank's reward namespace, so a question answered in either place is the same question. */
+const SB_EXAMS={coag:['2'],coagcases:['2'],gas:['4'],urine:['3'],micro:['1','2'],thyroid:['4'],artifact:['1','2','3','4']};
+const SB_TOPIC={coag:'Coagulation',coagcases:'Coagulation',gas:'Blood gas',urine:'Urinalysis',micro:'Microscopy',thyroid:'Thyroid',artifact:'Artifacts'};
+function masterItems(){return DATA.questions.filter(x=>Array.isArray(x.o)&&x.o.length>1&&Number.isInteger(x.a)).map(x=>{
+ const tab=Array.isArray(x.table)&&x.table.length>1?'\n\n'+x.table.slice(1).map(r=>'• '+r[0]+': '+r[1]+(r[2]?' ('+r[2]+')':'')+(r[3]&&r[3]!=='normal'?' '+r[3]:'')).join('\n'):'';
+ const why=(x.ex||'')+(x.why?'\n\n'+Object.entries(x.why).map(([k,v])=>{const o=x.o['ABCDEFGH'.indexOf(k)];return '**Why not '+(o||k)+':** '+v}).join('\n'):'');
+ return {id:x.id,ns:NS,topic:'Station bank · '+(SB_TOPIC[x.station]||x.station),q:(x.species?x.species+' · ':'')+x.q+tab,options:x.o.slice(),correct:x.a,why,source:'Station question bank'+(x.title?' · '+x.title:''),exams:SB_EXAMS[x.station]||['1','2','3','4']}})}
+window.VPQ_STATION_BANK=Object.freeze({init,open,count:DATA.questions.length,masterItems});
 })();
