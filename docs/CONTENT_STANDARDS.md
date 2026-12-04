@@ -39,6 +39,12 @@ This file sets the standard. It does not mean every existing module already meet
   - An explanatory tail is written "Answer — tail". The game hides the tail until the player answers, so both sides of the " — " must make sense on their own.
   - The part before the " — " must not be identical across two options.
 - **Rationale:** every question gets one. Explain why the answer is right and "Why not X" for close alternatives. Explanations should teach the mechanism, especially for students who answered wrong.
+  - Open with the answer in **bold**, then the mechanism.
+  - When the stem quotes lab values, interpret the whole panel, not just the value being asked about. Flag clinically important findings even when the question doesn't ask about them (for example a low glucose in a liver case).
+  - Bold each "Why not X?" and give a next step where it helps.
+  - Use paragraph breaks and • bullets. One-line rationales such as "L22." or "L21 table." are not enough.
+- **Reference intervals:** a question that quotes lab values automatically shows a collapsible reference-interval box (`clinpath-reference-intervals.js`, Cornell AHDC adult intervals, tagged ADDED). Print the lecture's or panel's own interval in the stem when the case gives one; the box then skips that analyte. Any new multiple-choice renderer must call `VPQ_REF_INTERVALS.box(questionText)` under the stem.
+- **Formatting:** render questions, choices, answers and explanations with `VPQ_RICH.render()` (`vpq-rich-text.js`). It supports **bold**, *italic*, __underline__, ==highlight== and paragraph breaks, and escapes raw HTML. Editors get the formatting toolbar automatically: mark a new textarea with `data-rich`, and option inputs with `data-rich-opt`.
 - **Acronyms:** expand them unless the expansion reveals the answer. Example: show "Myelodysplastic syndrome (MDS)", not "MDS".
 - **No leakage:** no answer clues in headings, captions, filenames, image labels, source titles or topic names before the player answers.
 - **Flashcards:** never strip an MCQ's choices to make a flashcard unless the question stands on its own.
@@ -64,6 +70,7 @@ This file sets the standard. It does not mean every existing module already meet
 - **After writing,** list anything you couldn't confirm. Mark it with ⚠ so it shows up in the Owner Review queue, instead of guessing.
 
 ## Known gaps (Dec 2026, not yet meeting this standard)
+- **Rationale depth:** Clin Path Exam 3 explanations were rewritten to the standard above (Dec 4 2026). Exam 4, Exam 1, Exam 2 and the Final still have mostly one-line rationales. Case-step questions inside the units don't yet show the reference-interval box.
 - **Case titles:** some case titles reveal the diagnosis (see `docs/CLINICAL_CASE_STANDARDS.md`).
 - **Difficulty tags:** difficulty level is not yet tagged on most records.
 - **Owner Review queue:** built for Clin Path (`clinpath-owner-review.js`). It doesn't yet pick up ⚠ badges written inside lesson body text (only cases, quick checks, practice items and Master Study cards). Other subjects don't have one yet.
