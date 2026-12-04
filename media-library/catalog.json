@@ -1,0 +1,1365 @@
+{
+  "schemaVersion": 1,
+  "description": "Shared educational photograph reference inventory. Existing image paths remain canonical; associations are not independently verified.",
+  "photos": {
+    "photo:pathology-course-photos/exam3/L31/renal-ecchymoses-puppy.jpg": {
+      "id": "photo:pathology-course-photos/exam3/L31/renal-ecchymoses-puppy.jpg",
+      "path": "pathology-course-photos/exam3/L31/renal-ecchymoses-puppy.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "31"
+      ],
+      "exam": [
+        3
+      ],
+      "source": [
+        "Lecture 31 · slide 31 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:001"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam3/L31/tin-cut.jpg": {
+      "id": "photo:pathology-course-photos/exam3/L31/tin-cut.jpg",
+      "path": "pathology-course-photos/exam3/L31/tin-cut.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "31"
+      ],
+      "exam": [
+        3
+      ],
+      "source": [
+        "Lecture 31 · slide 30 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:002"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L56/pyothorax-dog.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L56/pyothorax-dog.jpg",
+      "path": "pathology-course-photos/exam5/L56/pyothorax-dog.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "56"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 56 · slide 8 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:003"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L56/pleuropneumonia-horse.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L56/pleuropneumonia-horse.jpg",
+      "path": "pathology-course-photos/exam5/L56/pleuropneumonia-horse.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "56"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 56 · slide 27 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:004"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/embolic-1.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/embolic-1.jpg",
+      "path": "pathology-course-photos/exam5/L57/embolic-1.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "56",
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 56 · slide 19 (original practice question)",
+        "Lecture 56 · slide 19 (original practice question) · Jeopardy visual reasoning variant; existing course figure"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:005"
+        },
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "jeopardy-v2:visual-embolic-lung"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L58/jaagsiekte.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L58/jaagsiekte.jpg",
+      "path": "pathology-course-photos/exam5/L58/jaagsiekte.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "58"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 58 · slide 7 (original practice question)",
+        "Lecture 58 · slide 7 (original practice question) · Jeopardy visual reasoning variant; existing course figure"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:007"
+        },
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "jeopardy-v2:visual-ovine-lung"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam6/L60/enamel-hypoplasia-1.jpg": {
+      "id": "photo:pathology-course-photos/exam6/L60/enamel-hypoplasia-1.jpg",
+      "path": "pathology-course-photos/exam6/L60/enamel-hypoplasia-1.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "60"
+      ],
+      "exam": [
+        6
+      ],
+      "source": [
+        "Lecture 60 · slide 4 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:008"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam6/L60/wooden-tongue-cut.jpg": {
+      "id": "photo:pathology-course-photos/exam6/L60/wooden-tongue-cut.jpg",
+      "path": "pathology-course-photos/exam6/L60/wooden-tongue-cut.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "60"
+      ],
+      "exam": [
+        6
+      ],
+      "source": [
+        "Lecture 60 · slide 13 (original practice question)",
+        "Lecture 60 · slide 13 (original practice question) · Jeopardy visual reasoning variant; existing course figure"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:009"
+        },
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "jeopardy-v2:visual-wooden-tongue"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam6/L60/thrush-esophagus.jpg": {
+      "id": "photo:pathology-course-photos/exam6/L60/thrush-esophagus.jpg",
+      "path": "pathology-course-photos/exam6/L60/thrush-esophagus.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "60"
+      ],
+      "exam": [
+        6
+      ],
+      "source": [
+        "Lecture 60 · slide 23 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:010"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam3/L38/feedlot-abscess.jpg": {
+      "id": "photo:pathology-course-photos/exam3/L38/feedlot-abscess.jpg",
+      "path": "pathology-course-photos/exam3/L38/feedlot-abscess.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "61"
+      ],
+      "exam": [
+        3
+      ],
+      "source": [
+        "Lecture 61 · slide 38 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:012"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L75/ram-epididymis.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L75/ram-epididymis.jpg",
+      "path": "pathology-course-photos/exam7/L75/ram-epididymis.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "75"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 75 · slide 20 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:013"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L75/pizzle-1.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L75/pizzle-1.jpg",
+      "path": "pathology-course-photos/exam7/L75/pizzle-1.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "75"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 75 · slide 33 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:014"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L75/fibropapilloma.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L75/fibropapilloma.jpg",
+      "path": "pathology-course-photos/exam7/L75/fibropapilloma.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "75"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 75 · slide 36 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:015"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L76/coliform-mastitis.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L76/coliform-mastitis.jpg",
+      "path": "pathology-course-photos/exam7/L76/coliform-mastitis.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "76"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 76 · slide 40 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:016"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L76/summer-mastitis.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L76/summer-mastitis.jpg",
+      "path": "pathology-course-photos/exam7/L76/summer-mastitis.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "76"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 76 · slide 41 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:017"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L76/myco-cut.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L76/myco-cut.jpg",
+      "path": "pathology-course-photos/exam7/L76/myco-cut.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "76"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 76 · slide 42 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:018"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L76/ewe-mastitis.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L76/ewe-mastitis.jpg",
+      "path": "pathology-course-photos/exam7/L76/ewe-mastitis.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "76"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 76 · slide 44 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:019"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L76/bovine-lymphoma.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L76/bovine-lymphoma.jpg",
+      "path": "pathology-course-photos/exam7/L76/bovine-lymphoma.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "76"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 76 · slide 47 (original practice question)",
+        "Lecture 76 · slide 47 (original practice question) · Jeopardy visual reasoning variant; existing course figure"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:020"
+        },
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "jeopardy-v2:visual-bovine-uterus"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/fibrinous-bp-marbling.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/fibrinous-bp-marbling.jpg",
+      "path": "pathology-course-photos/exam5/L57/fibrinous-bp-marbling.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 12–19 (original practice question)",
+        "Lecture 57 · slide(s) 12–19 (original practice question) · Jeopardy visual reasoning variant; existing course figure"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:021"
+        },
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "jeopardy-v2:visual-marbled-lung"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/empf.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/empf.jpg",
+      "path": "pathology-course-photos/exam5/L57/empf.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 26–27 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:022"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/enzootic-pneumonia.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/enzootic-pneumonia.jpg",
+      "path": "pathology-course-photos/exam5/L57/enzootic-pneumonia.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 30–34 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:023"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/glasser.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/glasser.jpg",
+      "path": "pathology-course-photos/exam5/L57/glasser.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 33–34 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:024"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/histophilus-lungs.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/histophilus-lungs.jpg",
+      "path": "pathology-course-photos/exam5/L57/histophilus-lungs.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 38–40 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:025"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/fog-fever.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/fog-fever.jpg",
+      "path": "pathology-course-photos/exam5/L57/fog-fever.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 41–44 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:026"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/dictyocaulus-1.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/dictyocaulus-1.jpg",
+      "path": "pathology-course-photos/exam5/L57/dictyocaulus-1.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 44–49 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:027"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/opp.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/opp.jpg",
+      "path": "pathology-course-photos/exam5/L57/opp.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 46;58:7 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:028"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/blasto-histo.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/blasto-histo.jpg",
+      "path": "pathology-course-photos/exam5/L57/blasto-histo.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 55–57 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:029"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/exam7-5-1795000997526-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/exam7-5-1795000997526-0.jpg",
+      "path": "necropsy-photos/specimens/exam7-5-1795000997526-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 10–12 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:030"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L68/listeria-histo.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L68/listeria-histo.jpg",
+      "path": "pathology-course-photos/exam7/L68/listeria-histo.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 68 · slide(s) 10–13 (original practice question)",
+        "Lecture 68 · slide(s) 10–13 (original practice question) · Jeopardy visual reasoning variant; existing course figure"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:031"
+        },
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "jeopardy-v2:visual-listeria"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-9-1795001236015-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-9-1795001236015-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-9-1795001236015-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 13 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:032"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L68/ehv1-histo.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L68/ehv1-histo.jpg",
+      "path": "pathology-course-photos/exam7/L68/ehv1-histo.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 68 · slide(s) 18–21 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:033"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L68/wnv-cord.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L68/wnv-cord.jpg",
+      "path": "pathology-course-photos/exam7/L68/wnv-cord.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 68 · slide(s) 20–21;34 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:034"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L68/cae-gross.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L68/cae-gross.jpg",
+      "path": "pathology-course-photos/exam7/L68/cae-gross.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 68 · slide(s) 23 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:035"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-24-1795041689870-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-24-1795041689870-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-24-1795041689870-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 27;30 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:036"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-26-1795042903269-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-26-1795042903269-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-26-1795042903269-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 29–30 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:037"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-27-1795047718689-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-27-1795047718689-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-27-1795047718689-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 32–33 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:038"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-29-1795048403494-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-29-1795048403494-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-29-1795048403494-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 21;34 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:039"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam7/L68/nematode-gross.jpg": {
+      "id": "photo:pathology-course-photos/exam7/L68/nematode-gross.jpg",
+      "path": "pathology-course-photos/exam7/L68/nematode-gross.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [
+        7
+      ],
+      "source": [
+        "Lecture 68 · slide(s) 38–40 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:040"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-40-1795050319103-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-40-1795050319103-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-40-1795050319103-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 42–43 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:041"
+        }
+      ]
+    },
+    "photo:necropsy-photos/specimens/pathx-68-43-1795051500674-0.jpg": {
+      "id": "photo:necropsy-photos/specimens/pathx-68-43-1795051500674-0.jpg",
+      "path": "necropsy-photos/specimens/pathx-68-43-1795051500674-0.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "68"
+      ],
+      "exam": [],
+      "source": [
+        "Lecture 68 · slide(s) 44 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:042"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/embolic-2.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/embolic-2.jpg",
+      "path": "pathology-course-photos/exam5/L57/embolic-2.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 19;56:19 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:043"
+        }
+      ]
+    },
+    "photo:pathology-course-photos/exam5/L57/interstitial-histo.jpg": {
+      "id": "photo:pathology-course-photos/exam5/L57/interstitial-histo.jpg",
+      "path": "pathology-course-photos/exam5/L57/interstitial-histo.jpg",
+      "course": [
+        "Pathology"
+      ],
+      "species": [],
+      "bodySystem": [],
+      "organ": [],
+      "disease": [],
+      "diseaseProcess": [],
+      "morphologicDiagnosis": [],
+      "etiology": [],
+      "photoType": null,
+      "lecture": [
+        "57"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "Lecture 57 · slide(s) 16–17;59 (original practice question)"
+      ],
+      "tags": [],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "pathology-final-published.json",
+          "questionId": "pathogen-v1:044"
+        }
+      ]
+    }
+  }
+}
