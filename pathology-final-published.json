@@ -4828,6 +4828,163 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v3:hydronephrosis-location": {
+      "key": "jeopardy-v3:hydronephrosis-location",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "Which two regions of renal parenchyma undergo pressure atrophy during persistent hydronephrosis?",
+      "options": [
+        "Renal cortex and medulla",
+        "Renal pelvis and ureter",
+        "Glomerular capsule and urethra",
+        "Renal capsule and perirenal fat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Persistent pelvic distention compresses both cortex and medulla; the pelvis is the dilated collecting compartment, not the parenchyma undergoing pressure atrophy.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "renal cortex and medulla",
+          "cortex and medulla",
+          "medulla and cortex"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:parvo-location": {
+      "key": "jeopardy-v3:parvo-location",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · GI pp. 25–26 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "In canine parvoviral enteritis, which intestinal epithelial compartment is the primary site of viral cytopathic injury?",
+      "options": [
+        "Proliferating crypt epithelium",
+        "Mature villus-tip epithelium",
+        "Submucosal vascular endothelium",
+        "Outer longitudinal smooth muscle"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parvovirus targets rapidly dividing crypt epithelial cells. Loss of epithelial renewal produces secondary villus collapse and barrier failure.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "crypt epithelium",
+          "intestinal crypt epithelium",
+          "crypt epithelial cells",
+          "crypt enterocytes",
+          "crypts of lieberkuhn"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:congestion-location": {
+      "key": "jeopardy-v3:congestion-location",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 40–41 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "In chronic passive hepatic congestion, which lobular region is particularly vulnerable to hypoxic injury?",
+      "options": [
+        "Centrilobular region",
+        "Periportal region",
+        "Portal tract connective tissue",
+        "Bile duct lumen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zone 3 surrounds central veins and is furthest from the incoming oxygenated blood supply; venous congestion further compromises oxygen delivery.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "centrilobular",
+          "centrilobular region",
+          "zone 3",
+          "periacinar zone 3",
+          "pericentral region"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:haemonchus-location": {
+      "key": "jeopardy-v3:haemonchus-location",
+      "custom": true,
+      "lecture": "61",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "Anatomic location",
+      "source": "Course practice PDF · GI pp. 5–8 · original question · Derived location practice; lecture alignment inherited",
+      "prompt": "Which gastric compartment is the principal predilection site of Haemonchus contortus in sheep?",
+      "options": [
+        "Abomasum",
+        "Omasum",
+        "Reticulum",
+        "Rumen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Haemonchus contortus is a blood-feeding abomasal nematode. The forestomachs are not its principal site.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "abomasum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:listeria-location": {
+      "key": "jeopardy-v3:listeria-location",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "Anatomic location",
+      "source": "Lecture 68 · slide(s) 10–13 (original practice question) · Derived location practice; lecture alignment inherited",
+      "prompt": "A sheep has asymmetric cranial nerve deficits and inflammatory microabscesses associated with listeriosis. Which major neuroanatomic region is classically affected?",
+      "options": [
+        "Brainstem",
+        "Cerebral cortex",
+        "Cerebellar vermis",
+        "Lumbar spinal cord"
+      ],
+      "correctIndex": 0,
+      "explanation": "Listerial rhombencephalitis preferentially affects the brainstem, explaining asymmetric cranial nerve dysfunction. The clinical pattern alone does not confirm etiology.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "brainstem",
+          "brain stem",
+          "rhombencephalon"
+        ],
+        "unordered": false
+      }
     }
   }
 }
