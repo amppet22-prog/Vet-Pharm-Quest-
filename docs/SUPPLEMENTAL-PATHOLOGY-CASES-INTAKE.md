@@ -3,17 +3,17 @@ Status: staging specification, not implemented or deployed. Existing A–E cours
 
 | ID | System | Species | Neutral title | Instructor-only interpretation | Source / media |
 |---|---|---|---|---|---|
-| SUP-REN-01 | Urinary | Cat | A kitten with acute kidney injury | Renal oxalosis, suspected ethylene glycol toxicity, not confirmed exposure | https://www.awanuivets.co.nz/all-that-glitters-is-not-gold/ Fig 1 |
-| SUP-REN-02 | Urinary | Sandhill crane | Unusual renal tubular findings | Calcium oxalate deposition; etiology uncertain | https://healthywildlife.ca/calcium-oxalate-crystals-in-the-kidneys/ Fig 1; raccoon Fig 2 comparison |
-| SUP-REN-03 | Urinary | Cat | Chronic renal dysfunction | Calcium oxalate nephrolithiasis with CKD | https://www.researchgate.net/figure/Sagitally-sectioned-kidney-from-a-cat-with-calcium-oxalate-nephrolithiasis-and-chronic_fig1_315733133 |
-| SUP-REN-04 | Urinary | Cat | Unexpected renal anatomical finding | Bilateral renal fusion | https://vanat.ahc.umn.edu/vetAnomal/sysUG/UG17.html |
-| SUP-REN-05 | Urinary | Cat | Unilateral renal enlargement | Hydronephrosis | https://researcherslinks.com/articles/diagnostic-and-anatomical-studies-on-unilateral-hydronephrosis-in-domestic-cats-nx1913 |
-| SUP-REN-06 | Urinary | Chicken | Increased mortality in a young flock | Avian nephritis with urate deposition; ANV identified in subset | https://www.researchgate.net/figure/Swollen-pale-enlarged-kidneys-showing-prominent-tubular-pattern-The-ureters-on-both_fig2_7167227 |
-| SUP-REP-01 | Reproductive | Horse | Postpartum colic | Hemoabdomen attributed to uterine artery rupture | Baker, Periparturient Hemorrhage in a Mare, TVN Winter 2022, uploaded PDF figs 2–4 |
-| SUP-REP-02 | Reproductive | Sheep | Late-gestation pregnancy losses | Chlamydia abortus, suppurative necrotizing placentitis | Caspe et al. 2025 doi:10.1016/j.smallrumres.2025.107632 CC BY, figs 1–5; experimental specimens, not individual clinical case |
-| SUP-REP-03 | Reproductive | Cattle | Investigating perinatal mortality | Distinguish infection, exposure, causality and dystocia | Mee et al. 2021 doi:10.3390/ani11041033 CC BY; Borel et al. 2014 doi:10.1016/j.tvjl.2014.03.015; review-based simulation |
-| SUP-END-01 | Endocrine | Dog | Investigating a pancreatic mass | Neuroendocrine neoplasm; insulinoma requires clinical correlation | Viesselmann 2016 dvm360 uploaded PDF figs 3–4 are from a different dog, mark comparison images |
-| SUP-SKIN-01 | Integumentary | Dog | Progressive alopecia and erythema | Demodicosis; evaluate age, extent, secondary infection | Koch 2017 TVP uploaded PDF figs 1–6; review-based simulation |
+| SUP-REN-01 | Urinary | Cat | Case 01 — 6-month-old female cat | Renal oxalosis, suspected ethylene glycol toxicity, not confirmed exposure | https://www.awanuivets.co.nz/all-that-glitters-is-not-gold/ Fig 1 |
+| SUP-REN-02 | Urinary | Sandhill crane | Case 02 — Sandhill crane | Calcium oxalate deposition; etiology uncertain | https://healthywildlife.ca/calcium-oxalate-crystals-in-the-kidneys/ Fig 1; raccoon Fig 2 comparison |
+| SUP-REN-03 | Urinary | Cat | Case 03 — Feline necropsy | Calcium oxalate nephrolithiasis with CKD | https://www.researchgate.net/figure/Sagitally-sectioned-kidney-from-a-cat-with-calcium-oxalate-nephrolithiasis-and-chronic_fig1_315733133 |
+| SUP-REN-04 | Urinary | Cat | Case 04 — Feline specimen | Bilateral renal fusion | https://vanat.ahc.umn.edu/vetAnomal/sysUG/UG17.html |
+| SUP-REN-05 | Urinary | Cat | Case 05 — Domestic cat | Hydronephrosis | https://researcherslinks.com/articles/diagnostic-and-anatomical-studies-on-unilateral-hydronephrosis-in-domestic-cats-nx1913 |
+| SUP-REN-06 | Urinary | Chicken | Case 06 — Juvenile chickens | Avian nephritis with urate deposition; ANV identified in subset | https://www.researchgate.net/figure/Swollen-pale-enlarged-kidneys-showing-prominent-tubular-pattern-The-ureters-on-both_fig2_7167227 |
+| SUP-REP-01 | Reproductive | Horse | Case 07 — 17-year-old Thoroughbred mare | Hemoabdomen attributed to uterine artery rupture | Baker, Periparturient Hemorrhage in a Mare, TVN Winter 2022, uploaded PDF figs 2–4 |
+| SUP-REP-02 | Reproductive | Sheep | Case 08 — Ovine flock investigation | Chlamydia abortus, suppurative necrotizing placentitis | Caspe et al. 2025 doi:10.1016/j.smallrumres.2025.107632 CC BY, figs 1–5; experimental specimens, not individual clinical case |
+| SUP-REP-03 | Reproductive | Cattle | Case 09 — Bovine perinate | Distinguish infection, exposure, causality and dystocia | Mee et al. 2021 doi:10.3390/ani11041033 CC BY; Borel et al. 2014 doi:10.1016/j.tvjl.2014.03.015; review-based simulation |
+| SUP-END-01 | Endocrine | Dog | Case 10 — Senior Pit Bull | Neuroendocrine neoplasm; insulinoma requires clinical correlation | Viesselmann 2016 dvm360 uploaded PDF figs 3–4 are from a different dog, mark comparison images |
+| SUP-SKIN-01 | Integumentary | Dog | Case 11 — Canine patient | Demodicosis; evaluate age, extent, secondary infection | Koch 2017 TVP uploaded PDF figs 1–6; review-based simulation |
 
 ## Staged authoring
 REN-01: six-month-old female kitten, lethargy/vomiting/abdominal pain, household cluster; urea >50 (6.6–12.6 mmol/L), creatinine 992 (67–150 µmol/L), phosphate >5.81 (1.07–2.22 mmol/L), USG 1.012. Ask localization of azotemia; then reveal tubular necrosis and birefringent sheaves; ask likely diagnosis and why crystals alone do not confirm exposure. Compare ischemic AKI, other causes of oxalosis, obstruction.
@@ -38,3 +38,6 @@ Add as category inside Specimen Cabinet (not a new room). Organize by system/spe
 - [ ] Add Normals category and verified normal placenta examples
 - [ ] Test cases, reveal boundaries, image zoom and load in browser
 - [ ] Verify deployment before marking complete
+
+## Owner clarification — signalment-first and atlas reuse
+Student-facing titles must use case number and verified signalment/species or specimen context only; no diagnosis, lesion, organ dysfunction, test interpretation or chief complaint in title. Do not invent age/sex/breed. Keep system/species filters for targeted practice; hide system labels in mixed-system mode until reveal. Present complaint/history inside the case, then staged evidence. Keep diagnosis-bearing source titles, captions, filenames displayed to users, and atlas links behind reveal. Use each suitable pathology photograph either as a staged case image or as an additional image on an existing matching atlas entry (both when useful, with shared asset references and credit). Do not create redundant atlas entries merely to add a photograph. Flag uncertain diagnoses and permissions; preserve existing images. Normal examples require verified healthy tissue; infected placenta anatomy panel is not normal. Main A–E work stays first priority.
