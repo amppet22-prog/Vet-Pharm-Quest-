@@ -139614,11 +139614,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:neut-mono"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Neutrophil and monocytes (dog)"
     },
     "photo:clinpath-course-photos/hematology/wbc/reactive-mono.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/reactive-mono.jpg",
@@ -139642,11 +139649,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:reactive"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Reactive lymphocyte and monocyte (dog)"
     },
     "photo:clinpath-course-photos/hematology/wbc/baso2.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/baso2.jpg",
@@ -139670,11 +139684,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:baso2"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Basophil"
     },
     "photo:clinpath-course-photos/hematology/wbc/lgl2.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/lgl2.jpg",
@@ -139698,11 +139719,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:lgl2"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Granular lymphocyte"
     },
     "photo:clinpath-course-photos/hematology/wbc/metamyelocyte.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/metamyelocyte.jpg",
@@ -139726,11 +139754,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "marrow"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:metamyelo"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Metamyelocyte"
     },
     "photo:clinpath-course-photos/hematology/wbc/promyelocyte.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/promyelocyte.jpg",
@@ -139754,11 +139789,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "marrow"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:promyelo"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Promyelocyte"
     },
     "photo:clinpath-course-photos/hematology/wbc/mast-baso-cat.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/mast-baso-cat.jpg",
@@ -139782,11 +139824,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:mast-baso"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Mast cell and basophil (cat blood)"
     },
     "photo:clinpath-course-photos/hematology/wbc/baso1.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/baso1.jpg",
@@ -139810,11 +139859,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:baso1"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Basophil"
     },
     "photo:clinpath-course-photos/hematology/wbc/mono3.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/mono3.jpg",
@@ -139838,11 +139894,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:mono3"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Monocyte"
     },
     "photo:clinpath-course-photos/hematology/wbc/myelocyte.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/myelocyte.jpg",
@@ -139866,11 +139929,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "marrow"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:myelo"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Myelocyte"
     },
     "photo:clinpath-course-photos/hematology/wbc/baso-cat3.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/baso-cat3.jpg",
@@ -139894,11 +139964,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:baso-cat3"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Basophils (cat)"
     },
     "photo:clinpath-course-photos/hematology/wbc/chediak1.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/chediak1.jpg",
@@ -139922,11 +139999,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:chediak"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Chediak-Higashi syndrome (cat)"
     },
     "photo:clinpath-course-photos/hematology/wbc/lymph3.jpg": {
       "id": "photo:clinpath-course-photos/hematology/wbc/lymph3.jpg",
@@ -139950,11 +140034,18 @@
         "CP12/CP13 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:lymph3"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Small lymphocyte"
     },
     "photo:clinpath-course-photos/hematology/plt/may-hegglin-pug.jpg": {
       "id": "photo:clinpath-course-photos/hematology/plt/may-hegglin-pug.jpg",
@@ -139978,11 +140069,18 @@
         "CP17 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "platelets"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:mh-pug"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "May-Hegglin anomaly (Pug)"
     },
     "photo:clinpath-course-photos/hematology/plt/aplatys-nmb.jpg": {
       "id": "photo:clinpath-course-photos/hematology/plt/aplatys-nmb.jpg",
@@ -140006,11 +140104,18 @@
         "CP17 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "platelets"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:aplatys-nmb"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Anaplasma platys (new methylene blue wet prep)"
     },
     "photo:clinpath-course-photos/hematology/plt/imt-single-macro.jpg": {
       "id": "photo:clinpath-course-photos/hematology/plt/imt-single-macro.jpg",
@@ -140034,11 +140139,18 @@
         "CP17 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "platelets"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:imt-macro"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Immune-mediated thrombocytopenia (single macroplatelet)"
     },
     "photo:clinpath-course-photos/hematology/plt/cat-aggregate-analyzer.jpg": {
       "id": "photo:clinpath-course-photos/hematology/plt/cat-aggregate-analyzer.jpg",
@@ -140062,11 +140174,18 @@
         "CP17 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "platelets"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:agg-an"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Platelet aggregate (cat sample)"
     },
     "photo:clinpath-course-photos/exam2/neut-fresh.jpg": {
       "id": "photo:clinpath-course-photos/exam2/neut-fresh.jpg",
@@ -140090,11 +140209,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:neut-fresh"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Neutrophil in a fresh sample"
     },
     "photo:clinpath-course-photos/exam2/baso-canine.jpg": {
       "id": "photo:clinpath-course-photos/exam2/baso-canine.jpg",
@@ -140118,11 +140244,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:baso-dog2"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Basophil (dog)"
     },
     "photo:clinpath-course-photos/exam2/lymphocyte-small.jpg": {
       "id": "photo:clinpath-course-photos/exam2/lymphocyte-small.jpg",
@@ -140146,11 +140279,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:lymph-sm"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Small lymphocyte"
     },
     "photo:clinpath-course-photos/exam2/giant-neutrophil.jpg": {
       "id": "photo:clinpath-course-photos/exam2/giant-neutrophil.jpg",
@@ -140174,11 +140314,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:giant-n"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Giant neutrophil"
     },
     "photo:clinpath-course-photos/exam2/mono-hemosiderin.jpg": {
       "id": "photo:clinpath-course-photos/exam2/mono-hemosiderin.jpg",
@@ -140202,11 +140349,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:hemosid"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Hemosiderin in a monocyte"
     },
     "photo:clinpath-course-photos/exam2/amegakaryocytic-marrow.jpg": {
       "id": "photo:clinpath-course-photos/exam2/amegakaryocytic-marrow.jpg",
@@ -140230,11 +140384,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "marrow"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:amega"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Amegakaryocytic marrow (low power)"
     },
     "photo:clinpath-course-photos/exam2/eos-canine.jpg": {
       "id": "photo:clinpath-course-photos/exam2/eos-canine.jpg",
@@ -140258,11 +140419,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:eos-dog2"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Eosinophils (dog)"
     },
     "photo:clinpath-course-photos/exam2/neut-mycobacterium.jpg": {
       "id": "photo:clinpath-course-photos/exam2/neut-mycobacterium.jpg",
@@ -140286,11 +140454,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:myco"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Mycobacterium in a neutrophil"
     },
     "photo:clinpath-course-photos/exam2/eos-feline.jpg": {
       "id": "photo:clinpath-course-photos/exam2/eos-feline.jpg",
@@ -140314,11 +140489,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcNormal"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:eos-cat2"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Eosinophils (cat)"
     },
     "photo:clinpath-course-photos/exam2/pelger-huet-horse.jpg": {
       "id": "photo:clinpath-course-photos/exam2/pelger-huet-horse.jpg",
@@ -140342,11 +140524,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:pelger-h"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Pelger-Huët anomaly (horse)"
     },
     "photo:clinpath-course-photos/exam2/hypersegmented-quarter-horse.jpg": {
       "id": "photo:clinpath-course-photos/exam2/hypersegmented-quarter-horse.jpg",
@@ -140370,11 +140559,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:hyperseg-qh"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Hypersegmented neutrophils (Quarter Horse)"
     },
     "photo:clinpath-course-photos/exam2/neut-bacterial-cocci.jpg": {
       "id": "photo:clinpath-course-photos/exam2/neut-bacterial-cocci.jpg",
@@ -140398,11 +140594,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:cocci"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Bacterial cocci in a neutrophil"
     },
     "photo:clinpath-course-photos/exam2/pyknosis-karyorrhexis.jpg": {
       "id": "photo:clinpath-course-photos/exam2/pyknosis-karyorrhexis.jpg",
@@ -140426,11 +140629,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:pyk"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Pyknosis and karyorrhexis"
     },
     "photo:clinpath-course-photos/exam2/cytauxzoon-schizont-blood.jpg": {
       "id": "photo:clinpath-course-photos/exam2/cytauxzoon-schizont-blood.jpg",
@@ -140454,11 +140664,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "rbcInclusions"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:cytx-blood"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Cytauxzoon felis schizont in a blood-smear macrophage (cat)"
     },
     "photo:clinpath-course-photos/exam2/neut-leishmania.jpg": {
       "id": "photo:clinpath-course-photos/exam2/neut-leishmania.jpg",
@@ -140482,11 +140699,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:leish"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Leishmania in a neutrophil"
     },
     "photo:clinpath-course-photos/exam2/pool-summary.jpg": {
       "id": "photo:clinpath-course-photos/exam2/pool-summary.jpg",
@@ -140538,11 +140762,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:dohle-cat"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Döhle bodies (cat neutrophil)"
     },
     "photo:clinpath-course-photos/exam2/neut-ehrlichia.jpg": {
       "id": "photo:clinpath-course-photos/exam2/neut-ehrlichia.jpg",
@@ -140566,11 +140797,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:ehr-n"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Ehrlichia morula in a neutrophil"
     },
     "photo:clinpath-course-photos/exam2/lad-dog-blood.jpg": {
       "id": "photo:clinpath-course-photos/exam2/lad-dog-blood.jpg",
@@ -140591,12 +140829,14 @@
         2
       ],
       "source": [
-        "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
+        "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)",
+        "Slide reads \"Photo – KL Zimmerman\" (CP14 slide 42)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "not yet used in an activity",
+        "third-party photo — do not reuse without permission"
       ],
-      "verification": "existing-association-unreviewed",
+      "verification": "needs-review",
       "usedIn": [],
       "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
@@ -140622,11 +140862,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:basophilia-cat"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Basophilia (cat with dirofilariasis)"
     },
     "photo:clinpath-course-photos/exam2/mono-erythrophagocytosis.jpg": {
       "id": "photo:clinpath-course-photos/exam2/mono-erythrophagocytosis.jpg",
@@ -140650,11 +140897,18 @@
         "CP12–CP18 lecture slides (Dr. Harvey), LMU CVM 2026 (embedded slide image)"
       ],
       "tags": [
-        "not yet used in an activity"
+        "identify-it",
+        "wbcChanges"
       ],
       "verification": "existing-association-unreviewed",
-      "usedIn": [],
-      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:ery-phago"
+        }
+      ],
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study",
+      "title": "Erythrophagocytosis (monocyte)"
     },
     "photo:clinpath-course-photos/exam1/promegakaryocyte.jpg": {
       "id": "photo:clinpath-course-photos/exam1/promegakaryocyte.jpg",
@@ -140674,13 +140928,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:promega"
+        }
+      ],
+      "title": "Promegakaryocyte",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/erythroid-maturation-a-f.jpg": {
       "id": "photo:clinpath-course-photos/exam1/erythroid-maturation-a-f.jpg",
@@ -140726,13 +140989,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "rbcInclusions"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:a-ovis"
+        }
+      ],
+      "title": "Anaplasma ovis (sheep)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/marrow-me-ratio-1.jpg": {
       "id": "photo:clinpath-course-photos/exam1/marrow-me-ratio-1.jpg",
@@ -140752,13 +141024,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:mega"
+        }
+      ],
+      "title": "Megakaryocyte in a cat marrow aspirate",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/distemper-inclusions-wright.jpg": {
       "id": "photo:clinpath-course-photos/exam1/distemper-inclusions-wright.jpg",
@@ -140778,13 +141059,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "rbcInclusions"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:dist-wright"
+        }
+      ],
+      "title": "Distemper viral inclusions in RBCs (Wright stain, dog)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/basophil-precursors.jpg": {
       "id": "photo:clinpath-course-photos/exam1/basophil-precursors.jpg",
@@ -140804,13 +141094,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:baso-prec"
+        }
+      ],
+      "title": "Dog marrow aspirate: band eosinophil (BE) and basophil",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/theileria.jpg": {
       "id": "photo:clinpath-course-photos/exam1/theileria.jpg",
@@ -140830,13 +141129,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "rbcInclusions"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:theil"
+        }
+      ],
+      "title": "Theileria spp. (ruminant piroplasm)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/marrow-normal-dog-2.jpg": {
       "id": "photo:clinpath-course-photos/exam1/marrow-normal-dog-2.jpg",
@@ -140908,13 +141216,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:me-low"
+        }
+      ],
+      "title": "Granulocytic hypoplasia (cat marrow)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/mycoplasma-haemominutum.jpg": {
       "id": "photo:clinpath-course-photos/exam1/mycoplasma-haemominutum.jpg",
@@ -140934,9 +141251,12 @@
       "exam": [
         1
       ],
-      "source": [],
+      "source": [
+        "Slide reads \"Courtesy of Janet Foley\" (CP6)"
+      ],
       "tags": [
-        "not yet used in an activity"
+        "not yet used in an activity",
+        "third-party photo — do not reuse without permission"
       ],
       "verification": "needs-review",
       "usedIn": [],
@@ -140960,13 +141280,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "rbcInclusions"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:mhf"
+        }
+      ],
+      "title": "Mycoplasma haemofelis (cat)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/monoblast.jpg": {
       "id": "photo:clinpath-course-photos/exam1/monoblast.jpg",
@@ -140986,13 +141315,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:monoblast"
+        }
+      ],
+      "title": "Monoblast",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/marrow-hypercellular-horse-aspirate.jpg": {
       "id": "photo:clinpath-course-photos/exam1/marrow-hypercellular-horse-aspirate.jpg",
@@ -141012,13 +141350,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:hyper-h"
+        }
+      ],
+      "title": "Hypercellular marrow (horse aspirate)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/marrow-aspirate-normal-cellularity.jpg": {
       "id": "photo:clinpath-course-photos/exam1/marrow-aspirate-normal-cellularity.jpg",
@@ -141038,13 +141385,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:normcell"
+        }
+      ],
+      "title": "Marrow aspirate: normal cellularity (dog)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/lymphocytes-mitotic.jpg": {
       "id": "photo:clinpath-course-photos/exam1/lymphocytes-mitotic.jpg",
@@ -141064,13 +141420,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:mitotic"
+        }
+      ],
+      "title": "Lymphocyte and a mitotic cell (marrow)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/mycoplasma-ovis.jpg": {
       "id": "photo:clinpath-course-photos/exam1/mycoplasma-ovis.jpg",
@@ -141090,13 +141455,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "rbcInclusions"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:movis"
+        }
+      ],
+      "title": "Mycoplasma ovis (sheep)",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/exam1/marrow-hypocellular-aspirate.jpg": {
       "id": "photo:clinpath-course-photos/exam1/marrow-hypocellular-aspirate.jpg",
@@ -141116,13 +141490,22 @@
       "exam": [
         1
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "CP4/CP6 lecture slides (Dr. Harvey), LMU CVM 2026 (photo cropped from slide; matched to the slide by Claude)"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "marrow"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:hypo"
+        }
+      ],
+      "title": "Markedly hypocellular (aplastic) marrow aspirate",
+      "reuseTerms": "LMU CVM course material used with permission for non-commercial study"
     },
     "photo:clinpath-course-photos/urinalysis/UA-p47-000.jpg": {
       "id": "photo:clinpath-course-photos/urinalysis/UA-p47-000.jpg",
@@ -141142,13 +141525,21 @@
       "exam": [
         3
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "Figure from JVIM 2024;38:370 (open access), shown in L27–28 Urinalysis (Swan), slide 47"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "urineCells"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:gs-urolith"
+        }
+      ],
+      "title": "GS-441524 / remdesivir uroliths (cat)"
     },
     "photo:clinpath-course-photos/urinalysis/UA-p28-002.jpg": {
       "id": "photo:clinpath-course-photos/urinalysis/UA-p28-002.jpg",
@@ -141168,13 +141559,22 @@
       "exam": [
         3
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "eClinPath (Cornell University), CC BY-NC-SA, as shown in L27–28 Urinalysis (Swan), slide 28"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "urineCells"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:ua-spun"
+        }
+      ],
+      "title": "Hematuria after centrifugation",
+      "reuseTerms": "CC BY-NC-SA 4.0 (eClinPath, Cornell University); credit required"
     },
     "photo:clinpath-course-photos/urinalysis/UA-p47-001.jpg": {
       "id": "photo:clinpath-course-photos/urinalysis/UA-p47-001.jpg",
@@ -141272,13 +141672,22 @@
       "exam": [
         3
       ],
-      "source": [],
-      "tags": [
-        "not yet used in an activity"
+      "source": [
+        "eClinPath (Cornell University), CC BY-NC-SA, as shown in L27–28 Urinalysis (Swan), slide 28"
       ],
-      "verification": "needs-review",
-      "usedIn": [],
-      "description": "Source not documented per file (folder mixes lecture-slide crops and eClinPath images); confirm before use."
+      "tags": [
+        "identify-it",
+        "urineCells"
+      ],
+      "verification": "existing-association-unreviewed",
+      "usedIn": [
+        {
+          "file": "clinpath-id-lab-lecture-extra.js",
+          "questionId": "lx:ua-tubes"
+        }
+      ],
+      "title": "Hematuria vs normal urine",
+      "reuseTerms": "CC BY-NC-SA 4.0 (eClinPath, Cornell University); credit required"
     }
   }
 }
