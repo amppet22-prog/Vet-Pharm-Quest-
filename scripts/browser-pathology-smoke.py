@@ -131,6 +131,14 @@ try:
         '60', 'Ascites, fat necrosis and peritonitis'
       ).some(link => link.title === 'Peritonitis');
     """), "Lecture 60 peritoneal objective lost its atlas link"
+    driver.execute_script("window.VPQ_NECROPSY_HANDBOOK.openLecture('62')")
+    wait.until(lambda _: driver.execute_script("""
+      const slot=document.querySelector('[data-np-specimen-photos="vpq-gi-l62-section-10"]');
+      if (!slot) return false;
+      slot.closest('details').open=true;
+      const photos=[...slot.querySelectorAll('figure img')];
+      return photos.length >= 2 && photos.every(img=>img.complete && img.naturalWidth>0);
+    """))
     driver.execute_script("document.querySelector('#closeModal').click()")
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
