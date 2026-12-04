@@ -87,3 +87,12 @@ The owner has the publisher's permission for non-commercial study use. Every car
 | f10_18.jpg | 10.18 | Dog. TVT. Note the clear punctate vacuoles arranged in an orderly manner around the cytoplasm borders. |
 | f10_20.jpg | 10.20 | Dog. Cutaneous lymphoma. Pleomorphic, intermediate to large lymphoid cells. |
 
+
+## Other third-party images shown on lecture slides (Identify-It, `clinpath-id-lab-lecture-extra.js`)
+
+| File | Credit shown on the card |
+|---|---|
+| urinalysis/UA-p28-001.jpg, UA-p28-002.jpg | eClinPath (Cornell University), CC BY-NC-SA — as shown in L27–28 Urinalysis (Swan), slide 28 |
+| urinalysis/UA-p47-000.jpg | Figure from JVIM 2024;38:370 (open access), shown in L27–28 Urinalysis (Swan), slide 47 |
+
+Not used (slide credits another person; needs permission first): `exam1/mycoplasma-haemominutum.jpg` ("Courtesy of Janet Foley"), `exam2/lad-dog-blood.jpg` ("Photo – KL Zimmerman"). Both are tagged in `media-library/catalog.json`.
