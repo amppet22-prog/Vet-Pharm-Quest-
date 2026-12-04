@@ -65,7 +65,8 @@ The seed catalog registers existing pathology final question image associations.
 - Each record's `title`, `description`, `species` and `source` come from the card's own name, look text and credit; nothing was inferred from filenames.
 - `lecture`/`exam` are filled only for photos whose documented source is a course lecture; textbook (Campbell & Grant; Cian & Monti) and eClinPath photos leave them empty.
 - `usedIn` lists every Identify-It card id, with `"role": "backup photo"` where the photo is the local fallback for an eClinPath-linked card.
-- Still to register: the cytology unit (`clinpath-course-photos/cytology/img`, `/q`), the Exam 2/4 unit figures, and urinalysis figures not in Identify-It.
+- Cytology unit (Lectures 41–45, Andersson): all 340 non-hidden photos in `cytology/img` and `cytology/q` are registered with lecture number, slide, exam 5, course-permission source and every question, lesson slide and case that uses them (merged into the 36 records already present; existing values kept). Unused photos are tagged `not yet used in an activity`; unused `q/` photos are `needs-review`.
+- Excluded on purpose: the 83 cytology photos in the unit's `NOTED` set (student handwriting or cropped slide text; hidden in the game). Do not register or reuse them.
 
 
 ## Owner workflow and verification checklist
