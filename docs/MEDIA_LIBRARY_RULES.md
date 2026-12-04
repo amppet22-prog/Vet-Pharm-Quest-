@@ -58,3 +58,11 @@ The eventual owner-only interface is a searchable thumbnail reference bank, with
 ## Initial scope
 
 The seed catalog registers existing pathology final question image associations. Path existence was checked, not independent diagnostic correctness. Other courses, new uploads, and existing images without registered question associations remain to be inventoried.
+
+### Clinical Pathology registration (Claude, 2026-12-04)
+
+- Registered all 263 local Clinical Pathology photos used by the Identify-It Lab banks (RBC, WBC, platelet, neoplasia, species, exotics, skin, urinalysis) and the Exam 1 RBC glossary set.
+- Each record's `title`, `description`, `species` and `source` come from the card's own name, look text and credit; nothing was inferred from filenames.
+- `lecture`/`exam` are filled only for photos whose documented source is a course lecture; textbook (Campbell & Grant; Cian & Monti) and eClinPath photos leave them empty.
+- `usedIn` lists every Identify-It card id, with `"role": "backup photo"` where the photo is the local fallback for an eClinPath-linked card.
+- Still to register: the cytology unit (`clinpath-course-photos/cytology/img`, `/q`), the Exam 2/4 unit figures, and urinalysis figures not in Identify-It.
