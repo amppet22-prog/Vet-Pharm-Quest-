@@ -7202,6 +7202,358 @@
         "unordered": false
       },
       "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:medullary-amyloid": {
+      "key": "jeopardy-v7:medullary-amyloid",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Renal amyloidosis",
+      "source": "L32 lecture PDF · slide/page 17 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A cat has the illustrated renal lesion. Congo red staining confirms amyloid predominantly in the medullary interstitium, rather than glomeruli. Which functional consequence is most directly plausible from this location?",
+      "options": [
+        "Impaired urinary concentrating ability",
+        "Selective loss of the glomerular filtration barrier",
+        "Obstruction of the distal urethral lumen",
+        "Failure of hepatic albumin synthesis"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Medullary interstitial amyloid** can disrupt tubular and medullary architecture needed to concentrate urine. Glomerular amyloid more directly predisposes to proteinuria; either pattern may eventually contribute to renal failure.",
+      "optionReasons": [
+        "Medullary architecture supports the concentrating gradient.",
+        "Glomerular deposits more directly damage the filtration barrier.",
+        "The urethra is downstream from the lesion.",
+        "Albumin synthesis occurs in the liver."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/amyloid-medullary-cat.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:lepto-confirmation": {
+      "key": "jeopardy-v7:lepto-confirmation",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "Renal infectious disease",
+      "source": "L33 lecture PDF · slide/page 16 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "In this silver-stained renal section, slender spiral organisms are highlighted within tubular lumina. Which additional finding would most directly support their role in leptospiral renal infection?",
+      "options": [
+        "Positive aerobic culture of unrelated skin flora",
+        "Increased serum urea concentration alone",
+        "Diffuse calcium deposition within the renal capsule",
+        "Leptospira-specific molecular detection in affected renal tissue"
+      ],
+      "correctIndex": 3,
+      "explanation": "**Organism-specific detection** supports the identity of the spiral organisms. Silver stains can highlight multiple structures and are not species-specific; azotemia or mineralization alone cannot establish leptospirosis.",
+      "optionReasons": [
+        "Unrelated skin flora do not identify the renal organisms.",
+        "Azotemia is nonspecific for etiology.",
+        "Capsular mineralization does not establish infection.",
+        "Targeted detection helps confirm organism identity."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/lepto-warthin-starry.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:urothelial-invasion": {
+      "key": "jeopardy-v7:urothelial-invasion",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Urinary bladder neoplasia",
+      "source": "L34 lecture PDF · slide/page 30 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The cystoscopic view shows a papillary intraluminal mass. A dog has persistent lower urinary tract signs. Which additional histologic finding most strongly distinguishes malignant urothelial carcinoma from a noninvasive benign papillary proliferation?",
+      "options": [
+        "Inflammatory cells within intact papillary stroma",
+        "Edematous fibrovascular cores without epithelial invasion",
+        "Atypical urothelial nests invading the underlying stroma",
+        "Orderly superficial urothelium covering papillary cores"
+      ],
+      "correctIndex": 2,
+      "explanation": "**Destructive stromal invasion** is a strong indicator of malignancy in an epithelial proliferation. Papillary shape, inflammation and edema can occur in nonmalignant bladder lesions; gross appearance alone is insufficient.",
+      "optionReasons": [
+        "Inflammation is nonspecific.",
+        "Edematous cores can occur in reactive lesions.",
+        "Invasion demonstrates malignant behavior.",
+        "Orderly noninvasive epithelium does not establish malignancy."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/tcc-cystoscopy.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:hepatic-random-distribution": {
+      "key": "jeopardy-v7:hepatic-random-distribution",
+      "custom": true,
+      "lecture": "36",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Hepatic necrosis",
+      "source": "L36 lecture PDF · slide/page 34 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Inspect the distribution of the numerous discrete pale foci across the liver surface. Histology confirms hepatocellular necrosis, without consistent localization to the same lobular zone. Which distribution term best fits?",
+      "options": [
+        "Locally extensive zonal necrosis",
+        "Multifocal random necrosis",
+        "Diffuse centrilobular necrosis",
+        "Diffuse periportal necrosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "**Multifocal random necrosis** describes scattered foci not restricted to a repeated lobular zone. Centrilobular and periportal patterns require consistent localization around central veins or portal tracts, respectively.",
+      "optionReasons": [
+        "Locally extensive implies a larger contiguous affected region.",
+        "Scattered nonzonal foci fit the stated pattern.",
+        "Centrilobular necrosis follows a lobular zone.",
+        "Periportal necrosis follows a different lobular zone."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam3/L36/random-necrosis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "multifocal random necrosis",
+          "random multifocal necrosis",
+          "random necrosis"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:biliary-location": {
+      "key": "jeopardy-v7:biliary-location",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Biliary inflammation",
+      "source": "L38 lecture PDF · slide/page 31 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Neutrophils are centered within and immediately around the bile ducts. Which structure is the primary focus of inflammation in this section?",
+      "options": [
+        "Biliary duct system",
+        "Central hepatic veins",
+        "Hepatocellular plates",
+        "Hepatic arterial tunica media"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Bile ducts.** Inflammation centered on ducts is cholangitis; extension into surrounding hepatic parenchyma may support cholangiohepatitis. Vascular-centered lesions have different anatomic distributions.",
+      "optionReasons": [
+        "The duct lumen and wall are the center of inflammation.",
+        "Central veins are not bile ducts.",
+        "Hepatocellular inflammation alone does not define cholangitis.",
+        "Arterial wall inflammation is vasculitis."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/cholangitis-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "bile ducts",
+          "biliary ducts",
+          "biliary duct system",
+          "bile duct"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:hepatic-iron-stain": {
+      "key": "jeopardy-v7:hepatic-iron-stain",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Hepatic pigment",
+      "source": "L39 lecture PDF · slide/page 15 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Golden-brown granular pigment accumulates within hepatocytes. Which histochemical stain would best help determine whether the pigment contains ferric iron?",
+      "options": [
+        "Congo red",
+        "Fontana-Masson",
+        "Periodic acid–Schiff",
+        "Perls Prussian blue"
+      ],
+      "correctIndex": 3,
+      "explanation": "**Perls Prussian blue** demonstrates ferric iron in hemosiderin. Pigment color alone does not reliably establish its composition or prove that iron deposition has caused organ damage.",
+      "optionReasons": [
+        "Congo red is used to demonstrate amyloid.",
+        "Fontana-Masson highlights argentaffin pigments such as melanin.",
+        "Periodic acid–Schiff highlights carbohydrates and related structures.",
+        "Prussian blue detects ferric iron."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/hemochromatosis-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "perls prussian blue",
+          "prussian blue",
+          "perls stain",
+          "perls"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:pancreatic-hyperplasia": {
+      "key": "jeopardy-v7:pancreatic-hyperplasia",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Pancreatic nodular lesions",
+      "source": "L41 lecture PDF · slide/page 33 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Multiple unencapsulated nodules of mature pancreatic acinar cells are present. Which additional observations favor nodular hyperplasia rather than an invasive acinar carcinoma? Select all that apply.",
+      "options": [
+        "Numerous atypical mitotic figures",
+        "Vascular invasion by atypical epithelial cells",
+        "Preserved acinar differentiation",
+        "Absence of destructive stromal invasion in representative sections"
+      ],
+      "correctIndex": 2,
+      "correctIndices": [
+        2,
+        3
+      ],
+      "explanation": "**Preserved differentiation and lack of destructive invasion** support hyperplasia in this context. Atypical mitoses or vascular invasion favor malignancy. Representative sampling remains important because a limited section may miss invasion.",
+      "optionReasons": [
+        "Atypical mitoses raise concern for malignancy.",
+        "Vascular invasion supports malignant behavior.",
+        "Mature acini support a differentiated proliferation.",
+        "Representative sections without invasion favor benign behavior."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/nodular-hyperplasia-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:beta-cell-function": {
+      "key": "jeopardy-v7:beta-cell-function",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Pancreatic endocrine neoplasia",
+      "source": "L41 lecture PDF · slide/page 46 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The illustrated pancreatic nodule is confirmed to be a functional insulin-secreting beta-cell tumor. Which combination of physiological changes is expected during a symptomatic episode?",
+      "options": [
+        "High blood glucose with complete pancreatic exocrine failure",
+        "Low blood glucose with inappropriately persistent insulin secretion",
+        "High blood glucose with absent endogenous insulin secretion",
+        "Low blood glucose with appropriately suppressed insulin secretion"
+      ],
+      "correctIndex": 1,
+      "explanation": "**Insulin excess despite hypoglycemia** is inappropriate and supports a functional beta-cell tumor. Insulin promotes glucose uptake and suppresses hepatic glucose production. Gross appearance cannot establish secretory function.",
+      "optionReasons": [
+        "Exocrine insufficiency does not define an insulin-secreting tumor.",
+        "Insulin remains inappropriately detectable or elevated despite hypoglycemia.",
+        "Absent insulin favors insulin deficiency.",
+        "Normal physiological regulation suppresses insulin during hypoglycemia."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/beta-cell-adenoma.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:adrenal-cortex-location": {
+      "key": "jeopardy-v7:adrenal-cortex-location",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Adrenal anatomy",
+      "source": "L42 lecture PDF · slide/page 6 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "On the cut adrenal gland, the outer yellow region surrounds a darker central region. Which region contains the steroid-producing cortical zones?",
+      "options": [
+        "Outer adrenal cortex",
+        "Central adrenal medulla",
+        "Adrenal fibrous capsule",
+        "Periadrenal connective tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Adrenal cortex.** Its cortical zones produce mineralocorticoids, glucocorticoids and adrenal androgens; the medulla contains chromaffin cells that produce catecholamines.",
+      "optionReasons": [
+        "Cortical cells synthesize steroid hormones.",
+        "Medullary chromaffin cells produce catecholamines.",
+        "The capsule is connective tissue.",
+        "Periadrenal tissue is outside the gland."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/normal-adrenal.jpg",
+      "typedAnswer": {
+        "answers": [
+          "adrenal cortex",
+          "cortex",
+          "outer cortex"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v7:adrenal-carcinoma-invasion": {
+      "key": "jeopardy-v7:adrenal-carcinoma-invasion",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Adrenal neoplasia",
+      "source": "L42 lecture PDF · slide/page 16 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The illustrated adrenal mass is large and variegated, with suspected capsular breach. Histology confirms neoplastic cortical cells infiltrating adjacent tissue. Which features support adrenocortical carcinoma rather than a confined adenoma? Select all that apply.",
+      "options": [
+        "Tumor cells within vascular lumina",
+        "A thin intact capsule surrounding the entire lesion",
+        "Uniform mature cortical cells in a noninvasive nodule",
+        "Destructive infiltration beyond the gland"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "**Local invasion and vascular invasion** support carcinoma. Size and hemorrhage alone are not definitive; the histologic evidence of invasive behavior is more informative.",
+      "optionReasons": [
+        "Vascular invasion is evidence of malignant behavior.",
+        "An intact capsule without invasion favors a confined lesion.",
+        "A uniform noninvasive nodule does not establish carcinoma.",
+        "Infiltration beyond the gland supports malignancy."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/carcinoma-2.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
     }
   }
 }
