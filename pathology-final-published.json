@@ -6828,6 +6828,380 @@
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam2/L28/histiocytic-sarcoma-histo.jpg",
       "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:brisket-hydrostatic": {
+      "key": "jeopardy-v5:brisket-hydrostatic",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Mechanisms of edema",
+      "source": "L10 lecture PDF · slide/page 8 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "A cow has the illustrated ventral swelling and distended jugular veins. Cardiac examination supports right-sided failure. Which change most directly drives fluid accumulation?",
+      "options": [
+        "Increased systemic venous hydrostatic pressure",
+        "Decreased systemic capillary permeability",
+        "Increased plasma colloid osmotic pressure",
+        "Decreased systemic venous blood pressure"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Increased hydrostatic pressure.** Venous back-pressure raises capillary pressure and promotes filtration into dependent tissues. The distribution supports the mechanism but is not diagnostic of cardiac failure by itself.",
+      "optionReasons": [
+        "Venous back-pressure promotes filtration.",
+        "Reduced permeability would oppose leakage.",
+        "Increased plasma oncotic pressure favors retention of fluid within vessels.",
+        "Reduced venous pressure would reduce back-pressure."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L10/brisket-edema-cow.jpg",
+      "typedAnswer": {
+        "answers": [
+          "increased hydrostatic pressure",
+          "increased venous hydrostatic pressure",
+          "increased systemic venous hydrostatic pressure"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:edema-mechanisms": {
+      "key": "jeopardy-v5:edema-mechanisms",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Mechanisms of edema",
+      "source": "L10 lecture PDF · slide/page 10 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The illustrated tissue has expanded interstitial spaces. Which independent changes can produce this type of fluid accumulation? Select all that apply.",
+      "options": [
+        "Increased capillary hydrostatic pressure",
+        "Impaired lymphatic drainage",
+        "Reduced microvascular permeability",
+        "Reduced plasma albumin concentration"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "**Edema has several mechanisms.** Reduced oncotic pressure, increased hydrostatic pressure and impaired lymphatic clearance can each increase interstitial fluid. The histology alone does not distinguish the underlying cause.",
+      "optionReasons": [
+        "Increased hydrostatic pressure promotes filtration.",
+        "Impaired lymphatic drainage reduces interstitial fluid removal.",
+        "Reduced permeability tends to limit leakage.",
+        "Reduced albumin decreases plasma oncotic pressure."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L10/edema-histo.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:pulmonary-location": {
+      "key": "jeopardy-v5:pulmonary-location",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "L10 lecture PDF · slide/page 38 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "In this lung section, pink fluid occupies spaces normally used for gas exchange. Which anatomical compartment contains the fluid?",
+      "options": [
+        "Pulmonary arterial media",
+        "Pleural mesothelium",
+        "Alveolar lumina",
+        "Bronchial cartilage"
+      ],
+      "correctIndex": 2,
+      "explanation": "**Alveolar lumina.** Fluid in airspaces increases the diffusion barrier and reduces effective ventilation. This does not establish whether the edema is cardiogenic or permeability-associated.",
+      "optionReasons": [
+        "The arterial media is the muscular vessel wall.",
+        "Mesothelium lines the pleural surface.",
+        "Alveoli are the gas-exchange airspaces.",
+        "Cartilage supports larger airways."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam1/L10/pulmonary-edema-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "alveoli",
+          "alveolar lumina",
+          "alveolar spaces",
+          "alveolar airspaces"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:venous-congestion": {
+      "key": "jeopardy-v5:venous-congestion",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Vascular disturbances",
+      "source": "L10 lecture PDF · slide/page 29 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The intestine is dark red-purple. Surgery identifies venous obstruction while arterial inflow initially persists. Which vascular process best explains the discoloration?",
+      "options": [
+        "Lymphatic hypoplasia",
+        "Passive congestion",
+        "Active hyperemia",
+        "Arterial vasospasm"
+      ],
+      "correctIndex": 1,
+      "explanation": "**Passive congestion.** Impaired venous drainage allows deoxygenated blood to accumulate. Gross color alone cannot reliably distinguish all vascular lesions.",
+      "optionReasons": [
+        "Lymphatic hypoplasia primarily impairs lymph drainage.",
+        "Venous outflow is impaired.",
+        "Hyperemia reflects increased arterial inflow.",
+        "Vasospasm reduces arterial inflow."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam1/L10/congested-intestine.jpg",
+      "typedAnswer": {
+        "answers": [
+          "passive congestion",
+          "venous congestion",
+          "congestion"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:gingival-hemostasis": {
+      "key": "jeopardy-v5:gingival-hemostasis",
+      "custom": true,
+      "lecture": "11",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Hemostasis",
+      "source": "L11 lecture PDF · slide/page 34 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The gingiva has numerous small hemorrhages. In an animal with isolated severe thrombocytopenia, which phase of hemostasis is most directly impaired?",
+      "options": [
+        "Primary platelet plug formation",
+        "Fibrin cross-linking by factor XIII",
+        "Plasmin-mediated fibrin degradation",
+        "Hepatic synthesis of coagulation factors"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Primary hemostasis.** Platelets adhere, activate and aggregate to form the initial plug. Petechiae support a primary hemostatic disorder in this context, but are not specific for thrombocytopenia.",
+      "optionReasons": [
+        "Low platelet numbers compromise the initial plug.",
+        "Factor XIII acts in secondary hemostasis.",
+        "Plasmin breaks down fibrin.",
+        "Coagulation factor synthesis is a separate process."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L11/petechiae-gum.jpg",
+      "typedAnswer": {
+        "answers": [
+          "primary hemostasis",
+          "primary platelet plug formation",
+          "platelet plug formation"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:fibrin-mesh": {
+      "key": "jeopardy-v5:fibrin-mesh",
+      "custom": true,
+      "lecture": "11",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "Hemostasis",
+      "source": "L11 lecture PDF · slide/page 31 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The electron micrograph shows a red cell trapped in a fibrous mesh. Which protein forms the mesh that stabilizes the hemostatic plug?",
+      "options": [
+        "Albumin",
+        "Elastin",
+        "Fibronectin",
+        "Fibrin"
+      ],
+      "correctIndex": 3,
+      "explanation": "**Fibrin.** Thrombin converts fibrinogen to fibrin; subsequent cross-linking stabilizes the clot.",
+      "optionReasons": [
+        "Albumin contributes to oncotic pressure.",
+        "Elastin provides tissue elasticity.",
+        "Fibronectin supports adhesion and extracellular matrix organization but is not the principal clot mesh.",
+        "Fibrin forms the clot mesh."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam1/L11/fibrin-mesh.jpg",
+      "typedAnswer": {
+        "answers": [
+          "fibrin"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:virchow-stasis": {
+      "key": "jeopardy-v5:virchow-stasis",
+      "custom": true,
+      "lecture": "12",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Virchow triad",
+      "source": "L12 lecture PDF · slide/page 9 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Use the three-part thrombosis framework in the figure. A recumbent animal develops markedly slowed venous blood flow without a known coagulation disorder. Which component is most directly demonstrated?",
+      "options": [
+        "Hypercoagulability",
+        "Excessive fibrinolysis",
+        "Abnormal blood flow",
+        "Endothelial injury"
+      ],
+      "correctIndex": 2,
+      "explanation": "**Abnormal blood flow (stasis).** Sluggish flow limits dilution and clearance of activated clotting factors and can favor thrombosis. The other two components can coexist but are not established in this stem.",
+      "optionReasons": [
+        "A systemic procoagulant tendency is not established.",
+        "Excessive fibrinolysis promotes clot breakdown.",
+        "Stasis is the direct finding.",
+        "Endothelial damage is not demonstrated."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L12/virchow-triad.jpg",
+      "typedAnswer": {
+        "answers": [
+          "stasis",
+          "abnormal blood flow",
+          "venous stasis",
+          "blood stasis"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:endothelial-shift": {
+      "key": "jeopardy-v5:endothelial-shift",
+      "custom": true,
+      "lecture": "12",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Virchow triad",
+      "source": "L12 lecture PDF · slide/page 6 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "Compare the endothelial states in the diagram. Which functional changes favor persistence of a thrombus after endothelial injury? Select all that apply.",
+      "options": [
+        "Increased anticoagulant activity",
+        "Increased procoagulant activity",
+        "Reduced fibrinolytic activity",
+        "Increased antiplatelet activity"
+      ],
+      "correctIndex": 1,
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanation": "**A prothrombotic, antifibrinolytic shift** promotes clot formation and limits clot breakdown. Intact endothelium ordinarily helps suppress inappropriate thrombosis.",
+      "optionReasons": [
+        "Anticoagulant activity opposes coagulation.",
+        "Procoagulant activity promotes fibrin formation.",
+        "Reduced fibrinolysis favors clot persistence.",
+        "Antiplatelet activity opposes platelet aggregation."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L12/endothelium-states.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:zahn-composition": {
+      "key": "jeopardy-v5:zahn-composition",
+      "custom": true,
+      "lecture": "13",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Thrombosis",
+      "source": "L13 lecture PDF · slide/page 39 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "The specimen contains alternating pale and dark red laminae. Which pairing best describes their predominant composition?",
+      "options": [
+        "Pale: platelets and fibrin; red: erythrocytes",
+        "Pale: erythrocytes; red: platelets and fibrin",
+        "Pale: collagen; red: smooth muscle",
+        "Pale: adipocytes; red: macrophages"
+      ],
+      "correctIndex": 0,
+      "explanation": "**Lines of Zahn** reflect alternating platelet/fibrin-rich and erythrocyte-rich layers formed in flowing blood. They support antemortem thrombus formation.",
+      "optionReasons": [
+        "This matches the characteristic lamination.",
+        "The predominant components are reversed.",
+        "Collagen and muscle do not explain this fresh thrombus pattern.",
+        "Adipocytes and macrophages do not form the characteristic laminae."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L13/lines-of-zahn.jpg",
+      "sourceReview": "pending-original-lecture-and-image-review"
+    },
+    "jeopardy-v5:recanalization": {
+      "key": "jeopardy-v5:recanalization",
+      "custom": true,
+      "lecture": "13",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Thrombosis",
+      "source": "L13 lecture PDF · slide/page 36 · ADDED original practice based on existing course atlas caption; original slide and photo review pending",
+      "prompt": "An organized intravascular mass contains new endothelial-lined channels that permit partial restoration of flow. What process is represented?",
+      "options": [
+        "Embolization",
+        "Propagation",
+        "Complete fibrinolysis",
+        "Recanalization"
+      ],
+      "correctIndex": 3,
+      "explanation": "**Recanalization.** Organization of a thrombus can produce channels through its fibrous tissue. Flow may improve without restoration of the original lumen.",
+      "optionReasons": [
+        "Embolization is detachment and transport of material.",
+        "Propagation is growth of the thrombus.",
+        "Complete fibrinolysis removes the clot rather than organizing channels through it.",
+        "New channels are the defining feature."
+      ],
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam1/L13/recanalized-thrombus.jpg",
+      "typedAnswer": {
+        "answers": [
+          "recanalization",
+          "recanalisation"
+        ],
+        "unordered": false
+      },
+      "sourceReview": "pending-original-lecture-and-image-review"
     }
   }
 }
