@@ -13,6 +13,7 @@ Vet Pharm Quest is a free, student-centered veterinary study game. It supplement
 | Any lesson, question, quick check or explanation | `docs/CONTENT_STANDARDS.md` (sources: lectures first, ⚠ only when sources disagree; distractors; difficulty; exam scope) |
 | Flashcards, Master Study, question editors | `docs/FLASHCARD_STUDY_REQUIREMENTS.md` (§1–15) and `docs/OWNER_PUBLISHING_STANDARD.md` |
 | Patient or differential-diagnosis cases | `docs/CLINICAL_CASE_STANDARDS.md` |
+| Shared educational photo reference inventory (all courses) | `docs/MEDIA_LIBRARY_RULES.md` and `media-library/catalog.json` |
 | Photos, atlases, image credits and permissions | `docs/ATLAS_IMAGE_STANDARDS.md` and `docs/CLINPATH_TEXTBOOK_IMAGE_CREDITS.md` |
 | Rooms, art, avatars, customization, UI | this file, `docs/ART_UI_STANDARDS.md` and the room docs it lists |
 | Arcade and battles | `docs/ARCADE_STANDARDS.md` |
@@ -60,6 +61,17 @@ Vet Pharm Quest is a veterinary learning game with illustrated hospital/barn roo
 - Existing selections and purchases must survive additions or migration. Treat save schema changes as high-risk: provide backward compatibility and test reload on another device/browser if possible.
 - Verify swap assets fit approved art without cutting off objects, breaking perspective, covering avatar/stations, or changing the room's aspect ratio. Keep room UI readable on mobile and desktop.
 - When customization is proposed but not implemented, say so; do not present static scenery as editable.
+
+## Mandatory game-wide Master Photo Reference Bank
+
+Before developing any educational photograph-based lesson, question, case, atlas, flashcard, practice exercise or visual comparison in any room, consult the shared [Master Photo Reference Bank](media-library/catalog.json) and [Photo Library Rules](docs/MEDIA_LIBRARY_RULES.md). This applies to every developer (including Claude and ChatGPT), all current courses and all future rooms.
+
+- GitHub main is the persistent shared reference and source of truth for image inventory, metadata, source credits and activity associations. Retrieve current records rather than relying on an old chat, cached inventory or remembered image count.
+- Search existing records by species, body system, organ, disease, disease process, photo type, course and lecture/exam as relevant before sourcing more images. Inspect the actual photo and supporting source before assigning it; catalog registration alone does not establish diagnostic correctness or reuse permission.
+- Reuse the canonical path and stable photo ID across compatible activities. Register new and newly encountered existing educational photographs, enrich supported metadata and record new activity associations in the shared catalog. Preserve attribution, unknown fields and review flags.
+- Preserve concurrent contributions; reconcile conflicts using current file SHA or rebase rather than replacing the catalog with stale data. Do not duplicate, move or delete existing photos solely for organization.
+- The owner reference UI is documented at Settings & Support → Owner Administration → Master Photo Reference Bank. Preserve existing owner authorization; the public repository is not a confidential storage location. No decorative assets or private information belong in this educational photo inventory.
+- Continue unrelated development without blocking on incomplete catalog metadata. Flag uncertain photos, and do not claim every registered image is independently verified.
 
 ## Flashcard / question-bank baseline
 
