@@ -9,7 +9,7 @@
   for(const [title,slides,core,gross,why,diff] of v.cards){
    if(lesson.sections.some(s=>s.title===title))continue;
    lesson.sections.push({title,slides,kind:'disease',group:v.system,organSystem:v.system,
-    points:[['Core / species',core],['Gross or histology recognition',gross],['Pathogenesis — WHY',why],['Do not confuse with',diff],['Source PDF','Lecture '+n+' page(s) '+slides],['Photos','Teaching text only; original slide photos not copied to public site.']],
+    points:[['Core / species',core],['Gross or histology recognition',gross],['Pathogenesis — WHY',why],['Do not confuse with',diff],['Source PDF','Lecture '+n+' page(s) '+slides],...(n==='53'?[]:[['Photos','Teaching text only; original slide photos not copied to public site.']])],
     flashcards:[['What defines '+title+'?',core],['What gross/histology clue identifies '+title+'?',gross],['Explain why '+title+' occurs.',why],['How do you distinguish '+title+' from its closest mimic?',diff]]});
   }
   if(Array.isArray(H?.chapters)&&!H.chapters.some(c=>c[0]===n))H.chapters.push([n,v.title,v.system,'Normal vs abnormal and species-specific cardiovascular pathology.','Identify gross findings and mechanism before selecting differentials.',v.cards.map(x=>x[0]).join('; ')]);

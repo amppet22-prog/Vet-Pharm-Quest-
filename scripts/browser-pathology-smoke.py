@@ -140,6 +140,18 @@ try:
       return photos.length >= 2 && photos.every(img=>img.complete && img.naturalWidth>0);
     """))
     driver.execute_script("document.querySelector('#closeModal').click()")
+    driver.execute_script("window.VPQ_NECROPSY_HANDBOOK.openLecture('53')")
+    for section, filenames in ((0, ["stenosis-practice-slide-5.jpg"]),
+                               (1, ["shunts-volume-overload.jpg", "stenosis-pressure-overload.jpg", "septal-defects-practice-slide-4.jpg"])):
+        wait.until(lambda _: driver.execute_script("""
+          const slot = document.querySelector('[data-np-specimen-photos="vpq-path-l53-section-' + arguments[0] + '"]');
+          if (!slot) return false;
+          slot.closest('details').open = true;
+          const images = [...slot.querySelectorAll('img')];
+          for (const image of images) image.loading = 'eager';
+          return images.length === arguments[1].length && images.every((image, index) =>
+            image.src.endsWith('/' + arguments[1][index]) && image.complete && image.naturalWidth > 0);
+        """, section, filenames))
     print("Pathology activity navigation, case filter, image loading and progression passed")
 finally:
     driver.quit()
