@@ -24,7 +24,13 @@ jobs:
         run: node scripts/test-collection-state.js
       - name: Install browser test helper
         run: python -m pip install --quiet "selenium>=4.25,<5"
+      - name: Run independent pathology browser smoke
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/vpq-pathology-server.log 2>&1 &
+          sleep 2
+          VPQ_TEST_URL=http://127.0.0.1:8766/ python scripts/browser-pathology-smoke.py
       - name: Run local walkable-room browser smoke
+        if: always()
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/vpq-server.log 2>&1 &
           sleep 2

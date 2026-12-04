@@ -162,7 +162,7 @@ try:
     driver.execute_script("document.querySelector('[data-royal-station=match]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-dm=start]')"))
     driver.execute_script("document.querySelector('[data-dm=mode][data-value=group]').click()")
-    driver.execute_script("document.querySelector('[data-dm=size][data-value=5]').click()")
+    driver.execute_script("document.querySelector('[data-dm=size][data-value=\"5\"]').click()")
     driver.execute_script("document.querySelector('[data-dm=start]').click()")
     for _ in range(5):
         before_xp = int(driver.find_element(By.ID, "xp").get_attribute("textContent"))
@@ -176,7 +176,7 @@ try:
     for cabinet in ("imaging","anatomy","outbreak"):
         driver.execute_script("document.querySelector('[data-royal-station='+arguments[0]+']').click()",cabinet)
         wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-cabinet-game=start]')"))
-        driver.execute_script("document.querySelector('[data-cabinet-game=size][data-value=5]').click()")
+        driver.execute_script("document.querySelector('[data-cabinet-game=size][data-value=\"5\"]').click()")
         driver.execute_script("document.querySelector('[data-cabinet-game=start]').click()")
         for _ in range(5):
             driver.execute_script("""const prompt=document.querySelector('.vpqQuestionPrompt').textContent;const q=window.VPQCabinetContent[arguments[0]].find(q=>q.prompt===prompt);const correct=q.choices.find(c=>c.correct).text;[...document.querySelectorAll('[data-cabinet-game=answer]')].find(b=>b.textContent.slice(3)===correct).click()""",cabinet)
@@ -191,7 +191,7 @@ try:
     driver.execute_script("document.querySelector('[data-royal-station=studio]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-studio=edit]')"))
     driver.execute_script("document.querySelector('[data-studio=edit]').click()")
-    driver.execute_script("document.querySelector('[data-studio-field=prompt]').value+=' QA draft';document.querySelector('[data-studio=save]').click()")
+    driver.execute_script("(document.querySelector('[data-studio-field=prompt]')||document.querySelector('[data-studio-field=name]')).value+=' QA draft';document.querySelector('[data-studio=save]').click()")
     assert "Draft saved" in driver.find_element(By.CSS_SELECTOR,"[data-studio-status]").text
     driver.execute_script("document.querySelector('[data-studio=back]').click()")
     assert "QA draft" in driver.find_element(By.ID,"modalBody").text
@@ -229,6 +229,27 @@ try:
     shot("pathology-starred-cases")
     driver.execute_script("document.querySelector('#modalBody [data-pathdiff-case-star]').click()")
     assert driver.execute_script("return document.querySelectorAll('#modalBody [data-pathdiff-open]').length===0"), "Unstar did not remove case"
+    driver.execute_script("document.querySelector('#closeModal').click()")
+    # Test actual Final Mode destinations and the unified staged case renderer.
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=pathhome]')"))
+    for action, expected in (("visual","Visual Study Guides"),("minihome","Lecture Mini-Exams"),("pathhome","Pathogen mastery"),("sharedphotos","Shared pathology photograph library"),("comparehome","Comparative visual practice"),("mockhome","Final exam rehearsal"),("remedhome","Adaptive remediation"),("recaphome","Course review"),("inventory","Lecture knowledge inventory")):
+        driver.execute_script("document.querySelector('[data-pfinal='+arguments[0]+']').click()",action)
+        wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
+        driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
+    driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
+    driver.execute_script("""const s=document.querySelector('[data-pathdiff-case-style]');s.value='staged';s.dispatchEvent(new Event('change',{bubbles:true}));""")
+    assert driver.execute_script("return document.querySelectorAll('[data-pathdiff-open]').length===14"), "Staged case filter missing cases"
+    driver.execute_script("""[...document.querySelectorAll('[data-pathdiff-open]')].find(b=>b.dataset.pathdiffOpen==='dd2:foal-lung').click()""")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=zoom] img')"))
+    wait.until(lambda _: driver.execute_script("const i=document.querySelector('[data-pfinal=zoom] img');return i.complete&&i.naturalWidth>0"))
+    for _ in range(4):
+        driver.execute_script("""const b=document.querySelector('[data-pfinal^="answer:"]');if(!b)throw Error('Missing case answer');b.click();const submit=document.querySelector('[data-pfinal=submitmulti]');if(submit)submit.click();""")
+        wait.until(lambda _: driver.execute_script("const b=document.querySelector('[data-pfinal=next]');return b&&!b.disabled"))
+        driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
+    assert "Session complete" in driver.find_element(By.ID,"modalBody").text
+    assert driver.execute_script("return !!document.querySelector('[data-pfinal^=\"dd:\"]')"), "Next staged case missing"
     driver.execute_script("document.querySelector('#closeModal').click()")
     travel("surgery")
     shot("surgery-suite")
