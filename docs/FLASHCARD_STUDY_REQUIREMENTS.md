@@ -105,3 +105,46 @@
 - Morphologic formula (in order): Organ → process ± modifier → distribution → chronicity → severity. Use paired-organ laterality when relevant. Omit unsupported descriptors; follow course-specific exceptions for neoplasia rather than inventing severity or chronicity.
 - Explicitly ask for the morphologic diagnosis when testing this skill; distinguish gross description, histologic description, morphologic diagnosis, and etiologic diagnosis. Format every morphologic answer option in the same order with comparable detail and plausible alternatives. Supply chronicity and severity in the stem if they cannot be established from the presented evidence.
 - Apply across all pathology activities, including Jeopardy, mastery, lecture questions and cases. Existing questions require a source-aware audit; keep stable IDs, images and progress. Avoid the word “alone” and other giveaway distractor language. Show incorrect-option comparisons only when substantive rationale exists.
+
+## 15. Owner-approved additions (Dec 2026)
+Sections 1–14 above still apply. These items extend them and apply to every subject.
+
+**Formats**
+- Support open-recall flashcards, multiple choice, select-all and mixed practice.
+- A card may switch between flashcard and MCQ only when an independently reviewed version of each exists.
+- Images are optional unless they are needed to answer.
+
+**Deck controls**
+- Previous, Next, Shuffle, Start Study, Resume, Save & Exit, Reset Deck.
+
+**Progress display**
+- Total, remaining, mastered, missed and partially mastered (Almost) counts.
+- Review history kept separate from the upcoming queue.
+
+**Organizing**
+- Star or unstar any card at any time.
+- Filter by lecture, exam, topic, difficulty, starred, has-image and missed.
+- Sort alphabetically.
+
+**Editor (every applicable question editor)**
+- Add, Edit and Delete, with confirmation before Delete or other destructive actions.
+- Question-type selector: Flashcard / Multiple Choice / Select All.
+- Separate fields for question, answer, rationale, clinical relevance and source.
+- Individually labeled choice fields with the correct-answer selector beside each one (radio for MCQ, checkboxes for select-all).
+- Photos: upload, replace, preview, include/exclude, caption, and more than one photo per card.
+- Lecture, exam, subject, skill, topic and difficulty assignments.
+- Rich-text tools: bold, italic, underline, highlight, paragraphs and line breaks.
+- A student-view preview.
+- Save Draft and Publish must look and behave differently.
+- Draft / Published / All views, plus search and filters.
+- Owner publishing works without the owner having to request their own approval (see `docs/OWNER_PUBLISHING_STANDARD.md`).
+- Edits keep the ID, images, answer mapping, formatting, exam memberships and source. Publishing updates every location that uses that canonical record.
+- Ordinary content management must never require editing raw JSON or GitHub files.
+
+**Owner Review queue (planned)**
+- An owner-only list of every ⚠ caution and every unconfirmed item.
+- Open, edit (in the existing editor) and mark each one complete.
+- Completed items leave the queue and lose the ⚠ for players.
+- Shows a count.
+
+Content rules are in `docs/CONTENT_STANDARDS.md`. Status: much of §15 exists in `clinpath-master-study.js`, but the unit quick checks, station bank and Identify-It banks don't have the full editor yet. Don't claim a module meets §15 until it has been verified.
