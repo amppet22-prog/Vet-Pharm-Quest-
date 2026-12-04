@@ -148,3 +148,9 @@ Sections 1–14 above still apply. These items extend them and apply to every su
 - Shows a count.
 
 Content rules are in `docs/CONTENT_STANDARDS.md`. Status: much of §15 exists in `clinpath-master-study.js`, but the unit quick checks, station bank and Identify-It banks don't have the full editor yet. Don't claim a module meets §15 until it has been verified.
+
+## 16. Shared typed recall and self-correction (owner approved Dec 4, 2026)
+- Add independently reviewed typed-answer variants throughout the game, using shared-typed-answer.js rather than separate fuzzy graders. Keep existing MC variants and canonical IDs; do not automatically remove options on unreviewed prompts.
+- Explicit accepted-answer aliases, optional unordered terms, case/punctuation/spacing normalization, conservative typo and unambiguous partial-spelling acceptance. Protect medically distinct terms; use exact aliases for doses, numbers, units and easily confused abbreviations. No blanket fuzzy scoring of numeric answers.
+- After an unrecognized typed response, display the student's answer and expected answer, and offer “I got it right — just a typo” in self-study. Record the override, preserve the original response, restore mastery/points and use existing one-time reward ledger. Never award twice or silently change fixed exam scores.
+- Owner editors expose accepted aliases, recall prompt, ordering preference and question format. Support select-all separately. Roll out renderer by renderer; test grading, reload, reward and editing before claiming coverage. Initial implementation is Final Jeopardy, not yet all game sections.
