@@ -1934,7 +1934,15 @@
       "correctIndex": 0,
       "explanation": "Persistent distention and pressure cause loss of renal parenchyma. The course specimen illustrates cortical and medullary atrophy accompanying hydronephrosis.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "cortical and medullary atrophy",
+          "renal cortical and medullary atrophy",
+          "pressure atrophy of cortex and medulla"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:copper": {
       "key": "jeopardy-v1:copper",
@@ -2080,7 +2088,14 @@
       "correctIndex": 2,
       "explanation": "Concentric hypertrophy increases relative wall thickness and is classically associated with pressure loading.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "concentric hypertrophy",
+          "concentric cardiac hypertrophy"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:tricuspid": {
       "key": "jeopardy-v1:tricuspid",
@@ -2103,7 +2118,14 @@
       "correctIndex": 3,
       "explanation": "Right-sided vegetations embolize via the pulmonary arterial circulation; systemic emboli are more typical of left-sided lesions.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "pulmonary arteries",
+          "pulmonary arterial circulation"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:valve-compare": {
       "key": "jeopardy-v1:valve-compare",
@@ -2172,7 +2194,15 @@
       "correctIndex": 2,
       "explanation": "The heart is a predilection site for bovine lymphoma; lymphoid histology distinguishes it from fibrosis and myocarditis.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "cardiac lymphoma",
+          "myocardial lymphoma",
+          "lymphoma"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:calf-pneumonia": {
       "key": "jeopardy-v1:calf-pneumonia",
@@ -2230,7 +2260,7 @@
       "jeopardyCategory": "Etiology",
       "jeopardyPoints": 300,
       "sourceSection": "Etiology",
-      "source": "Course practice PDF · GI pp. 5–8 · original question",
+      "source": "Course practice PDF · GI pp. 5–8 · original question · Related teaching photograph: L65 slide 41 (not the original case)",
       "prompt": "A sheep has marked pallor, gelatinous mesenteric fat and numerous blood-feeding nematodes in the abomasum. Which parasite is the classic differential?",
       "options": [
         "Trichuris ovis",
@@ -2241,7 +2271,16 @@
       "correctIndex": 1,
       "explanation": "Haemonchus adults feed on blood in the abomasum, causing anemia and plasma protein loss.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Haemonchus contortus",
+          "H contortus"
+        ],
+        "unordered": false
+      },
+      "courseReferenceImage": "pathology-course-photos/exam6/L65/haemonchus-abomasum.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:abomasal-lymphoma": {
       "key": "jeopardy-v1:abomasal-lymphoma",
@@ -2264,7 +2303,15 @@
       "correctIndex": 2,
       "explanation": "The abomasum is a classic bovine lymphoma predilection site; the neoplastic lymphoid infiltrate establishes the lineage.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "abomasal lymphoma",
+          "abomasal lymphosarcoma",
+          "lymphoma of the abomasum"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:cleft": {
       "key": "jeopardy-v1:cleft",
@@ -2287,7 +2334,14 @@
       "correctIndex": 3,
       "explanation": "A cleft palate allows ingesta to enter the respiratory tract, predisposing to aspiration pneumonia.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "aspiration bronchopneumonia",
+          "aspiration pneumonia"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:fat-necrosis": {
       "key": "jeopardy-v1:fat-necrosis",
@@ -2310,7 +2364,14 @@
       "correctIndex": 0,
       "explanation": "A firm mass of necrotic adipose tissue is fat necrosis, not necessarily a tumor.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "mesenteric fat necrosis",
+          "fat necrosis of the mesentery"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v1:parvo": {
       "key": "jeopardy-v1:parvo",
@@ -2322,7 +2383,7 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 400,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · GI pp. 25–26 · original question",
+      "source": "Course practice PDF · GI pp. 25–26 · original question · Related teaching photograph: L63 slide 18 (not the original case)",
       "prompt": "A puppy has segmental dark purple small intestine and severe subacute necrohemorrhagic enteritis. Which cellular target best explains parvoviral mucosal necrosis?",
       "options": [
         "Mature villus goblet cells alone",
@@ -2333,7 +2394,9 @@
       "correctIndex": 1,
       "explanation": "Parvovirus targets rapidly dividing crypt cells, impairing epithelial renewal and damaging the intestinal barrier.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L63/parvo-gross.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:meningioma": {
       "key": "jeopardy-v1:meningioma",
@@ -2574,7 +2637,7 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 34–35 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 34–35 · original question · Related teaching photograph: L37 slide 18 (not the original case)",
       "prompt": "Which combination defines the architectural remodeling in the course example of hepatic cirrhosis?",
       "options": [
         "Nodular hepatocellular regeneration, hepatic atrophy and fibrosis",
@@ -2585,7 +2648,9 @@
       "correctIndex": 0,
       "explanation": "Cirrhosis incorporates parenchymal loss, fibrosis and regenerative nodules.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/cirrhosis-nodules.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:pa-tox": {
       "key": "jeopardy-v2:pa-tox",
@@ -2608,7 +2673,14 @@
       "correctIndex": 1,
       "explanation": "The combination of hepatic megalocytosis and fibrosis is characteristic of chronic pyrrolizidine alkaloid injury in this case.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "pyrrolizidine alkaloids",
+          "pyrrolizidine alkaloid"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hepatic-congestion": {
       "key": "jeopardy-v2:hepatic-congestion",
@@ -2620,7 +2692,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 100,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 40–41 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 40–41 · original question · Related teaching photograph: L37 slide 7 (not the original case)",
       "prompt": "A liver cut surface has a striking mottled red-brown and tan lobular pattern termed nutmeg liver. What process is represented?",
       "options": [
         "Diffuse hepatic lipidosis",
@@ -2631,7 +2703,16 @@
       "correctIndex": 2,
       "explanation": "Nutmeg appearance reflects accentuation of lobular architecture by chronic venous congestion.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "chronic passive congestion",
+          "chronic passive hepatic congestion"
+        ],
+        "unordered": false
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/nutmeg-liver.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:goat-abscess-ddx": {
       "key": "jeopardy-v2:goat-abscess-ddx",
@@ -2689,7 +2770,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 200,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 26–27 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 26–27 · original question · Related teaching photograph: L52 slide 33 (not the original case)",
       "prompt": "At necropsy, epicardial fat is depleted and replaced by translucent gelatinous tissue in an emaciated animal. What is this change?",
       "options": [
         "Epicardial lipomatosis",
@@ -2700,7 +2781,17 @@
       "correctIndex": 1,
       "explanation": "Serous atrophy of fat accompanies severe depletion of energy reserves; it differs from an inflammatory surface exudate.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "serous atrophy of fat",
+          "serous fat atrophy",
+          "gelatinous transformation of fat"
+        ],
+        "unordered": false
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/serous-atrophy-fat.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:pfo": {
       "key": "jeopardy-v2:pfo",
@@ -2852,7 +2943,14 @@
       "correctIndex": 3,
       "explanation": "Valvular endothelial injury promotes thrombosis; abnormal flow and coagulation changes may also contribute.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "endothelial injury",
+          "endothelial damage"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:myocardial-ddx": {
       "key": "jeopardy-v2:myocardial-ddx",
@@ -2887,7 +2985,7 @@
       "jeopardyCategory": "Sequelae",
       "jeopardyPoints": 400,
       "sourceSection": "Sequelae",
-      "source": "Course practice PDF · GI pp. 5–8 · original question",
+      "source": "Course practice PDF · GI pp. 5–8 · original question · Related teaching photograph: L65 slide 41 (not the original case)",
       "prompt": "An emaciated sheep with blood-feeding abomasal nematodes has profound anemia and low plasma protein. Which mechanism explains its hypoproteinemic edema?",
       "options": [
         "Increased plasma oncotic pressure",
@@ -2898,7 +2996,9 @@
       "correctIndex": 1,
       "explanation": "Abomasal blood and protein loss decreases circulating protein and colloid oncotic pressure, favoring edema.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L65/haemonchus-abomasum.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:porcine-fibrin": {
       "key": "jeopardy-v2:porcine-fibrin",
@@ -2921,7 +3021,13 @@
       "correctIndex": 2,
       "explanation": "Loosely adherent fibrin supports fibrinous enteritis; firmly adherent necrotic mucosa would support a different modifier.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "fibrinous"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hookworm": {
       "key": "jeopardy-v2:hookworm",
@@ -2944,7 +3050,14 @@
       "correctIndex": 3,
       "explanation": "Hookworms attach to the mucosa and feed on blood, causing local ulceration and hemorrhage.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Ancylostoma caninum",
+          "A caninum"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hookworm-host": {
       "key": "jeopardy-v2:hookworm-host",
@@ -3022,7 +3135,13 @@
       "correctIndex": 2,
       "explanation": "One discrete lesion is focal.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "focal"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:parvo-sequela": {
       "key": "jeopardy-v2:parvo-sequela",
@@ -3034,7 +3153,7 @@
       "jeopardyCategory": "Sequelae",
       "jeopardyPoints": 500,
       "sourceSection": "Sequelae",
-      "source": "Course practice PDF · GI pp. 25–26 · original question",
+      "source": "Course practice PDF · GI pp. 25–26 · original question · Related teaching photograph: L63 slide 18 (not the original case)",
       "prompt": "A puppy with parvoviral crypt necrosis develops loss of intestinal barrier integrity. Which consequence most directly follows this mechanism?",
       "options": [
         "Primary chronic valvular degeneration",
@@ -3045,7 +3164,9 @@
       "correctIndex": 3,
       "explanation": "Crypt destruction impairs epithelial renewal, compromising the mucosal barrier and permitting bacterial translocation.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam6/L63/parvo-gross.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:abomasal-ddx": {
       "key": "jeopardy-v2:abomasal-ddx",
@@ -3091,7 +3212,13 @@
       "correctIndex": 1,
       "explanation": "A peripheral nerve sheath tumor is favored by the nerve origin. The course prioritizes schwannoma; neurofibroma and perineurioma remain differentials.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "schwannoma"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:brain-abscess": {
       "key": "jeopardy-v2:brain-abscess",
@@ -3167,7 +3294,15 @@
       "correctIndex": 0,
       "explanation": "In utero BVDV infection can disrupt cerebellar development; timing of infection matters.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "bovine viral diarrhea virus",
+          "bovine viral diarrhoea virus",
+          "BVDV"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:brain-pem-ddx": {
       "key": "jeopardy-v2:brain-pem-ddx",
@@ -3242,7 +3377,15 @@
       "correctIndex": 3,
       "explanation": "Spindle cell streaming architecture favors a mesenchymal neoplasm; additional testing may be needed to define exact lineage.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "mesenchymal tumor",
+          "mesenchymal neoplasm",
+          "mesenchymal tumour"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:skin-viral": {
       "key": "jeopardy-v2:skin-viral",
@@ -3352,7 +3495,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 300,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question · Related teaching photograph: L38 slide 19 (not the original case)",
       "prompt": "A bovine liver contains a large cavity with thick opaque yellow material enclosed by an organized capsule. Which lesion best integrates these features?",
       "options": [
         "Hepatic abscess",
@@ -3363,7 +3506,16 @@
       "correctIndex": 0,
       "explanation": "An encapsulated collection of purulent necrotic material supports an abscess.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "hepatic abscess",
+          "liver abscess"
+        ],
+        "unordered": false
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/feedlot-abscess.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:renal-pigment": {
       "key": "jeopardy-v2:renal-pigment",
@@ -3386,7 +3538,15 @@
       "correctIndex": 3,
       "explanation": "The course identifies copper toxicity with hemolysis and hemoglobinuric nephrosis.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "copper",
+          "Cu"
+        ],
+        "unordered": false,
+        "fuzzy": false
+      }
     },
     "jeopardy-v2:hepatic-virus": {
       "key": "jeopardy-v2:hepatic-virus",
@@ -3409,7 +3569,17 @@
       "correctIndex": 1,
       "explanation": "Canine adenovirus 1 causes infectious canine hepatitis. The lesion pattern is not sufficient to confirm the agent.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "canine adenovirus type 1",
+          "canine adenovirus 1",
+          "CAV-1",
+          "CAV1"
+        ],
+        "unordered": false,
+        "fuzzy": false
+      }
     },
     "jeopardy-v2:renal-paired": {
       "key": "jeopardy-v2:renal-paired",
@@ -3561,7 +3731,14 @@
       "correctIndex": 0,
       "explanation": "Lymphoma is a neoplasm of lymphoid cells, regardless of affected organ.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "lymphoid cells",
+          "lymphocytes"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:cardiac-valve-process": {
       "key": "jeopardy-v2:cardiac-valve-process",
@@ -3653,7 +3830,13 @@
       "correctIndex": 0,
       "explanation": "The supplied specimen demonstrates fibrinous enteritis.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "fibrin"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:gi-anemia": {
       "key": "jeopardy-v2:gi-anemia",
@@ -3895,7 +4078,14 @@
       "correctIndex": 3,
       "explanation": "Aspergillus is a classic angioinvasive fungus. Morphology and additional testing are needed to identify the organism.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Aspergillus",
+          "Aspergillus spp"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:neuro-hypoplasia-etiol": {
       "key": "jeopardy-v2:neuro-hypoplasia-etiol",
@@ -3993,7 +4183,14 @@
       "correctIndex": 3,
       "explanation": "Vascular wall injury promotes thrombosis and impaired perfusion.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "thrombosis",
+          "vascular thrombosis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:pem-pattern": {
       "key": "jeopardy-v2:pem-pattern",
@@ -4016,7 +4213,14 @@
       "correctIndex": 1,
       "explanation": "Polio- denotes gray matter, and malacia denotes tissue softening associated with necrosis. Leukoencephalomalacia affects white matter.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "polioencephalomalacia",
+          "PEM"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hepatic-remodeling": {
       "key": "jeopardy-v2:hepatic-remodeling",
@@ -4028,7 +4232,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 500,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 34–35 · original question",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 34–35 · original question · Related teaching photograph: L37 slide 18 (not the original case)",
       "prompt": "A chronically damaged liver contains regenerating hepatocellular nodules separated by fibrous tissue, with loss of normal hepatic parenchyma and distortion of lobular architecture. Which lesion integrates all three processes?",
       "options": [
         "Nodular hyperplasia",
@@ -4047,7 +4251,9 @@
           "liver cirrhosis"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/cirrhosis-nodules.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:peripheral-nerve-neoplasia": {
       "key": "jeopardy-v2:peripheral-nerve-neoplasia",
@@ -4070,7 +4276,16 @@
       "correctIndex": 0,
       "explanation": "These neoplasms are associated with constituents of peripheral nerve sheaths. Specific classification requires histopathologic assessment.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "peripheral nerve sheath tumors",
+          "peripheral nerve sheath tumours",
+          "peripheral nerve sheath tumor",
+          "PNST"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:calf-palate-case": {
       "key": "jeopardy-v2:calf-palate-case",
@@ -4093,7 +4308,14 @@
       "correctIndex": 3,
       "explanation": "An oral-nasal communication permits milk to enter the respiratory tract, risking aspiration bronchopneumonia.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "respiratory system",
+          "respiratory tract"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:bvd-etiology": {
       "key": "jeopardy-v2:bvd-etiology",
@@ -4116,7 +4338,14 @@
       "correctIndex": 1,
       "explanation": "The supplied course case associates fetal BVDV infection with cerebellar hypoplasia.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "cerebellar hypoplasia",
+          "hypoplasia of the cerebellum"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:renal-pigment-mechanism": {
       "key": "jeopardy-v2:renal-pigment-mechanism",
@@ -4139,7 +4368,14 @@
       "correctIndex": 0,
       "explanation": "Intravascular hemolysis releases hemoglobin, which can injure renal tubular epithelium. The course identifies hemoglobinuric nephrosis.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "hemoglobinuric nephrosis",
+          "haemoglobinuric nephrosis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:myocardial-differential": {
       "key": "jeopardy-v2:myocardial-differential",
@@ -4162,7 +4398,14 @@
       "correctIndex": 2,
       "explanation": "Replacement collagen indicates fibrosis. Lymphoma is an important gross differential in cattle, but requires evidence of neoplastic lymphoid infiltration.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "myocardial fibrosis",
+          "cardiac fibrosis"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:hepatic-tumor-contrast": {
       "key": "jeopardy-v2:hepatic-tumor-contrast",
@@ -4215,7 +4458,13 @@
       "correctIndex": 2,
       "explanation": "The foramen ovale is the fetal interatrial communication; the ductus arteriosus connects the pulmonary artery and aorta.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "foramen ovale"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:haemonchus-etiology": {
       "key": "jeopardy-v2:haemonchus-etiology",
@@ -4296,7 +4545,14 @@
       "correctIndex": 1,
       "explanation": "Blood feeding by abomasal nematodes produces erythrocyte loss and anemia.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "anemia",
+          "anaemia"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:neuro-focal-case": {
       "key": "jeopardy-v2:neuro-focal-case",
@@ -4377,7 +4633,15 @@
       "correctIndex": 3,
       "explanation": "The course associates pulpy kidney disease (enterotoxemia) with C. perfringens type D. Renal autolysis and gross appearance should not be used as definitive etiologic confirmation.",
       "category": "jeopardy",
-      "difficulty": "Basic"
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Clostridium perfringens type D",
+          "C perfringens type D"
+        ],
+        "unordered": false,
+        "fuzzy": false
+      }
     },
     "jeopardy-v2:visual-ovine-lung": {
       "key": "jeopardy-v2:visual-ovine-lung",
@@ -4402,7 +4666,16 @@
       "category": "jeopardy",
       "difficulty": "Applied",
       "courseReferenceImage": "pathology-course-photos/exam5/L58/jaagsiekte.jpg",
-      "needsFigure": true
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "pulmonary adenocarcinoma",
+          "ovine pulmonary adenocarcinoma",
+          "OPA",
+          "jaagsiekte"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:visual-bovine-uterus": {
       "key": "jeopardy-v2:visual-bovine-uterus",
@@ -4427,7 +4700,14 @@
       "category": "jeopardy",
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam7/L76/bovine-lymphoma.jpg",
-      "needsFigure": true
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "uterine lymphoma",
+          "uterine lymphosarcoma"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:visual-embolic-lung": {
       "key": "jeopardy-v2:visual-embolic-lung",
@@ -4477,7 +4757,14 @@
       "category": "jeopardy",
       "difficulty": "Applied",
       "courseReferenceImage": "pathology-course-photos/exam6/L60/wooden-tongue-cut.jpg",
-      "needsFigure": true
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Actinobacillus lignieresii",
+          "A lignieresii"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:visual-marbled-lung": {
       "key": "jeopardy-v2:visual-marbled-lung",
@@ -4502,7 +4789,13 @@
       "category": "jeopardy",
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam5/L57/fibrinous-bp-marbling.jpg",
-      "needsFigure": true
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "fibrinous bronchopneumonia"
+        ],
+        "unordered": false
+      }
     },
     "jeopardy-v2:visual-listeria": {
       "key": "jeopardy-v2:visual-listeria",
@@ -4527,7 +4820,14 @@
       "category": "jeopardy",
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam7/L68/listeria-histo.jpg",
-      "needsFigure": true
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Listeria monocytogenes",
+          "L monocytogenes"
+        ],
+        "unordered": false
+      }
     }
   }
 }
