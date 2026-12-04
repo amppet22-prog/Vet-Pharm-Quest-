@@ -142616,6 +142616,179 @@
       "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
       "originalFilename": "Figure-5_COM-HE_4x.jpg",
       "stain": "H&E"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-2022-4/fig4.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-2022-4/fig4.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-2022-4/fig4.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "respiratory"
+      ],
+      "organ": [
+        "trachea/lower airway"
+      ],
+      "disease": [
+        "Fungal (Aspergillus fumigatus) bronchopneumonia"
+      ],
+      "diseaseProcess": [
+        "infection",
+        "inflammation"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "Aspergillus fumigatus"
+      ],
+      "photoType": "cytology",
+      "lecture": [
+        "42"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), 2022 Case 4 (Aug 2022) — Tracy Stokol; ultrasound interpretation with Dr. Amy Todd-Donato"
+      ],
+      "tags": [
+        "eClinPath",
+        "fungal",
+        "aspergillosis",
+        "unlabeled"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 42.1 · Q5"
+        }
+      ],
+      "title": "Tracheal wash: degenerate neutrophils, necrotic material and non-staining septate hyphae (Aspergillus)",
+      "description": "Interpretation per the eClinPath case and figure pages (paraphrased).",
+      "sourceUrl": "https://eclinpath.com/2022-case-4/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Fig4_DC_2022_4.jpg",
+      "sampleType": "tracheal wash (direct smear)",
+      "magnification": "50x objective",
+      "stain": "modified Wright"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-2022-4/fig5.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-2022-4/fig5.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-2022-4/fig5.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "respiratory"
+      ],
+      "organ": [
+        "lung"
+      ],
+      "disease": [
+        "Fungal (Aspergillus fumigatus) bronchopneumonia"
+      ],
+      "diseaseProcess": [
+        "infection",
+        "inflammation"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "Aspergillus fumigatus"
+      ],
+      "photoType": "radiograph",
+      "lecture": [
+        "42"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), 2022 Case 4 (Aug 2022) — Tracy Stokol; ultrasound interpretation with Dr. Amy Todd-Donato"
+      ],
+      "tags": [
+        "eClinPath",
+        "fungal",
+        "aspergillosis",
+        "unlabeled"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 42.1 · Q3"
+        }
+      ],
+      "title": "Thoracic radiograph: diffuse bronchointerstitial to interstitial (nodular) pattern — Aspergillus pneumonia",
+      "description": "Interpretation per the eClinPath case and figure pages (paraphrased).",
+      "sourceUrl": "https://eclinpath.com/2022-case-4/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Fig5_DC_4_2022-600x475.jpg",
+      "modality": "radiography",
+      "imagingPattern": "diffuse bronchointerstitial to interstitial (nodular)"
+    },
+    "photo:clinpath-course-photos/eclinpath/case-2022-4/fig6.jpg": {
+      "id": "photo:clinpath-course-photos/eclinpath/case-2022-4/fig6.jpg",
+      "path": "clinpath-course-photos/eclinpath/case-2022-4/fig6.jpg",
+      "course": [
+        "Clinical Pathology"
+      ],
+      "species": [
+        "horse"
+      ],
+      "bodySystem": [
+        "respiratory"
+      ],
+      "organ": [
+        "lung"
+      ],
+      "disease": [
+        "Fungal (Aspergillus fumigatus) bronchopneumonia"
+      ],
+      "diseaseProcess": [
+        "infection",
+        "inflammation"
+      ],
+      "morphologicDiagnosis": [],
+      "etiology": [
+        "Aspergillus fumigatus"
+      ],
+      "photoType": "ultrasound",
+      "lecture": [
+        "42"
+      ],
+      "exam": [
+        5
+      ],
+      "source": [
+        "eClinPath.com (Cornell University), 2022 Case 4 (Aug 2022) — Tracy Stokol; ultrasound interpretation with Dr. Amy Todd-Donato"
+      ],
+      "tags": [
+        "eClinPath",
+        "fungal",
+        "aspergillosis",
+        "labeled (arrows)"
+      ],
+      "verification": "source-verified",
+      "usedIn": [
+        {
+          "file": "clinpath-referral-case-library.js",
+          "questionId": "referral case 42.1 · Q4"
+        }
+      ],
+      "title": "Thoracic ultrasound, right ICS 14: roughened thickened pleura (red arrow) and multiple thick B-lines — Aspergillus pneumonia",
+      "description": "Interpretation per the eClinPath case and figure pages (paraphrased).",
+      "sourceUrl": "https://eclinpath.com/2022-case-4/2/",
+      "reuseTerms": "CC BY-NC-SA 4.0 — credit eClinPath.com and Cornell University; non-commercial; share-alike",
+      "originalFilename": "Fig6_DC_4_2022-600x400.jpg",
+      "modality": "ultrasonography",
+      "positioning": "right 14th intercostal space",
+      "imagingPattern": "pleural roughening/thickening; multiple B-lines"
     }
   }
 }
