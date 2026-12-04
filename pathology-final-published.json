@@ -18,7 +18,8 @@
       "source": "Lecture 31 · slide 31 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/renal-ecchymoses-puppy.jpg"
     },
     "pathogen-v1:002": {
       "key": "pathogen-v1:002",
@@ -37,7 +38,8 @@
       "source": "Lecture 31 · slide 30 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/tin-cut.jpg"
     },
     "pathogen-v1:003": {
       "key": "pathogen-v1:003",
@@ -56,7 +58,8 @@
       "source": "Lecture 56 · slide 8 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/pyothorax-dog.jpg"
     },
     "pathogen-v1:004": {
       "key": "pathogen-v1:004",
@@ -75,7 +78,8 @@
       "source": "Lecture 56 · slide 27 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/pleuropneumonia-horse.jpg"
     },
     "pathogen-v1:005": {
       "key": "pathogen-v1:005",
@@ -94,7 +98,8 @@
       "source": "Lecture 56 · slide 19 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/embolic-1.jpg"
     },
     "pathogen-v1:006": {
       "key": "pathogen-v1:006",
@@ -132,7 +137,8 @@
       "source": "Lecture 58 · slide 7 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/jaagsiekte.jpg"
     },
     "pathogen-v1:008": {
       "key": "pathogen-v1:008",
@@ -151,7 +157,8 @@
       "source": "Lecture 60 · slide 4 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam6/L60/enamel-hypoplasia-1.jpg"
     },
     "pathogen-v1:009": {
       "key": "pathogen-v1:009",
@@ -170,7 +177,8 @@
       "source": "Lecture 60 · slide 13 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam6/L60/wooden-tongue-cut.jpg"
     },
     "pathogen-v1:010": {
       "key": "pathogen-v1:010",
@@ -189,7 +197,8 @@
       "source": "Lecture 60 · slide 23 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam6/L60/thrush-esophagus.jpg"
     },
     "pathogen-v1:011": {
       "key": "pathogen-v1:011",
@@ -227,7 +236,8 @@
       "source": "Lecture 61 · slide 38 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/feedlot-abscess.jpg"
     },
     "pathogen-v1:013": {
       "key": "pathogen-v1:013",
@@ -246,7 +256,8 @@
       "source": "Lecture 75 · slide 20 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L75/ram-epididymis.jpg"
     },
     "pathogen-v1:014": {
       "key": "pathogen-v1:014",
@@ -265,7 +276,8 @@
       "source": "Lecture 75 · slide 33 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L75/pizzle-1.jpg"
     },
     "pathogen-v1:015": {
       "key": "pathogen-v1:015",
@@ -284,7 +296,8 @@
       "source": "Lecture 75 · slide 36 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L75/fibropapilloma.jpg"
     },
     "pathogen-v1:016": {
       "key": "pathogen-v1:016",
@@ -303,7 +316,8 @@
       "source": "Lecture 76 · slide 40 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/coliform-mastitis.jpg"
     },
     "pathogen-v1:017": {
       "key": "pathogen-v1:017",
@@ -322,7 +336,8 @@
       "source": "Lecture 76 · slide 41 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/summer-mastitis.jpg"
     },
     "pathogen-v1:018": {
       "key": "pathogen-v1:018",
@@ -341,7 +356,8 @@
       "source": "Lecture 76 · slide 42 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/myco-cut.jpg"
     },
     "pathogen-v1:019": {
       "key": "pathogen-v1:019",
@@ -360,7 +376,8 @@
       "source": "Lecture 76 · slide 44 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/ewe-mastitis.jpg"
     },
     "pathogen-v1:020": {
       "key": "pathogen-v1:020",
@@ -379,7 +396,8 @@
       "source": "Lecture 76 · slide 47 (original practice question)",
       "category": "pathogen",
       "difficulty": "Applied",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/bovine-lymphoma.jpg"
     },
     "pathogen-v1:021": {
       "key": "pathogen-v1:021",
@@ -404,7 +422,8 @@
       "source": "Lecture 57 · slide(s) 12–19 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/fibrinous-bp-marbling.jpg"
     },
     "pathogen-v1:022": {
       "key": "pathogen-v1:022",
@@ -429,7 +448,8 @@
       "source": "Lecture 57 · slide(s) 26–27 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/empf.jpg"
     },
     "pathogen-v1:023": {
       "key": "pathogen-v1:023",
@@ -448,7 +468,8 @@
       "source": "Lecture 57 · slide(s) 30–34 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/enzootic-pneumonia.jpg"
     },
     "pathogen-v1:024": {
       "key": "pathogen-v1:024",
@@ -473,7 +494,8 @@
       "source": "Lecture 57 · slide(s) 33–34 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/glasser.jpg"
     },
     "pathogen-v1:025": {
       "key": "pathogen-v1:025",
@@ -498,7 +520,8 @@
       "source": "Lecture 57 · slide(s) 38–40 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/histophilus-lungs.jpg"
     },
     "pathogen-v1:026": {
       "key": "pathogen-v1:026",
@@ -517,7 +540,8 @@
       "source": "Lecture 57 · slide(s) 41–44 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/fog-fever.jpg"
     },
     "pathogen-v1:027": {
       "key": "pathogen-v1:027",
@@ -542,7 +566,8 @@
       "source": "Lecture 57 · slide(s) 44–49 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/dictyocaulus-1.jpg"
     },
     "pathogen-v1:028": {
       "key": "pathogen-v1:028",
@@ -561,7 +586,8 @@
       "source": "Lecture 57 · slide(s) 46;58:7 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/opp.jpg"
     },
     "pathogen-v1:029": {
       "key": "pathogen-v1:029",
@@ -586,7 +612,8 @@
       "source": "Lecture 57 · slide(s) 55–57 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/blasto-histo.jpg"
     },
     "pathogen-v1:030": {
       "key": "pathogen-v1:030",
@@ -605,7 +632,8 @@
       "source": "Lecture 68 · slide(s) 10–12 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/exam7-5-1795000997526-0.jpg"
     },
     "pathogen-v1:031": {
       "key": "pathogen-v1:031",
@@ -630,7 +658,8 @@
       "source": "Lecture 68 · slide(s) 10–13 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/listeria-histo.jpg"
     },
     "pathogen-v1:032": {
       "key": "pathogen-v1:032",
@@ -668,7 +697,8 @@
       "source": "Lecture 68 · slide(s) 18–21 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ehv1-histo.jpg"
     },
     "pathogen-v1:034": {
       "key": "pathogen-v1:034",
@@ -693,7 +723,8 @@
       "source": "Lecture 68 · slide(s) 20–21;34 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/wnv-cord.jpg"
     },
     "pathogen-v1:035": {
       "key": "pathogen-v1:035",
@@ -719,7 +750,8 @@
       "source": "Lecture 68 · slide(s) 23 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/cae-gross.jpg"
     },
     "pathogen-v1:036": {
       "key": "pathogen-v1:036",
@@ -738,7 +770,8 @@
       "source": "Lecture 68 · slide(s) 27;30 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-24-1795041689870-0.jpg"
     },
     "pathogen-v1:037": {
       "key": "pathogen-v1:037",
@@ -764,7 +797,8 @@
       "source": "Lecture 68 · slide(s) 29–30 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-26-1795042903269-0.jpg"
     },
     "pathogen-v1:038": {
       "key": "pathogen-v1:038",
@@ -783,7 +817,8 @@
       "source": "Lecture 68 · slide(s) 32–33 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-27-1795047718689-0.jpg"
     },
     "pathogen-v1:039": {
       "key": "pathogen-v1:039",
@@ -802,7 +837,8 @@
       "source": "Lecture 68 · slide(s) 21;34 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-29-1795048403494-0.jpg"
     },
     "pathogen-v1:040": {
       "key": "pathogen-v1:040",
@@ -828,7 +864,8 @@
       "source": "Lecture 68 · slide(s) 38–40 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/nematode-gross.jpg"
     },
     "pathogen-v1:041": {
       "key": "pathogen-v1:041",
@@ -847,7 +884,8 @@
       "source": "Lecture 68 · slide(s) 42–43 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-40-1795050319103-0.jpg"
     },
     "pathogen-v1:042": {
       "key": "pathogen-v1:042",
@@ -873,7 +911,8 @@
       "source": "Lecture 68 · slide(s) 44 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-68-43-1795051500674-0.jpg"
     },
     "pathogen-v1:043": {
       "key": "pathogen-v1:043",
@@ -899,7 +938,8 @@
       "source": "Lecture 57 · slide(s) 19;56:19 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/embolic-2.jpg"
     },
     "pathogen-v1:044": {
       "key": "pathogen-v1:044",
@@ -924,7 +964,8 @@
       "source": "Lecture 57 · slide(s) 16–17;59 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
-      "needsFigure": false
+      "needsFigure": false,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/interstitial-histo.jpg"
     },
     "visual-v1:001": {
       "key": "visual-v1:001",
