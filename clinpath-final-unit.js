@@ -15,6 +15,7 @@
 let api=null,back=null;
 const NS='clinpath-final-unit',MNS='clinpath-master',STORE='vpq-clinpath-final-unit-v1';
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RT=v=>window.VPQ_RICH?window.VPQ_RICH.render(v):E(v);
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function store(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){return {}}}
 function save(fn){try{const s=store();fn(s);localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
@@ -290,8 +291,8 @@ function navBtns(extra){return '<div class="buttonrow" style="display:flex;flex-
 function order(seed,arr){return arr.slice().sort((a,b)=>hash(seed+a)-hash(seed+b))}
 function opts(it){return it.o.length?order(it.id,it.o):[]}
 const optBtn=(i,x,state,attr)=>{let st='background:#fff;border:1px solid #d8dfea;color:#344f78';if(state==='g')st='background:#e3f6e8;border:2px solid #2e9a57;color:#1d5e36';else if(state==='o')st='background:#fff0e0;border:2px solid #e07b1a;color:#8a4a0c';else if(state==='dim')st='background:#fafafa;border:1px solid #e3e6ee;color:#8a95a8';
- return '<button type="button" '+attr+'="'+i+'" aria-disabled="'+(state!=='')+'" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;font-weight:700;opacity:1;'+st+'">'+'ABCDEFGH'[i]+'. '+E(x)+(state==='g'?' ✓':'')+'</button>'};
-const fmt=t=>E(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+ return '<button type="button" '+attr+'="'+i+'" aria-disabled="'+(state!=='')+'" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;font-weight:700;opacity:1;'+st+'">'+'ABCDEFGH'[i]+'. '+RT(x)+(state==='g'?' ✓':'')+'</button>'};
+const fmt=t=>RT(t);
 const badge=k=>k==='SAID'?SAID:k==='CHECK'?CAU:k==='SLIDE'?SL:AID;
 
 function home(){
@@ -320,8 +321,8 @@ function quick(){const l=LESSONS[L.i],k=L.qi,it=l.check[k];
   return shell('✅ Quick check · '+l.title,navBtns()+box('',(score>=4?'<b style="color:#1d5e36;font-size:16px">🎉 '+score+' / 5</b><p>Nice — you\'ve got this lesson.</p>':'<b style="color:#8a4a0c;font-size:16px">'+score+' / 5</b><p>Worth a second look before moving on.</p>')+'<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" data-vpqfin="lesson-'+L.i+'">↺ Review the lesson</button>'+(L.i<LESSONS.length-1?'<button type="button" data-vpqfin="lesson-'+(L.i+1)+'" style="background:#2f4a6e;color:#fff;border-color:#2f4a6e;font-weight:800">Next: '+E(LESSONS[L.i+1].title)+' ›</button>':'<button type="button" data-vpqfin="case-0" style="background:#2f4a6e;color:#fff;border-color:#2f4a6e;font-weight:800">Try his first case ›</button>')+'</div>','#eefaf3','#c7e7d4'))}
  const o=order('fin:'+l.id+k,it.o),ch=L.ans['c'+k];
  shell('✅ Quick check · '+l.title,navBtns('<button type="button" data-vpqfin="lesson-'+L.i+'">↺ Back to the lesson</button>')+'<small style="color:#5d6d84">Question '+(k+1)+' of 5</small>'+
-  box('','<b style="font-size:14px">'+E(it.q)+'</b>'+(window.VPQ_REF_INTERVALS?.box(it.q)||'')+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqfin-qc')).join('')+
-  (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+(L.reward?' '+E(L.reward):'')+'</p><p style="margin:4px 0 0;font-size:12.5px;white-space:pre-line">'+E(it.ex)+'</p><div style="text-align:right"><button type="button" data-vpqfin="qnext" style="font-weight:800">'+(k<4?'Next question ›':'See my score ›')+'</button></div>':''),'#f4f8fe','#d6e1ef'))}
+  box('','<b style="font-size:14px">'+RT(it.q)+'</b>'+(window.VPQ_REF_INTERVALS?.box(it.q)||'')+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqfin-qc')).join('')+
+  (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+(L.reward?' '+E(L.reward):'')+'</p><p style="margin:4px 0 0;font-size:12.5px;white-space:pre-line">'+RT(it.ex)+'</p><div style="text-align:right"><button type="button" data-vpqfin="qnext" style="font-weight:800">'+(k<4?'Next question ›':'See my score ›')+'</button></div>':''),'#f4f8fe','#d6e1ef'))}
 
 let R={list:[],at:0,chosen:{},title:'',reward:''};
 function run(list,title){if(!list.length)return shell('No questions here yet',navBtns());R={list,at:0,chosen:{},title,reward:''};runRender()}
@@ -330,7 +331,7 @@ function runRender(){const it=R.list[R.at],n=R.list.length,o=opts(it),ch=R.chose
  const nav='<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button type="button" data-vpqfin="home">← Final unit</button><button type="button" data-vpqfin="rprev" '+(R.at===0?'disabled':'')+'>‹ Previous</button><button type="button" data-vpqfin="rnext" '+(R.at>=n-1?'disabled':'')+'>Next ›</button><small style="color:#5d6d84;margin-left:auto">'+(R.at+1)+' of '+n+'</small></div>';
  const answered=Object.values(R.chosen).filter(v=>v!==-1).length,score=R.list.filter((x,i)=>R.chosen[i]!==undefined&&R.chosen[i]!==-1&&(x.o.length?opts(x)[R.chosen[i]]===x.a:R.chosen[i]===1)).length;
  const good=flash?ch===1:o[ch]===it.a;
- shell('🎯 '+R.title,nav+box('','<b style="font-size:16px">'+E(it.q)+'</b>'+(window.VPQ_REF_INTERVALS?.box(it.q)||'')+(flash?(ch===undefined?'<div><button type="button" data-vpqfin="flash-reveal" style="margin-top:8px">Show answer</button></div>':'<p style="font-size:15px"><b>Answer:</b> '+fmt(it.a)+'</p>'):o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqfin-ans')).join(''))+
+ shell('🎯 '+R.title,nav+box('','<b style="font-size:16px">'+RT(it.q)+'</b>'+(window.VPQ_REF_INTERVALS?.box(it.q)||'')+(flash?(ch===undefined?'<div><button type="button" data-vpqfin="flash-reveal" style="margin-top:8px">Show answer</button></div>':'<p style="font-size:15px"><b>Answer:</b> '+fmt(it.a)+'</p>'):o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim','data-vpqfin-ans')).join(''))+
   (ch!==undefined?(flash&&ch===-1?'<p style="margin:6px 0 4px;font-weight:700">Rate your recall:</p><button type="button" data-vpqfin="flash-redo">Redo</button> <button type="button" data-vpqfin="flash-got">Got it</button>':'<p style="margin:6px 0 0;font-weight:700;color:'+(good?'#1d5e36':'#8a4a0c')+'">'+(good?'✓ Correct.':flash?'Review again.':'Not quite — the answer is in green.')+(R.reward?' '+E(R.reward):'')+'</p>'+(it.ex&&it.ex!==it.a?'<p style="margin:4px 0 0;font-size:14px">'+fmt(it.ex)+'</p>':'')+(it.src?'<p style="margin:4px 0 0;font-size:11px;color:#6b7a90">Source: '+E(it.src)+'</p>':'')):''),'#f4f8fe','#d6e1ef')+
   (answered===n?box('🏁 Round finished','<b style="font-size:15px;color:'+(score>=n*.8?'#1d5e36':'#8a4a0c')+'">'+score+' / '+n+'</b><div class="buttonrow" style="margin-top:6px"><button type="button" data-vpqfin="home">← Pick another skill</button></div>','#eefaf3','#c7e7d4'):'')+nav)}
 

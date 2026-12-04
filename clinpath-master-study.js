@@ -6,6 +6,7 @@ const SESSION_KEY='vpq-clinpath-master-session-v2';
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Owner-authored teaching text: escaped Markdown, including blank-line spacing. */
 function formatStudyText(value){
+ if(window.VPQ_RICH)return window.VPQ_RICH.render(value);
  let html=E(value).replace(/\r\n?/g,'\n');
  html=html.replace(/\*\*([^\n*]+)\*\*/g,'<strong>$1</strong>');
  html=html.replace(/(^|[^*])\*([^\n*]+)\*/g,'$1<em>$2</em>');
@@ -2595,7 +2596,7 @@ function drawPrevious(){
  const answer=x.options?.[x.correct]||x.back||'';
  show('Master Study · Previous card',
   '<p>Previously viewed card '+(s.previewIndex+1)+' / '+s.history.length+'</p>'+image+
-  '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
+  '<div class="vpq-cpm-question"><h3>'+formatStudyText(x.q)+'</h3>'+(window.VPQ_REF_INTERVALS?.box(x.q)||'')+'</div>'+
   '<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+'</div>'+
   acronymHelp(x,true)+'<p class="tiny">Earlier rating: '+E(old.rating||'Not rated')+'. Reviewing history does not alter the repeat queue.</p>'+
   '<div class="buttonrow">'+(s.previewIndex>0?btn('← Previous','data-cpm-action','prev'):'')+
@@ -2613,7 +2614,7 @@ function draw(){
  const rated=s.rated[s.i]||null;
  if(s.previewIndex!=null)return drawPrevious();
  show('🧠 Master Study · '+E(x.topic),'<p class="small">Card '+(s.i+1)+' / '+s.pool.length+' · '+E(x.source||'General learning')+'</p>'+photo+
- '<div class="vpq-cpm-question"><h3>'+E(x.q)+'</h3></div>'+
+ '<div class="vpq-cpm-question"><h3>'+formatStudyText(x.q)+'</h3>'+(window.VPQ_REF_INTERVALS?.box(x.q)||'')+'</div>'+
  acronymHelp(x,revealed)+(isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
  (revealed?'<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
