@@ -30,6 +30,37 @@ async function request(path,token,method,payload,allowMissing=false){
  if(!r.ok){let message='HTTP '+r.status;try{message=(await r.json()).message||message}catch{}throw Error(message)}
  return r.json();
 }
+
+const PHOTOFILE='media-library/catalog.json';
+async function readPhotoCatalog(token){
+ const meta=await request(PHOTOFILE,token);
+ if(!meta?.sha)throw Error('Photo catalog SHA unavailable.');
+ let data;
+ if(meta.content&&meta.encoding==='base64')data=JSON.parse(dec(meta.content));
+ else{const response=await fetch(API+PHOTOFILE+'?ref=main',{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'}});if(!response.ok)throw Error('Cannot read canonical photo catalog: HTTP '+response.status);data=await response.json()}
+ if(data?.schemaVersion!==1||!data.photos||Array.isArray(data.photos))throw Error('Invalid canonical photo catalog.');
+ return {sha:meta.sha,data};
+}
+async function registerParaAssociation(token,item,record,progress){
+ const path=record.photo.startsWith('./')?record.photo.slice(2):'';
+ if(!path)return;
+ progress('Validating registered photo and updating its canonical association…');
+ const {sha,data}=await readPhotoCatalog(token);
+ const matches=Object.entries(data.photos).filter(([id,p])=>p.path===path&&p.id===id);
+ if(matches.length!==1)throw Error('Select a uniquely registered photo in the Master Photo Reference Bank.');
+ const [id,photo]=matches[0];
+ if(item.photoId&&item.photoId!==id)throw Error('Photo ID and path do not match. Re-select the photograph.');
+ if(item.photoChanged&&(!record.photoCredit||!record.photoRights))throw Error('Confirm attribution and reuse permission.');
+ record.photoId=id;
+ // Preserve previous associations as historical references; do not remove other contributors' usage.
+ const usage=Array.isArray(photo.usedIn)?photo.usedIn:[];
+ const association={file:PARAFILE,questionId:item.id};
+ if(usage.some(u=>u.file===association.file&&u.questionId===association.questionId))return;
+ photo.usedIn=[...usage,association];
+ // GitHub rejects stale SHA. A concurrent update must be reloaded, never overwritten.
+ await request(PHOTOFILE,token,'PUT',{message:'Register Parasitology photo usage '+item.id,content:enc(JSON.stringify(data,null,2)+'\n'),sha,branch:'main'});
+}
+
 async function publish(token,item,progress=()=>{},target='master'){
  const isCy=target==='cytology',isOH=target==='one-health',isPara=target==='parasitology',file=isPara?PARAFILE:isOH?OHFILE:isCy?CYFILE:FILE;
  if(!token)throw Error('GitHub publishing token required.');
@@ -67,6 +98,7 @@ async function publish(token,item,progress=()=>{},target='master'){
 
  if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'')}else if(item.skill)record.skill=String(item.skill).slice(0,40);
  if(Array.isArray(item.answers)){const ans=item.answers.filter(v=>typeof v==='string'&&options.includes(v)).slice(0,6);if(ans.length>1)record.answers=ans}
+ if(isPara)await registerParaAssociation(token,item,record,progress);
  parsed.cards[item.id]=record;
  progress('Publishing question updates to GitHub…');
  await request(file,token,'PUT',{message:'Publish '+(isPara?'Parasitology':isOH?'One Health Final': 'Clinical Pathology Master Study')+' card '+item.id,content:enc(JSON.stringify(parsed,null,2)+'\n'),...(current?.sha?{sha:current.sha}:{}),branch:'main'});
