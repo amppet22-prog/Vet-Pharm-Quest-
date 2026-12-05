@@ -1,8 +1,10 @@
 /* Additive Clinical Pathology Master Study. No referral-case or XP mutations. */
 window.VPQ_CLINPATH_MASTER=(function(){
 'use strict';
-const KEY='vpq-clinpath-master-v1';
-const SESSION_KEY='vpq-clinpath-master-session-v2';
+let subject='clinpath';
+const isPara=()=>subject==='parasitology';
+const key=()=>isPara()?'vpq-parasitology-master-v1':'vpq-clinpath-master-v1';
+const sessionKey=()=>isPara()?'vpq-parasitology-master-session-v2':'vpq-clinpath-master-session-v2';
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Owner-authored teaching text: escaped Markdown, including blank-line spacing. */
 function formatStudyText(value){
@@ -2495,21 +2497,21 @@ function glossary(query=''){const term=String(query).trim().toLowerCase();const 
 function installStyles(){if(document.getElementById('vpq-cpm-theme'))return;const style=document.createElement('style');style.id='vpq-cpm-theme';style.textContent="#modalBody .vpq-cpm{font-family:inherit;color:#263f5c;font-size:15px;line-height:1.5}\n#modalBody .vpq-cpm .vpq-cpm-question{background:#eef5ff;border:3px solid #668fc6;border-left:8px solid #426fae;border-radius:15px;padding:17px 20px;margin:13px 0 16px;box-shadow:0 5px 14px rgba(53,98,151,.13)}\n#modalBody .vpq-cpm .vpq-cpm-question h3{font-size:clamp(20px,2.7vw,27px);line-height:1.35;font-weight:900;color:#1e467a;margin:5px 0}\n#modalBody .vpq-cpm .vpq-cpm-response{background:#f0f9f6;border:2px solid #acd8cb;border-radius:12px;padding:14px 17px;margin:12px 0;color:#264e49;font-size:17px;line-height:1.6}\n#modalBody .vpq-cpm .vpq-cpm-response b{font-size:18px;font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-response, #modalBody .vpq-cpm .vpq-cpm-response p{font-size:17px!important;line-height:1.65!important;color:#264e49!important}\n#modalBody .vpq-cpm .vpq-cpm-response b, #modalBody .vpq-cpm .vpq-cpm-response strong{font-size:18px!important;font-weight:900!important}\n#modalBody .vpq-cpm .vpq-cpm-response p{margin:12px 0 4px}\n#modalBody .vpq-cpm .vpq-cpm-formatted{white-space:normal;overflow-wrap:anywhere;margin:8px 0;line-height:1.7}\n#modalBody .vpq-cpm .vpq-cpm-formatted strong{font-weight:900}\n#modalBody .vpq-cpm .vpq-cpm-formatted em{font-style:italic}\n#modalBody .vpq-cpm .vpq-cpm-rating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}\n#modalBody .vpq-cpm .vpq-cpm-rating button{white-space:normal;min-height:48px;border-width:2px}\n#modalBody .vpq-cpm [data-cpm-rating=\"redo\"]{background:#fff1e9;border-color:#ebb798;color:#814522}\n#modalBody .vpq-cpm [data-cpm-rating=\"almost\"]{background:#fff9e7;border-color:#e7d18b;color:#735718}\n#modalBody .vpq-cpm [data-cpm-rating=\"got\"]{background:#edf8f1;border-color:#9fcfb1;color:#285e43}\n#modalBody .vpq-cpm select,#modalBody .vpq-cpm textarea{background:white;border:2px solid #bdd2e8;border-radius:11px;padding:9px;color:#263f5c;font:inherit;max-width:100%}\n#modalBody .vpq-cpm .choice{font-size:15px;line-height:1.45;padding:12px 14px;text-align:left;white-space:normal}\n#modalBody .vpq-cpm .vpq-cpm-photo{display:block;width:min(100%,620px);height:auto;max-height:470px;object-fit:contain;margin:14px auto;border:2px solid #d8e7f6;border-radius:12px}\n@media(max-width:540px){#modalBody .vpq-cpm .vpq-cpm-rating{gap:5px}#modalBody .vpq-cpm .vpq-cpm-rating button{font-size:12px;padding:9px 5px}#modalBody .vpq-cpm .vpq-cpm-question{padding:13px}}";document.head.appendChild(style)}
 function show(title,html){api.showModal(title,'<div class="vpq-cpm">'+html+'</div>')}
 let api=null,session=null,pendingPublish=null,editTarget=null,rewardNotice='',settings={mode:'flash',scope:'all',size:25};
-function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
-function store(x){try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch{return false}}
-function data(){const d=read();return {ratings:{...window.VPQ_CYTOLOGY_UNIT?.masterRatings?.(),...d.ratings},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
-function all(){const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...referenceCards,...exam4MasteryCards,...acronymCards,...(window.VPQ_CYTOLOGY_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM1_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM2_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM3_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM4_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_FINAL_UNIT?.masterItems?.()||[]),...(window.VPQ_STATION_BANK?.masterItems?.()||[]),...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
+function read(){try{return JSON.parse(localStorage.getItem(key())||'{}')||{}}catch{return {}}}
+function store(x){try{localStorage.setItem(key(),JSON.stringify(x));return true}catch{return false}}
+function data(){const d=read();if(isPara())return {ratings:{...window.VPQ_PATHOGEN_ATLAS?.masterRatings?.(),...d.ratings},stars:d.stars||{},edits:{},added:[]};return {ratings:{...window.VPQ_CYTOLOGY_UNIT?.masterRatings?.(),...d.ratings},stars:d.stars||{},edits:d.edits||{},added:d.added||[]}}
+function all(){if(isPara())return window.VPQ_PATHOGEN_ATLAS?.masterItems?.()||[];const d=data(),existing=(window.VPQ_CLINPATH_LAB?.questions||[]).map(x=>({id:x.id,topic:x.unit,q:x.prompt,options:x.answers,correct:x.correct,why:x.why,source:x.source,exams:['1','2','3','4']}));const published=window.VPQ_MASTER_PUBLISHER?.all?.()||{};const additional=window.VPQ_CLINPATH_EXAM5_CLASSMATE?.questions||[];const base=[...bank,...cards,...existing,...additional,...referenceCards,...exam4MasteryCards,...acronymCards,...(window.VPQ_CYTOLOGY_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM1_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM2_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM3_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_EXAM4_UNIT?.masterItems?.()||[]),...(window.VPQ_CLINPATH_FINAL_UNIT?.masterItems?.()||[]),...(window.VPQ_STATION_BANK?.masterItems?.()||[]),...d.added];const ids=new Set(base.map(x=>x.id));for(const [id,item] of Object.entries(published))if(!ids.has(id))base.push({...item,id});return base.map(x=>({...x,...(published[x.id]||{}),...(d.edits[x.id]||{})})).filter(x=>!x.hidden)}
 function order(a){const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function shuffleImportedChoices(x){if(!(x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
+function shuffleImportedChoices(x){if(!(isPara()||x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;const entries=order(x.options.map((answer,index)=>({answer,index})));return {...x,options:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===x.correct)};}
 function saveSession(){
  if(!session)return;
- try{localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],previewIndex:session.previewIndex,rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
+ try{localStorage.setItem(sessionKey(),JSON.stringify({version:2,ids:session.pool.map(x=>x.id),i:session.i,face:session.face,choice:session.choice,history:session.history||[],previewIndex:session.previewIndex,rated:session.rated||{},settings:{...settings},choiceOrders:session.choiceOrders||{}}))}catch(error){console.warn('[Master Study] Session save failed',error)}
 }
-function clearSession(){session=null;try{localStorage.removeItem(SESSION_KEY)}catch{}}
+function clearSession(){session=null;try{localStorage.removeItem(sessionKey())}catch{}}
 function restoreSession(){
  if(session)return true;
  try{
-  const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+  const saved=JSON.parse(localStorage.getItem(sessionKey())||'null');
   if(!saved||saved.version!==2||!Array.isArray(saved.ids)||!saved.ids.length)return false;
   const lookup=new Map(all().map(x=>[x.id,x]));
   const ids=saved.ids.filter(id=>lookup.has(id));if(!ids.length){clearSession();return false}
@@ -2541,7 +2543,12 @@ function filtered(){const d=data();return all().filter(x=>settings.scope==='all'
 function btn(title,attr,value){return '<button type="button" '+attr+'="'+E(value)+'">'+title+'</button>'}
 function recoveryAvailable(){const ratings=data().ratings;return Object.values(ratings).some(x=>x==='got'||x==='redo'||x==='almost')}
 function remainingReviewCount(){const ratings=data().ratings;return filtered().filter(x=>ratings[x.id]!=='got'&&(settings.mode!=='mc'||x.options?.length>=2)).length}
+function switchSubject(next){if(subject===next)return;saveSession();subject=next;session=null;editTarget=null;pendingPublish=null;rewardNotice='';settings={mode:next==='parasitology'?'mc':'mixed',scope:'all',size:25};restoreSession()}
+function openParasitology(){switchSubject('parasitology');paraHome()}
+function openClinical(){switchSubject('clinpath');home()}
+function paraHome(){const d=data(),items=all(),topics=[...new Set(items.map(x=>x.topic))].sort(),resumable=restoreSession(),recoverable=!resumable&&recoveryAvailable();show('Parasitology · Master Study','<p>Review canonical lecture questions. Exam divisions have not been confirmed; use lecture pools or cumulative review. Current questions are multiple choice.</p><div class="infobox"><b>'+items.length+' questions</b> · '+Object.values(d.stars).filter(Boolean).length+' starred</div><label>Pool <select data-cpm-setting="scope">'+[['all','All available Parasitology'],['star','Starred only'],['redo','Redo + Almost'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label><label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+n+'</option>').join('')+'</select></label><div class="buttonrow">'+(resumable?btn('Resume where I left off','data-cpm-action','resume'):recoverable?btn('Continue saved progress','data-cpm-action','recover'):'')+btn('New deck / reset deck','data-cpm-action','start')+btn('Back to Parasitology','data-cpm-action','home')+'</div><p class="tiny">Study sessions and ratings are saved separately from Clinical Pathology. Owner editing is not enabled in this preview.</p>')}
 function home(){
+ if(isPara())return paraHome();
  const d=data(),items=all();const topics=[...new Set(items.map(x=>x.topic))].sort();
  const resumable=restoreSession(),recoverable=!resumable&&recoveryAvailable();
  show('🧠 Clinical Pathology · Master Study','<p>General learning only — no referral patient cases. Choose flashcards, multiple choice, or both. The same questions can reinforce multiple exams.</p>'+
@@ -2560,7 +2567,7 @@ function start(){
  if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));
  const orders={},sorted=order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const prepared=sorted.map(x=>{
-  if(!(x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
+  if(!(isPara()||x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:prepared,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
@@ -2581,7 +2588,7 @@ function recover(){
  const prepared=order(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const orders={};
  const reviewed=prepared.map(x=>{
-  if(!(x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
+  if(!(isPara()||x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
  session={pool:reviewed,i:0,face:false,choice:null,history:[],previewIndex:null,rated:{},choiceOrders:orders};
@@ -2609,7 +2616,7 @@ function draw(){
   clearSession();
   return show('🏁 Master Study finished','<h3>Deck complete!</h3><p>Saved ratings and stars remain available. Start a new deck to review mastered cards again.</p>'+btn('New deck','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
  }
- const x=s.pool[s.i],d=data(),isMC=settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
+ const x=s.pool[s.i],d=data(),isMC=isPara()||settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
  const photo=x.cytology?x.photos.map(p=>'<img class="vpq-cpm-photo" src="'+E(p)+'" alt="Study image">').join(''):x.photo&&(/^(https:\/\/|\.\/master-study-photos\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" class="vpq-cpm-photo" alt="Study image">':'';
  const rated=s.rated[s.i]||null;
  if(s.previewIndex!=null)return drawPrevious();
@@ -2618,7 +2625,7 @@ function draw(){
  acronymHelp(x,revealed)+(isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
  (revealed?'<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
- '<div class="buttonrow">'+(s.history.length?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+btn('✏️ Edit','data-cpm-action','edit')+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
+ '<div class="buttonrow">'+(s.history.length?btn('← Previous','data-cpm-action','prev'):'')+btn(d.stars[x.id]?'★ Starred':'☆ Star','data-cpm-action','star')+(isPara()?'':btn('✏️ Edit','data-cpm-action','edit'))+btn('Next →','data-cpm-action','next')+btn('Study menu','data-cpm-action','menu')+'</div>'+
  (rewardNotice?'<p class="vpq-cpm-reward" role="status" style="font-weight:900;color:#285e43;font-size:15px">'+E(rewardNotice)+'</p>':'')+
  '<p class="tiny"><b>Keyboard:</b> Space = flip · 1–4 = select MC answer · after reveal, 1 = Redo, 2 = Almost, 3 = Got It · Q = Previous · W = Next.</p><p class="tiny">Review status: '+E(rated||d.ratings[x.id]||'Not rated')+'. Progress is saved automatically. Previous lets you inspect an earlier card without bringing it back into the review queue.</p>');
  saveSession();
@@ -2722,12 +2729,13 @@ function init(context){
   const insert=mode==='paragraph'?'\n\n':mode==='bold'?'**'+(selected||'text')+'**':'*'+(selected||'text')+'*';
   target.setRangeText(insert,start,end,'select');target.focus();return;
  }
+ if(isPara()&&['data-cpm-save','data-cpm-edit-id','data-cpm-publish-open','data-cpm-publish-confirm'].some(a=>b.hasAttribute(a)))return;
  if(b.hasAttribute('data-cpm-save'))return save(b.dataset.cpmSave);
  if(b.hasAttribute('data-cpm-edit-id')){editTarget=b.dataset.cpmEditId;return edit(false)}
  if(b.hasAttribute('data-cpm-publish-open'))return publishForm(b.dataset.cpmPublishOpen);
  if(b.hasAttribute('data-cpm-publish-confirm')){publishNow(b);return}
  if(b.hasAttribute('data-cpm-rating')&&session){
-  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();
+  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();if(isPara()&&rating==='got'&&session.choice!==item.correct)return;
   d.ratings[item.id]=rating;store(d);
   if(item.cytology&&rating!=='got')window.VPQ_CYTOLOGY_UNIT?.markMastery?.(item.id,rating);
   session.rated[session.i]=rating;
@@ -2757,11 +2765,12 @@ function init(context){
  }
  if(b.hasAttribute('data-cpm-choice')&&session&&session.choice===null){session.choice=Number(b.dataset.cpmChoice);saveSession();return draw()}
  const action=b.dataset.cpmAction;
- if(action==='home')return window.VPQ_CLINPATH_REFERENCE_HUB?.open?.();
+ if(action==='home')return isPara()?window.VPQ_PATHOGEN_ATLAS?.courseHub?.():window.VPQ_CLINPATH_REFERENCE_HUB?.open?.();
  if(action==='menu'){rewardNotice='';return home()}
  if(action==='start')return start();
  if(action==='resume'){if(restoreSession())return draw();return home()}
  if(action==='recover')return recover()
+ if(isPara()&&['manage','glossary','edit','add'].includes(action))return paraHome();
  if(action==='manage')return manage();
  if(action==='glossary')return glossary();
  if(action==='next'&&session){
@@ -2806,5 +2815,5 @@ function isStarred(id){return !!data().stars[id]}
 function toggleStar(id){const d=data();d.stars[id]=!d.stars[id];if(!d.stars[id])delete d.stars[id];store(d);return !!d.stars[id]}
 function starButton(id){const on=isStarred(id);return '<button type="button" data-vpq-star="'+E(id)+'" aria-pressed="'+on+'" title="Star this question (also starred in Master Study)" style="'+(on?'background:#fff4cc;border-color:#e0b100;color:#7a5a00;font-weight:800':'')+'">'+(on?'★ Starred':'☆ Star')+'</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vpq-star]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const id=b.dataset.vpqStar,on=toggleStar(id);document.querySelectorAll('[data-vpq-star]').forEach(x=>{if(x.dataset.vpqStar===id)x.outerHTML=starButton(id)})},true);
-return Object.freeze({init,home,all,markCytology,editById,isStarred,toggleStar,starButton});
+return Object.freeze({init,home:openClinical,openParasitology,all,markCytology,editById,isStarred,toggleStar,starButton});
 })();
