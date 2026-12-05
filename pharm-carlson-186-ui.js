@@ -51,7 +51,7 @@ function home(message=''){
  screen.innerHTML='<div class="pg2-actions"><button type="button" class="btn" data-pg2learning="1">← Pharmacology Learning Center</button></div><h2>📚 Professor Guide · 186 prompts + your cards</h2>'+
  '<p>Recall the answer before revealing it. You can correct questions, add your own cards, and export/import your personal collection. The original instructor guide remains intact in GitHub.</p>'+
  (message?'<div class="note">'+esc(message)+'</div>':'')+
- '<div class="note"><b>'+viewed+' / 186 original prompts viewed</b> · '+personal.added.length+' added cards · '+known+' understood · '+weak+' to review</div>'+
+ '<div class="note"><b>'+viewed+' / '+source.length+' prompts viewed</b> · '+personal.added.length+' added cards · '+known+' understood · '+weak+' to review</div>'+
  '<h3>Select lecture groups</h3><div class="pg2-grid">'+groups.map(g=>'<label><input type="checkbox" data-pg2group="'+esc(g)+'" '+(chosen.has(g)?'checked':'')+'><span><b>'+esc(g)+'</b><small>'+items.filter(x=>x.lecture===g).length+' cards</small></span></label>').join('')+'</div>'+
  '<p>'+pool().length+' cards in selected groups. Short rounds prioritize unseen and missed cards.</p>'+
  '<div class="pg2-actions"><button class="btn primary" data-pg2start="short">🎲 12-card recall round</button><button class="btn green" data-pg2start="full">📖 Review all selected</button><button class="btn pink" data-pg2start="weak">↻ Review weak cards</button></div>'+
@@ -92,7 +92,7 @@ function edit(id){
  (c&&base.has(c.id)&&personal.overrides[c.id]?'<button type="button" class="btn" data-pg2reset="'+esc(c.id)+'">Restore original</button>':'')+'</div></form>';
 }
 function browse(){
- screen.innerHTML='<h2>✏️ Choose a card to edit</h2><p>Original 186 questions plus your personal additions. Changes to original cards are local overrides.</p>'+
+ screen.innerHTML='<h2>✏️ Choose a card to edit</h2><p>His 186 study-guide questions (plus 11 from the class list) and your personal additions. Changes to original cards are local overrides.</p>'+
  '<label>Filter questions<input id="pg2Search" placeholder="Search by drug, lecture or question"></label>'+
  '<div id="pg2Browse">'+every().map(x=>'<button class="pg2-list" data-pg2edit="'+esc(x.id)+'"><b>'+esc(x.lecture)+'</b> · '+esc(x.prompt)+'</button>').join('')+'</div><button class="btn" data-pg2home="1">← All cards</button>';
 }
