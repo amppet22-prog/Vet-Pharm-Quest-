@@ -102,16 +102,16 @@ const data={
  clinpath:[
   // Physical equipment hotspots match the approved 1672×941 laboratory artwork.
   // Existing actions are reused, including the clinical reference and patient cases.
-  {x:23,y:34,w:8,h:15,walk:27,label:'CBC / Hematology',hint:'CBC: red cells, white cells, platelets and the smear',action:'vpqStationCBC'},
-  {x:32,y:34,w:8.5,h:15,walk:36,label:'Chemistry / Biochemistry',hint:'Kidney, liver, proteins, glucose and electrolytes',action:'vpqStationChem'},
-  {x:41.5,y:34,w:8.5,h:15,walk:46,label:'Coagulation',hint:'PT, aPTT and hemostasis questions',action:'advancedCoag'},
-  {x:51,y:34,w:8,h:15,walk:55,label:'Blood Gas',hint:'Blood gas and acid-base interpretation',action:'advancedGas'},
-  {x:60,y:34,w:8.5,h:15,walk:64,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
-  {x:68,y:34,w:9,h:15,walk:72,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
-  {x:76,y:34,w:10,h:15,walk:82,label:'Fecal Diagnostics',hint:'Sample collection and diagnostic handling practice',action:'vpqClassicSamples'},
-  {x:39,y:50,w:11,h:15,walk:44,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
-  {x:61,y:50,w:11,h:15,walk:66,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
-  {x:5,y:26,w:13,h:7,walk:11,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
+  {x:24,y:36,w:7,h:13,walk:27,label:'CBC / Hematology',hint:'CBC: red cells, white cells, platelets and the smear',action:'vpqStationCBC'},
+  {x:31.5,y:36,w:8.5,h:13,walk:36,label:'Chemistry / Biochemistry',hint:'Kidney, liver, proteins, glucose and electrolytes',action:'vpqStationChem'},
+  {x:40.5,y:36,w:8,h:13,walk:44,label:'Coagulation',hint:'PT, aPTT and hemostasis questions',action:'advancedCoag'},
+  {x:48.5,y:36,w:7,h:13,walk:52,label:'Blood Gas',hint:'Blood gas and acid-base interpretation',action:'advancedGas'},
+  {x:56,y:36,w:7.5,h:13,walk:60,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
+  {x:64,y:36,w:8.5,h:13,walk:68,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
+  {x:73,y:36,w:14,h:13,walk:80,label:'Fecal Diagnostics',hint:'Parasitology atlas, fecal diagnostics and patient cases',action:'vpqParasitologyHub'},
+  {x:0.5,y:63,w:11,h:22,walk:12,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
+  {x:66,y:51,w:8,h:14,walk:70,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
+  {x:3,y:29,w:12,h:5.5,walk:9,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
  ],
  isolation:[
   // Targets follow the illustrated physical stations, not decorative floor space.
