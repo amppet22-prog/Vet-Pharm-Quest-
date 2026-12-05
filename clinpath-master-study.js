@@ -2522,7 +2522,7 @@ function restoreSession(){
   if(saved.settings?.scope)settings.scope=saved.settings.scope;
   if(saved.settings?.size)settings.size=saved.settings.size;
   const choices=saved.choiceOrders||{};
-  session={pool:ids.map(id=>applyChoiceOrder(lookup.get(id),choices[id])),i:Math.max(0,Math.min(Number(saved.i)||0,ids.length)),face:!!saved.face,choice:Number.isInteger(saved.choice)?saved.choice:null,history:Array.isArray(saved.history)?saved.history:[],previewIndex:Number.isInteger(saved.previewIndex)?saved.previewIndex:null,rated:saved.rated||{},choiceOrders:choices};
+  session={pool:ids.map(id=>applyChoiceOrder(prepareRecall(lookup.get(id)),choices[id])),i:Math.max(0,Math.min(Number(saved.i)||0,ids.length)),face:!!saved.face,choice:Number.isInteger(saved.choice)?saved.choice:null,history:Array.isArray(saved.history)?saved.history:[],previewIndex:Number.isInteger(saved.previewIndex)?saved.previewIndex:null,rated:saved.rated||{},choiceOrders:choices};
   // Older resumable sessions had a cursor but no separate Previous history.
   if(!session.history.length&&session.i>0)session.history=session.pool.slice(0,session.i).map((x,n)=>({id:x.id,rating:session.rated[n]||data().ratings[x.id]||null}));
   return true;
@@ -2549,7 +2549,7 @@ function remainingReviewCount(){const ratings=data().ratings;return filtered().f
 function switchSubject(next){if(subject===next)return;saveSession();subject=next;session=null;editTarget=null;pendingPublish=null;rewardNotice='';settings={mode:next==='parasitology'?'mc':'flash',scope:'all',size:25};restoreSession()}
 function openParasitology(){switchSubject('parasitology');paraHome()}
 function openClinical(){switchSubject('clinpath');home()}
-function paraHome(){const d=data(),items=all(),topics=[...new Set(items.map(x=>x.topic))].sort(),resumable=restoreSession(),recoverable=!resumable&&recoveryAvailable();show('Parasitology · Master Study','<p>Review canonical lecture questions. Exam divisions have not been confirmed; use lecture pools or cumulative review. Current questions are multiple choice, including '+items.filter(x=>x.photoRequired).length+' photographic identification questions.</p><div class="infobox"><b>'+items.length+' questions</b> · '+Object.values(d.stars).filter(Boolean).length+' starred</div><label>Pool <select data-cpm-setting="scope">'+[['all','All available Parasitology'],['visual','Photograph identification'],['star','Starred only'],['redo','Redo + Almost'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label><label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+n+'</option>').join('')+'</select></label><div class="buttonrow">'+(resumable?btn('Resume where I left off','data-cpm-action','resume'):recoverable?btn('Continue saved progress','data-cpm-action','recover'):'')+btn('New deck / reset deck','data-cpm-action','start')+btn('Back to Parasitology','data-cpm-action','home')+'</div><p class="tiny">Study sessions and ratings are saved separately from Clinical Pathology. Owner editing is not enabled in this preview.</p>')}
+function paraHome(){const d=data(),items=all(),topics=[...new Set(items.map(x=>x.topic))].sort(),resumable=restoreSession(),recoverable=!resumable&&recoveryAvailable();show('Parasitology · Master Study','<p>Review canonical lecture questions. Exam divisions have not been confirmed; use lecture pools or cumulative review. Choose multiple choice, reviewed open recall, or mixed practice. Includes '+items.filter(x=>x.photoRequired).length+' photographic identification questions.</p><div class="infobox"><b>'+items.length+' questions</b> · '+Object.values(d.stars).filter(Boolean).length+' starred · '+items.filter(x=>x.recallPrompt).length+' reviewed recall variants</div><label>Mode <select data-cpm-setting="mode">'+[['mc','Multiple choice'],['flash','Open recall flashcards'],['mixed','Mixed practice']].map(([k,v])=>'<option value="'+k+'" '+(settings.mode===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Pool <select data-cpm-setting="scope">'+[['all','All available Parasitology'],['visual','Photograph identification'],['star','Starred only'],['redo','Redo + Almost'],...topics.map(t=>[t,t])].map(([k,v])=>'<option value="'+E(k)+'" '+(settings.scope===k?'selected':'')+'>'+E(v)+'</option>').join('')+'</select></label><label>Questions <select data-cpm-setting="size">'+[10,25,50,'all'].map(n=>'<option '+(settings.size==n?'selected':'')+' value="'+n+'">'+n+'</option>').join('')+'</select></label><div class="buttonrow">'+(resumable?btn('Resume where I left off','data-cpm-action','resume'):recoverable?btn('Continue saved progress','data-cpm-action','recover'):'')+btn('New deck / reset deck','data-cpm-action','start')+btn('Back to Parasitology','data-cpm-action','home')+'</div><p class="tiny">Study sessions and ratings are saved separately from Clinical Pathology. Owner editing is not enabled in this preview.</p>')}
 function home(){
  if(isPara())return paraHome();
  const d=data(),items=all();const topics=[...new Set(items.map(x=>x.topic))].sort();
@@ -2563,13 +2563,16 @@ function home(){
  (recoverable?'<p class="tiny"><b>Older progress detected:</b> Your card ratings are saved, but the original shuffled position is unavailable. Continue saved progress skips Got It cards and prioritizes Redo and Almost cards within the selected pool.</p>':'')+
  '<p class="tiny">Progress saves automatically on this browser. Got It cards stay retired until you reset the deck. Almost returns after about 6 cards; Redo after about 2. New deck resets the study queue (not saved ratings or earned XP).</p>');
 }
+function modeEligible(x){return !isPara()||settings.mode!=='flash'||!!x.recallPrompt}
+function cardIsMC(x){return isPara()?settings.mode==='mc'||!x.recallPrompt||(settings.mode==='mixed'&&!x.useRecall):settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length)}
+function prepareRecall(x){return isPara()?{...x,useRecall:!!x.recallPrompt&&(settings.mode==='flash'||settings.mode==='mixed')}:x}
 function start(){
  rewardNotice='';const root=api?.body;
  for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[])){settings[el.dataset.cpmSetting]=el.value}
- let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);
+ let pool=filtered();if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);pool=pool.filter(modeEligible);
  if(!pool.length)return show('No questions match','<p>Change your filters or choose the mixed/flashcard mode.</p>'+btn('Back','data-cpm-action','menu'));
  const orders={},sorted=order(pool).slice(0,settings.size==='all'?pool.length:Number(settings.size));
- const prepared=sorted.map(x=>{
+ const prepared=sorted.map(raw=>{const x=prepareRecall(raw);
   if(!(isPara()||x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
@@ -2584,13 +2587,13 @@ function recover(){
  for(const el of (root?.querySelectorAll?.('[data-cpm-setting]')||[]))settings[el.dataset.cpmSetting]=el.value;
  const ratings=data().ratings;
  let pool=filtered().filter(x=>ratings[x.id]!=='got');
- if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);
+ if(settings.mode==='mc')pool=pool.filter(x=>x.options?.length>=2);pool=pool.filter(modeEligible);
  if(!pool.length)return show('🏁 Review complete','<p>No unmastered cards remain in this pool. Your saved ratings and XP are safe.</p>'+btn('← Study menu','data-cpm-action','menu'));
  // Known misses appear first; fresh cards are shuffled behind them.
  const priority=x=>ratings[x.id]==='redo'?0:ratings[x.id]==='almost'?1:2;
  const prepared=order(pool).sort((a,b)=>priority(a)-priority(b)).slice(0,settings.size==='all'?pool.length:Number(settings.size));
  const orders={};
- const reviewed=prepared.map(x=>{
+ const reviewed=prepared.map(raw=>{const x=prepareRecall(raw);
   if(!(isPara()||x.id?.startsWith('class5-')||x.reference||x.mastery4)||!Array.isArray(x.options)||x.options.length<2)return x;
   const perm=order(x.options.map((_,i)=>i));orders[x.id]=perm;return applyChoiceOrder(x,perm);
  });
@@ -2600,13 +2603,13 @@ function recover(){
 function feedbackGraphic(x){return window.VPQ_CYTOLOGY_UNIT?.feedbackGraphic?.(x)||''}
 function drawPrevious(){
  const s=session,old=s.history[s.previewIndex];if(!old){s.previewIndex=null;return draw()}
- const x=all().find(v=>v.id===old.id)||s.pool.find(v=>v.id===old.id);
+ const x=s.pool.find(v=>v.id===old.id)||all().find(v=>v.id===old.id);
  if(!x){s.previewIndex=null;return draw()}
  const image=x.cytology?x.photos.map(p=>'<img class="vpq-cpm-photo" src="'+E(p)+'" alt="Study image">').join(''):x.photo?'<img class="vpq-cpm-photo" src="'+E(x.photo)+'" alt="Study image">':'';
  const answer=x.options?.[x.correct]||x.back||'';
  show('Master Study · Previous card',
   '<p>Previously viewed card '+(s.previewIndex+1)+' / '+s.history.length+'</p>'+image+
-  '<div class="vpq-cpm-question"><h3>'+formatStudyText(x.q)+'</h3>'+(window.VPQ_REF_INTERVALS?.box(x.q)||'')+'</div>'+
+  '<div class="vpq-cpm-question"><h3>'+formatStudyText(isPara()&&!cardIsMC(x)?x.recallPrompt:x.q)+'</h3>'+(window.VPQ_REF_INTERVALS?.box(x.q)||'')+'</div>'+
   '<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+(isPara()&&x.sourceUrl?'<p class="tiny">'+E(x.source)+' · <a href="'+E(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Source reference</a></p>':'')+'</div>'+
   acronymHelp(x,true)+'<p class="tiny">Earlier rating: '+E(old.rating||'Not rated')+'. Reviewing history does not alter the repeat queue.</p>'+
   '<div class="buttonrow">'+(s.previewIndex>0?btn('← Previous','data-cpm-action','prev'):'')+
@@ -2619,13 +2622,13 @@ function draw(){
   clearSession();
   return show('🏁 Master Study finished','<h3>Deck complete!</h3><p>Saved ratings and stars remain available. Start a new deck to review mastered cards again.</p>'+btn('New deck','data-cpm-action','start')+btn('Reference Map','data-cpm-action','home'));
  }
- const x=s.pool[s.i],d=data(),isMC=isPara()||settings.mode==='mc'||(settings.mode==='mixed'&&x.options?.length),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
+ const x=s.pool[s.i],d=data(),isMC=cardIsMC(x),answer=x.options?.[x.correct]||x.back||'',revealed=s.face||s.choice!==null;
  const photo=x.cytology?x.photos.map(p=>'<img class="vpq-cpm-photo" src="'+E(p)+'" alt="Study image">').join(''):x.photo&&(/^(https:\/\/|\.\/master-study-photos\/[a-zA-Z0-9-]+\.(?:png|jpg|webp)$|data:image\/(?:png|jpeg|webp);base64,)/.test(x.photo))?'<img src="'+E(x.photo)+'" class="vpq-cpm-photo" alt="Study image">':'';
  const rated=s.rated[s.i]||null;
  const photoStatus=isPara()&&x.photoRequired?'<p class="tiny">This question requires a visible image. If it does not load, skip with Next; do not guess.</p>':'';
  if(s.previewIndex!=null)return drawPrevious();
  show('🧠 Master Study · '+E(x.topic),'<p class="small">Card '+(s.i+1)+' / '+s.pool.length+' · '+E(isPara()&&!revealed?'Parasitology practice':x.source||'General learning')+'</p>'+photo+photoStatus+
- '<div class="vpq-cpm-question"><h3>'+formatStudyText(x.q)+'</h3>'+(window.VPQ_REF_INTERVALS?.box(x.q)||'')+'</div>'+
+ '<div class="vpq-cpm-question"><h3>'+formatStudyText(isPara()&&!isMC?x.recallPrompt:x.q)+'</h3>'+(window.VPQ_REF_INTERVALS?.box(x.q)||'')+'</div>'+
  acronymHelp(x,revealed)+(isMC?x.options.map((a,i)=>'<button class="choice '+(s.choice!==null?(i===x.correct?'right':i===s.choice?'wrong':''):'')+'" data-cpm-choice="'+i+'" '+(s.choice!==null?'disabled':'')+'>'+E(a)+'</button>').join(''):btn(revealed?'Hide answer':'Flip card','data-cpm-action','flip'))+
  (revealed?'<div class="vpq-cpm-response"><b>Answer:</b><div class="vpq-cpm-formatted">'+formatStudyText(answer)+'</div>'+(x.why?'<p class="vpq-cpm-formatted">'+formatStudyText(x.why)+'</p>':'')+feedbackGraphic(x)+(isPara()&&x.sourceUrl?'<p class="tiny">'+E(x.source)+' · <a href="'+E(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Source reference</a></p>':'')+'</div>':'')+
  '<div class="vpq-cpm-rating">'+btn('↻ Redo (soon)','data-cpm-rating','redo')+btn('◐ Almost (6 cards)','data-cpm-rating','almost')+btn('✓ Got It (retire)','data-cpm-rating','got')+'</div>'+
@@ -2740,14 +2743,14 @@ function init(context){
  if(b.hasAttribute('data-cpm-publish-open'))return publishForm(b.dataset.cpmPublishOpen);
  if(b.hasAttribute('data-cpm-publish-confirm')){publishNow(b);return}
  if(b.hasAttribute('data-cpm-rating')&&session){
-  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();if(!item||session.previewIndex!=null)return;if(isPara()&&rating==='got'&&session.choice!==item.correct){rewardNotice='Choose the correct answer before marking this card Got It. Use Redo or Almost to revisit it.';return draw()}
-  d.ratings[item.id]=rating;store(d);if(isPara()&&session.choice!==null)window.VPQ_PATHOGEN_ATLAS?.recordMasterAttempt?.(item.id,session.choice===item.correct);
+  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();if(!item||session.previewIndex!=null)return;if(isPara()&&rating==='got'&&(cardIsMC(item)?session.choice!==item.correct:!session.face)){rewardNotice='Answer correctly or reveal the recall answer before marking Got It. Use Redo or Almost to revisit it.';return draw()}
+  d.ratings[item.id]=rating;store(d);if(isPara()&&(session.choice!==null||session.face))window.VPQ_PATHOGEN_ATLAS?.recordMasterAttempt?.(item.id,cardIsMC(item)?session.choice===item.correct:rating==='got');
   if(item.cytology&&rating!=='got')window.VPQ_CYTOLOGY_UNIT?.markMastery?.(item.id,rating);
   session.rated[session.i]=rating;
   scheduleReview(item.id,rating);saveSession();
   rewardNotice='';
   if(rating==='got'){
-   const isMC=settings.mode==='mc'||(settings.mode==='mixed'&&item.options?.length);
+   const isMC=cardIsMC(item);
    const eligible=isMC?session.choice===item.correct:session.face;
    if(eligible&&typeof api.awardQuestion==='function'){
     // Match the existing lab's ledger for questions reused by the master bank.
