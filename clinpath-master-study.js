@@ -2641,6 +2641,7 @@ function manage(query=''){
  '<div style="max-height:52vh;overflow:auto;display:grid;gap:7px">'+results.map(x=>'<button type="button" data-cpm-edit-id="'+E(x.id)+'" style="text-align:left;white-space:normal;background:#f0f6ff;border:2px solid #c4d8eb;border-radius:12px"><b>✏️ '+E(x.topic)+'</b><span style="display:block;font-size:13px;font-weight:600">'+E(x.q)+'</span></button>').join('')+'</div>'+
  '<div class="buttonrow">'+btn('➕ Add new question','data-cpm-action','add')+btn('← Master Study menu','data-cpm-action','menu')+'</div>');
 }
+function recordParasitologyRating(id,rating){const k='vpq-parasitology-master-v1',d=readAt(k);d.ratings={...(d.ratings||{}),[id]:rating};storeAt(k,d)}
 function markCytology(id,rating){const k='vpq-clinpath-master-v1',d=readAt(k);d.ratings={...(d.ratings||{}),[id]:rating};storeAt(k,d)}
 function edit(isNew){
  const x=isNew?{id:'custom-'+Date.now(),topic:'General',q:'',back:'',why:'',source:'Custom study card',exams:['5']}:all().find(x=>x.id===editTarget)||session?.pool[session.i];if(!x)return home();if(x.cytology)return window.VPQ_CYTOLOGY_UNIT?.editQuestion?.(x.id);editTarget=x.id;
@@ -2738,8 +2739,8 @@ function init(context){
  if(b.hasAttribute('data-cpm-publish-open'))return publishForm(b.dataset.cpmPublishOpen);
  if(b.hasAttribute('data-cpm-publish-confirm')){publishNow(b);return}
  if(b.hasAttribute('data-cpm-rating')&&session){
-  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();if(!item||session.previewIndex!=null)return;if(isPara()&&rating==='got'&&session.choice!==item.correct)return;
-  d.ratings[item.id]=rating;store(d);
+  const item=session.pool[session.i],rating=b.dataset.cpmRating,d=data();if(!item||session.previewIndex!=null)return;if(isPara()&&rating==='got'&&session.choice!==item.correct){rewardNotice='Choose the correct answer before marking this card Got It. Use Redo or Almost to revisit it.';return draw()}
+  d.ratings[item.id]=rating;store(d);if(isPara()&&session.choice!==null)window.VPQ_PATHOGEN_ATLAS?.recordMasterAttempt?.(item.id,session.choice===item.correct);
   if(item.cytology&&rating!=='got')window.VPQ_CYTOLOGY_UNIT?.markMastery?.(item.id,rating);
   session.rated[session.i]=rating;
   scheduleReview(item.id,rating);saveSession();
@@ -2818,5 +2819,5 @@ function isStarred(id){return !!readAt('vpq-clinpath-master-v1').stars?.[id]}
 function toggleStar(id){const k='vpq-clinpath-master-v1',d=readAt(k);d.stars=d.stars||{};d.stars[id]=!d.stars[id];if(!d.stars[id])delete d.stars[id];storeAt(k,d);return !!d.stars[id]}
 function starButton(id){const on=isStarred(id);return '<button type="button" data-vpq-star="'+E(id)+'" aria-pressed="'+on+'" title="Star this question (also starred in Master Study)" style="'+(on?'background:#fff4cc;border-color:#e0b100;color:#7a5a00;font-weight:800':'')+'">'+(on?'★ Starred':'☆ Star')+'</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vpq-star]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const id=b.dataset.vpqStar,on=toggleStar(id);document.querySelectorAll('[data-vpq-star]').forEach(x=>{if(x.dataset.vpqStar===id)x.outerHTML=starButton(id)})},true);
-return Object.freeze({init,home:openClinical,openParasitology,all:clinicalItems,markCytology,editById,isStarred,toggleStar,starButton});
+return Object.freeze({init,home:openClinical,openParasitology,recordParasitologyRating,all:clinicalItems,markCytology,editById,isStarred,toggleStar,starButton});
 })();
