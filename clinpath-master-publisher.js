@@ -32,20 +32,21 @@ async function request(path,token,method,payload,allowMissing=false){
 }
 
 const PHOTOFILE='media-library/catalog.json';
-async function readPhotoCatalog(token){
- const meta=await request(PHOTOFILE,token);
+const GIT='https://api.github.com/repos/'+OWNER+'/'+REPO+'/git/';
+async function readPhotoCatalog(token,head){
+ const meta=await request(PHOTOFILE+'?ref='+head,token);
  if(!meta?.sha)throw Error('Photo catalog SHA unavailable.');
  let data;
  if(meta.content&&meta.encoding==='base64')data=JSON.parse(dec(meta.content));
- else{const response=await fetch(API+PHOTOFILE+'?ref=main',{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'}});if(!response.ok)throw Error('Cannot read canonical photo catalog: HTTP '+response.status);data=await response.json()}
+ else{const response=await fetch(API+PHOTOFILE+'?ref='+head,{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'}});if(!response.ok)throw Error('Cannot read canonical photo catalog: HTTP '+response.status);data=await response.json()}
  if(data?.schemaVersion!==1||!data.photos||Array.isArray(data.photos))throw Error('Invalid canonical photo catalog.');
  return {sha:meta.sha,data};
 }
-async function registerParaAssociation(token,item,record,progress){
+async function registerParaAssociation(token,item,record,progress,head){
  const path=record.photo.startsWith('./')?record.photo.slice(2):'';
  if(!path)return;
  progress('Validating registered photo and updating its canonical association…');
- const {sha,data}=await readPhotoCatalog(token);
+ const {data}=await readPhotoCatalog(token,head);
  const matches=Object.entries(data.photos).filter(([id,p])=>p.path===path&&p.id===id);
  if(matches.length!==1)throw Error('Select a uniquely registered photo in the Master Photo Reference Bank.');
  const [id,photo]=matches[0];
@@ -58,7 +59,25 @@ async function registerParaAssociation(token,item,record,progress){
  if(usage.some(u=>u.file===association.file&&u.questionId===association.questionId))return;
  photo.usedIn=[...usage,association];
  // GitHub rejects stale SHA. A concurrent update must be reloaded, never overwritten.
- await request(PHOTOFILE,token,'PUT',{message:'Register Parasitology photo usage '+item.id,content:enc(JSON.stringify(data,null,2)+'\n'),sha,branch:'main'});
+ return {path:PHOTOFILE,mode:'100644',type:'blob',content:JSON.stringify(data,null,2)+'\n'};
+}
+
+
+async function publishParaAtomic(token,head,parsed,item,record,progress){
+ const edits=[],association=await registerParaAssociation(token,item,record,progress,head);
+ if(association)edits.push(association);
+ parsed.cards[item.id]=record;
+ edits.push({path:PARAFILE,mode:'100644',type:'blob',content:JSON.stringify(parsed,null,2)+'\n'});
+ progress('Preparing atomic question and catalog commit…');
+ const parent=await request(GIT+'commits/'+head,token);
+ if(!parent?.tree?.sha)throw Error('Main branch tree unavailable.');
+ const tree=await request(GIT+'trees',token,'POST',{base_tree:parent.tree.sha,tree:edits});
+ if(!tree?.sha)throw Error('GitHub tree creation failed.');
+ const commit=await request(GIT+'commits',token,'POST',{message:'Publish Parasitology card '+item.id,tree:tree.sha,parents:[head]});
+ if(!commit?.sha)throw Error('GitHub commit creation failed.');
+ // Non-force update rejects a competing commit after the pinned snapshot.
+ await request(GIT+'refs/heads/main',token,'PATCH',{sha:commit.sha,force:false});
+ return record;
 }
 
 async function publish(token,item,progress=()=>{},target='master'){
@@ -76,7 +95,10 @@ async function publish(token,item,progress=()=>{},target='master'){
  progress('Checking repository ownership…');
  const profile=await request('https://api.github.com/user',token);
  if(profile?.login?.toLowerCase()!==OWNER.toLowerCase())throw Error('Only the GitHub repository owner can publish.');
- const current=await request(file,token,'GET',null,true);
+ const head=isPara?(await request(GIT+'ref/heads/main',token))?.object?.sha:null;
+ if(isPara&&!/^[a-f0-9]{40}$/.test(head||''))throw Error('Unable to pin current main branch.');
+ const current=await request(file+(isPara?'?ref='+head:''),token,'GET',null,true);
+ if(isPara&&current&&!current.content)throw Error('Published manifest cannot be read safely.');
  const parsed=current?.content?JSON.parse(dec(current.content)):{version:1,cards:{}};
  if(!parsed.cards||typeof parsed.cards!=='object'||Array.isArray(parsed.cards))throw Error('Published manifest is not valid.');
  const record={id:item.id,topic:String(item.topic||'General').slice(0,120),q:item.q.trim().slice(0,5000),back:String(item.back||'').slice(0,8000),why:String(item.why||'').slice(0,12000),source:String(item.source||'Custom study card').slice(0,250),exams:Array.isArray(item.exams)?item.exams.filter(v=>typeof v==='string').slice(0,10):['5'],options,correct};
@@ -98,7 +120,7 @@ async function publish(token,item,progress=()=>{},target='master'){
 
  if(isCy){record.skill=String(item.skill||'extra');record.originalId=String(item.originalId||'')}else if(item.skill)record.skill=String(item.skill).slice(0,40);
  if(Array.isArray(item.answers)){const ans=item.answers.filter(v=>typeof v==='string'&&options.includes(v)).slice(0,6);if(ans.length>1)record.answers=ans}
- if(isPara)await registerParaAssociation(token,item,record,progress);
+ if(isPara){await publishParaAtomic(token,head,parsed,item,record,progress);paraRecords[item.id]=record;paraSessionRecords[item.id]=record;return record;}
  parsed.cards[item.id]=record;
  progress('Publishing question updates to GitHub…');
  await request(file,token,'PUT',{message:'Publish '+(isPara?'Parasitology':isOH?'One Health Final': 'Clinical Pathology Master Study')+' card '+item.id,content:enc(JSON.stringify(parsed,null,2)+'\n'),...(current?.sha?{sha:current.sha}:{}),branch:'main'});
