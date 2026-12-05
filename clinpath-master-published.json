@@ -239,6 +239,26 @@
       "correct": 0,
       "photo": "",
       "skill": "liver"
+    },
+    "e3-p10": {
+      "id": "e3-p10",
+      "topic": "Exam 3 · Pancreas & GI",
+      "q": "Diffuse SI disease on a GI panel?",
+      "back": "",
+      "why": "**text****Low folate and low cobalamin.** Diffuse small-intestinal disease damages both absorption sites, the proximal SI (folate) and the ileum (cobalamin), so both fall.\n\n**Why not high folate only?** High folate fits bacterial overgrowth, not mucosal loss. \n**Why not low TLI?** TLI is Tryspsin-Like Immunoreactivity, whhich is used to Dx  EPI. **Why not everything normal?** With diffuse disease, the absorption tests are the abnormal ones.",
+      "source": "L23 (Parsley) study exercise",
+      "exams": [
+        "3"
+      ],
+      "options": [
+        "Low folate and low cobalamin",
+        "High folate only",
+        "Low TLI",
+        "Everything normal"
+      ],
+      "correct": 0,
+      "photo": "",
+      "skill": "panc"
     }
   }
 }
