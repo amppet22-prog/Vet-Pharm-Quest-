@@ -2845,9 +2845,11 @@ function init(context){
 /* Owner Review hook: open the existing editor for one card by ID. */
 function editById(id){switchSubject('clinpath');editTarget=id;return edit(false)}
 /* Shared star: unit practice screens star the same canonical IDs as Master Study (same saved d.stars). */
+function isParasitologyStarred(id){return !!readAt('vpq-parasitology-master-v1').stars?.[id]}
+function toggleParasitologyStar(id){if(!window.VPQ_PATHOGEN_ATLAS?.masterItems?.().some(x=>x.id===id))return false;const k='vpq-parasitology-master-v1',d=readAt(k);d.stars=d.stars||{};if(d.stars[id])delete d.stars[id];else d.stars[id]=true;storeAt(k,d);return !!d.stars[id]}
 function isStarred(id){return !!readAt('vpq-clinpath-master-v1').stars?.[id]}
 function toggleStar(id){const k='vpq-clinpath-master-v1',d=readAt(k);d.stars=d.stars||{};d.stars[id]=!d.stars[id];if(!d.stars[id])delete d.stars[id];storeAt(k,d);return !!d.stars[id]}
 function starButton(id){const on=isStarred(id);return '<button type="button" data-vpq-star="'+E(id)+'" aria-pressed="'+on+'" title="Star this question (also starred in Master Study)" style="'+(on?'background:#fff4cc;border-color:#e0b100;color:#7a5a00;font-weight:800':'')+'">'+(on?'★ Starred':'☆ Star')+'</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vpq-star]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const id=b.dataset.vpqStar,on=toggleStar(id);document.querySelectorAll('[data-vpq-star]').forEach(x=>{if(x.dataset.vpqStar===id)x.outerHTML=starButton(id)})},true);
-return Object.freeze({init,home:openClinical,openParasitology,recordParasitologyRating,all:clinicalItems,markCytology,editById,isStarred,toggleStar,starButton});
+return Object.freeze({init,home:openClinical,openParasitology,recordParasitologyRating,isParasitologyStarred,toggleParasitologyStar,all:clinicalItems,markCytology,editById,isStarred,toggleStar,starButton});
 })();
