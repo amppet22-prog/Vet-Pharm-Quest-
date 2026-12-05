@@ -24,7 +24,7 @@ function patientBack(){return patientReturn?'<button type="button" data-cpv-pati
 function openFromCase(id){patientReturn=true;mode='Quiz';show(id);}
 
 const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const groups=['All','RBC','WBC','Platelets','Urine cells','Casts','Crystals','Artifacts'];
+const groups=['All','RBC','WBC','Platelets','Urine cells','Casts','Crystals','Artifacts','Parasites'];
 const comparisons=[
  ['acanthocyte','echinocyte','Uneven long spicules vs regularly spaced short projections','An echinocyte can be an artifact from drying or storage; acanthocytes have different irregular projections and can be clinically significant.'],
  ['rouleaux','agglutination','Stacks of coins vs irregular grapelike clusters','Saline dispersion can help distinguish rouleaux from agglutination; always correlate with patient history.'],
@@ -109,14 +109,27 @@ function realPhoto(e,hideAnswer=false){
  return draw(e)+'<p style="font-size:11px">Teaching illustration only; authentic photo source is linked below.</p>';
 }
 function header(){return '<p style="font-size:12px;color:#536a83">Authentic photomicrographs appear first wherever an individual source image has been verified. Other findings retain the teaching diagram and direct source link. Photo quiz fields have no diagnostic answer printed onto the picture.</p>'}
+
+function parasitePanel(){
+ const atlas=window.VPQ_PATHOGEN_ATLAS,profiles=atlas?.entries||[],photos=atlas?.images||[];
+ const active=new Map((atlas?.masterItems?.()||[]).map(x=>[x.id,x]));
+ const match=p=>speciesFilter==='All'||(p.species||[]).some(s=>s.toLowerCase()===speciesFilter.toLowerCase()||(speciesFilter==='Bird'&&['chicken','turkey','poultry'].includes(s.toLowerCase())));
+ const related=profiles.filter(match),ids=new Set(related.map(p=>p.id));
+ const rows=photos.filter(p=>active.has(p.id)&&(p.ties||[]).some(id=>ids.has(id))).map(p=>({p,card:active.get(p.id)}));
+ const safeImage=v=>typeof v==='string'&&(/^https:\/\//i.test(v)||(/^\.[/][A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:jpg|jpeg|png|webp)$/i.test(v)&&!v.includes('..',2)));
+ const profileButton=id=>'<button data-pathprofile="'+safe(id)+'" style="margin:3px">'+safe(profiles.find(x=>x.id===id)?.name||id)+'</button>';
+ const picture=({p,card})=>'<section style="border:1px solid #dccbe9;border-radius:12px;padding:9px;background:#fcf7ff"><b>'+safe(p.title||'Diagnostic reference')+'</b>'+(safeImage(card.photo)?'<img src="'+safe(card.photo)+'" alt="Diagnostic reference specimen" loading="lazy" style="width:100%;height:150px;object-fit:contain;margin:6px 0">':'<p>Image unavailable.</p>')+'<small style="display:block">'+safe(card.photoCredit||p.credit||'Source not recorded')+'</small><p class="tiny">Host filters describe related teaching profiles, not necessarily the pictured specimen. Comparative specimens do not confirm species.</p>'+(p.ties||[]).filter(id=>ids.has(id)).map(profileButton).join('')+'</section>';
+ return '<p><b>Parasites · shared diagnostic reference</b> — '+rows.length+' image references and '+related.length+' profiles.</p><div class="buttonrow"><button data-pathcoursehub="1">Parasitology course map</button><button data-pathmaster="1">Parasitology Master Study</button><button data-cpv-bloodparasites="1">Blood parasites · smear reference</button><button data-pathgallery="1">Full parasite image gallery</button></div><h3>Diagnostic images</h3>'+(rows.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px">'+rows.map(picture).join('')+'</div>':'<p>No existing image references match this host filter.</p>')+'<h3>Parasite reference profiles</h3><p class="tiny">Profiles without a linked photo remain text references.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px">'+related.map(p=>'<button data-pathprofile="'+safe(p.id)+'" style="text-align:left;white-space:normal"><b>'+safe(p.name)+'</b><small style="display:block">'+safe(p.stage||'')+'</small></button>').join('')+'</div>';
+}
+
 function menu(){
  if(!api)return;
- api.showModal('🔬 Clinical Pathology · Photo Atlas',header()+'<p><b>Photo atlas:</b> '+entries.length+' structures across RBCs, WBCs, platelets, urine cells, casts, crystals and artifacts. Open one for photos, what it looks like, why, what it\'s confused with and what it means. ⭐ Star the ones you want to revisit. To quiz yourself, use the Identify-It Lab.</p>'+
+ api.showModal('🔬 Clinical Pathology · Photo Atlas',header()+'<p><b>Photo atlas:</b> '+entries.length+' structures across RBCs, WBCs, platelets, urine cells, casts, crystals and artifacts, plus a shared Parasites reference. Open one for photos, what it looks like, why, what it\'s confused with and what it means. ⭐ Star the ones you want to revisit. To quiz yourself, use the Identify-It Lab.</p>'+
  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">'+[...groups,'⭐ Starred'].map(x=>'<button data-cpv-group="'+safe(x)+'" style="font-size:12px;padding:7px;background:'+(x===group?'#e4f3fa':'#fff')+'">'+safe(x)+'</button>').join('')+'<button data-cph-nav="cells" style="font-size:12px;padding:7px;background:#fff4f6;border-color:#e6b9c4" title="Written descriptions of every blood cell, species WBC differences and your edited cells">🩸 Blood cell descriptions & species</button></div>'+
  '<div style="margin:10px 0"><b>Species filter:</b> '+['All',...(window.VPQ_ATLAS_EDITOR?.SPECIES||[])].map(s=>'<button data-cpv-species="'+safe(s)+'" style="font-size:12px;padding:7px;margin:3px;background:'+(speciesFilter===s?'#dff6e8':'#fff')+'">'+safe(s)+'</button>').join('')+'<p class="tiny">Published species evidence drives filters. Additional species require a rationale and a reference.</p></div>'+
  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button data-cph-nav="hub">🧭 Start Here map</button><button data-cpv-compare="1">⚖️ Don’t Confuse pairs</button><button data-cph-nav="idlab">🎯 Test yourself (Identify-It Lab)</button></div><details style="margin:6px 0"><summary style="cursor:pointer;font-size:12px;color:#5d6d84">More</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button data-cpv-real="1">📸 Real hematology photo gallery</button><button data-atlas-edit="plateletclump" data-atlas-from="visual">✏️ Edit Atlas · Save / Publish Now</button></div></details>'+
- (group==='Artifacts'?hemeGuide():'')+'<p><b>Selected:</b> '+safe(group)+' · '+list().length+' findings. <b>Mode:</b> '+safe(mode)+'</p>'+
- '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:9px">'+list().map((x,i)=>{const t=thumbUrl(x),st=stars()[x.id];return '<button data-cpv-open="'+x.id+'" style="text-align:left;background:#fcf7ff;border:2px solid '+(st?'#e0b24a':'#dccbe9')+';padding:8px;white-space:normal;border-radius:12px">'+(mode==='Quiz'?'':'<span style="display:block;height:96px;border-radius:8px;overflow:hidden;background:#eef1f6;margin-bottom:6px">'+(t?'<img src="'+safe(t)+'" alt="" loading="lazy" style="width:100%;height:96px;object-fit:cover" onerror="this.remove()">':'<span style="display:flex;height:96px;align-items:center;justify-content:center;font-size:11px;color:#8a95a8">diagram only</span>')+'</span>')+'<b>'+(st?'⭐ ':'')+(mode==='Quiz'?'Unlabeled field '+(i+1):safe(x.name))+'</b><small style="display:block">'+safe(x.group)+' · '+safe(displaySpecies(x))+'</small></button>'}).join('')+'</div>');
+ (group==='Parasites'?parasitePanel():((group==='Artifacts'?hemeGuide():'')+'<p><b>Selected:</b> '+safe(group)+' · '+list().length+' findings. <b>Mode:</b> '+safe(mode)+'</p>'+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:9px">'+list().map((x,i)=>{const t=thumbUrl(x),st=stars()[x.id];return '<button data-cpv-open="'+x.id+'" style="text-align:left;background:#fcf7ff;border:2px solid '+(st?'#e0b24a':'#dccbe9')+';padding:8px;white-space:normal;border-radius:12px">'+(mode==='Quiz'?'':'<span style="display:block;height:96px;border-radius:8px;overflow:hidden;background:#eef1f6;margin-bottom:6px">'+(t?'<img src="'+safe(t)+'" alt="" loading="lazy" style="width:100%;height:96px;object-fit:cover" onerror="this.remove()">':'<span style="display:flex;height:96px;align-items:center;justify-content:center;font-size:11px;color:#8a95a8">diagram only</span>')+'</span>')+'<b>'+(st?'⭐ ':'')+(mode==='Quiz'?'Unlabeled field '+(i+1):safe(x.name))+'</b><small style="display:block">'+safe(x.group)+' · '+safe(displaySpecies(x))+'</small></button>'}).join('')+'</div>')));
 }
 function compare(){
  api.showModal('⚖️ Clinical Pathology · Don’t Confuse',
@@ -178,9 +191,10 @@ function answer(id){
 function init(context){
  api=context;
  context.body.addEventListener('click',event=>{
- const b=event.target.closest('[data-cpv-star],[data-cpv-patient],[data-cpv-species],[data-cpv-group],[data-cpv-mode],[data-cpv-open],[data-cpv-answer],[data-cpv-back],[data-cpv-switch],[data-cpv-next],[data-cpv-retry],[data-cpv-real],[data-cpv-urine],[data-cpv-compare],[data-cpv-pair]');
+ const b=event.target.closest('[data-cpv-bloodparasites],[data-cpv-star],[data-cpv-patient],[data-cpv-species],[data-cpv-group],[data-cpv-mode],[data-cpv-open],[data-cpv-answer],[data-cpv-back],[data-cpv-switch],[data-cpv-next],[data-cpv-retry],[data-cpv-real],[data-cpv-urine],[data-cpv-compare],[data-cpv-pair]');
  if(!b)return;
  const d=b.dataset;
+ if(d.cpvBloodparasites!==undefined)return window.VPQ_BLOOD_SMEAR_LAB?.menu?.();
  if(d.cpvStar!==undefined){toggleStar(d.cpvStar);return show(d.cpvStar)}
  if(d.cpvPatient!==undefined){patientReturn=false;return window.VPQ_CLINPATH_INTERACTIVE_CASES?.resume?.();}
  if(d.cpvSpecies!==undefined){speciesFilter=d.cpvSpecies;return menu()}
