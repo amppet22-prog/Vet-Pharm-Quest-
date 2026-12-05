@@ -63,9 +63,44 @@ async function registerParaAssociation(token,item,record,progress,head){
 }
 
 
+
+function parseParaUpload(value){
+ const m=String(value||'').match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
+ if(!m||m[2].length%4!==0)throw Error('Choose a valid PNG, JPEG or WebP image.');
+ const raw=atob(m[2]);if(raw.length>350000||raw.length<12)throw Error('Image must be between 12 bytes and 350 KB.');
+ const b=i=>raw.charCodeAt(i);
+ const valid=m[1]==='png'?raw.slice(0,8)==='\x89PNG\r\n\x1a\n':m[1]==='jpeg'?b(0)===255&&b(1)===216&&b(2)===255:raw.slice(0,4)==='RIFF'&&raw.slice(8,12)==='WEBP';
+ if(!valid)throw Error('Image bytes do not match the declared file type.');
+ return {base64:m[2],extension:m[1]==='jpeg'?'jpg':m[1]};
+}
+async function stageParaUpload(token,head,item,record,progress){
+ const img=parseParaUpload(record.photo);
+ if(!record.photoCredit||!record.photoRights||!String(item.photoDescription||'').trim()||!String(item.photoType||'').trim())throw Error('New photographs require credit, reuse permission, specimen description and photo type.');
+ progress('Preparing new photograph and canonical registration…');
+ const blob=await request(GIT+'blobs',token,'POST',{content:img.base64,encoding:'base64'});
+ if(!/^[a-f0-9]{40}$/.test(blob?.sha||''))throw Error('Image blob creation failed.');
+ const {data}=await readPhotoCatalog(token,head);
+ const path='parasitology-photos/'+blob.sha+'.'+img.extension;
+ const matches=Object.entries(data.photos).filter(([id,p])=>p.path===path&&p.id===id);
+ if(matches.length>1)throw Error('Duplicate canonical photo path; reconcile catalog before publishing.');
+ let id,photo;
+ if(matches.length){[id,photo]=matches[0];}
+ else{
+  id='photo:'+path;
+  if(data.photos[id])throw Error('Canonical photo ID collision.');
+  photo={id,path,course:['Parasitology'],species:String(item.photoSpecies||'').split(/[,;]+/).map(s=>s.trim()).filter(Boolean).slice(0,12),bodySystem:[],organ:[],disease:[],diseaseProcess:[],morphologicDiagnosis:[],etiology:[],photoType:String(item.photoType).trim().slice(0,100),lecture:[record.lecture],exam:[],source:[record.photoCredit],tags:['owner-upload','parasitology'],verification:'owner-identified',usedIn:[],title:String(item.photoDescription).trim().slice(0,200),description:String(item.photoDescription).trim().slice(0,2000),reuseTerms:record.photoRights,sourceUrl:record.sourceUrl||undefined};
+  data.photos[id]=photo;
+ }
+ const usage=Array.isArray(photo.usedIn)?photo.usedIn:[];
+ if(!usage.some(u=>u.file===PARAFILE&&u.questionId===item.id))photo.usedIn=[...usage,{file:PARAFILE,questionId:item.id}];
+ record.photo='./'+path;record.photoId=id;record.photoRequired=true;
+ return [{path,mode:'100644',type:'blob',sha:blob.sha},{path:PHOTOFILE,mode:'100644',type:'blob',content:JSON.stringify(data,null,2)+'\n'}];
+}
+
 async function publishParaAtomic(token,head,parsed,item,record,progress){
- const edits=[],association=await registerParaAssociation(token,item,record,progress,head);
- if(association)edits.push(association);
+ const edits=[];
+ if(record.photo.startsWith('data:'))edits.push(...await stageParaUpload(token,head,item,record,progress));
+ else{const association=await registerParaAssociation(token,item,record,progress,head);if(association)edits.push(association);}
  parsed.cards[item.id]=record;
  edits.push({path:PARAFILE,mode:'100644',type:'blob',content:JSON.stringify(parsed,null,2)+'\n'});
  progress('Preparing atomic question and catalog commit…');
@@ -89,7 +124,7 @@ async function publish(token,item,progress=()=>{},target='master'){
  const correct=Number(item.correct)||0;
  if(isPara&&(options.length!==4||new Set(options).size!==4||!Number.isInteger(Number(item.correct))||Number(item.correct)<0||Number(item.correct)>3||!String(item.lecture||'').trim()||!String(item.why||'').trim()))throw Error('Parasitology requires four distinct answers, a valid correct answer, lecture and rationale.');
  if(isPara&&item.photoChanged&&item.photo&&(!String(item.photoCredit||'').trim()||!String(item.photoRights||'').trim()))throw Error('Provide image credit and reuse permission before publishing a replacement.');
- if(isPara&&/^data:/i.test(String(item.photo||'')))throw Error('New image uploads require the canonical photo-bank registration workflow. Use an existing registered repository image or a licensed HTTPS reference.');
+ if(isPara&&/^data:/i.test(String(item.photo||'')))parseParaUpload(item.photo);
  if(options.length&&(options.length<2||correct<0||correct>=options.length))throw Error('Provide valid multiple-choice answers and a correct option.');
  if(!options.length&&!String(item.back||'').trim())throw Error('A flashcard answer is required.');
  progress('Checking repository ownership…');
@@ -103,7 +138,7 @@ async function publish(token,item,progress=()=>{},target='master'){
  if(!parsed.cards||typeof parsed.cards!=='object'||Array.isArray(parsed.cards))throw Error('Published manifest is not valid.');
  const record={id:item.id,topic:String(item.topic||'General').slice(0,120),q:item.q.trim().slice(0,5000),back:String(item.back||'').slice(0,8000),why:String(item.why||'').slice(0,12000),source:String(item.source||'Custom study card').slice(0,250),exams:Array.isArray(item.exams)?item.exams.filter(v=>typeof v==='string').slice(0,10):['5'],options,correct};
  let photo=String(isPara&&!item.photoChanged&&parsed.cards[item.id]?.photo!==undefined?parsed.cards[item.id].photo:item.photo||'').trim();
- if(/^data:image\/(?:png|jpeg|webp);base64,/.test(photo)){
+ if(!isPara&&/^data:image\/(?:png|jpeg|webp);base64,/.test(photo)){
   const match=photo.match(/^data:image\/(png|jpeg|webp);base64,(.+)$/);
   const ext=match[1]==='jpeg'?'jpg':match[1],bytes=match[2].length*0.75;
   if(bytes>600000)throw Error('Photo exceeds 600 KB publishing limit. Reduce size or use a hosted HTTPS image.');
@@ -113,7 +148,7 @@ async function publish(token,item,progress=()=>{},target='master'){
   await request(path,token,'PUT',{message:'Publish Master Study photo '+item.id,content:match[2],...(prior?.sha?{sha:prior.sha}:{}),branch:'main'});
   photo='./'+path;
  }
- if(photo&&!photo.startsWith('./master-study-photos/')&&!/^https:\/\//i.test(photo)&&!(isPara&&/^\.\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:jpg|jpeg|png|webp)$/i.test(photo)&&!photo.includes('..',2)))throw Error('Only HTTPS image URLs or uploaded images can be published.');
+ if(photo&&!(isPara&&photo.startsWith('data:'))&&!photo.startsWith('./master-study-photos/')&&!/^https:\/\//i.test(photo)&&!(isPara&&/^\.\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_.-]+)+\.(?:jpg|jpeg|png|webp)$/i.test(photo)&&!photo.includes('..',2)))throw Error('Only HTTPS image URLs or uploaded images can be published.');
  record.photo=photo;
  if(isPara){record.lecture=String(item.lecture).slice(0,160);record.recallPrompt=String(item.recallPrompt||'').slice(0,5000);record.sourceUrl=/^https:\/\//i.test(String(item.sourceUrl||''))?String(item.sourceUrl).slice(0,1500):'';record.photoCredit=String(item.photoCredit||parsed.cards[item.id]?.photoCredit||'').slice(0,500);record.photoRights=String(item.photoRights||parsed.cards[item.id]?.photoRights||'').slice(0,500);record.photoRequired=!!photo;record.exams=[];record.subject='Parasitology';record.ns='pathogen';record.difficulty=[1,2,3,4].includes(Number(item.difficulty))?Number(item.difficulty):null;record.hidden=item.hidden===true;record.created=item.created===true||parsed.cards[item.id]?.created===true;if(record.created&&!/^para-owner-[a-z0-9-]{8,70}$/.test(item.id))throw Error('Invalid owner-created question ID.');}
  if(isOH){record.recallPrompt=String(item.recallPrompt||'').slice(0,5000);record.clinicalRelevance=String(item.clinicalRelevance||'').slice(0,12000);record.difficulty=[1,2,3,4].includes(Number(item.difficulty))?Number(item.difficulty):null;record.includePhoto=item.includePhoto!==false;record.disease=String(item.disease||'').slice(0,150);record.objective=String(item.objective||'').slice(0,150);record.lecture=String(item.lecture||'OH3 Final');record.type=options.length?'mc':'recall';record.answer=correct;record.supplemental=item.supplemental===true;record.classmate=item.classmate===true;}
