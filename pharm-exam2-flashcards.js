@@ -70,7 +70,7 @@ function render(){
  '<div style="height:5px;background:#e0e9f5;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#739acb"></div></div>'+
  '<div class="vpqRecallCard" role="button" tabindex="0" data-vpqpharmfc-flip="1" title="Flip flashcard" aria-label="Flip flashcard">'+
  '<span class="vpqRecallSide">'+(revealed?'ANSWER':'QUESTION')+'</span>'+
- (revealed?'<p class="vpqRecallAnswer">'+esc(c.answer)+'</p><div class="vpqRecallWhy"><b>💡 WHY it happens</b><p>'+esc(c.why||'Review clinical implications in the lecture notes.')+'</p></div>':'<p class="vpqRecallQuestion">'+esc(c.prompt)+'</p>')+
+ (revealed?'<p class="vpqRecallAnswer">'+esc(c.answer)+'</p><div class="vpqRecallWhy"><b>💡 WHY it happens</b><p>'+(window.VPQ_RICH?window.VPQ_RICH.render:esc)(c.why||'Review clinical implications in the lecture notes.')+'</p></div>':'<p class="vpqRecallQuestion">'+esc(c.prompt)+'</p>')+
  '<small class="vpqRecallSource">'+esc(c.slide||lecture)+'</small></div>'+
  '<div class="buttonrow">'+(revealed?'<button data-vpqpharmfc-rate="miss" style="background:#fff1e8">↺ Missed it</button><button data-vpqpharmfc-rate="almost" style="background:#fff4cf">◐ Almost got it · review</button><button data-vpqpharmfc-rate="know" style="background:#e2f3e9">✓ Got it</button>':'<button data-vpqpharmfc-flip="1" style="background:#e0eeff;font-weight:850">Flip to answer</button>')+'</div>'+
  '<div class="buttonrow"><button data-vpqpharmfc-prev="1" '+(at===0?'disabled':'')+'>← Previous</button><button data-vpqpharmfc-next="1">'+(revealed?'Next':'Skip · mark for practice')+' →</button></div>');

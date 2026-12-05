@@ -49,7 +49,7 @@ function renderQ(){
 }
 function answer(k){const z=state.quiz,q=z.qs[z.i];if(z.done)return;z.done=true;const ok=k===q.answer;if(ok)z.score++;
  document.querySelectorAll('#vpqDM .dmOpt').forEach(b=>{const v=+b.dataset.dmopt;b.disabled=true;if(v===q.answer)b.classList.add('ok');else if(v===k)b.classList.add('bad')});
- document.getElementById('dmFeed').innerHTML='<div class="dmWhy"><b>'+(ok?'Correct.':'Not quite.')+'</b> '+esc(q.why)+'<div class="dmSrc">'+esc(q.source)+'</div></div><div class="dmBar"><button class="pri" data-dm="next">Next →</button></div>'}
+ document.getElementById('dmFeed').innerHTML='<div class="dmWhy"><b>'+(ok?'Correct.':'Not quite.')+'</b> '+(window.VPQ_RICH?window.VPQ_RICH.render(q.why):esc(q.why))+'<div class="dmSrc">'+esc(q.source)+'</div></div><div class="dmBar"><button class="pri" data-dm="next">Next →</button></div>'}
 document.addEventListener('click',e=>{const b=e.target.closest('#vpqDM button');if(!b)return;
  if(b.dataset.dmopt!==undefined)return answer(+b.dataset.dmopt);
  const a=b.dataset.dm;if(a==='close')close();else if(a==='quiz')startQuiz();else if(a==='table'){state.quiz=null;table()}else if(a==='next'){state.quiz.i++;state.quiz.done=false;renderQ()}});
