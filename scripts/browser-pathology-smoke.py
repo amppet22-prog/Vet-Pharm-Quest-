@@ -106,6 +106,25 @@ try:
     assert driver.execute_script(
         "return !!document.querySelector('[data-pathmcq-next]')"
     ), "Verified figure question did not advance"
+    # Repeated input on an answered step must not submit the following step.
+    driver.execute_script("window.VPQ_PATH_EXAM2_UNIT.open(24)")
+    driver.execute_script("""
+      const first = [...document.querySelectorAll('[data-vpqp2^="case-"]')]
+        .find(button => button.textContent.includes('#1 · Bovine trachea'));
+      first.click();
+    """)
+    wait.until(lambda _: driver.execute_script("""
+      const img = document.querySelector('#modalBody figure img');
+      return img?.alt === 'Bovine tracheal mucosa' && img.complete && img.naturalWidth > 0;
+    """))
+    driver.execute_script("""
+      document.querySelector('[data-vpqp2-step]:enabled').click();
+      document.querySelector('[data-vpqp2-step]:disabled')
+        .dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    """)
+    assert not driver.find_elements(By.CSS_SELECTOR, '[data-vpqp2=ckey]')
+    driver.execute_script("document.querySelector('[data-vpqp2-step]:enabled').click()")
+    assert driver.find_elements(By.CSS_SELECTOR, '[data-vpqp2=ckey]')
     figure_sets = (
         (31, "Urinary practice packet", ["urinary-packet-1"]),
         (32, "Urinary practice packet", ["urinary-packet-2"]),
