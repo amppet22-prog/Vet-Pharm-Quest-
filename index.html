@@ -1244,6 +1244,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-behavior-neurology-lectures18-20-user-mcq.js?v=20261204-no-giveaways"></script>
 <script src="pharm-exam2-patient-cases-uploaded.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-drug-mastery.js?v=20261204-no-giveaways"></script>
+<script src="pharm-library-lecture.js?v=20261204-lib-lecture1"></script>
 <script src="pharm-exam1-unit.js?v=20261204-pe1-cases1"></script>
 <script src="pharm-exam2-unit.js?v=20261204-pe2-cases1"></script>
 <script src="multistep-clinical-rounds-v1.js?v=20261121-clinical-rounds8"></script>
@@ -5024,6 +5025,8 @@ window.VPQ_OH_FINAL={open:home,scope:'Official faculty list, 29 November 2026',q
  if(!window.VPQDrugClinical)return;
  const previousCard=drugCardHTML;
  drugCardHTML=function(d){return previousCard(d)+window.VPQDrugClinical.render(d,escapeHtml)};
+ /* Dr. Carlson lecture points box (pharm-library-lecture.js), placed right under the drug name. */
+ if(window.VPQ_PHARM_LIBRARY_LECTURE){const prevLec=drugCardHTML;drugCardHTML=function(d){const h=prevLec(d),bx=window.VPQ_PHARM_LIBRARY_LECTURE.box(d);if(!bx)return h;const m=h.match(/<\/h[23]>/);return m?h.slice(0,m.index+m[0].length)+bx+h.slice(m.index+m[0].length):bx+h}}
  const style=document.createElement('style');
  style.textContent='.vpqClinicalRef{border:2px solid #a9d6ca;background:#f6fffc;border-radius:16px;padding:16px;margin:15px 0;font-size:14px;line-height:1.55}.vpqClinicalRef h3{margin:0 0 8px;font-size:18px}.vpqClinicalRow{padding:11px 0;border-top:1px solid #c7e0d8}.vpqClinicalRow strong{display:block;color:#234f50;font-size:14px}.vpqClinicalRow p{margin:5px 0;white-space:pre-wrap}.vpqClinicalRef a{text-decoration:underline;color:#155e69}';
  document.head.appendChild(style);
@@ -5236,6 +5239,8 @@ if(vpqPharmNext){
  const existingDrugIds=new Set(D.drugs.map(x=>x.id));
  const existingQuestionIds=new Set(D.study.map(x=>x.id));
  for(const d of vpqPharmNext.drugs)if(!existingDrugIds.has(d.id))D.drugs.push(d);
+ /* Lecture drugs missing from the library (pharm-library-lecture.js). */
+ for(const d of (window.VPQ_PHARM_LIBRARY_LECTURE?.extras?.()||[]))if(!existingDrugIds.has(d.id)){D.drugs.push(d);existingDrugIds.add(d.id)}
  for(const q of vpqPharmNext.questions)if(!existingQuestionIds.has(q.id))D.study.push(q);
  for(const q of (window.VPQ_PHARM_EXAM2_PDF_PRACTICE||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
  for(const q of (window.VPQ_PHARM_DRUG_MASTERY?.questions||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
