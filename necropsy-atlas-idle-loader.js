@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 if(window.VPQ_NECROPSY_ATLAS_LOADER)return;
-const paths=Array.from({length:6},(_,i)=>'necropsy-atlas-bundle-'+(i+1)+'.js?v='+(i===0?'20261204-cns':i===4?'20261203-cardiac-practice':'20261201-atlas-bundle-v1'));
+const paths=Array.from({length:6},(_,i)=>'necropsy-atlas-bundle-'+(i+1)+'.js?v='+(i===0?'20261204-cns':i===4?'20261204-feline-heart':'20261201-atlas-bundle-v1'));
 const base=new URL('.',document.currentScript?.src||document.baseURI);
 let promise=null,complete=false;
 const failed=[];
