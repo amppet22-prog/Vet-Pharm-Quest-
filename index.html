@@ -1244,6 +1244,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-behavior-neurology-lectures18-20-user-mcq.js?v=20261204-pharm-why2"></script>
 <script src="pharm-exam2-patient-cases-uploaded.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-drug-mastery.js?v=20261204-pharm-why2"></script>
+<script src="pharm-exam1-unit.js?v=20261204-pe1-runthrough1"></script>
 <script src="multistep-clinical-rounds-v1.js?v=20261121-clinical-rounds8"></script>
 <script src="hospital-patient-journeys-20261121.js?v=20261121-hospital-flow8"></script>
 <script src="pharm-exam2-objective-cards.js?v=20261123-classib-iv-fix25"></script>
@@ -3592,7 +3593,7 @@ showStudyMenu=function(){
  vpqOriginalStudyMenu36();
  const area=$('modalBody'),field=$('studyFocus');if(!area||!field)return;
  for(const op of field.options){if(op.value==='All lectures')op.textContent='Pharm 1 · Exam 1 · All lectures ('+studyPool(op.value).length+')';else if(/^Lecture/.test(op.value))op.textContent='Pharm 1 · Exam 1 · '+op.value+' ('+studyPool(op.value).length+')';}
- area.insertAdjacentHTML('beforeend','<div class="vpq-pharm-note"><b>Question styles:</b> Instructor recall (slide/study-guide facts), clinical application, and NAVLE-style case reasoning. These tags help you filter and edit; they do not represent official NAVLE questions.</div><div class="buttonrow"><button type="button" data-vpqbank="1">📝 Review complete question bank</button></div>');
+ area.insertAdjacentHTML('beforeend','<div class="vpq-pharm-note"><b>Question styles:</b> Instructor recall (slide/study-guide facts), clinical application, and NAVLE-style case reasoning. These tags help you filter and edit; they do not represent official NAVLE questions.</div><div class="buttonrow"><button type="button" data-vpqpe1="open">📖 Exam 1 lecture run-through</button><button type="button" data-vpqbank="1">📝 Review complete question bank</button></div>');
 };
 const vpqQuestionStyle36=q=>q.style||(/case|patient|foal|horse|dog|cat|cow|rabbit|clinical|toxicity|dehydrat|hypotens/i.test(q.q||'')?'Clinical application':'Instructor-style recall');
 function vpqQuestionCourse36(q){return String(q.lecture||'').startsWith('One Health')?'One Health':'Pharm 1'}
@@ -4256,7 +4257,7 @@ const vpqGstyle=document.createElement('style');vpqGstyle.textContent='.vpqGlist
    setPending([chosen]);saveSelection();
    showModal('📚 Pharmacology Exam 1 · Professor Guide',
      '<p><b>Exam 1 · 186 instructor-guide prompts</b> · Lectures 1–9. Your existing study history and personal cards are preserved. This is a study resource in the Learning Center, not an Arcade game.</p>'+
-     '<div class="buttonrow"><button data-vpqlfhome="1">← Pharmacology Learning Center</button><button data-vpqlfroute="clinical" data-vpqlflecture="'+escapeHtml(chosen)+'">🩺 Exam 1 MCQs</button></div>'+
+     '<div class="buttonrow"><button data-vpqlfhome="1">← Pharmacology Learning Center</button><button data-vpqpe1="lec|'+escapeHtml(chosen)+'" style="font-weight:800">📖 Lecture run-through · '+escapeHtml(chosen)+'</button><button data-vpqlfroute="clinical" data-vpqlflecture="'+escapeHtml(chosen)+'">🩺 Exam 1 MCQs</button></div>'+
      '<div class="vpq-sharedframe"><iframe src="pharm-exam1-guide.html?v=20261202-independent-guide" title="Exam 1 Professor Guide · 186 prompts" loading="eager"></iframe></div>');
  }
  function vpqOpenArcadeGamesHub(){
@@ -4311,7 +4312,7 @@ function actionForFocus(action,lec){
   '<div class="vpqPharmFlowCaseShortcut"><button data-vpqlfroute="case">🐾 START '+escapeHtml(focus)+' PATIENT CASES · NAVLE-STYLE →</button><small>47 uploaded patient scenarios in the shared Exam Room library</small></div>'+
   '<div class="vpqPharmFlowClinicalShortcut"><button type="button" data-vpqlfdm="1">💊 DRUG MASTERY · FINAL — MOA, USE &amp; SIDE EFFECTS →</button><small>'+((window.VPQ_PHARM_DRUG_MASTERY?.drugs||[]).length)+' highlighted drugs, Exams 1 + 2 · sortable table and quiz</small></div>'+
   '<div class="vpqPharmFlowExamGroups"><b>📚 Professor Guides · Organized by exam</b><div class="vpqPharmFlowExamGrid">'+
-  '<section><strong>Exam 1 · Lectures 1–9</strong><small>186 instructor-guide prompts, recall and personal cards</small><button type="button" data-vpqlfroute="exam1guide">📘 Open Exam 1 Professor Guide →</button></section>'+
+  '<section><strong>Exam 1 · Lectures 1–9</strong><small>186 instructor-guide prompts, recall and personal cards</small><button type="button" data-vpqpe1="open" style="font-weight:800">📖 Lecture run-through (16 lessons) →</button><button type="button" data-vpqlfroute="exam1guide">📘 Open Exam 1 Professor Guide →</button></section>'+
   '<section><strong>Exam 2 · Lectures 10–20</strong><small>132 professor-derived objectives, WHY explanations and medication walkthroughs</small><div class="buttonrow"><button type="button" data-vpqlfroute="exam2objectives">📋 Instructor Objectives →</button><button type="button" data-vpqlfroute="exam2guide">★ Complete High-Yield Guide →</button></div></section>'+
   '</div></div>'+'<div class="vpqPharmFlowLink"><b>More ways to practice this lecture</b><div>'+
   btn('case','🐾 Exam 2 Patient Cases','47 uploaded patient scenarios, clinical decisions and explanations.')+
@@ -5237,6 +5238,8 @@ if(vpqPharmNext){
  for(const q of vpqPharmNext.questions)if(!existingQuestionIds.has(q.id))D.study.push(q);
  for(const q of (window.VPQ_PHARM_EXAM2_PDF_PRACTICE||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
  for(const q of (window.VPQ_PHARM_DRUG_MASTERY?.questions||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
+ /* Exam 1 lecture run-through quick checks (pharm-exam1-unit.js) join the Exam 1 study pool by lecture. */
+ for(const q of (window.VPQ_PHARM_EXAM1_UNIT?.studyItems?.()||[]))if(!existingQuestionIds.has(q.id)){D.study.push(q);existingQuestionIds.add(q.id)}
 }
 const vpqExam2ObjectiveCards=window.VPQ_PHARM_EXAM2_OBJECTIVE_CARDS||[];
 function vpqExam2ObjectiveMenu(){
@@ -5760,7 +5763,7 @@ window.VPQ_RADIOLOGY_CONDITIONS.init({body:$('modalBody'),showModal,awardQuestio
 window.VPQ_IMAGING_EXAM1.init({body:$('modalBody'),showModal,awardQuestion:masterQuestion,studyRewardInfo});
 window.VPQ_ABDOMINAL_CHALLENGES.init({body:$('modalBody'),showModal,awardQuestion:masterQuestion,studyRewardInfo});
 window.VPQ_RADIOLOGY_CASE_PLAYER?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});
-window.VPQ_RADIOLOGY_EXAM3?.init?.({body:$('modalBody'),showModal});window.VPQ_EXAM3_MSK?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_EXAM5_EQUINE?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_ULTRASOUND_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CYTOLOGY_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_BENCH?.init?.({body:$('modalBody'),showModal});window.VPQ_CLINPATH_EXAM2_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_EXAM3_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_EXAM4_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_EXAM1_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_FINAL_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_ID_LAB?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_STATION_BANK?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_ULTRASOUND_TOOLS?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_PARANEOPLASTIC?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_NORMAL_ANATOMY?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});
+window.VPQ_RADIOLOGY_EXAM3?.init?.({body:$('modalBody'),showModal});window.VPQ_EXAM3_MSK?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_EXAM5_EQUINE?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_ULTRASOUND_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CYTOLOGY_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_BENCH?.init?.({body:$('modalBody'),showModal});window.VPQ_CLINPATH_EXAM2_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_EXAM3_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_EXAM4_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_EXAM1_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_PHARM_EXAM1_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_CLINPATH_FINAL_UNIT?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_ID_LAB?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_STATION_BANK?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_ULTRASOUND_TOOLS?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_PARANEOPLASTIC?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_NORMAL_ANATOMY?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});
 window.VPQ_RADIOLOGY_EXAM2?.init?.({body:$('modalBody'),showModal});window.VPQ_EXAM2_ABDOMEN?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_RADIOLOGY_EXAM4?.init?.({body:$('modalBody'),showModal});window.VPQ_LUNG_PATTERN_GUIDE?.init?.({body:$('modalBody'),showModal});window.VPQ_EXAM4_LUNGS?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_EXAM4_HEART?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});window.VPQ_EXAM4_CAVITY?.init?.({body:$('modalBody'),showModal,awardQuestion:masterQuestion});
 window.VPQ_RADIOLOGY_VISUAL_SKILLS.init({body:$('modalBody'),showModal,awardQuestion:masterQuestion,studyRewardInfo});
 window.VPQ_DIAGNOSTIC_IMAGING_VIEWER.init({body:$('modalBody'),showModal});
