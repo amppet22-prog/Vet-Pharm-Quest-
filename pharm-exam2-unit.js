@@ -21,6 +21,7 @@ const SL=tag('SLIDES','#e8f0fb','#24466e'),SG=tag('★ STUDY GUIDE','#fff4d6','#
 const ul=a=>'<ul style="margin:4px 0;padding-left:18px">'+a.map(x=>'<li style="margin:3px 0">'+x+'</li>').join('')+'</ul>';
 const table=(head,rows)=>'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr>'+head.map(h=>'<th style="text-align:left;font-size:11px;color:#4a6587;padding:4px 6px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td style="border-top:1px solid #e6ecf5;padding:5px 6px;vertical-align:top'+(i===0?';font-weight:600;color:#24395c':'')+'">'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
 const q=(qq,a,o,ex)=>({q:qq,a,o,ex});
+const S=(qq,a,o,ex)=>({q:qq,a,o,ex}),P=(lec,qq,a,o,ex)=>({lec,q:qq,a,o,ex}),PFX='pe2';
 
 const LESSONS=[
 /* ---------- Lectures 10–11 · Diabetes ---------- */
@@ -247,9 +248,21 @@ const LESSONS=[
  q('How is "wind-up" pain best prevented?','Pre-emptive analgesia (an opioid before and after surgery)',['Pre-emptive analgesia (an opioid before and after surgery)','Giving analgesia only once pain is obvious','Using naloxone after surgery','Avoiding all opioids'],'**Pre-emptive analgesia.** Wind-up is central (NMDA) sensitization after a painful event, which can lead to chronic pain. Give analgesia before and after surgery.\n\n**Why not the others?** Waiting allows sensitization; naloxone REVERSES analgesia.')]}
 
 ];
+const CASES=[
+{id:'pe2-C01',lec:'Lecture 10',icon:'🐕',species:'Canine',title:'A newly diabetic dog: starting insulin',
+ story:'**Rosie**, an 8-year-old spayed Samoyed, has PU/PD, weight loss despite a big appetite, and new cataracts. Glucose is 480 mg/dL with glucosuria and no ketones. The owner can give injections twice a day.',
+ steps:[S('What type of diabetes does Rosie most likely have, and what is the treatment goal?','Type 1; control signs and avoid DKA and hypoglycemia',['Type 1; control signs and avoid DKA and hypoglycemia','Type 2; aim for remission','Type 2; oral SGLT2 inhibitor alone','Type 1; aim for remission within 6 months'],'**Type 1** (immune-mediated, permanent): dogs need insulin for life. The goals are a happy pet without clinical signs, and preventing DKA and hypoglycemia. Remission is the CAT goal.\n\n**Why not the others?** Type 2 and remission are feline; SGLT2 inhibitors are approved in cats.'),
+  S('Which starting insulin fits Rosie, and how is it mixed?','Vetsulin twice daily; shake it vigorously',['Vetsulin twice daily; shake it vigorously','Glargine once daily; roll gently','Regular insulin IV','Detemir at the human dose'],'**Vetsulin (or NPH), BID.** Vetsulin is porcine lente (identical to canine insulin), 40 U/mL with a matching U-40 syringe, and it\'s the one insulin you shake. Dogs are dosed per kg; start BID.\n\n**Why not glargine?** First choice in CATS. **Why not regular IV?** That\'s for DKA. **Why not detemir?** Hypoglycemia risk in dogs.'),
+  S('Two weeks later Rosie has 1–2 good days then several bad days, in cycles. A glucose curve shows a steep drop then rebound. What does the lecture recommend?','Reduce the dose, or switch to PZI at the same units',['Reduce the dose, or switch to PZI at the same units','Double the Vetsulin dose to beat the rebound','Stop insulin for a week, then restart it','Switch to an oral SGLT2 inhibitor instead'],'**Somogyi effect.** Reduce the dose and recheck in 2–5 days. On Vetsulin, the insulin may be releasing too fast, so he suggests switching to longer-acting PZI at the same number of units and repeating the curve.\n\n**Why not raise the dose?** That worsens the overdose. **Why not stop insulin or use an SGLT2 inhibitor?** Dangerous for a type 1 dog.')],
+ take:'Dogs: type 1, insulin for life (NPH or Vetsulin BID, shake Vetsulin, U-40 syringe). Cyclic good and bad days = Somogyi: lower the dose or switch to PZI at the same units.'}
+];
+const PRACTICE=[];
+
 LESSONS.forEach(l=>l.check.forEach((c,k)=>{c.id=l.id+'-q'+k}));
+CASES.forEach(c=>c.steps.forEach((st,k)=>{st.id=c.id+'-s'+k}));
+PRACTICE.forEach((x,k)=>{x.id=PFX+'-P'+String(k+1).padStart(3,'0')});
 const LECS=[...new Set(LESSONS.map(l=>l.lec))];
-const allChecks=()=>LESSONS.flatMap(l=>l.check.map(c=>({...c,lec:l.lec,lesson:l.title})));
+const allChecks=()=>[...LESSONS.flatMap(l=>l.check.map(c=>({...c,lec:l.lec,lesson:l.title}))),...PRACTICE.map(x=>({...x,lesson:'Extra practice'}))];
 
 function shell(t,h){api.showModal(t,'<div style="font-size:13px;color:#354967;line-height:1.55">'+h+'</div>');try{api.body.scrollTop=0}catch(e){}}
 const btn=(a,t,st='')=>'<button type="button" data-vpqpe2="'+a+'" style="'+st+'">'+t+'</button>';
@@ -263,7 +276,8 @@ function home(){const st=store(),Ls=st.lessons||{},at=st.attempts||{},all=allChe
   '<div class="buttonrow" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">'+(back?btn('back','← '+E(back.backLabel||'Pharmacology')):'<button type="button" data-vpqlfhome="1">← Pharmacology Learning Center</button>')+'</div>'+
   '<p style="margin:0 0 10px;font-size:12.5px;color:#53647c">Short lessons in lecture order, built from your Exam 2 study guide (his slides and recordings). Each one ends with a <b>5-question quick check</b>; those questions also appear in Exam 2 study by lecture. Badges: '+SL+' on his slides · '+SG+' answers one of his study-guide questions · '+RC+' he said it in the recording · <b>ADDED</b> in the text = outside background.</p>'+
   box('▶ Learn it',(nxt>=0?btn('lesson-'+nxt,'▶ '+(nxt===0&&!Object.keys(Ls).length?'Start with lesson 1':'Continue: lesson '+(nxt+1)),'margin:0 0 8px;background:#24466e;color:#fff;border-color:#24466e;font-weight:800'):'<p style="margin:0 0 8px;color:#1d5e36;font-weight:700">🎉 All '+LESSONS.length+' quick checks passed (4/5 or better).</p>')+groups)+
-  box('🎯 Mixed practice','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">All '+all.length+' quick-check questions · '+tried+' tried · '+miss+' currently missed. Repeat reshuffles questions and answers.</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+btn('run|10','10 shuffled')+btn('run|all','All shuffled')+(miss?btn('run|miss','Review missed ('+miss+')'):'')+'</div>','#f6f9ff')+
+  (CASES.length?box('🩺 Patient cases','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">Work each patient step by step (built from his worked examples and study-guide scenarios). Each step explains the answer.</p>'+CASES.map((c,i)=>{const r=(store().cases||{})[c.id];return '<button type="button" data-vpqpe2="case-'+i+'" style="display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:8px 11px;margin:4px 0 0;background:#fff;border:1px solid '+(r?'#9fd3b5':'#d9e3f2')+';border-radius:12px"><span style="font-size:19px">'+c.icon+'</span><span style="flex:1"><b style="color:#24395c">'+E(c.title)+'</b><small style="display:block;color:#6d7f99">'+E(c.lec)+' · '+E(c.species)+'</small></span><small style="color:'+(r?'#1d5e36':'#6d7f99')+';font-weight:700">'+(r?'✓ '+r.score+'/'+c.steps.length:c.steps.length+' steps')+'</small></button>'}).join(''),'#fbfaf5','#ece3c8'):'')+
+  box('🎯 Mixed practice','<p style="margin:0 0 8px;font-size:12.5px;color:#53647c">All '+all.length+' questions (quick checks'+(PRACTICE.length?' + '+PRACTICE.length+' extra practice':'')+') · '+tried+' tried · '+miss+' currently missed. Repeat reshuffles questions and answers.</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+btn('run|10','10 shuffled')+btn('run|all','All shuffled')+(miss?btn('run|miss','Review missed ('+miss+')'):'')+'</div>','#f6f9ff')+
   '<p style="font-size:11px;color:#6b7a90">Source: your Pharmacology Exam 2 Study Guide (Dr. Carlson\'s slides and recordings, Lectures 10–20; ★ lines answer his study-guide questions; 🎤 = recording). Open ⚠ items are in that guide\'s "Check With Dr. Carlson" table.</p>');}
 
 let L={i:0,k:-1,ans:{},ok:{},ord:{},reward:''};
@@ -285,9 +299,19 @@ function rr(){const it=R.list[R.at],n=R.list.length,o=R.ord[R.at],ch=R.ch[R.at];
   '<div style="display:flex;justify-content:space-between;gap:6px">'+(R.at>0?btn('prev','‹ Previous'):'<span></span>')+(R.at<n-1?btn('next','Next ›','font-weight:800'):btn('redo','↻ Repeat (reshuffled)'))+'</div>');}
 function rec(id,ok){save(s=>{s.attempts=s.attempts||{};s.attempts[id]={ok}});return award(id,ok)}
 
+let CS={i:0,step:0,ch:{},ord:{}};
+function caseOpen(i){CS={i,step:0,ch:{},ord:{}};cr()}
+function cr(){const c=CASES[CS.i];let h='<small style="color:#4a6587;font-weight:800">'+E(c.lec)+' · '+E(c.species)+'</small>'+box('🐾 The patient','<div style="font-size:13.5px">'+RT(c.story)+'</div>','#fbfaf5','#ece3c8');
+ for(let k=0;k<=CS.step&&k<c.steps.length;k++){const st=c.steps[k],o=CS.ord[k]||(CS.ord[k]=rshuffle(st.o)),ch=CS.ch[k];
+  h+=box('Step '+(k+1)+' of '+c.steps.length,'<b style="font-size:14px">'+RT(st.q)+'</b>'+o.map((x,i)=>'<button type="button" data-vpqpe2-cs="'+k+'|'+i+'" style="display:block;width:100%;text-align:left;margin:6px 0;padding:9px 11px;border-radius:11px;font-size:13px;'+(ch===undefined?'background:#fff;border:1px solid #d8dfea;color:#344f78':x===st.a?'background:#e3f6e8;border:2px solid #2e9a57;color:#1d5e36':i===ch?'background:#fff0e0;border:2px solid #e07b1a;color:#8a4a0c':'background:#fafafa;border:1px solid #e3e6ee;color:#8a95a8')+'">'+RT(x)+'</button>').join('')+
+   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===st.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===st.a?'✓ Correct.':'Not quite — the answer is in green.')+'</p><div style="margin:4px 0 0;font-size:13.5px">'+RT(st.ex)+'</div>':''))}
+ const done=c.steps.every((_,k)=>CS.ch[k]!==undefined);
+ if(done){const sc=c.steps.filter((st,k)=>CS.ord[k][CS.ch[k]]===st.a).length;h+=box('✅ Case summary','<b style="color:'+(sc===c.steps.length?'#1d5e36':'#8a4a0c')+'">'+sc+' / '+c.steps.length+' steps correct</b>'+(c.take?'<div style="margin-top:6px;font-size:13.5px"><b>Take-home:</b> '+RT(c.take)+'</div>':''),'#f2fbf5','#bfe3cc')}
+ shell(c.icon+' '+c.title,nb((CS.i>0?btn('case-'+(CS.i-1),'‹ Previous case'):'')+(CS.i<CASES.length-1?btn('case-'+(CS.i+1),'Next case ›'):''))+h)}
 let bound=false,MODE='';
 function init(ctx){api=ctx;if(bound||!ctx?.body)return;bound=true;
- ctx.body.addEventListener('click',e=>{const b=e.target.closest('[data-vpqpe2],[data-vpqpe2-opt]');if(!b||!ctx.body.contains(b))return;e.preventDefault();
+ ctx.body.addEventListener('click',e=>{const b=e.target.closest('[data-vpqpe2],[data-vpqpe2-opt],[data-vpqpe2-cs]');if(!b||!ctx.body.contains(b))return;e.preventDefault();
+  if(b.hasAttribute('data-vpqpe2-cs')){const [k,i]=b.getAttribute('data-vpqpe2-cs').split('|').map(Number),c=CASES[CS.i];if(CS.ch[k]!==undefined||k!==CS.step)return;CS.ch[k]=i;const ok=CS.ord[k][i]===c.steps[k].a;award(c.steps[k].id,ok);if(k<c.steps.length-1)CS.step=k+1;else{const sc=c.steps.filter((st,j)=>CS.ord[j][CS.ch[j]]===st.a).length;save(s=>{s.cases=s.cases||{};s.cases[c.id]={score:Math.max(s.cases[c.id]?.score||0,sc)}})}return cr()}
   if(b.hasAttribute('data-vpqpe2-opt')){const i=+b.getAttribute('data-vpqpe2-opt');
    if(MODE==='quiz'){const l=LESSONS[L.i],k=L.k;if(k<0||k>=l.check.length||L.ans[k]!==undefined)return;L.ans[k]=i;const ok=L.ord[k][i]===l.check[k].a;L.ok[k]=ok;L.reward=rec(l.check[k].id,ok);return quick()}
    if(MODE!=='run'||R.ch[R.at]!==undefined)return;R.ch[R.at]=i;const it=R.list[R.at];R.reward=rec(it.id,R.ord[R.at][i]===it.a);return rr()}
@@ -296,6 +320,7 @@ function init(ctx){api=ctx;if(bound||!ctx?.body)return;bound=true;
   if(a==='open'){MODE='';back=null;return home()}
   if(a.startsWith('lec|')){MODE='';back=null;return openLecture(a.slice(4))}
   if(a.startsWith('lesson-')){MODE='';return lesson(+a.slice(7))}
+  if(a.startsWith('case-')){MODE='';return caseOpen(+a.slice(5))}
   if(a==='check'){MODE='quiz';L.k=0;L.ord={};L.ans={};L.ok={};L.reward='';return quick()}
   if(a==='qnext'){L.k++;L.reward='';return quick()}
   if(a.startsWith('run|')){MODE='run';const c=a.slice(4),at=store().attempts||{},all=allChecks();
@@ -307,6 +332,6 @@ function init(ctx){api=ctx;if(bound||!ctx?.body)return;bound=true;
 function open(o){back=o||back;home()}
 function openLecture(lec,o){back=o||back;const i=LESSONS.findIndex(l=>l.lec===lec||l.lec.replace('Lectures','Lecture')===lec);return i<0?home():lesson(i)}
 /* Exam 2 study-pool format: {id, lecture, topic, q, options, answer(index), why, source} */
-function studyItems(){return LESSONS.flatMap(l=>l.check.map(c=>({id:c.id,lecture:l.lec,topic:'Lecture run-through · '+l.title,q:c.q,options:c.o.slice(),answer:c.o.indexOf(c.a),why:c.ex,source:'Exam 2 lecture run-through · Dr. Carlson slides and recordings (your Exam 2 study guide)'})))}
-window.VPQ_PHARM_EXAM2_UNIT=Object.freeze({init,open,home:open,openLecture,studyItems,lessons:LESSONS.length,audit:()=>({lessons:LESSONS.map(l=>({id:l.id,lec:l.lec,title:l.title,check:l.check}))})});
+function studyItems(){return [...LESSONS.flatMap(l=>l.check.map(c=>({lec:l.lec,title:l.title,c}))),...PRACTICE.map(c=>({lec:c.lec,title:'Extra practice',c}))].map(({lec,title,c})=>({id:c.id,lecture:lec,topic:'Lecture run-through · '+title,q:c.q,options:c.o.slice(),answer:c.o.indexOf(c.a),why:c.ex,source:'Exam 2 lecture run-through · Dr. Carlson slides and recordings (your Exam 2 study guide)'}))}
+window.VPQ_PHARM_EXAM2_UNIT=Object.freeze({init,open,home:open,openLecture,studyItems,lessons:LESSONS.length,cases:CASES.length,audit:()=>({lessons:LESSONS.map(l=>({id:l.id,lec:l.lec,title:l.title,check:l.check})),cases:CASES,practice:PRACTICE})});
 })();
