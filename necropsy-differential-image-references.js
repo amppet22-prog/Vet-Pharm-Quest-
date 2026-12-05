@@ -275,14 +275,22 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "LECTURE PHOTO TARGET: Lecture 76 slide 34 EHV-1 fetal gross lesions. Histologic intranuclear inclusions should only be labeled if present in the source image."
   },
   "r77-mummy": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L76/pcv2-litter.jpg",
+        "caption": "Mummified/macerated piglets of varying size.",
+        "credit": "L76 lecture PDF · slide/page 30 · Original rights/reuse permission not independently confirmed",
+        "type": "gross",
+        "sourceUrl": "pathology-course-photos/exam7/L76/pcv2-litter.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://www.msdvetmanual.com/reproductive-system/abortion-in-large-animals/overview-of-abortion-in-large-animals",
         "label": "MSD Veterinary Manual — fetal loss and abortion pathology"
       }
     ],
-    "note": "LECTURE PHOTO TARGET: Lecture 77 slides 18–20 compare mummification, maceration and fetal emphysema side by side. Not all fetal mummies are caused by PPV."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "r77-toxo": {
     "images": [
@@ -341,7 +349,15 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "LECTURE PHOTO TARGET: Lecture 76 slides 38–42, compare S. aureus gangrene, E. coli necrosis and Mycoplasma floccular milk."
   },
   "r77-mycotic": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L77/l77-s44_2.jpg",
+        "caption": "Mycotic: cupped necrotic cotyledons.",
+        "credit": "76 and 77 Catch-Up slide deck · slide/page 44 · Original rights/reuse permission not independently confirmed",
+        "type": "gross",
+        "sourceUrl": "pathology-course-photos/exam7/L77/l77-s44_2.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9679116/",
@@ -352,7 +368,7 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
         "label": "Merck Veterinary Manual: bovine mycotic abortion"
       }
     ],
-    "note": "LECTURE PHOTO TARGET: Lecture 77 slide 44. The paper includes multiple example images of actual infected cattle; fungal subtype must not be presumed from gross appearance."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "r77-neospora": {
     "images": [],
@@ -365,7 +381,15 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "LECTURE PHOTO TARGET: Lecture 77 slide 46. Brain and myocardium microscopy should be paired with PCR/IHC rather than assumed diagnostic from nonsuppurative inflammation."
   },
   "r76-teratoma": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L76/catchup-teratoma.jpg",
+        "caption": "Catch-up deck: dog ovarian teratoma.",
+        "credit": "76 and 77 Catch-Up slide deck · slide/page 3 · Original rights/reuse permission not independently confirmed",
+        "type": "gross",
+        "sourceUrl": "pathology-course-photos/exam7/L76/catchup-teratoma.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6265578/",
@@ -376,7 +400,7 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
         "label": "Canine ovarian teratoma: gross cut surface with hair, cartilage/bone and histopathology figure"
       }
     ],
-    "note": "LECTURE IMAGE: Lecture 76 catch-up PowerPoint slide 3 includes an ovarian teratoma, and slide 6 reviews germ-cell tumors. Figures in the linked papers are from different confirmed veterinary cases; not yet embedded."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "r76-ovarian-epithelial": {
     "images": [],
@@ -389,7 +413,15 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "LECTURE IMAGE: Lecture 76 catch-up PPT slide 5; compare the papillary cystadenoma and cystadenocarcinoma images. Peritoneal implants establish malignant behavior better than papillary shape alone."
   },
   "r75-equine-scc": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L75/equine-scc.jpg",
+        "caption": "Equine penile squamous cell carcinoma.",
+        "credit": "L75 lecture PDF · slide/page 37 · Original rights/reuse permission not independently confirmed",
+        "type": "gross",
+        "sourceUrl": "pathology-course-photos/exam7/L75/equine-scc.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13015116/",
@@ -400,10 +432,18 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
         "label": "Equine penile SCC: normal, papilloma and carcinoma histology compared"
       }
     ],
-    "note": "LECTURE IMAGE: Lecture 75 slide 37. Reference papers contain real equine gross and histologic photographs; image reuse is linked to source rather than unverified embedding."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "r75-tvt": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L75/tvt-2.jpg",
+        "caption": "TVT on the penis — bleeds easily.",
+        "credit": "L75 lecture PDF · slide/page 38 · Original rights/reuse permission not independently confirmed",
+        "type": "clinical",
+        "sourceUrl": "pathology-course-photos/exam7/L75/tvt-2.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://www.msdvetmanual.com/multimedia/image/transmissible-venereal-tumor-cytological-appearance-dog",
@@ -414,7 +454,7 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
         "label": "Merck Veterinary Manual: canine TVT histopathology photo"
       }
     ],
-    "note": "LECTURE IMAGE: Lecture 75 slide 38. Study the friable mucosal mass separately from the diagnostic round-cell cytology. Textbook photographs open at the original source."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "r77-coxiella": {
     "images": [],
@@ -441,14 +481,22 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "LECTURE IMAGE: Lecture 77 slides 47–48. No reliably discriminating gross lesion photograph exists for many cases; use an organism-identification reference rather than a false pathognomonic gross image."
   },
   "s71-hepatocutaneous": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L71/snd-pad.jpg",
+        "caption": "Superficial necrolytic dermatitis — crusted, fissured paw pads.",
+        "credit": "L71 lecture PDF · slide/page 39 · Original rights/reuse permission not independently confirmed",
+        "type": "clinical",
+        "sourceUrl": "pathology-course-photos/exam7/L71/snd-pad.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://www.merckvetmanual.com/digestive-system/hepatic-diseases-of-small-animals/hepatocutaneous-syndrome-in-small-animals",
         "label": "Merck Veterinary Manual — hepatocutaneous syndrome: clinical and histology figures"
       }
     ],
-    "note": "LECTURE PHOTO TARGET: Lecture 71 slide 39 — superficial necrolytic dermatitis. Published textbook photo reference is linked; not embedded. Choose correct species and separate gross from histology."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "s71-photosense": {
     "images": [],
@@ -543,14 +591,22 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "Illustrative course reference, not the simulated patient. Original source credit retained; rights not independently confirmed."
   },
   "s74-eosinophilic-plaque": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L74/eos-plaque.jpg",
+        "caption": "Eosinophilic plaque.",
+        "credit": "L74 lecture PDF · slide/page 36 · Original rights/reuse permission not independently confirmed",
+        "type": "clinical",
+        "sourceUrl": "pathology-course-photos/exam7/L74/eos-plaque.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://www.merckvetmanual.com/integumentary-system/eosinophilic-granuloma-complex-in-cats/eosinophilic-granuloma-complex-in-cats",
         "label": "Merck Veterinary Manual — feline EGC lesions and differential appearances"
       }
     ],
-    "note": "LECTURE PHOTO TARGET: Lecture 74 slides 33–36 — feline eosinophilic granuloma complex. Published textbook photo reference is linked; not embedded. Choose correct species and separate gross from histology."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "s71-cushing": {
     "images": [],
@@ -629,24 +685,40 @@ window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES={
     "note": "LECTURE PHOTO TARGET: Lecture 73 slide 8. Images are linked for source review, not copied or marked as embedded. Check the source image species and lesion type."
   },
   "s73-ringworm": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L73/dermatophyte-cat.jpg",
+        "caption": "Ringworm in a cat — scaly alopecia.",
+        "credit": "L73 lecture PDF · slide/page 27 · Original rights/reuse permission not independently confirmed",
+        "type": "clinical",
+        "sourceUrl": "pathology-course-photos/exam7/L73/dermatophyte-cat.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://www.merckvetmanual.com/integumentary-system/dermatophytosis/dermatophytosis-in-dogs-and-cats",
         "label": "Veterinary textbook / pathology reference — compare gross and histology"
       }
     ],
-    "note": "LECTURE PHOTO TARGET: Lecture 73 slide 27. Images are linked for source review, not copied or marked as embedded. Check the source image species and lesion type."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "s73-malassezia": {
-    "images": [],
+    "images": [
+      {
+        "url": "pathology-course-photos/exam7/L73/malassezia-dog.jpg",
+        "caption": "Malassezia dermatitis — greasy, lichenified skin.",
+        "credit": "L73 lecture PDF · slide/page 28 · Original rights/reuse permission not independently confirmed",
+        "type": "clinical",
+        "sourceUrl": "pathology-course-photos/exam7/L73/malassezia-dog.jpg"
+      }
+    ],
     "links": [
       {
         "url": "https://www.merckvetmanual.com/integumentary-system/malassezia-dermatitis/malassezia-dermatitis-in-dogs-and-cats",
         "label": "Veterinary textbook / pathology reference — compare gross and histology"
       }
     ],
-    "note": "LECTURE PHOTO TARGET: Lecture 73 slide 28. Images are linked for source review, not copied or marked as embedded. Check the source image species and lesion type."
+    "note": "Illustrative course reference, not the simulated patient. Appearance alone does not confirm etiology. Original rights not independently confirmed."
   },
   "s74-dle": {
     "images": [],
