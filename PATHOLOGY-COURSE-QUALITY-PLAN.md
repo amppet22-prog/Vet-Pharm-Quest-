@@ -199,3 +199,9 @@ Compared seven panels with the original L78 Ears (pp. 11, 14, 19, 21) and L79 Ey
 
 - [x] D/E lesson photograph delivery at `52ed5da`. Public Learn First pages decoded the 11 hepatic figures under their matching L37–40 topics. A fresh public session decoded all seven ear and eye figures under their matching L78–79 topics. The separate normal feline ear comparator showed the corrected figure 10-1 caption. All 15 special senses referrals displayed the corrected lecture and slide citation after diagnosis submission.
 - Navigation reliability remains open. During a continuous public L37–40 → L78 sequence, the L78 polyp image did not appear within 60 seconds. The identical L78 and L79 links delivered all seven figures on retry in a fresh session. Retest the cross-lecture transition before closing Phase A. The independent pathology browser, JavaScript/room/artwork and saved-collection checks passed in Actions run 47490884615. The walkable-room smoke and visual gallery failed.
+
+### Phase D — L41 pancreatic practice packet
+
+Matched all four original question figures in *1. Urinary, Liver, Pancreas*, pp. 43–50, to the corresponding answer pages. Case 1 asks what separates adenoma from nodular hyperplasia on section. Case 2 retains the paired canine surgical views and the key's panel order (A acute locally extensive, B chronic diffuse). Case 3 distinguishes possible causes of atrophy from a cause established by the photograph. Case 4 asks which histologic pattern would support the gross interpretation. Species is specified only for case 2. The packet gives contributor credits collectively on p. 1.
+
+The four original JPEGs are registered in the shared photo catalog. Local Chromium opened all four via L41 Learn First, decoded the corresponding four scored question images, and displayed each shuffled answer key, rationale and packet page citation. The game build passed. Public delivery and full L41 objective coverage are pending.

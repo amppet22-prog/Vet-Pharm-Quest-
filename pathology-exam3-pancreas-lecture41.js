@@ -1,5 +1,5 @@
 /* Exam 3 Pathology Lecture 41 — pancreas, grounded in instructor 47-slide PDF. 
- Educational text only, no slide photographs copied. */
+ Includes original ungraded pancreatic practice packet specimens. */
 (function(){'use strict';
 const lecture='41', L=window.VPQ_PATH_LECTURE_LEARN=window.VPQ_PATH_LECTURE_LEARN||{};
 const foundational=[["Pancreatic organization and protection","5–8",[["Exocrine versus endocrine","Exocrine acinar tissue predominates and secretes enzymes; ducts deliver bicarbonate. Islets contain hormone-producing cells. The slide's compartment percentages are approximate and should not be interpreted as independent additive measures."],["Digestive enzymes","Lipase/phospholipase digest fats; trypsin/chymotrypsin proteins; amylase carbohydrates. Secretin stimulates ductal bicarbonate/water; CCK stimulates enzyme release."],["Trypsin is central","Trypsinogen is normally activated by intestinal enteropeptidase in the duodenal lumen; premature trypsin activation can activate additional proenzymes."],["Cat biliary connection","The feline pancreatic duct lies close to the common bile duct at the duodenum, helping explain concurrent pancreatic and biliary/intestinal inflammatory disease."]]],["Normal gross pancreas and diagnostic pitfalls","9–20",[["Entry routes","Infections or injury may enter via direct penetration, bloodstream or retrograde pancreatic ducts."],["Rapid postmortem autolysis","Pancreatic proteases accelerate postmortem breakdown; autolysis alone does not establish antemortem pancreatitis."],["Normal variants","Pacinian corpuscles can resemble small clear cysts in cats; ectopic pancreatic or splenic tissue can be incidental."],["Cyst versus pseudocyst","True pancreatic cyst is epithelial-lined; pseudocyst lacks an epithelial lining. Pancreatic lipomatosis is adipose expansion, common in obese cats."],["Endocrine diagnostic caution","Hyperplasia can form multiple small unencapsulated nodules; adenoma tends to be expansile/encapsulated; carcinoma invades or metastasizes. Gross appearance alone cannot establish biologic behavior."]]],["Acute pancreatic injury","21–27",[["Hallmark","Premature activation of pancreatic enzymes and autodigestion cause acinar necrosis and peripancreatic fat necrosis with variable inflammation."],["Three initiators","Duct obstruction, direct acinar injury and defective zymogen trafficking."],["Known course associations","Drug exposure, zinc, T-2 toxin, ischemia, infection and trauma are lecture examples. Diet and breed associations are predispositions, not diagnostic proof."],["Amplification","Activated trypsin can trigger elastase, phospholipase and inflammatory/coagulation pathways, leading to vascular injury, hemorrhage, shock and DIC."],["Gross identification","Swollen red/pink pancreas, edema, hemorrhage and gray-black necrotic regions; chalky white mesenteric fat saponification, fibrin and peritonitis in severe cases."],["Species clues","Common in dogs; can occur in cats. The lecture notes occasional equine cases following strongyle migration."]]],["Chronic inflammation and loss of exocrine tissue","28–32",[["Acute versus chronic","Acute tends to edema, hemorrhage, necrosis; chronic tends to smaller nodular fibrous tissue, lobular acinar atrophy and lymphoplasmacytic infiltrates."],["Cat versus dog","Cats can show marked fibrosis with mild lymphocytes and duct ectasia; dogs may have fibrotic lesions without impaired digestion."],["Exocrine pancreatic insufficiency","Extensive acinar loss can cause maldigestion and steatorrhea; endocrine dysfunction may coexist but is not automatic."],["Juvenile pancreatic acinar atrophy","German Shepherds and rough-coated Collies are examples. Young dogs remain hungry despite weight loss and steatorrhea; islets are generally preserved."],["Other causes of atrophy","Starvation, duct obstruction, pancreatoliths, parasite migration and chronic pancreatitis."]]],["Exocrine nodules and neoplasms","33–37",[["Nodular hyperplasia","Typically older dogs/cats, multiple pale smooth unencapsulated acinar nodules without compression; often incidental."],["Adenoma","Usually small and solitary, circumscribed or encapsulated with mild compression, may arise from acini or ducts."],["Carcinoma","Gray-yellow firm invasive nodules, local serosal/peritoneal spread or distant metastasis; may show hemorrhage and necrosis."],["Paraneoplastic clue","Cats with pancreatic carcinoma may develop symmetric shiny ventral alopecia, a paraneoplastic skin syndrome."],["Other exocrine disease","Storage diseases such as alpha-mannosidosis and obstructive pancreatic parasites are additional lecture topics."]]],["Endocrine islets and metabolic neoplasia","39–46",[["Hormone cells","Alpha: glucagon; beta: insulin; delta: somatostatin; pancreatic polypeptide cells: pancreatic polypeptide. H&E alone cannot reliably identify hormone-producing subtype."],["Islet amyloidosis","The lecture emphasizes cats; beta cells cosecrete islet amyloid polypeptide. Increased deposits are common in diabetic cats but the slide does not establish causation."],["Islet inflammation","Immune-mediated targeted inflammation or secondary involvement with pancreatitis/neoplasia can injure islets."],["Insulinoma","Functional beta-cell neoplasm produces inappropriate insulin during hypoglycemia. Common in dogs and ferrets; the lecture states carcinoma more common in dogs and adenoma more common in ferrets."],["Beyond insulinoma","Glucagonoma, gastrinoma and somatostatinoma are named non-beta neoplasms. Hormone immunohistochemistry together with clinical and biochemical findings helps distinguish them."],["Invasion versus capsule","Adenoma is circumscribed/encapsulated; carcinoma shows invasion or metastasis. Gross photos can suggest but not independently confirm malignancy."]]]];
@@ -9,6 +9,94 @@ for(const [name,slides,species,gross,histo,mechanism,differential] of cards){
  if(L[lecture].sections.some(x=>x.title===name))continue;
  const type=/carcinoma|adenoma|insulinoma|glucagonoma|gastrinoma|somatostatinoma/.test(name.toLowerCase())?'neoplastic':/pancreatitis|insulitis/.test(name.toLowerCase())?'inflammatory':/atrophy|degeneration|lipomatosis|amyloid/.test(name.toLowerCase())?'degenerative':'lesion';
  L[lecture].sections.push({title:name,slides,kind:'disease',group:/^Islet|^Insulin|^Glucagon|^Gastrin|^Somato/.test(name)?'Endocrine islets':/Carcinoma|adenoma|hyperplasia|alopecia|neoplasm/.test(name)?'Exocrine growth changes':'Exocrine injury, incidental and inflammatory lesions',conditionType:type,points:[['Species',species],['Gross appearance',gross],['Histology',histo],['Pathogenesis — why',mechanism],['Do not confuse with',differential],['Source','Lecture 41, slide(s) '+slides]],flashcards:[['What gross clue suggests '+name+'?',gross],['What histologic evidence supports '+name+'?',histo],['Why does '+name+' arise?',mechanism],['What should be differentiated from '+name+'?',differential]]});
+}
+const packetQuestions = [
+  [
+    "Pancreatic nodular hyperplasia",
+    {
+      "id": "pancreatic-packet-1",
+      "prompt": "On sectioning a nodule from this pancreas, which finding would favor an adenoma over nodular hyperplasia?",
+      "options": [
+        "Unencapsulated clusters intermingling with acini",
+        "A capsule with compression of adjacent acini",
+        "Diffuse fibrosis separating residual acini",
+        "Invasion through surrounding pancreatic tissue"
+      ],
+      "correctIndex": 1,
+      "explanation": "An adenoma expands as a discrete mass and may compress the neighboring pancreas. The packet contrasts this with small unencapsulated hyperplastic nodules. The external view alone cannot settle the distinction.",
+      "source": "Pancreatic practice packet, case 1, pp. 43–44.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/pancreatic-practice-case-1.jpg",
+      "figureCaption": "Pancreatic practice packet, case 1, p. 43. Pancreas at necropsy. Compare the contours of the raised nodules.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "Acute pancreatitis and necrosis",
+    {
+      "id": "pancreatic-packet-2",
+      "prompt": "Which pairing best describes the distribution and duration assigned to these specimens in the packet?",
+      "options": [
+        "A diffuse acute, B locally extensive chronic",
+        "A locally extensive chronic, B diffuse acute",
+        "A diffuse chronic, B locally extensive acute",
+        "A locally extensive acute, B diffuse chronic"
+      ],
+      "correctIndex": 3,
+      "explanation": "Panel A shows a localized field of reddened, injured pancreas. The key classifies this as locally extensive acute pancreatitis. Panel B illustrates the diffuse chronic pattern. Histology can distinguish active necrosis and inflammation from fibrosis and acinar loss.",
+      "source": "Pancreatic practice packet, case 2, pp. 45–46.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/pancreatic-practice-case-2.jpg",
+      "figureCaption": "Pancreatic practice packet, case 2, p. 45. Canine pancreas during surgery. Compare panels A and B.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "Pancreatic exocrine atrophy",
+    {
+      "id": "pancreatic-packet-3",
+      "prompt": "A duct draining this markedly reduced pancreas is obstructed. Which mechanism could explain the loss of exocrine tissue?",
+      "options": [
+        "Sustained outflow obstruction with secondary acinar atrophy",
+        "Acute enzyme activation with peripancreatic fat necrosis",
+        "Expansile growth of multiple pancreatic acinar nodules",
+        "Postmortem enzymatic digestion of pancreatic lobules"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic duct obstruction can cause the drained acini to atrophy. The packet also lists starvation and chronic pancreatitis as causes. The gross loss of tissue alone cannot distinguish those histories.",
+      "source": "Pancreatic practice packet, case 3, pp. 47–48.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/pancreatic-practice-case-3.jpg",
+      "figureCaption": "Pancreatic practice packet, case 3, p. 47. Duodenal loop and adjacent mesentery at necropsy. Follow the pancreatic bed.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ],
+  [
+    "Chronic pancreatitis",
+    {
+      "id": "pancreatic-packet-4",
+      "prompt": "The key describes a diffuse chronic inflammatory lesion in this pancreas. Which histologic pattern would best support that interpretation?",
+      "options": [
+        "Lobular necrosis with neutrophils and little repair",
+        "Multifocal unencapsulated nodules of mature acini",
+        "Interstitial fibrosis with loss of exocrine acini",
+        "Diffuse postmortem lysis without a tissue response"
+      ],
+      "correctIndex": 2,
+      "explanation": "Repeated pancreatic injury can replace acinar tissue with fibrosis, producing an irregular gland. Predominant acute necrosis with little repair favors acute pancreatitis. Postmortem autolysis lacks the reparative response.",
+      "source": "Pancreatic practice packet, case 4, pp. 49–50.",
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/pancreatic-practice-case-4.jpg",
+      "figureCaption": "Pancreatic practice packet, case 4, p. 49. Pancreas and adjacent bowel at necropsy. Examine the distribution of the irregular lobules.",
+      "verifiedImage": true,
+      "needsFigure": true
+    }
+  ]
+];
+for (const [title, question] of packetQuestions) {
+ const section = L[lecture].sections.find(item => item.title === title);
+ if (!section) continue;
+ section.practiceQuestions ??= [];
+ if (!section.practiceQuestions.some(item => item.id === question.id)) section.practiceQuestions.push(question);
 }
 const h=window.VPQ_NECROPSY_HANDBOOK;
 if(Array.isArray(h?.chapters)&&!h.chapters.some(x=>x[0]==='41'))h.chapters.push(['41','Pancreas: Exocrine and endocrine disease','Pancreas','Acute/chronic pancreatitis, EPI and acinar atrophy, incidental lesions, hyperplasia/neoplasia, endocrine islet disorders and insulinoma.','Check fat saponification; exclude postmortem autolysis; histology separates benign hyperplasia/adenoma from infiltrating carcinoma; endocrine type requires hormonal testing.','Normal pancreatic autolysis;Pacinian corpuscles of pancreas;Ectopic pancreas;Ectopic splenic tissue;Pancreatic lipomatosis;Pancreatic true cyst;Pancreatic pseudocyst;Acute pancreatitis and necrosis;Peripancreatic fat saponification;Chronic pancreatitis;Pancreatic exocrine atrophy;Juvenile pancreatic acinar atrophy;Pancreatic nodular hyperplasia;Pancreatic adenoma;Exocrine pancreatic carcinoma;Feline pancreatic carcinoma paraneoplastic alopecia;Pancreatic lysosomal storage degeneration;Pancreatic parasite-related obstruction;Islet cell amyloidosis;Islet inflammation/insulitis;Islet degeneration and atrophy;Insulinoma (beta-cell neoplasm);Glucagonoma;Gastrinoma;Somatostatinoma']);
