@@ -1244,8 +1244,8 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-behavior-neurology-lectures18-20-user-mcq.js?v=20261204-split-lectures"></script>
 <script src="pharm-exam2-patient-cases-uploaded.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-drug-mastery.js?v=20261204-pharm-why2"></script>
-<script src="pharm-exam1-unit.js?v=20261204-pe1-runthrough1"></script>
-<script src="pharm-exam2-unit.js?v=20261204-pe2-runthrough1"></script>
+<script src="pharm-exam1-unit.js?v=20261204-pe1-cases1"></script>
+<script src="pharm-exam2-unit.js?v=20261204-pe2-cases1"></script>
 <script src="multistep-clinical-rounds-v1.js?v=20261121-clinical-rounds8"></script>
 <script src="hospital-patient-journeys-20261121.js?v=20261121-hospital-flow8"></script>
 <script src="pharm-exam2-objective-cards.js?v=20261123-classib-iv-fix25"></script>
@@ -3594,7 +3594,7 @@ showStudyMenu=function(){
  vpqOriginalStudyMenu36();
  const area=$('modalBody'),field=$('studyFocus');if(!area||!field)return;
  for(const op of field.options){if(op.value==='All lectures')op.textContent='Pharm 1 · Exam 1 · All lectures ('+studyPool(op.value).length+')';else if(/^Lecture/.test(op.value))op.textContent='Pharm 1 · Exam 1 · '+op.value+' ('+studyPool(op.value).length+')';}
- area.insertAdjacentHTML('beforeend','<div class="vpq-pharm-note"><b>Question styles:</b> Instructor recall (slide/study-guide facts), clinical application, and NAVLE-style case reasoning. These tags help you filter and edit; they do not represent official NAVLE questions.</div><div class="buttonrow"><button type="button" data-vpqpe1="open">📖 Exam 1 lecture run-through</button><button type="button" data-vpqbank="1">📝 Review complete question bank</button></div>');
+ area.insertAdjacentHTML('beforeend','<div class="vpq-pharm-note"><b>Question styles:</b> Instructor recall (slide/study-guide facts), clinical application, and NAVLE-style case reasoning. These tags help you filter and edit; they do not represent official NAVLE questions.</div><div class="buttonrow"><button type="button" data-vpqpe1="open">📖 Exam 1 lecture run-through + patient cases</button><button type="button" data-vpqbank="1">📝 Review complete question bank</button></div>');
 };
 const vpqQuestionStyle36=q=>q.style||(/case|patient|foal|horse|dog|cat|cow|rabbit|clinical|toxicity|dehydrat|hypotens/i.test(q.q||'')?'Clinical application':'Instructor-style recall');
 function vpqQuestionCourse36(q){return String(q.lecture||'').startsWith('One Health')?'One Health':'Pharm 1'}
@@ -4313,7 +4313,7 @@ function actionForFocus(action,lec){
   '<div class="vpqPharmFlowCaseShortcut"><button data-vpqlfroute="case">🐾 START '+escapeHtml(focus)+' PATIENT CASES · NAVLE-STYLE →</button><small>47 uploaded patient scenarios in the shared Exam Room library</small></div>'+
   '<div class="vpqPharmFlowClinicalShortcut"><button type="button" data-vpqlfdm="1">💊 DRUG MASTERY · FINAL — MOA, USE &amp; SIDE EFFECTS →</button><small>'+((window.VPQ_PHARM_DRUG_MASTERY?.drugs||[]).length)+' highlighted drugs, Exams 1 + 2 · sortable table and quiz</small></div>'+
   '<div class="vpqPharmFlowExamGroups"><b>📚 Professor Guides · Organized by exam</b><div class="vpqPharmFlowExamGrid">'+
-  '<section><strong>Exam 1 · Lectures 1–9</strong><small>186 instructor-guide prompts, recall and personal cards</small><button type="button" data-vpqpe1="open" style="font-weight:800">📖 Lecture run-through (16 lessons) →</button><button type="button" data-vpqlfroute="exam1guide">📘 Open Exam 1 Professor Guide →</button></section>'+
+  '<section><strong>Exam 1 · Lectures 1–9</strong><small>186 instructor-guide prompts, recall and personal cards</small><button type="button" data-vpqpe1="open" style="font-weight:800">📖 Lecture run-through (16 lessons + 15 patient cases) →</button><button type="button" data-vpqlfroute="exam1guide">📘 Open Exam 1 Professor Guide →</button></section>'+
   '<section><strong>Exam 2 · Lectures 10–20</strong><small>132 professor-derived objectives, WHY explanations and medication walkthroughs</small><div class="buttonrow"><button type="button" data-vpqpe2="open" style="font-weight:800">📖 Lecture run-through (20 lessons) →</button><button type="button" data-vpqlfroute="exam2objectives">📋 Instructor Objectives →</button><button type="button" data-vpqlfroute="exam2guide">★ Complete High-Yield Guide →</button></div></section>'+
   '</div></div>'+'<div class="vpqPharmFlowLink"><b>More ways to practice this lecture</b><div>'+
   btn('case','🐾 Exam 2 Patient Cases','47 uploaded patient scenarios, clinical decisions and explanations.')+
