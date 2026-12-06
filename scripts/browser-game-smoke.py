@@ -161,6 +161,13 @@ try:
     # Cover the new cabinets, first-mastery rewards and owner draft lifecycle.
     driver.execute_script("document.querySelector('[data-royal-station=match]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-dm=start]')"))
+    # Help must float below the compact header for paragraph-based instructions.
+    assert driver.execute_script("""const h=document.querySelector('.modalhead'),t=document.querySelector('#modalTitle'),d=h.querySelector('.vpqArcadeHeaderHelp');
+        const before=h.getBoundingClientRect().height;d.open=true;
+        const panel=d.querySelector('.vpqArcadeHelpPopover'),r=panel.getBoundingClientRect(),after=h.getBoundingClientRect().height;
+        const ok=getComputedStyle(panel).position==='absolute'&&Math.abs(after-before)<2&&t.getBoundingClientRect().width>70&&r.height>0&&r.width>100;
+        d.open=false;return ok"""), "Arcade help expands or compresses modal header"
+
     driver.execute_script("document.querySelector('[data-dm=mode][data-value=group]').click()")
     driver.execute_script("document.querySelector('[data-dm=size][data-value=\"5\"]').click()")
     driver.execute_script("document.querySelector('[data-dm=start]').click()")
