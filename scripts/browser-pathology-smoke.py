@@ -50,6 +50,8 @@ try:
         wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
         driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
     # Phase 1C.2: built-in and published-parent pathways expose four linked questions.
+    driver.execute_script("document.querySelector('[data-pfinal=genhome]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=etiohome]')"))
     driver.execute_script("document.querySelector('[data-pfinal=etiohome]').click()")
     wait.until(lambda _: len(driver.find_elements(By.CSS_SELECTOR, ".pf-etio-card")) == 100)
     assert driver.execute_script("""
