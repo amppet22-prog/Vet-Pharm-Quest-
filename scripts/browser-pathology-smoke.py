@@ -231,7 +231,7 @@ try:
     assert "General pathology final review" in driver.find_element(By.ID,"modalBody").text
     # Broader foundation topics must be visible and playable without replacing the seven-question review.
     assert driver.execute_script("""
-      return ['injury','death','adaptation','accumulation','postmortem','hemostasis','hemodynamics','mixed'].every(k=>{
+      return ['injury','death','adaptation','accumulation','postmortem','hemostasis','hemodynamics','immunopathology','inflammation','repair','mixed'].every(k=>{
         const b=document.querySelector('[data-pfinal="gen:'+k+'"]');return b&&!b.disabled;
       });
     """), "Foundation topic routes or mixed review missing"
