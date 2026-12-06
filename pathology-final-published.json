@@ -5364,6 +5364,692 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v3:salmonella-acute-serovar": {
+      "key": "jeopardy-v3:salmonella-acute-serovar",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "In cattle, pigs and horses with acute catarrhal enteritis and fibrinonecrotic ileotyphlocolitis, which Salmonella serovar is most often implicated according to Lecture 62?",
+      "options": [
+        "Salmonella Typhimurium",
+        "Salmonella Dublin",
+        "Salmonella Choleraesuis",
+        "Salmonella Gallinarum"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lecture 62 identifies Typhimurium as the common acute enteric serovar. Dublin is specifically associated with the calf gallbladder lesion; Choleraesuis is emphasized for peracute disease.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Salmonella Typhimurium",
+          "s typhimurium",
+          "typhimurium",
+          "salmonella enterica serovar typhimurium"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:salmonella-dublin": {
+      "key": "jeopardy-v3:salmonella-dublin",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "A calf with acute enteritis also has fibrinous cholecystitis. Which Salmonella serovar is specifically associated with this pathognomonic lesion in the lecture?",
+      "options": [
+        "Salmonella Typhimurium",
+        "Salmonella Dublin",
+        "Salmonella Choleraesuis",
+        "Salmonella Gallinarum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fibrinous cholecystitis is the course-specific hallmark of acute enteric salmonellosis in calves caused by serovar Dublin.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Salmonella Dublin",
+          "dublin",
+          "s dublin",
+          "salmonella enterica serovar dublin"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:salmonella-button-location": {
+      "key": "jeopardy-v3:salmonella-button-location",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "A pig with chronic salmonellosis has raised circular necrotic ulcers. Which two intestinal regions are preferentially affected?",
+      "options": [
+        "Duodenum and jejunum",
+        "Jejunum and ileum",
+        "Cecum and colon",
+        "Ileum and rectum"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chronic salmonellosis principally affects pigs; button ulcers preferentially occur in the cecum and colon.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Cecum and colon",
+          "cecum and colon",
+          "colon and cecum",
+          "caecum and colon",
+          "colon and caecum",
+          "cecum colon",
+          "colon cecum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:salmonella-rectal-stricture": {
+      "key": "jeopardy-v3:salmonella-rectal-stricture",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "A pig recovers from enteric salmonellosis but subsequently develops abdominal distention and fecal retention. Vascular thrombosis has compromised a region with poor collateral blood supply. Which lesion explains the obstruction?",
+      "options": [
+        "Ileal intussusception",
+        "Duodenal stenosis",
+        "Cecal volvulus",
+        "Rectal stricture"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vascular thrombosis and poor rectal collateral circulation predispose pigs to ischemic injury and subsequent rectal stricture, causing fecal retention.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Rectal stricture",
+          "rectal stricture",
+          "rectal stenosis",
+          "stricture of rectum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-location": {
+      "key": "jeopardy-v3:lawsonia-location",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "In a pig with proliferative enteropathy due to Lawsonia intracellularis, which intestinal region is typically the center of the lesion?",
+      "options": [
+        "Terminal ileum",
+        "Proximal duodenum",
+        "Rectum",
+        "Mid-jejunum"
+      ],
+      "correctIndex": 0,
+      "explanation": "The terminal ileum is the typical site, although lesions may extend to the distal jejunum, cecum and colon. Location is not exclusive.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Terminal ileum",
+          "terminal ileum",
+          "distal ileum",
+          "ileum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-salmonella-compare": {
+      "key": "jeopardy-v3:lawsonia-salmonella-compare",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "A growing pig has intestinal hemorrhage and a markedly thickened, corrugated mucosa centered near the ileocecal junction. Histology shows epithelial proliferation within crypts. Which agent best fits?",
+      "options": [
+        "Salmonella Typhimurium",
+        "Lawsonia intracellularis",
+        "Clostridium perfringens type C",
+        "Clostridium difficile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Proliferation and cerebriform thickening favor Lawsonia. Acute severe Lawsonia can be necrohemorrhagic and resemble salmonellosis grossly; histology and agent testing help distinguish them.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Lawsonia intracellularis",
+          "lawsonia",
+          "l intracellularis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-hosepipe": {
+      "key": "jeopardy-v3:lawsonia-hosepipe",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "A pig survives severe necrotizing proliferative enteritis. The damaged intestinal tissue is replaced by granulation tissue, leaving a rigid thickened bowel segment. What is the course name for this outcome?",
+      "options": [
+        "Button ulceration",
+        "Rectal stricture",
+        "Regional ileitis (hosepipe gut)",
+        "Pulpy kidney disease"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lecture 62 describes regional ileitis or hosepipe gut following replacement of necrotic tissue by granulation tissue.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Regional ileitis (hosepipe gut)",
+          "regional ileitis",
+          "hosepipe gut",
+          "hose pipe gut",
+          "regional ileitis hosepipe gut"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-difficile-adult": {
+      "key": "jeopardy-v3:clostridia-difficile-adult",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "An adult horse develops necrotizing typhlocolitis associated with Clostridium difficile. Which two anatomical regions does this diagnosis specify?",
+      "options": [
+        "Duodenum and jejunum",
+        "Jejunum and ileum",
+        "Ileum and rectum",
+        "Cecum and colon"
+      ],
+      "correctIndex": 3,
+      "explanation": "Typhlitis refers to cecal inflammation and colitis to colonic inflammation. Lecture 62 associates adult horses with necrotizing typhlocolitis, whereas foals can have hemorrhagic necrotizing enterocolitis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Cecum and colon",
+          "cecum and colon",
+          "colon and cecum",
+          "caecum and colon",
+          "colon and caecum",
+          "cecum colon"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-difficile-pig": {
+      "key": "jeopardy-v3:clostridia-difficile-pig",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "A litter of suckling piglets develops typhlocolitis with marked mesocolonic edema. Which agent is the characteristic lecture association?",
+      "options": [
+        "Clostridium difficile",
+        "Clostridium perfringens type C",
+        "Lawsonia intracellularis",
+        "Salmonella Typhimurium"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mesocolonic edema and typhlocolitis in suckling pigs are highlighted for C. difficile. Other bacterial enteritides overlap in presentation; these clues are not definitive microbiologic confirmation.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Clostridium difficile",
+          "c difficile",
+          "clostridioides difficile",
+          "c diff",
+          "clostridium difficile"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-type-b": {
+      "key": "jeopardy-v3:clostridia-type-b",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "Which C. perfringens toxinotype is associated with lamb dysentery and produces alpha, beta and epsilon toxins in the course chart?",
+      "options": [
+        "Type A",
+        "Type B",
+        "Type C",
+        "Type D"
+      ],
+      "correctIndex": 1,
+      "explanation": "Type B produces alpha, beta and epsilon toxins and is linked to lamb dysentery. Type C produces alpha and beta; type D produces alpha and epsilon.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Type B",
+          "b",
+          "type b",
+          "clostridium perfringens type b",
+          "c perfringens type b"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-type-c": {
+      "key": "jeopardy-v3:clostridia-type-c",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "Which C. perfringens toxinotype produces alpha and beta toxins and is associated with hemorrhagic enterotoxemia of neonatal farm animals and struck of sheep?",
+      "options": [
+        "Type A",
+        "Type B",
+        "Type C",
+        "Type D"
+      ],
+      "correctIndex": 2,
+      "explanation": "The lecture chart links type C with neonatal hemorrhagic enterotoxemia and struck. Beta toxin is shared with type B, but type C lacks epsilon in this chart.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Type C",
+          "c",
+          "type c",
+          "clostridium perfringens type c",
+          "c perfringens type c"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-type-d-species": {
+      "key": "jeopardy-v3:clostridia-type-d-species",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "The same C. perfringens toxinotype is associated with pulpy kidney disease in lambs and enterocolitis in goats of all ages. Which toxinotype is this?",
+      "options": [
+        "Type A",
+        "Type B",
+        "Type C",
+        "Type D"
+      ],
+      "correctIndex": 3,
+      "explanation": "Type D produces alpha and epsilon toxins. The course distinguishes the lamb pulpy kidney association from enterocolitis in goats.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Type D",
+          "d",
+          "type d",
+          "clostridium perfringens type d",
+          "c perfringens type d"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-type-e": {
+      "key": "jeopardy-v3:clostridia-type-e",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "Which C. perfringens toxinotype produces alpha and iota toxins and is associated with enteritis of lagomorphs in the lecture chart?",
+      "options": [
+        "Type E",
+        "Type A",
+        "Type C",
+        "Type D"
+      ],
+      "correctIndex": 0,
+      "explanation": "Type E is associated with lagomorph enteritis; the lecture lists calf and lamb enterotoxemia only as possible associations.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Type E",
+          "e",
+          "type e",
+          "clostridium perfringens type e",
+          "c perfringens type e"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-type-a": {
+      "key": "jeopardy-v3:clostridia-type-a",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "In the Lecture 62 A–E toxinotype chart, which C. perfringens type is listed with alpha toxin alone and associations including canine hemorrhagic enteritis?",
+      "options": [
+        "Type B",
+        "Type A",
+        "Type C",
+        "Type E"
+      ],
+      "correctIndex": 1,
+      "explanation": "The course A–E chart assigns alpha alone to type A. This is a course-chart question, not a claim that all canine hemorrhagic enteritis is caused by this toxinotype.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Type A",
+          "a",
+          "type a",
+          "clostridium perfringens type a",
+          "c perfringens type a"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-duodenum-horse": {
+      "key": "jeopardy-v3:clostridia-duodenum-horse",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
+      "prompt": "An older horse has hemorrhagic fibrinonecrotic duodenitis-proximal jejunitis. Which intestinal segment is invariably involved according to Lecture 62?",
+      "options": [
+        "Jejunum",
+        "Ileum",
+        "Duodenum",
+        "Cecum"
+      ],
+      "correctIndex": 2,
+      "explanation": "The duodenum is always involved in the lecture description; jejunal involvement varies. Salmonella and C. difficile are suspected, not proven causes.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Duodenum",
+          "duodenum",
+          "proximal duodenum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-foal": {
+      "key": "jeopardy-v3:lawsonia-foal",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L62 Lawsonia; supplemental Microbiology Lecture 23, equine proliferative enteropathy · original study question",
+      "prompt": "A five-month-old foal has severe weight loss and ultrasonographic thickening of the small intestinal wall. Histology shows crypt epithelial hyperplasia rather than predominant mucosal necrosis. Which bacterial agent best fits?",
+      "options": [
+        "Salmonella Typhimurium",
+        "Lawsonia intracellularis",
+        "Clostridium perfringens type C",
+        "Clostridium difficile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Equine proliferative enteropathy occurs in foals and can produce small intestinal thickening. Crypt hyperplasia distinguishes the proliferative pattern from primarily necrotizing enteritis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Lawsonia intracellularis",
+          "lawsonia",
+          "l intracellularis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-foal-region": {
+      "key": "jeopardy-v3:lawsonia-foal-region",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Supplemental Microbiology Lecture 23, equine proliferative enteropathy gross example · original study question",
+      "prompt": "In the equine proliferative enteropathy gross example from Microbiology Lecture 23, an eight-month-old foal has a markedly thickened distal small intestinal segment. Name the segment.",
+      "options": [
+        "Duodenum",
+        "Cecum",
+        "Ileum",
+        "Colon"
+      ],
+      "correctIndex": 2,
+      "explanation": "The specific equine teaching specimen is ileum. This is an example rather than a claim that all equine Lawsonia lesions are confined to the ileum.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Ileum",
+          "ileum",
+          "distal ileum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-cell-location": {
+      "key": "jeopardy-v3:lawsonia-cell-location",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Pathology L62 Lawsonia; Microbiology Lecture 23 pathogenesis · original study question",
+      "prompt": "A pig with proliferative enteropathy has curved intracellular bacteria in the apical cytoplasm of rapidly dividing intestinal epithelial cells. Which epithelial population undergoes characteristic hyperplasia?",
+      "options": [
+        "Mature villus-tip enterocytes",
+        "Submucosal fibroblasts",
+        "Muscularis smooth muscle cells",
+        "Crypt enterocytes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lawsonia induces crypt epithelial proliferation; infected cells fail to mature normally. The wall thickening is not simply edema or smooth muscle hypertrophy.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Crypt enterocytes",
+          "crypt enterocytes",
+          "crypt epithelial cells",
+          "crypt cells",
+          "intestinal crypt epithelium"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-c-age-mechanism": {
+      "key": "jeopardy-v3:clostridia-c-age-mechanism",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Pathology L62 toxinotype chart; supplemental Microbiology Lecture 22 hemorrhagic enterotoxemia · original study question",
+      "prompt": "A neonatal lamb develops hemorrhagic enterotoxemia caused by an alpha- and beta-toxin-producing C. perfringens isolate. Which neonatal physiological feature increases susceptibility to beta toxin?",
+      "options": [
+        "Low intestinal trypsin activity",
+        "High intestinal trypsin activity",
+        "Increased pancreatic bicarbonate secretion",
+        "Increased gastric acid secretion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trypsin inactivates beta toxin. Neonates have low intestinal trypsin activity, and colostrum contains trypsin inhibitors; adequate passive transfer remains important for prevention.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Low intestinal trypsin activity",
+          "low trypsin",
+          "low intestinal trypsin",
+          "decreased intestinal trypsin",
+          "low intestinal trypsin activity",
+          "reduced trypsin activity"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-d-systemic": {
+      "key": "jeopardy-v3:clostridia-d-systemic",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L62 type D; supplemental Zachary/McGavin Pathologic Basis of Veterinary Disease, GI chapter p. 472 · original study question",
+      "prompt": "A fattening sheep dies after a dietary change promotes C. perfringens type D proliferation in the small intestine. Which CNS lesion can develop from toxin-mediated endothelial injury?",
+      "options": [
+        "Multifocal suppurative meningitis",
+        "Bilateral symmetric encephalomalacia",
+        "Unilateral cerebral abscess",
+        "Diffuse viral demyelination"
+      ],
+      "correctIndex": 1,
+      "explanation": "Type D toxin-mediated vascular injury can lead to symmetrical brain malacia; this demonstrates why enterotoxemia may produce extraintestinal lesions. The brain lesion is not caused by direct bacterial invasion.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Bilateral symmetric encephalomalacia",
+          "bilateral symmetric encephalomalacia",
+          "bilaterally symmetrical encephalomalacia",
+          "focal symmetrical encephalomalacia",
+          "focal symmetric encephalomalacia",
+          "fse"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:salmonella-location-name": {
+      "key": "jeopardy-v3:salmonella-location-name",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L62 acute salmonellosis slides and lecture recording · original study question",
+      "prompt": "A calf has intestinal inflammation involving the ileum, cecum and colon, with fibrin mixed with dead mucosa. Which process-and-location term most precisely describes this lesion?",
+      "options": [
+        "Fibrinonecrotic duodenojejunitis",
+        "Fibrinous proctitis",
+        "Fibrinonecrotic ileotyphlocolitis",
+        "Suppurative typhlitis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ileo = ileum, typhlo = cecum, colo = colon. Fibrin plus necrotic mucosa supports fibrinonecrotic rather than fibrinous alone. This pattern is characteristic of acute salmonellosis but does not prove etiology.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Fibrinonecrotic ileotyphlocolitis",
+          "fibrinonecrotic ileotyphlocolitis",
+          "fibrinonecrotic ileo typhlo colitis",
+          "fibrinonecrotizing ileotyphlocolitis",
+          "fibrinonecrotic ilieotyphlocolitis"
+        ],
+        "unordered": false
+      }
     }
   }
 }
