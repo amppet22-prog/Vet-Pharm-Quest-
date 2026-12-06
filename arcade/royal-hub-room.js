@@ -18,7 +18,7 @@ const stations=[
 const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Practice diagnostic imaging principles and artifacts.',anatomy:'Practice anatomical identification and function.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
 const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',decor:[],props:stations.filter(s=>!['gallery','training','studio'].includes(s[0])).map(s=>({x:s[2],emoji:'🎮',label:s[1],action:'royalArcade:'+s[0],bubble:'Interact'}))};
 const art=()=>'<img class="vpqRoyalArt" src="royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
-const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-phase6-1","arcade/ui/mechanism-effects.js?v=20261202-phase3-1","arcade/content/mechanism-battles.js?v=20261202-clinical-prompts","arcade/ui/mechanism-mode.js?v=20261202-phase9","arcade/ui/practice-shell.js?v=20261202-attacks-visible"],side:["arcade/ui/side-games.js?v=20261202-phase1-1","arcade/content/drug-match.js?v=20261202-phase10","arcade/ui/drug-match-mode.js?v=20261202-phase11","arcade/content/cabinet-questions.js?v=20261202-phase8","arcade/ui/cabinet-mode.js?v=20261202-phase9"]};
+const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-phase6-1","arcade/ui/mechanism-effects.js?v=20261202-phase3-1","arcade/content/mechanism-battles.js?v=20261202-clinical-prompts","arcade/ui/mechanism-mode.js?v=20261202-phase9","arcade/ui/practice-shell.js?v=20261202-attacks-visible"],side:["arcade/ui/side-games.js?v=20261202-phase1-1","arcade/content/drug-match.js?v=20261202-phase10","arcade/ui/drug-match-mode.js?v=20261206-readable1","arcade/content/cabinet-questions.js?v=20261202-phase8","arcade/ui/cabinet-mode.js?v=20261202-phase9"]};
 const pendingScripts=new Map();
 function loadScript(src){
  if(pendingScripts.has(src))return pendingScripts.get(src);
@@ -203,6 +203,18 @@ function install(api){
  .vpqArcadeHeaderHelp summary::-webkit-details-marker{display:none}
  .vpqArcadeHeaderHelp[open] .vpqBattleInstructions{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,78vw);max-height:60dvh;overflow:auto;z-index:30;background:#252741;color:#fff;border:1px solid #a5c7e9;border-radius:10px;padding:14px;font-size:15px;line-height:1.5;box-shadow:0 8px 28px #0008}
  #modalBody .vpqBattleContent :is([data-arcade-event="answer"],[data-side="answer"]){display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.45;padding:12px 14px;margin:6px 0;min-height:44px}
+ /* Drug Match has no combat art: reserve more space for the actual question. */
+ #modalBody .vpqBattle.vpqDrugMatch{grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:24px}
+ #modalBody .vpqDrugMatch .vpqBattleContent .vpqQuestionPrompt{font-size:clamp(22px,2.1vw,28px);line-height:1.4}
+ #modalBody .vpqDrugMatch .vpqBattleContent p{font-size:17px;line-height:1.5}
+ #modalBody .vpqDrugMatch .vpqBattleContent button[data-dm="answer"]{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:18px;line-height:1.4;padding:12px 16px;margin:8px 0;min-height:50px}
+ #modalBody .vpqDrugMatch button[data-dm="answer"][data-grade="best"]{opacity:1;border:2px solid #98f5b4!important;background:#234635!important;color:#c9ffda!important}
+ #modalBody .vpqDrugMatch button[data-dm="answer"][data-grade="incorrect"]{opacity:1;border:2px solid #ffd0a0!important;background:#4c3028!important}
+ #modalBody .vpqDrugMatch button[data-dm="answer"][data-grade="neutral"]{opacity:.85}
+ #modalBody .vpqDrugMatch .vpqMechanismCard{padding:16px}
+ #modalBody .vpqDrugMatch .vpqMechanismCard h3{font-size:22px}
+ #modalBody .vpqDrugMatch button[data-dm="advance"]{font-size:17px;background:#354c65;border-color:#a5eaff;margin-right:8px}
+ @media(max-width:760px){#modalBody .vpqBattle.vpqDrugMatch{display:block;height:auto}#modalBody .vpqDrugMatch .vpqBattleVisual{margin-bottom:14px}#modalBody .vpqDrugMatch .vpqBattleContent{overflow:visible}}
  #modalBody .vpqBattleContent .vpqQuestionPrompt{font-size:clamp(20px,2vw,26px);font-weight:800!important;color:#a8dfff!important;line-height:1.45;margin:10px 0 14px}
  #modalBody .vpqBattleContent .vpqAttackPicker{margin:8px 0 12px;color:#e8edff}
  #modalBody .vpqAttackDeck{padding:10px;border:1px solid #776eaa;border-radius:12px;background:#211d3a}
