@@ -9750,6 +9750,39 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v4:gen-dry-gangrene": {
+      "key": "jeopardy-v4:gen-dry-gangrene",
+      "custom": true,
+      "lecture": "5",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Pathology L5 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This ear tip is black, shrunken and leathery, with a sharp line separating it from the living tissue. Which term describes it?",
+      "options": [
+        "Wet gangrene",
+        "Dry gangrene",
+        "Gas gangrene",
+        "Caseous necrosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dry gangrene is coagulative necrosis of an extremity (ear tips, tail, distal limbs) that dries out and mummifies because the blood supply is lost (frostbite, ergot or fescue toxicosis, vasculitis). It has a clear line of demarcation. Wet gangrene is moist necrosis invaded by putrefactive bacteria (e.g. gangrenous mastitis), and gas gangrene has gas bubbles from clostridia.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L5/dry-gangrene-ear.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "dry gangrene",
+          "gangrene"
+        ],
+        "unordered": false
+      }
     }
   }
 }
