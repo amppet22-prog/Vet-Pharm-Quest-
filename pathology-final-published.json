@@ -9475,13 +9475,18 @@
       "key": "jeopardy-v4:gen-hematin",
       "custom": true,
       "lecture": "8",
-      "examMembership": [
-        1
-      ],
-      "jeopardyCategory": "Etiology",
-      "jeopardyPoints": 300,
+      "typedAnswer": {
+        "answers": [
+          "fascioloides magna",
+          "fascioloides",
+          "giant liver fluke",
+          "large american liver fluke"
+        ],
+        "unordered": false,
+        "prompt": ""
+      },
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/hematin-fluke-liver.jpg",
       "sourceSection": "Etiology",
-      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
       "prompt": "This deer liver has black, tortuous tracts of pigment. Which agent produces this black hematin pigment?",
       "options": [
         "Fasciola hepatica",
@@ -9490,21 +9495,21 @@
         "Taenia hydatigena"
       ],
       "correctIndex": 2,
-      "explanation": "Hematin is a black-brown iron-containing pigment derived from digested hemoglobin. Migrating blood-feeding Fascioloides magna produce characteristic black tortuous hepatic tracts. Hematin can be confused with melanin or pseudomelanosis. Study note: cattle can harbor either species. F. magna forms thin-walled parenchymal cysts communicating with bile ducts in definitive cervid hosts, closed fibrous cysts in dead-end cattle, and destructive continued migration without effective encapsulation in sheep and goats. F. hepatica adults inhabit bile ducts; chronic bovine infection often produces thickened, fibrotic, calcified ducts. Black tortuous tracts strongly support F. magna but pigmentation alone is not definitive. Compare location, host response and recovered fluke. Supplemental verification: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "correctIndices": null,
       "category": "jeopardy",
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "examMembership": [
+        1
+      ],
       "difficulty": "Applied",
+      "explanation": "Hematin is a black-brown iron-containing pigment derived from digested hemoglobin. Migrating blood-feeding Fascioloides magna produce characteristic black tortuous hepatic tracts. Hematin can be confused with melanin or pseudomelanosis. \n\n**Study note:** cattle can harbor either species. F. magna forms thin-walled parenchymal cysts communicating with bile ducts in definitive cervid hosts, closed fibrous cysts in dead-end cattle, and destructive continued migration without effective encapsulation in sheep and goats. \nF. hepatica adults inhabit bile ducts; chronic bovine infection often produces thickened, fibrotic, calcified ducts.\n Black tortuous tracts strongly support F. magna but pigmentation alone is not definitive. Compare location, host response and recovered fluke. \n\nSupplemental verification: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
       "needsFigure": true,
-      "courseReferenceImage": "pathology-course-photos/exam1/L8/hematin-fluke-liver.jpg",
-      "verifiedImage": true,
-      "typedAnswer": {
-        "answers": [
-          "fascioloides magna",
-          "fascioloides",
-          "giant liver fluke",
-          "large american liver fluke"
-        ],
-        "unordered": false
-      }
+      "finalExcluded": false
     },
     "jeopardy-v4:gen-scurvy": {
       "key": "jeopardy-v4:gen-scurvy",
