@@ -52,7 +52,7 @@ try:
     # Verify the lecture-linked visual etiology collection, search and existing practice routes.
     driver.execute_script("document.querySelector('[data-pfinal=genhome]').click()")
     driver.execute_script("document.querySelector('[data-pfinal=etiohome]').click()")
-    wait.until(lambda _: len(driver.find_elements(By.CSS_SELECTOR, ".pf-etio-card")) == 75)
+    wait.until(lambda _: len(driver.find_elements(By.CSS_SELECTOR, ".pf-etio-card")) == 100)
     assert driver.execute_script("""
       const cards=[...document.querySelectorAll('.pf-etio-card')];
       return ['Clostridium chauvoei','Lawsonia intracellularis','Mannheimia haemolytica',
@@ -64,7 +64,7 @@ try:
     """)
     assert driver.execute_script("""
       const cards=[...document.querySelectorAll('.pf-etio-card')];
-      return cards.length>0&&cards.length<75&&cards.every(c=>c.textContent.toLowerCase().includes('brainstem'));
+      return cards.length>0&&cards.length<100&&cards.every(c=>c.textContent.toLowerCase().includes('brainstem'));
     """), "Etiology search failed"
     driver.execute_script("""
       const s=document.querySelector('[data-pfinal-etio-direction]');
@@ -72,6 +72,15 @@ try:
     """)
     assert driver.execute_script("return document.querySelector('.pf-etio-node small').textContent==='Location'")
     driver.execute_script("document.querySelector('[data-pfinal=etioclear]').click()")
+    assert driver.execute_script("""
+      const cards=[...document.querySelectorAll('.pf-etio-card')];
+      return ['Fascioloides magna','Visna-maedi','Cryptococcus','Trueperella pyogenes','ENTV-2'].every(term=>cards.some(c=>c.textContent.includes(term)));
+    """), "Expanded infectious pathways missing"
+    assert driver.execute_script("""
+      const c=[...document.querySelectorAll('.pf-etio-card')].find(c=>c.textContent.includes('Visna-maedi'));
+      return !!c.querySelector('[data-pfinal="pathpractice:association%3Apub%3Apathogen-v1%3A028"]:not([disabled])');
+    """), "Published question link unavailable"
+
     driver.execute_script("""
       const card=[...document.querySelectorAll('.pf-etio-card')].find(c=>c.textContent.includes('Lawsonia intracellularis'));
       card.open=true;
