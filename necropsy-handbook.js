@@ -193,21 +193,24 @@ const referralLessonPhotos = {
  }
 };
 function lessonFigures(section,lecture){
- const figures=[...(section.figs||[])];
- const urls=new Set(figures.map(f=>f[0]));
+ const byUrl=new Map();
+ function addFigure(url,caption){
+  if(!url)return;
+  const credits=byUrl.get(url)||new Set();
+  if(caption)credits.add(caption);
+  byUrl.set(url,credits);
+ }
+ for(const [url,caption] of section.figs||[])addFigure(url,caption);
  for(const q of section.practiceQuestions||[]){
-  if(q.verifiedImage && q.courseReferenceImage && q.figureCaption && !urls.has(q.courseReferenceImage)){
-   figures.push([q.courseReferenceImage,q.figureCaption]);
-   urls.add(q.courseReferenceImage);
-  }
+  if(q.verifiedImage && q.courseReferenceImage && q.figureCaption)addFigure(q.courseReferenceImage,q.figureCaption);
  }
  const [caseId,...panels]=referralLessonPhotos[lecture]?.[section.title]||[];
  const references=window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES?.[caseId]?.images||[];
  for(const photo of references){
-  if(!panels.some(name=>photo.url?.endsWith('/'+name+'.jpg'))||urls.has(photo.url))continue;
-  figures.push([photo.url,'Referral case comparison · '+photo.caption+' · '+photo.credit]);
-  urls.add(photo.url);
+  if(!panels.some(name=>photo.url?.endsWith('/'+name+'.jpg')) )continue;
+  addFigure(photo.url,'Referral case comparison · '+photo.caption+' · '+photo.credit);
  }
+ const figures=[...byUrl].map(([url,credits])=>[url,[...credits].join(' · ')]);
  if(!figures.length)return '';
  return '<div class="np-figs">'+figures.map(([url,caption])=>
   '<figure><a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+safe(url)+'" alt="'+safe(caption)+'"></a><figcaption>'+safe(caption)+'</figcaption></figure>'
