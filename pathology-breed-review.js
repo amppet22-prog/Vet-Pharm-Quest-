@@ -555,13 +555,14 @@ window.VPQ_BREED_REVIEW = [
     "lecture": "39",
     "breedSpecies": "Dog",
     "breedSkill": "Reverse",
-    "prompt": "Which breeds have recognized familial copper retention associations in the textbook? Select all that apply.",
+    "prompt": "Which breeds are named in Lecture 39 as having copper-associated hepatic disease? Select all that apply.",
     "options": [
       "Bedlington Terrier",
       "Doberman Pinscher",
-      "Labrador Retriever",
-      "West Highland White Terrier",
-      "Border Collie"
+      "Skye Terrier",
+      "Dalmatian",
+      "Border Collie",
+      "Siberian Husky"
     ],
     "correctIndex": 0,
     "correctIndices": [
@@ -570,8 +571,8 @@ window.VPQ_BREED_REVIEW = [
       2,
       3
     ],
-    "explanation": "These breeds are described with familial copper retention; mechanisms differ and breed alone does not establish diagnosis.",
-    "source": "Original practice · Zachary ch.8 · copper-associated chronic hepatitis",
+    "explanation": "**Bedlington Terrier, Doberman Pinscher, Skye Terrier and Dalmatian.** Lecture 39 additionally names Labrador Retrievers and West Highland White Terriers. Mechanisms differ and breed alone does not establish disease. ⚠ The lecture's statement limiting recognized mutations to Bedlingtons is not a general contemporary rule: Zachary ch.8 also describes Labrador ATP7B/ATP7A variants.",
+    "source": "Original practice · Pathology L39, canine copper-associated chronic hepatitis; Zachary ch.8",
     "sourceSection": "Breed & disease associations · Dog",
     "category": "breed-review",
     "difficulty": "Applied",
@@ -702,6 +703,46 @@ window.VPQ_BREED_REVIEW = [
     ],
     "explanation": "Nordic breeds may develop type I zinc-responsive dermatosis despite a balanced diet; this differs from diet-related type II disease.",
     "source": "Original practice · Dermatology course question notes · type I zinc-responsive dermatosis",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:copper-other",
+    "lecture": "39",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which pair of breeds is also listed in Lecture 39 as having familial hepatic copper retention?",
+    "options": [
+      "Irish Setter and Border Collie",
+      "Labrador Retriever and West Highland White Terrier",
+      "Akita and Samoyed",
+      "Shetland Sheepdog and Siberian Husky"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Labrador Retriever and West Highland White Terrier.** These are among the familial associations listed in Lecture 39, along with Dobermans, Skye Terriers and Dalmatians; Bedlington Terriers have the classic inherited copper retention disorder.",
+    "source": "Original practice · Pathology L39, canine copper-associated chronic hepatitis",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:shunt-size",
+    "lecture": "37",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "A young large-breed dog has a congenital vessel bypassing hepatic portal circulation. Compared with small-breed dogs, which shunt location is especially characteristic?",
+    "options": [
+      "Extrahepatic",
+      "Intrahepatic",
+      "Acquired multiple retroperitoneal collaterals",
+      "Acquired multiple splenorenal collaterals"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Intrahepatic.** Large dogs have a recognized tendency toward intrahepatic congenital shunts, whereas extrahepatic shunts are characteristic of small dogs. These are predispositions rather than exclusive rules.",
+    "source": "Original practice · Pathology L37 lecture-derived teaching page, vascular anomalies",
     "sourceSection": "Breed & disease associations · Dog",
     "category": "breed-review",
     "difficulty": "Applied",
