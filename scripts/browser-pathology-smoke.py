@@ -87,7 +87,15 @@ try:
       card.querySelector('[data-pfinal="pathpractice:association%3Alawsonia"]').click();
     """)
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
-    assert "Lawsonia" in driver.find_element(By.ID,"modalBody").text or "proliferative enteropathy" in driver.find_element(By.ID,"modalBody").text.lower()
+    # Every shuffled starting card must be an exact member of the linked Lawsonia set.
+    lawsonia_prompts = {
+        "Which findings support porcine proliferative enteropathy? Select all that apply.",
+        "In proliferative enteropathy caused by Lawsonia intracellularis, where does the characteristic proliferative response originate?",
+        "A growing pig has marked ileal crypt hyperplasia and thickened corrugated mucosa. Which disease mechanism best accounts for this pattern?",
+        "Which patient is especially characteristic of porcine proliferative enteropathy?",
+    }
+    actual_prompt = driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text
+    assert actual_prompt in lawsonia_prompts, f"Unexpected Lawsonia pathway question: {actual_prompt}"
     # Built-in etiology cards use the existing editor and retain their question identity.
     driver.execute_script("document.querySelector('[data-pfinal=edit]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#pf-ed-prompt')"))
@@ -146,6 +154,24 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
     assert "Session complete" in driver.find_element(By.ID,"modalBody").text
     assert driver.execute_script("return !!document.querySelector('[data-pfinal^=\"dd:\"]')"), "Next staged case missing"
+    # Exercise actual Visual Study Guides route and its visible Back control.
+    driver.execute_script("window.VPQ_PATH_FINAL.open();document.querySelector('[data-pfinal=visual]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('.pf-visual-card')"))
+    driver.execute_script("""
+      const cards=[...document.querySelectorAll('.pf-visual-card')];
+      cards.forEach((c,i)=>c.open=i===0);
+      const button=cards[0].querySelector('button:not([disabled])');
+      if(!button)throw Error('No practice route');
+      button.click();
+    """)
+    wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]')"""))
+    back=driver.find_element(By.CSS_SELECTOR,".pf-context-back")
+    assert back.is_displayed() and "Visual study guides" in back.text
+    back.click()
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('.pf-visual-card')"))
+    assert driver.execute_script("return [...document.querySelectorAll('.pf-visual-card')].every((c,i)=>c.open===(i===0))"), "Visual guide expansion state lost"
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
     # Test owner draft editor with blank slots and multi-answer remapping, without publishing.
     driver.execute_script("window.VPQ_PATH_FINAL.open()")
     driver.execute_script("document.querySelector('[data-pfinal=new]').click()")
