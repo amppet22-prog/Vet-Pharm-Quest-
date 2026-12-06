@@ -8730,6 +8730,1026 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v4:gen-icterus": {
+      "key": "jeopardy-v4:gen-icterus",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This dog’s gums and oral mucosa are diffusely yellow. What is this pigment change called?",
+      "options": [
+        "Carotenoid pigmentation",
+        "Icterus (jaundice)",
+        "Lipofuscinosis",
+        "Hemosiderosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Icterus is yellow discoloration of tissues by bilirubin, best seen in mucosa, sclera, intima and fat. It can be prehepatic (hemolysis), hepatic (hepatocellular disease) or posthepatic (biliary obstruction). Carotenoids also make fat yellow in horses and cattle on green feed, but they don’t stain the mucosa or intima.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/icterus-dog-mouth.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "icterus",
+          "jaundice",
+          "hyperbilirubinemia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-livor": {
+      "key": "jeopardy-v4:gen-livor",
+      "custom": true,
+      "lecture": "4",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L4 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This pig was found dead lying on its side. The skin of the down side is red-purple. What postmortem change is this?",
+      "options": [
+        "Rigor mortis (stiffening)",
+        "Pseudomelanosis (green-black)",
+        "Livor mortis (hypostasis)",
+        "Antemortem bruising"
+      ],
+      "correctIndex": 2,
+      "explanation": "Livor mortis (hypostatic congestion) is gravitational pooling of blood in the dependent side after circulation stops. It helps tell which side the animal lay on and must not be mistaken for antemortem hemorrhage or congestion. Hypostatic congestion of the down lung is the same process.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L4/livor-mortis-pig.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "livor mortis",
+          "hypostasis",
+          "hypostatic congestion",
+          "postmortem lividity"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-lines-of-zahn": {
+      "key": "jeopardy-v4:gen-lines-of-zahn",
+      "custom": true,
+      "lecture": "13",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L13 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Inside this vessel (H&E) is a mass with alternating pale pink and red layers that is attached to the wall. What is it?",
+      "options": [
+        "An antemortem thrombus",
+        "A postmortem clot",
+        "A tumor embolus",
+        "A fat embolus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alternating pale layers (platelets and fibrin) and red layers (erythrocytes) are lines of Zahn. They form in flowing blood, so they prove an antemortem thrombus. Antemortem thrombi are dull, dry, friable and attached to the wall; postmortem clots are shiny, rubbery, unattached and often “chicken fat” yellow on top.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L13/lines-of-zahn.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "antemortem thrombus",
+          "thrombus",
+          "lines of zahn"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-visceral-gout": {
+      "key": "jeopardy-v4:gen-visceral-gout",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This bird’s heart, liver and serosal surfaces are frosted with a chalky white coating. What is it?",
+      "options": [
+        "Dystrophic mineralization",
+        "Fibrinous serositis",
+        "Visceral gout (urate deposits)",
+        "Amyloidosis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Visceral gout is urate (uric acid) deposition on the serosae of birds and reptiles, which excrete nitrogen as uric acid. It is usually caused by renal failure or dehydration. Histology shows radiating crystals (tophi) ringed by macrophages and giant cells. Fibrin, by contrast, is yellow and peels off as strands.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/visceral-gout-bird.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "visceral gout",
+          "gout",
+          "urate deposition"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-lipofuscin": {
+      "key": "jeopardy-v4:gen-lipofuscin",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In this section of myocardium from an old dog, the arrows point to golden-brown granules at the poles of the nuclei. Which pigment is it?",
+      "options": [
+        "Hemosiderin",
+        "Melanin",
+        "Lipofuscin",
+        "Hematin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lipofuscin is the “wear-and-tear” (aging) pigment: indigestible residues of lipid peroxidation left after autophagy. It sits as golden-brown granules at the nuclear poles of long-lived cells such as cardiac myocytes and neurons. It is not harmful. Hemosiderin is golden-brown too but stains Prussian blue positive and is usually in macrophages.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/lipofuscin-muscle.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "lipofuscin",
+          "wear and tear pigment",
+          "aging pigment"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-splenic-nodular-hyperplasia": {
+      "key": "jeopardy-v4:gen-splenic-nodular-hyperplasia",
+      "custom": true,
+      "lecture": "6",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L6 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old dog’s spleen has multiple raised red nodules. Histology shows a normal mix of lymphoid and red-pulp cells. Is this a neoplasm?",
+      "options": [
+        "No — nodular hyperplasia",
+        "Yes — hemangiosarcoma",
+        "Yes — lymphoma",
+        "Yes — hemangioma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nodular hyperplasia is very common in the spleens of old dogs. The cells are normal and in normal proportions; there are simply more of them. Hyperplasia stays under physiologic control and can regress, whereas a neoplasm grows autonomously. Nodules that look like this always need histology to rule out hemangiosarcoma.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/splenic-nodular-hyperplasia.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "nodular hyperplasia",
+          "hyperplasia",
+          "splenic nodular hyperplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-goiter": {
+      "key": "jeopardy-v4:gen-goiter",
+      "custom": true,
+      "lecture": "6",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L6 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A newborn goat (A) has a large neck swelling; histology (B) shows enlarged, crowded thyroid follicles. Which process is this?",
+      "options": [
+        "Thyroid follicular adenoma",
+        "Thyroid carcinoma",
+        "Thyroid hyperplasia (goiter)",
+        "Thyroglossal duct cyst"
+      ],
+      "correctIndex": 2,
+      "explanation": "Goiter is non-neoplastic enlargement of the thyroid. Low iodine (or goitrogens) lowers thyroid hormone, so TSH rises and drives the follicular cells to hyperplasia; both lobes enlarge diffusely. Adenomas and carcinomas are usually unilateral masses that grow autonomously. Congenital goiter in neonates often reflects maternal iodine deficiency.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/thyroid-hyperplasia.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "goiter",
+          "goitre",
+          "thyroid hyperplasia",
+          "hyperplastic goiter"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-squamous-metaplasia": {
+      "key": "jeopardy-v4:gen-squamous-metaplasia",
+      "custom": true,
+      "lecture": "7",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L7 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Respiratory epithelium (1) changes to stratified squamous epithelium (2) in this section. Which process is this, and is it neoplastic?",
+      "options": [
+        "Squamous cell carcinoma; neoplastic",
+        "Squamous metaplasia; reversible, not neoplastic",
+        "Dysplasia; irreversible and neoplastic",
+        "Hyperplasia; neoplastic in all cases"
+      ],
+      "correctIndex": 1,
+      "explanation": "Metaplasia replaces one mature cell type with another that copes better with the stress (e.g. vitamin A deficiency or chronic irritation). It is reversible once the cause is removed and is not neoplastic. Persistent stimulation can lead to dysplasia (disordered growth), the step before neoplasia in the normal → metaplasia → dysplasia → neoplasia sequence.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L7/metaplasia-histo.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "squamous metaplasia",
+          "metaplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-gingival-hyperplasia": {
+      "key": "jeopardy-v4:gen-gingival-hyperplasia",
+      "custom": true,
+      "lecture": "6",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L6 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This dog has diffusely overgrown gums covering part of the teeth. Biopsy shows normal, increased gingival tissue. Which term is correct?",
+      "options": [
+        "Gingival hyperplasia",
+        "Fibrosarcoma",
+        "Oral melanoma",
+        "Squamous cell carcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gingival hyperplasia is a non-neoplastic increase in normal gingival tissue. It can be breed-related (e.g. Boxers) or drug-induced (e.g. cyclosporine, amlodipine). It enlarges symmetrically and does not invade bone, whereas oral fibrosarcoma, melanoma and SCC are locally destructive masses. Histology separates hyperplasia from epulides and malignancies.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/gingival-hyperplasia.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "gingival hyperplasia",
+          "hyperplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-tumor-embolus": {
+      "key": "jeopardy-v4:gen-tumor-embolus",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This pulmonary artery contains a cluster of atypical cells inside its lumen. What does it represent, and what does it imply?",
+      "options": [
+        "A septic embolus; bacterial endocarditis",
+        "A fat embolus; recent long-bone fracture",
+        "An organizing thrombus; old venous stasis",
+        "A tumor embolus; metastatic spread"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tumor emboli are clusters of neoplastic cells carried in the blood; they lodge first in the pulmonary capillaries and arteries, which is how hematogenous metastasis seeds the lung. Septic emboli contain bacterial colonies and neutrophils, fat emboli are clear round globules, and organizing thrombi show fibroblasts and new channels.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/neoplastic-embolus-histo.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "tumor embolus",
+          "neoplastic embolus",
+          "metastasis",
+          "tumour embolus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-rodenticide": {
+      "key": "jeopardy-v4:gen-rodenticide",
+      "custom": true,
+      "lecture": "13",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Pathology L13 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog had massive hemorrhage into the hind-limb tissues and body cavities with no trauma. The owner keeps mouse bait in the garage. What is the mechanism?",
+      "options": [
+        "Thrombocytopenia from immune destruction",
+        "Vitamin K antagonism; no active II, VII, IX, X",
+        "von Willebrand factor deficiency",
+        "Vitamin C deficiency; weak collagen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anticoagulant rodenticides (warfarin, brodifacoum) block vitamin K epoxide reductase, so the liver cannot make active factors II, VII, IX and X. Secondary hemostasis fails, causing large cavity and soft-tissue hemorrhages (hematomas, hemothorax, hemoabdomen). Primary hemostatic defects (platelets, vWF) cause petechiae and mucosal bleeding instead.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L13/rodenticide-dog.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "anticoagulant rodenticide",
+          "vitamin K antagonism",
+          "vitamin K antagonist",
+          "rodenticide toxicosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-hypovolemic-shock": {
+      "key": "jeopardy-v4:gen-hypovolemic-shock",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 200,
+      "sourceSection": "Cases",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog hit by a car died with a ruptured spleen and a blood-filled abdomen (*). Which type of shock killed it?",
+      "options": [
+        "Cardiogenic shock",
+        "Septic (distributive) shock",
+        "Anaphylactic shock",
+        "Hypovolemic shock"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hypovolemic shock is loss of circulating volume, here blood into the abdomen (hemoabdomen). Low volume means low cardiac output and tissue hypoperfusion, then hypoxia, cell injury and multi-organ failure. Mucous membranes are pale. Cardiogenic shock is pump failure, and septic or anaphylactic shock comes from vasodilation and leaky vessels.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/hypovolemic-ruptured-spleen.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hypovolemic shock",
+          "hypovolemic",
+          "hemorrhagic shock"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-purpura": {
+      "key": "jeopardy-v4:gen-purpura",
+      "custom": true,
+      "lecture": "13",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L13 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Two weeks after strangles, a horse develops marked edema and hemorrhages of the head and limbs. What is the mechanism?",
+      "options": [
+        "Immune-complex vasculitis (type III)",
+        "Vitamin K deficiency from moldy hay",
+        "Thrombocytosis with hypercoagulability",
+        "Primary lymphatic obstruction"
+      ],
+      "correctIndex": 0,
+      "explanation": "Purpura hemorrhagica follows Streptococcus equi infection or vaccination. Immune complexes of antibody and streptococcal M protein deposit in small vessel walls and cause leukocytoclastic vasculitis (type III hypersensitivity). The damaged vessels leak, causing edema and hemorrhage of the head, limbs and mucosae.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L13/purpura-horse.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "purpura hemorrhagica",
+          "immune complex vasculitis",
+          "type III hypersensitivity",
+          "vasculitis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-mulberry-heart": {
+      "key": "jeopardy-v4:gen-mulberry-heart",
+      "custom": true,
+      "lecture": "15",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Pathology L15 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A fast-growing pig died suddenly; the epicardium is mottled and hemorrhagic. Histology shows fibrinoid necrosis of arterioles. Which deficiency is classic?",
+      "options": [
+        "Thiamine (vitamin B1)",
+        "Copper",
+        "Vitamin E/selenium",
+        "Vitamin A"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mulberry heart disease of young, fast-growing pigs is linked to vitamin E/selenium deficiency (loss of antioxidant protection). Oxidative injury causes fibrinoid necrosis of arterioles (microangiopathy), so the myocardium bleeds and the heart looks like a mulberry. Death is often sudden, and the pericardial sac may contain fluid with fibrin.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L15/mulberry-heart.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "vitamin E selenium",
+          "vitamin E and selenium",
+          "selenium",
+          "vitamin E"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-pressure-atrophy": {
+      "key": "jeopardy-v4:gen-pressure-atrophy",
+      "custom": true,
+      "lecture": "6",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L6 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "The left kidney has a hugely dilated pelvis and a thin rim of tissue; the right kidney is normal. What happened to the parenchyma?",
+      "options": [
+        "Compensatory hypertrophy",
+        "Pressure atrophy",
+        "Squamous metaplasia",
+        "Renal hypoplasia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Prolonged pressure from the dilated pelvis (hydronephrosis from an outflow obstruction) shrinks the medulla and then the cortex: pressure (compression) atrophy. Atrophy means the organ grew normally and then shrank. Hypoplasia means it never reached normal size.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/pressure-atrophy-kidney.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "pressure atrophy",
+          "atrophy",
+          "compression atrophy"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-chronic-infarct": {
+      "key": "jeopardy-v4:gen-chronic-infarct",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "These kidneys have pale, shrunken, depressed wedges at the cortical surface. What has the original infarct become?",
+      "options": [
+        "A fibrous scar",
+        "A hemorrhagic infarct",
+        "An abscess",
+        "Regenerated renal tissue"
+      ],
+      "correctIndex": 0,
+      "explanation": "An acute renal infarct is a swollen dark red wedge, then a pale wedge with a red rim (coagulative necrosis). Over weeks, the dead tissue is removed and replaced by fibrous connective tissue, leaving a pale, shrunken, depressed scar. The kidney cannot regenerate nephrons, so the lost tissue is permanent.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/chronic-infarct-kidney.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "fibrous scar",
+          "scar",
+          "fibrosis",
+          "chronic infarct"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-dystrophic-mineralization": {
+      "key": "jeopardy-v4:gen-dystrophic-mineralization",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This calf’s myocardium has white, gritty streaks in damaged muscle; blood calcium and phosphorus were normal. Which process is this?",
+      "options": [
+        "Metastatic mineralization",
+        "Visceral gout",
+        "Fatty infiltration",
+        "Dystrophic mineralization"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dystrophic mineralization is calcium deposited in DEAD or damaged tissue (here necrotic myocardium, e.g. from vitamin E/selenium deficiency) while blood calcium and phosphorus are normal. Metastatic mineralization happens in NORMAL tissue when the calcium × phosphorus product is high (renal failure, vitamin D toxicosis).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/dystrophic-heart.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "dystrophic mineralization",
+          "dystrophic calcification"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-brisket-edema": {
+      "key": "jeopardy-v4:gen-brisket-edema",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L10 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This cow at high altitude has marked ventral edema of the brisket (arrows). Which mechanism causes the fluid?",
+      "options": [
+        "Low oncotic pressure from liver failure",
+        "Lymphatic obstruction by a tumor",
+        "Endothelial injury from a toxin",
+        "Raised venous pressure from right heart failure"
+      ],
+      "correctIndex": 3,
+      "explanation": "Brisket edema is a sequel of right-sided heart failure: high-altitude disease (hypoxic pulmonary vasoconstriction → pulmonary hypertension) or hardware pericarditis. Back-pressure raises hydrostatic pressure in systemic veins, so fluid (a transudate) leaves the capillaries and collects in dependent tissue. The four edema mechanisms are increased permeability, increased hydrostatic pressure, decreased oncotic pressure and decreased lymphatic drainage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L10/brisket-edema-cow.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "increased hydrostatic pressure",
+          "right heart failure",
+          "hydrostatic pressure",
+          "right sided heart failure"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-fce": {
+      "key": "jeopardy-v4:gen-fce",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A large dog became suddenly paralysed after exercise and did not worsen. The spinal cord section has a focal pale soft area. What caused this malacia?",
+      "options": [
+        "Fibrocartilaginous embolism",
+        "Disc herniation compressing the cord",
+        "Distemper demyelination",
+        "Bacterial meningomyelitis"
+      ],
+      "correctIndex": 0,
+      "explanation": "In fibrocartilaginous embolism, fragments of nucleus pulposus enter spinal cord vessels and block them. The cord infarcts, producing focal ischemic necrosis (malacia, often asymmetric). Onset is peracute and non-progressive, often during exercise. Histology shows the fibrocartilage inside the vessels.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/fce-spinal-cord.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "fibrocartilaginous embolism",
+          "FCE",
+          "fibrocartilaginous embolus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-tetracycline": {
+      "key": "jeopardy-v4:gen-tetracycline",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young dog’s teeth have yellow-brown bands. The dam was treated during late pregnancy. Which drug is the classic cause?",
+      "options": [
+        "Enrofloxacin",
+        "Tetracycline",
+        "Penicillin",
+        "Gentamicin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tetracyclines chelate calcium and are deposited in developing teeth and bone, causing yellow-brown banding that fluoresces under UV light. Exposure in utero (late gestation) or while the teeth are forming stains them permanently. Pink teeth instead suggest congenital erythropoietic porphyria (porphyrins in dentin).",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/tetracycline-teeth.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "tetracycline",
+          "tetracyclines",
+          "doxycycline"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-diamond-skin": {
+      "key": "jeopardy-v4:gen-diamond-skin",
+      "custom": true,
+      "lecture": "15",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Pathology L15 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This pig has raised, rhomboid, pink-purple skin lesions. Histology shows dermal vasculitis with thrombosis. Which agent is it?",
+      "options": [
+        "Erysipelothrix rhusiopathiae",
+        "Actinobacillus suis (septicemia)",
+        "Streptococcus suis (serotype 2)",
+        "Porcine circovirus type 2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Diamond skin disease is the acute form of swine erysipelas (Erysipelothrix rhusiopathiae). Bacteria damage the endothelium, causing vasculitis and thrombosis, so the skin infarcts in rhomboid shapes. Chronic erysipelas causes vegetative valvular endocarditis and arthritis. It is zoonotic (erysipeloid in people).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L15/diamond-skin-pig.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "erysipelothrix rhusiopathiae",
+          "erysipelothrix",
+          "erysipelas",
+          "swine erysipelas"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-hematin": {
+      "key": "jeopardy-v4:gen-hematin",
+      "custom": true,
+      "lecture": "8",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L8 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This deer liver has black, tortuous tracts of pigment. Which agent produces this black hematin pigment?",
+      "options": [
+        "Fasciola hepatica",
+        "Dicrocoelium dendriticum",
+        "Fascioloides magna",
+        "Taenia hydatigena"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hematin is a black-brown iron-containing pigment from digested hemoglobin. The liver fluke Fascioloides magna makes it while it migrates and feeds on blood, leaving black tracts; it is classic in deer, and in cattle and sheep it forms black cysts. Hematin can be confused with melanin or pseudomelanosis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L8/hematin-fluke-liver.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "fascioloides magna",
+          "fascioloides",
+          "giant liver fluke",
+          "large american liver fluke"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-scurvy": {
+      "key": "jeopardy-v4:gen-scurvy",
+      "custom": true,
+      "lecture": "13",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 400,
+      "sourceSection": "Etiology",
+      "source": "Pathology L13 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This guinea pig has blood in its joints (hemarthrosis) and bleeding gums. Which deficiency is it?",
+      "options": [
+        "Vitamin K",
+        "Vitamin E",
+        "Vitamin D",
+        "Vitamin C"
+      ],
+      "correctIndex": 3,
+      "explanation": "Guinea pigs (like primates) cannot make vitamin C. Without it, collagen cross-linking fails, so vessel walls and supporting tissue are weak. The result is hemorrhage into joints, periosteum, gums and muscle (scurvy). This is a vessel-wall defect, not a coagulation-factor defect like vitamin K deficiency.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L13/guinea-pig-hemarthrosis.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "vitamin C",
+          "ascorbic acid",
+          "scurvy",
+          "vitamin C deficiency"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-heartworm": {
+      "key": "jeopardy-v4:gen-heartworm",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Many long, white worms fill the right heart and pulmonary artery of a dog. What is the parasite, and what are the main lesions?",
+      "options": [
+        "Angiostrongylus vasorum; granulomatous pneumonia only",
+        "Dirofilaria immitis; pulmonary arteritis and thromboembolism",
+        "Spirocerca lupi; esophageal granulomas",
+        "Toxocara canis; hepatic migration tracts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adult Dirofilaria immitis live in the pulmonary arteries and right heart. They cause proliferative endarteritis, thrombosis and thromboembolism, leading to pulmonary hypertension and right heart failure (cor pulmonale). Dead worms embolize and cause infarcts. A heavy burden can cause caval syndrome with hemolysis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/heartworms-heart.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "dirofilaria immitis",
+          "heartworm",
+          "dirofilaria",
+          "heartworms"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-coagulative": {
+      "key": "jeopardy-v4:gen-coagulative",
+      "custom": true,
+      "lecture": "5",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L5 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This kidney has a pale, firm, well-demarcated wedge with a red rim. Histology shows ghost outlines of tubules without nuclei. Which type of necrosis is this?",
+      "options": [
+        "Liquefactive necrosis",
+        "Caseous necrosis",
+        "Coagulative necrosis",
+        "Fat necrosis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Coagulative necrosis keeps the tissue architecture: cells become hypereosinophilic “ghosts” with pyknotic, karyorrhectic or lost nuclei because proteins denature rather than digest. It is typical of ischemia (infarcts) in most organs except the brain, which liquefies. The red rim is hyperemia and hemorrhage at the edge.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L5/coagulative-kidney.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "coagulative necrosis",
+          "coagulative"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-caseous": {
+      "key": "jeopardy-v4:gen-caseous",
+      "custom": true,
+      "lecture": "5",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "Pathology L5 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "The cut lymph node of a goat is filled with dry, crumbly, yellow-white layered material. Which necrosis is this, and which agent is classic?",
+      "options": [
+        "Liquefactive; Trueperella pyogenes",
+        "Coagulative; Clostridium chauvoei",
+        "Gangrenous; Fusobacterium necrophorum",
+        "Caseous; Corynebacterium pseudotuberculosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Caseous necrosis is dry, crumbly, cheese-like dead tissue, often laminated (“onion rings” in caseous lymphadenitis). Histologically it is amorphous eosinophilic debris with nuclear dust ringed by macrophages. It is typical of persistent organisms: Corynebacterium pseudotuberculosis (sheep and goats) and mycobacteria.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L5/caseous-lymph-node.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "caseous necrosis",
+          "caseous",
+          "caseous lymphadenitis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:gen-venous-infarct-mdx": {
+      "key": "jeopardy-v4:gen-venous-infarct-mdx",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A horse had a twisted segment of small intestine. Assume it is acute and severe. Which morphologic diagnosis is written in the correct order?",
+      "options": [
+        "Small intestine: infarction, hemorrhagic, segmental, acute, severe",
+        "Small intestine: enteritis, fibrinous, diffuse, acute, severe",
+        "Small intestine: necrosis, coagulative, multifocal, chronic, mild",
+        "Small intestine: congestion, passive, diffuse, chronic, moderate"
+      ],
+      "correctIndex": 0,
+      "explanation": "When a segment twists, the thin-walled veins are compressed first while arteries keep pumping blood in. The segment becomes engorged and then dies: a venous (red, hemorrhagic) infarct. Morphologic diagnosis order is organ → process (modifier) → distribution → chronicity → severity. Segmental describes a length of tubular organ.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/venous-infarct-intestine.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:neuro-crypto-head": {
+      "key": "jeopardy-v4:neuro-crypto-head",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 200,
+      "sourceSection": "Cases",
+      "source": "Outside reference photo (owner list) · L68 lecture content · original Claude question",
+      "prompt": "A cat with nasal swelling and sneezing developed seizures. The sagittal head shows gelatinous tissue filling the nasal cavity next to the cribriform plate. How did the agent reach the brain?",
+      "options": [
+        "Direct extension through the cribriform plate",
+        "Hematogenous spread from the lungs only",
+        "Retrograde travel along the optic nerve",
+        "Spread from the middle ear by the CN VIII"
+      ],
+      "correctIndex": 0,
+      "explanation": "Feline cryptococcosis usually begins in the nasal cavity. The gelatinous granulomas (“soap bubbles” from the capsule) can extend through the cribriform plate into the olfactory bulbs and brain. Hematogenous spread also occurs. Image: Davis-Thompson Foundation Arkive F01329 (METRO, Ohio State University), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-07.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "through the cribriform plate",
+          "direct extension",
+          "cribriform plate"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-ex-vacuo": {
+      "key": "jeopardy-v4:neuro-ex-vacuo",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Outside reference photo (owner list) · L68/L69 lecture content · original Claude question",
+      "prompt": "This wolf survived canine distemper; its lateral and third ventricles are dilated. What type of hydrocephalus is this?",
+      "options": [
+        "Obstructive (noncommunicating)",
+        "Hydrocephalus ex vacuo",
+        "Communicating, from overproduction",
+        "Congenital aqueductal stenosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hydrocephalus ex vacuo is compensatory dilation of the ventricles after brain tissue is lost (here gray and white matter destroyed by distemper). The CSF pressure is normal; the fluid simply fills the space. Obstructive hydrocephalus comes from blocked CSF flow and raises pressure. Image: Davis-Thompson Foundation Arkive F00225 (WRIGHT, NC State University), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L69/ext-01.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "ex vacuo",
+          "hydrocephalus ex vacuo",
+          "compensatory hydrocephalus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-distemper-hardpad": {
+      "key": "jeopardy-v4:neuro-distemper-hardpad",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Outside reference photo (BJVP, owner permission) · L68 lecture content · original Claude question",
+      "prompt": "This pup had systemic canine distemper. Its footpads are thick and hard. What causes this “hard pad”?",
+      "options": [
+        "Contact irritation and chronic licking",
+        "Hyperkeratosis from virus in keratinocytes",
+        "Zinc-responsive parakeratosis",
+        "Autoimmune pemphigus foliaceus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Distemper virus infects the keratinocytes of the footpads and nose, causing digital and nasal hyperkeratosis (“hard pad”). Elsewhere it causes intracytoplasmic inclusions in epithelium and intranuclear inclusions in astrocytes, plus demyelinating encephalitis. Image: Brazilian Journal of Veterinary Pathology case report (used with owner-reported permission).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-13.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hyperkeratosis",
+          "digital hyperkeratosis",
+          "viral hyperkeratosis"
+        ],
+        "unordered": false
+      }
     }
   }
 }
