@@ -3785,7 +3785,7 @@
         "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, acute, severe",
         "Tricuspid valve: fibrinous endocarditis, diffuse, acute, severe"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "explanation": "**Process and location:** Inflammation of the tricuspid valve is endocarditis.\n\n**Modifier:** Fibrin plus abundant neutrophils supports fibrinosuppurative rather than fibrinous inflammation alone.\n\n**Distribution:** Involvement throughout the valve supports diffuse rather than multifocal disease.\n\n**Chronicity:** Predominantly fibrin and neutrophils with little organization or collagen deposition supports acute inflammation. Established fibrosis, granulation tissue or organized vegetations alongside active inflammation would support chronic-active disease. Neutrophils alone cannot establish duration.\n\n**Severity:** Extensive bulky deposits obscuring normal valve architecture support severe involvement rather than moderate disease.\n\n**Course diagnosis:** Tricuspid valve: endocarditis, fibrinosuppurative, diffuse, severe, acute.",
       "category": "jeopardy",
       "difficulty": "Advanced"
