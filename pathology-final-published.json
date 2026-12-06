@@ -5854,6 +5854,202 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v3:lawsonia-foal": {
+      "key": "jeopardy-v3:lawsonia-foal",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L62 Lawsonia; supplemental Microbiology Lecture 23, equine proliferative enteropathy · original study question",
+      "prompt": "A five-month-old foal has severe weight loss and ultrasonographic thickening of the small intestinal wall. Histology shows crypt epithelial hyperplasia rather than predominant mucosal necrosis. Which bacterial agent best fits?",
+      "options": [
+        "Salmonella Typhimurium",
+        "Lawsonia intracellularis",
+        "Clostridium perfringens type C",
+        "Clostridium difficile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Equine proliferative enteropathy occurs in foals and can produce small intestinal thickening. Crypt hyperplasia distinguishes the proliferative pattern from primarily necrotizing enteritis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Lawsonia intracellularis",
+          "lawsonia",
+          "l intracellularis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-foal-region": {
+      "key": "jeopardy-v3:lawsonia-foal-region",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Supplemental Microbiology Lecture 23, equine proliferative enteropathy gross example · original study question",
+      "prompt": "In the equine proliferative enteropathy gross example from Microbiology Lecture 23, an eight-month-old foal has a markedly thickened distal small intestinal segment. Name the segment.",
+      "options": [
+        "Duodenum",
+        "Cecum",
+        "Ileum",
+        "Colon"
+      ],
+      "correctIndex": 2,
+      "explanation": "The specific equine teaching specimen is ileum. This is an example rather than a claim that all equine Lawsonia lesions are confined to the ileum.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Ileum",
+          "ileum",
+          "distal ileum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:lawsonia-cell-location": {
+      "key": "jeopardy-v3:lawsonia-cell-location",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Pathology L62 Lawsonia; Microbiology Lecture 23 pathogenesis · original study question",
+      "prompt": "A pig with proliferative enteropathy has curved intracellular bacteria in the apical cytoplasm of rapidly dividing intestinal epithelial cells. Which epithelial population undergoes characteristic hyperplasia?",
+      "options": [
+        "Mature villus-tip enterocytes",
+        "Submucosal fibroblasts",
+        "Muscularis smooth muscle cells",
+        "Crypt enterocytes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lawsonia induces crypt epithelial proliferation; infected cells fail to mature normally. The wall thickening is not simply edema or smooth muscle hypertrophy.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Crypt enterocytes",
+          "crypt enterocytes",
+          "crypt epithelial cells",
+          "crypt cells",
+          "intestinal crypt epithelium"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-c-age-mechanism": {
+      "key": "jeopardy-v3:clostridia-c-age-mechanism",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Pathology L62 toxinotype chart; supplemental Microbiology Lecture 22 hemorrhagic enterotoxemia · original study question",
+      "prompt": "A neonatal lamb develops hemorrhagic enterotoxemia caused by an alpha- and beta-toxin-producing C. perfringens isolate. Which neonatal physiological feature increases susceptibility to beta toxin?",
+      "options": [
+        "Low intestinal trypsin activity",
+        "High intestinal trypsin activity",
+        "Increased pancreatic bicarbonate secretion",
+        "Increased gastric acid secretion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trypsin inactivates beta toxin. Neonates have low intestinal trypsin activity, and colostrum contains trypsin inhibitors; adequate passive transfer remains important for prevention.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Low intestinal trypsin activity",
+          "low trypsin",
+          "low intestinal trypsin",
+          "decreased intestinal trypsin",
+          "low intestinal trypsin activity",
+          "reduced trypsin activity"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:clostridia-d-systemic": {
+      "key": "jeopardy-v3:clostridia-d-systemic",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L62 type D; supplemental Zachary/McGavin Pathologic Basis of Veterinary Disease, GI chapter p. 472 · original study question",
+      "prompt": "A fattening sheep dies after a dietary change promotes C. perfringens type D proliferation in the small intestine. Which CNS lesion can develop from toxin-mediated endothelial injury?",
+      "options": [
+        "Multifocal suppurative meningitis",
+        "Bilateral symmetric encephalomalacia",
+        "Unilateral cerebral abscess",
+        "Diffuse viral demyelination"
+      ],
+      "correctIndex": 1,
+      "explanation": "Type D toxin-mediated vascular injury can lead to symmetrical brain malacia; this demonstrates why enterotoxemia may produce extraintestinal lesions. The brain lesion is not caused by direct bacterial invasion.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "typedAnswer": {
+        "answers": [
+          "Bilateral symmetric encephalomalacia",
+          "bilateral symmetric encephalomalacia",
+          "bilaterally symmetrical encephalomalacia",
+          "focal symmetrical encephalomalacia",
+          "focal symmetric encephalomalacia",
+          "fse"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v3:salmonella-location-name": {
+      "key": "jeopardy-v3:salmonella-location-name",
+      "custom": true,
+      "lecture": "62",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L62 acute salmonellosis slides and lecture recording · original study question",
+      "prompt": "A calf has intestinal inflammation involving the ileum, cecum and colon, with fibrin mixed with dead mucosa. Which process-and-location term most precisely describes this lesion?",
+      "options": [
+        "Fibrinonecrotic duodenojejunitis",
+        "Fibrinous proctitis",
+        "Fibrinonecrotic ileotyphlocolitis",
+        "Suppurative typhlitis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ileo = ileum, typhlo = cecum, colo = colon. Fibrin plus necrotic mucosa supports fibrinonecrotic rather than fibrinous alone. This pattern is characteristic of acute salmonellosis but does not prove etiology.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Fibrinonecrotic ileotyphlocolitis",
+          "fibrinonecrotic ileotyphlocolitis",
+          "fibrinonecrotic ileo typhlo colitis",
+          "fibrinonecrotizing ileotyphlocolitis",
+          "fibrinonecrotic ilieotyphlocolitis"
+        ],
+        "unordered": false
+      }
     }
   }
 }
