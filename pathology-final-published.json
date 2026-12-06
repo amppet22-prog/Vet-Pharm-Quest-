@@ -3201,8 +3201,8 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 400,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question",
-      "prompt": "An older dog has a mass arising from the trigeminal nerve. Which tumor is prioritized in the supplied case?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question · Exam 7 study guide p. 25 (location and differential frequency); supplemental cell-of-origin explanation",
+      "prompt": "An older dog has a mass arising from the trigeminal nerve (CN V). Based on the characteristic location and species, what is the top neoplastic differential?",
       "options": [
         "Meningioma",
         "Schwannoma",
@@ -3210,12 +3210,14 @@
         "Choroid plexus papilloma"
       ],
       "correctIndex": 1,
-      "explanation": "A peripheral nerve sheath tumor is favored by the nerve origin. The course prioritizes schwannoma; neurofibroma and perineurioma remain differentials.",
+      "explanation": "**Schwannoma** is the course-prioritized differential. Schwann cells are associated with peripheral nerves.\n\n**Species and location:** Dogs are commonly affected; the trigeminal nerve and brachial plexus are characteristic locations emphasized in the course.\n\n**Why not the alternatives?** Meningioma arises from meningothelial cells; ependymoma from ependymal cells; choroid plexus papilloma from choroid plexus epithelium. Oligodendroglioma arises from CNS glial lineage rather than peripheral nerve sheaths.\n\n**Other valid differentials:** Neurofibroma and perineurioma are rarer nerve sheath tumors. Histopathology is needed to distinguish these definitively; location supports the top differential but does not establish it.\n\n**Remember:** Dog + trigeminal nerve or brachial plexus mass → consider schwannoma.",
       "category": "jeopardy",
       "difficulty": "Advanced",
       "typedAnswer": {
         "answers": [
-          "schwannoma"
+          "schwannoma",
+          "schwann cell tumor",
+          "schwann cell tumour"
         ],
         "unordered": false
       }
