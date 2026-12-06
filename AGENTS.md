@@ -19,6 +19,8 @@ Vet Pharm Quest is a free, student-centered veterinary study game. It supplement
 | Arcade and battles | `docs/ARCADE_STANDARDS.md` |
 | Workflow, verification and merging | `docs/DEV_QA_STANDARDS.md` |
 
+**Mandatory continuity gate (including new chats and scheduled runs):** Follow [Development, QA & Deployment Standards §5](docs/DEV_QA_STANDARDS.md#5-cross-session-continuity-and-efficiency-mandatory-all-contributors), consult the relevant [architecture registry](docs/ARCHITECTURE_REGISTRY.md) entries and resume using the [handoff template](docs/DEVELOPMENT_HANDOFF.md). Review current main and relevant active work before editing; reuse before creating, trace before patching, measure before optimizing, verify before publishing. Keep reviews scoped and record evidence in the existing PR or coordination issue #40.
+
 Each standards file says what is required. Its "Known gaps" list says what the game doesn't meet yet. A documented rule is not proof that a feature is implemented.
 
 ## Mission and non-negotiables
