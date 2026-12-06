@@ -1127,7 +1127,7 @@
         "Increased vascular permeability from primary peritonitis"
       ],
       "correctIndex": 0,
-      "explanation": "Blood and protein loss can reduce plasma albumin and oncotic pressure. A low-protein effusion supports this mechanism over highly proteinaceous inflammatory exudation. Other causes can coexist.",
+      "explanation": "Parasites remove blood and protein, so serum albumin falls. Low albumin lowers plasma oncotic pressure (the pull that holds water in vessels), and fluid leaks into the abdomen. The low-protein (transudate) effusion fits: if it were permeability or inflammation, the fluid would be protein-rich. Other causes can coexist.\n\n**How to tell the four edema mechanisms apart**: ask what changed.\n• **PUSH went up** = increased hydrostatic pressure. Blood is backed up: venous obstruction, a tight bandage, heart failure, a twisted organ. Albumin is normal and the fluid is a protein-poor transudate.\n• **PULL went down** = decreased oncotic pressure. There isn’t enough ALBUMIN in the blood to hold water in. Look for a reason albumin is low: liver failure (not made), protein-losing gut or kidney, or parasites/blood loss (lost), or starvation. The edema is usually widespread and dependent (ventral edema, ascites, bottle jaw) and is a protein-poor transudate.\n• **LEAK** = increased permeability. Damaged endothelium (inflammation, toxins, sepsis) lets protein out too, so the fluid is a protein-rich exudate.\n• **DRAIN blocked** = decreased lymphatic drainage. A mass, scar or surgery blocks the lymphatics, so the edema is local, distal to the blockage, and protein-rich over time.",
       "source": "Exam 1 review recording (1:50–16:35); annotated review PDF p. 3; original question, topic-based lecture tag",
       "category": "recap",
       "difficulty": "Advanced",
@@ -2994,11 +2994,16 @@
         "Increased lymphatic clearance"
       ],
       "correctIndex": 1,
-      "explanation": "Abomasal blood and protein loss decreases circulating protein and colloid oncotic pressure, favoring edema.",
+      "explanation": "Haemonchus sucks blood, so the sheep loses red cells AND plasma protein. Low albumin means low plasma oncotic (colloid) pressure, the PULL that keeps water in the vessels, so fluid leaks into the tissues and cavities. That causes “bottle jaw” (submandibular edema), ascites and a pale, wet carcass. This one IS oncotic because there is a clear reason albumin is low.\n\n**How to tell the four edema mechanisms apart**: ask what changed.\n• **PUSH went up** = increased hydrostatic pressure. Blood is backed up: venous obstruction, a tight bandage, heart failure, a twisted organ. Albumin is normal and the fluid is a protein-poor transudate.\n• **PULL went down** = decreased oncotic pressure. There isn’t enough ALBUMIN in the blood to hold water in. Look for a reason albumin is low: liver failure (not made), protein-losing gut or kidney, or parasites/blood loss (lost), or starvation. The edema is usually widespread and dependent (ventral edema, ascites, bottle jaw) and is a protein-poor transudate.\n• **LEAK** = increased permeability. Damaged endothelium (inflammation, toxins, sepsis) lets protein out too, so the fluid is a protein-rich exudate.\n• **DRAIN blocked** = decreased lymphatic drainage. A mass, scar or surgery blocks the lymphatics, so the edema is local, distal to the blockage, and protein-rich over time.",
       "category": "jeopardy",
       "difficulty": "Advanced",
       "courseReferenceImage": "pathology-course-photos/exam6/L65/haemonchus-abomasum.jpg",
-      "referenceOnly": true
+      "referenceOnly": true,
+      "optionReasons": {
+        "0": "Increased oncotic pressure would pull MORE water into the vessels and prevent edema. Protein loss makes it go down.",
+        "2": "Lower hydrostatic pressure would reduce filtration, so it would not cause edema.",
+        "3": "More lymphatic clearance would remove fluid. Edema needs drainage to be reduced, not increased."
+      }
     },
     "jeopardy-v2:porcine-fibrin": {
       "key": "jeopardy-v2:porcine-fibrin",
@@ -3809,7 +3814,7 @@
         "Increased plasma oncotic pressure"
       ],
       "correctIndex": 2,
-      "explanation": "Impaired right-sided cardiac function elevates systemic venous pressure, producing congestion.",
+      "explanation": "A failing right heart can’t empty the venous return, so blood backs up into the vena cava and the hepatic veins. Systemic venous pressure rises, and the centrilobular sinusoids fill with blood: passive congestion, with a nutmeg liver if chronic. The same raised pressure pushes fluid out, causing ascites, brisket or ventral edema, and pleural effusion. Plasma protein is normal, so this is a pressure problem, not an oncotic one.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -5022,7 +5027,7 @@
         "Decreased lymphatic drainage"
       ],
       "correctIndex": 0,
-      "explanation": "Venous obstruction increases upstream hydrostatic pressure and favors fluid filtration.",
+      "explanation": "A blocked vein dams the blood behind it, so pressure inside the capillaries upstream rises and PUSHES fluid out into the tissue (increased hydrostatic pressure). **It is NOT decreased oncotic pressure**, because nothing has changed the blood’s protein: the albumin level is normal, so the PULL that holds water in the vessels is normal. Oncotic edema needs a reason for low albumin (liver failure, protein-losing gut or kidney disease, heavy parasites or blood loss, starvation) and is usually generalized rather than distal to one blocked vein.\n\n**How to tell the four edema mechanisms apart**: ask what changed.\n• **PUSH went up** = increased hydrostatic pressure. Blood is backed up: venous obstruction, a tight bandage, heart failure, a twisted organ. Albumin is normal and the fluid is a protein-poor transudate.\n• **PULL went down** = decreased oncotic pressure. There isn’t enough ALBUMIN in the blood to hold water in. Look for a reason albumin is low: liver failure (not made), protein-losing gut or kidney, or parasites/blood loss (lost), or starvation. The edema is usually widespread and dependent (ventral edema, ascites, bottle jaw) and is a protein-poor transudate.\n• **LEAK** = increased permeability. Damaged endothelium (inflammation, toxins, sepsis) lets protein out too, so the fluid is a protein-rich exudate.\n• **DRAIN blocked** = decreased lymphatic drainage. A mass, scar or surgery blocks the lymphatics, so the edema is local, distal to the blockage, and protein-rich over time.",
       "category": "jeopardy",
       "difficulty": "Applied",
       "typedAnswer": {
@@ -5032,6 +5037,11 @@
           "increased capillary hydrostatic pressure"
         ],
         "unordered": false
+      },
+      "optionReasons": {
+        "1": "Permeability edema needs damaged endothelium (inflammation, toxins, sepsis) and makes protein-rich fluid. A blocked vein doesn’t damage the vessel wall.",
+        "2": "Oncotic pressure depends on blood ALBUMIN. Venous obstruction doesn’t lower albumin, so the pull holding water in the vessels is unchanged. Choose oncotic only when something has lowered albumin (liver failure, protein-losing gut or kidney, parasites or blood loss, starvation).",
+        "3": "The lymphatics still work here. Lymphatic edema needs the lymph vessels themselves blocked (a mass, a scar, surgery), not a vein."
       }
     },
     "jeopardy-v2:edema-permeability": {
@@ -5053,7 +5063,7 @@
         "Decreased lymphatic drainage"
       ],
       "correctIndex": 1,
-      "explanation": "Inflammatory mediators increase microvascular permeability, permitting protein and fluid escape.",
+      "explanation": "Inflammatory mediators (histamine, bradykinin, leukotrienes) open gaps between endothelial cells, so fluid AND protein leak out. That is why the fluid is protein-rich (an exudate). Hydrostatic and oncotic edema leave the vessel wall intact, so their fluid is a protein-poor transudate.\n\n**How to tell the four edema mechanisms apart**: ask what changed.\n• **PUSH went up** = increased hydrostatic pressure. Blood is backed up: venous obstruction, a tight bandage, heart failure, a twisted organ. Albumin is normal and the fluid is a protein-poor transudate.\n• **PULL went down** = decreased oncotic pressure. There isn’t enough ALBUMIN in the blood to hold water in. Look for a reason albumin is low: liver failure (not made), protein-losing gut or kidney, or parasites/blood loss (lost), or starvation. The edema is usually widespread and dependent (ventral edema, ascites, bottle jaw) and is a protein-poor transudate.\n• **LEAK** = increased permeability. Damaged endothelium (inflammation, toxins, sepsis) lets protein out too, so the fluid is a protein-rich exudate.\n• **DRAIN blocked** = decreased lymphatic drainage. A mass, scar or surgery blocks the lymphatics, so the edema is local, distal to the blockage, and protein-rich over time.",
       "category": "jeopardy",
       "difficulty": "Applied",
       "typedAnswer": {
@@ -5064,6 +5074,11 @@
           "increased capillary permeability"
         ],
         "unordered": false
+      },
+      "optionReasons": {
+        "0": "Raised hydrostatic pressure pushes out water but not much protein (a transudate). The protein-rich fluid here means the vessel wall is leaky.",
+        "2": "Low oncotic pressure comes from low blood albumin and gives a protein-POOR fluid. Inflammation doesn’t lower albumin in the blood; it lets protein escape locally.",
+        "3": "Lymphatic blockage builds fluid slowly behind an obstruction. Acute inflammation with protein-rich fluid points to leaky vessels."
       }
     },
     "jeopardy-v2:edema-lymphatic": {
@@ -5085,7 +5100,7 @@
         "Decreased lymphatic drainage"
       ],
       "correctIndex": 3,
-      "explanation": "Obstruction reduces lymphatic removal of interstitial fluid.",
+      "explanation": "Lymphatics normally carry away the small amount of fluid that leaks out of capillaries every day. A mass compressing them stops that drainage, so fluid builds up locally, downstream of the blockage. The blood pressure, albumin and vessel wall are all normal, which rules out the other three mechanisms.\n\n**How to tell the four edema mechanisms apart**: ask what changed.\n• **PUSH went up** = increased hydrostatic pressure. Blood is backed up: venous obstruction, a tight bandage, heart failure, a twisted organ. Albumin is normal and the fluid is a protein-poor transudate.\n• **PULL went down** = decreased oncotic pressure. There isn’t enough ALBUMIN in the blood to hold water in. Look for a reason albumin is low: liver failure (not made), protein-losing gut or kidney, or parasites/blood loss (lost), or starvation. The edema is usually widespread and dependent (ventral edema, ascites, bottle jaw) and is a protein-poor transudate.\n• **LEAK** = increased permeability. Damaged endothelium (inflammation, toxins, sepsis) lets protein out too, so the fluid is a protein-rich exudate.\n• **DRAIN blocked** = decreased lymphatic drainage. A mass, scar or surgery blocks the lymphatics, so the edema is local, distal to the blockage, and protein-rich over time.",
       "category": "jeopardy",
       "difficulty": "Applied",
       "typedAnswer": {
@@ -5096,6 +5111,11 @@
           "reduced lymphatic drainage"
         ],
         "unordered": false
+      },
+      "optionReasons": {
+        "0": "Hydrostatic edema needs backed-up BLOOD (a venous blockage or heart failure). Here the mass presses on lymph vessels.",
+        "1": "Permeability edema needs damaged endothelium from inflammation or toxins. Simple compression of lymphatics doesn’t damage the vessel wall.",
+        "2": "Nothing here lowers blood albumin, so oncotic pressure is normal. Oncotic edema is usually generalized, not regional."
       }
     },
     "jeopardy-v2:where-renal-cortex": {
@@ -9332,7 +9352,7 @@
         "Raised venous pressure from right heart failure"
       ],
       "correctIndex": 3,
-      "explanation": "Brisket edema is a sequel of right-sided heart failure: high-altitude disease (hypoxic pulmonary vasoconstriction → pulmonary hypertension) or hardware pericarditis. Back-pressure raises hydrostatic pressure in systemic veins, so fluid (a transudate) leaves the capillaries and collects in dependent tissue. The four edema mechanisms are increased permeability, increased hydrostatic pressure, decreased oncotic pressure and decreased lymphatic drainage.",
+      "explanation": "Brisket edema is a sequel of right-sided heart failure: high-altitude disease (hypoxic pulmonary vasoconstriction → pulmonary hypertension) or hardware pericarditis. Back-pressure raises hydrostatic pressure in systemic veins, so fluid (a transudate) leaves the capillaries and collects in dependent tissue. It is NOT oncotic: the cow’s albumin is normal; the problem is back-pressure (push), not missing protein (pull).\n\n**How to tell the four edema mechanisms apart**: ask what changed.\n• **PUSH went up** = increased hydrostatic pressure. Blood is backed up: venous obstruction, a tight bandage, heart failure, a twisted organ. Albumin is normal and the fluid is a protein-poor transudate.\n• **PULL went down** = decreased oncotic pressure. There isn’t enough ALBUMIN in the blood to hold water in. Look for a reason albumin is low: liver failure (not made), protein-losing gut or kidney, or parasites/blood loss (lost), or starvation. The edema is usually widespread and dependent (ventral edema, ascites, bottle jaw) and is a protein-poor transudate.\n• **LEAK** = increased permeability. Damaged endothelium (inflammation, toxins, sepsis) lets protein out too, so the fluid is a protein-rich exudate.\n• **DRAIN blocked** = decreased lymphatic drainage. A mass, scar or surgery blocks the lymphatics, so the edema is local, distal to the blockage, and protein-rich over time.",
       "category": "jeopardy",
       "difficulty": "Advanced",
       "needsFigure": true,
@@ -9780,6 +9800,1555 @@
         "answers": [
           "dry gangrene",
           "gangrene"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-infarct-subacute": {
+      "key": "visual-v4:e3-infarct-subacute",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Renal infarct age",
+      "prompt": "What is the chronicity of the wedge-shaped renal lesions (arrows)?",
+      "options": [
+        "Peracute",
+        "Chronic",
+        "Subacute",
+        "Congenital"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pale wedges with a red hyperemic rim are subacute infarcts: coagulative necrosis bordered by hyperemia and inflammation. Acute infarcts are swollen and dark red; chronic infarcts are pale, depressed, firm scars that deform the capsule. The base of each wedge faces the capsule because the blocked artery supplies a cone of tissue.",
+      "source": "Pathology L31 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/acute-infarct-pale.jpg",
+      "typedAnswer": {
+        "answers": [
+          "subacute"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-infarct-chronic": {
+      "key": "visual-v4:e3-infarct-chronic",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Renal infarct age",
+      "prompt": "A deformed kidney has depressed indentations along the cortical surface (arrows). What is the chronicity of these infarcts?",
+      "options": [
+        "Chronic",
+        "Acute",
+        "Subacute",
+        "Peracute"
+      ],
+      "correctIndex": 0,
+      "explanation": "Depressed, pale, firm scars are chronic infarcts: the necrotic tissue was removed and replaced by fibrous connective tissue, which contracts and pulls the capsule in. Nephrons don’t regenerate, so the loss is permanent. Acute infarcts bulge and are red; subacute ones are pale with a red rim.",
+      "source": "Pathology L31 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/chronic-infarct.jpg",
+      "typedAnswer": {
+        "answers": [
+          "chronic"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-cloisonne": {
+      "key": "visual-v4:e3-cloisonne",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Pigment",
+      "prompt": "The goat kidney on the left has a black-brown cortex; the right kidney is normal. The goat had no renal signs. What is the lesion?",
+      "options": [
+        "Chronic copper toxicosis",
+        "Myoglobinuric nephrosis",
+        "Renal melanosis",
+        "Cloisonné kidney (incidental)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cloisonné kidney is iron pigment (hemosiderin/ferritin, probably from resorbed hemoglobin) in the basement membranes of the proximal tubules of small ruminants. It colors the cortex brown-black but has no effect on function, so it is incidental. Copper toxicosis gives “gunmetal” kidneys with hemoglobin casts in a sick, icteric sheep.",
+      "source": "Pathology L31 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/cloisonne-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "cloisonne kidney",
+          "cloisonné kidney"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-turkey-egg": {
+      "key": "visual-v4:e3-turkey-egg",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Renal hemorrhage",
+      "prompt": "This pig kidney is covered in pinpoint cortical petechiae (“turkey egg kidney”). What does it most likely indicate?",
+      "options": [
+        "Chronic immune-complex glomerulonephritis",
+        "Septicemia or viremia with vascular injury",
+        "Hydronephrosis from lower tract obstruction",
+        "Postmortem autolysis and bacterial gas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cortical petechiae are common in pigs dying of septicemia or viremia that damages vessels: classical swine fever, African swine fever, erysipelas, streptococcal infection and salmonellosis. In neonatal puppies, cortical ecchymoses with tubular and vascular necrosis point to canine herpesvirus 1.",
+      "source": "Pathology L31 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L31/renal-petechiae.jpg"
+    },
+    "visual-v4:e3-amyloid-lugol": {
+      "key": "visual-v4:e3-amyloid-lugol",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Glomerular disease",
+      "prompt": "Lugol’s iodine was applied to this cut kidney, and the glomeruli stain as dark brown dots. Which substance is deposited?",
+      "options": [
+        "Glycogen",
+        "Amyloid",
+        "Hemosiderin",
+        "Calcium"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lugol’s iodine turns amyloid-laden glomeruli mahogany brown; Congo red with apple-green birefringence confirms it. Renal amyloid (glomeruli; medullary interstitium in cats) causes protein-losing nephropathy and nephrotic syndrome (proteinuria, hypoalbuminemia, edema, hypercholesterolemia, thrombosis). Causes: chronic inflammation or neoplasia (AA amyloid) and heredity (Abyssinians, Shar-Peis).",
+      "source": "Pathology L32 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/amyloid-lugol.jpg",
+      "typedAnswer": {
+        "answers": [
+          "amyloid",
+          "amyloidosis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-gunmetal": {
+      "key": "visual-v4:e3-gunmetal",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Hemoglobinuric nephrosis",
+      "prompt": "This sheep was icteric and passed port-wine urine; the cut kidney is diffusely blue-black. What is the most likely cause?",
+      "options": [
+        "Ethylene glycol toxicosis",
+        "Leptospirosis",
+        "Oak (tannin) toxicosis",
+        "Chronic copper toxicosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "In sheep, copper builds up in hepatocytes over weeks to months. Stress triggers a sudden release, which causes intravascular hemolysis. Hemoglobin saturates haptoglobin and is filtered, causing hemoglobinuria, hemoglobin casts and “gunmetal” kidneys, along with an icteric carcass and an orange liver.",
+      "source": "Pathology L32 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/gunmetal-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "copper toxicosis",
+          "chronic copper toxicosis",
+          "copper"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-oxalate": {
+      "key": "visual-v4:e3-oxalate",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Toxic nephrosis",
+      "prompt": "A dog drank antifreeze. Under polarized light, the renal tubules contain birefringent rosettes. Which crystals are these?",
+      "options": [
+        "Calcium oxalate",
+        "Struvite",
+        "Uric acid (urate)",
+        "Cystine"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ethylene glycol is metabolized to glycolaldehyde, then glycolic acid (acidosis) and finally oxalate. Oxalate binds calcium (causing hypocalcemia) and forms birefringent calcium oxalate crystals in the tubules, while the metabolites cause acute tubular necrosis. Grossly the kidneys are pale and slightly swollen, with pale yellow streaks at the corticomedullary junction.",
+      "source": "Pathology L32 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/oxalate-polarized.jpg",
+      "typedAnswer": {
+        "answers": [
+          "calcium oxalate",
+          "oxalate",
+          "calcium oxalate crystals"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-a-equuli": {
+      "key": "visual-v4:e3-a-equuli",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Embolic nephritis",
+      "prompt": "A 2-day-old foal (“sleepy foal”) has many tiny raised tan foci on the kidney. What is the most likely agent?",
+      "options": [
+        "Rhodococcus equi",
+        "Leptospira interrogans",
+        "Actinobacillus equuli",
+        "Streptococcus equi subsp. equi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Actinobacillus equuli causes neonatal septicemia (“sleepy foal disease”), especially with failure of passive transfer. Bacteria lodge in glomerular capillaries, the first capillary bed, forming multifocal microabscesses: embolic suppurative nephritis with pinpoint white-tan foci throughout the cortex.",
+      "source": "Pathology L32 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/a-equuli-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "actinobacillus equuli",
+          "A equuli",
+          "actinobacillus"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-pulpy-kidney": {
+      "key": "visual-v4:e3-pulpy-kidney",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Enterotoxemia",
+      "prompt": "A well-fed lamb on lush pasture died suddenly, and its kidney is soft, dark and autolytic-looking. Which agent is it?",
+      "options": [
+        "Clostridium perfringens type C",
+        "Clostridium haemolyticum",
+        "Clostridium chauvoei",
+        "Clostridium perfringens type D"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pulpy kidney (enterotoxemia) follows a sudden diet of starch or lush pasture. Clostridium perfringens type D overgrows in the intestine and its epsilon toxin enters the blood, causing rapid necrosis and hemorrhage of the renal interstitium and tubules. Type C causes hemorrhagic enteritis in neonates, and C. haemolyticum causes bacillary hemoglobinuria (red water).",
+      "source": "Pathology L32 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/pulpy-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "clostridium perfringens type D",
+          "C perfringens type D",
+          "perfringens type D"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-myoglobin": {
+      "key": "visual-v4:e3-myoglobin",
+      "custom": true,
+      "lecture": "32",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Pigment nephrosis",
+      "prompt": "A racehorse with exertional rhabdomyolysis has red-brown kidneys with pink-red casts in the tubules. Which pigment is responsible?",
+      "options": [
+        "Hemoglobin",
+        "Myoglobin",
+        "Bilirubin",
+        "Hemosiderin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Necrotic muscle releases myoglobin, a small protein that passes freely through glomeruli, causing myoglobinuria and intratubular myoglobin casts that injure tubules (myoglobinuric nephrosis). Causes include exertional rhabdomyolysis (horses, greyhounds), Cassia and Karwinskia toxicity, and trauma. Hemoglobin instead needs saturated haptoglobin before it reaches the urine.",
+      "source": "Pathology L32 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L32/myoglobin-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "myoglobin"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-papillary-necrosis": {
+      "key": "visual-v4:e3-papillary-necrosis",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Papillary necrosis",
+      "prompt": "An adult horse died of acute renal insufficiency after NSAID overdose. What is the renal morphologic diagnosis (arrows)?",
+      "options": [
+        "Acute pyelonephritis",
+        "Embolic nephritis",
+        "Papillary necrosis",
+        "Hydronephrosis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Papillary (medullary crest) necrosis is a sharply delineated, discolored necrotic inner medulla. The inner medulla has a marginal blood supply that depends on vasodilatory prostaglandins; NSAIDs block them and cause ischemia, especially in dehydrated or hypovolemic animals. It occurs in horses, cattle and pigs.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/papillary-necrosis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "papillary necrosis",
+          "renal papillary necrosis",
+          "medullary crest necrosis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-pkd": {
+      "key": "visual-v4:e3-pkd",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Developmental",
+      "prompt": "A Persian cat has many fluid-filled cysts throughout the cortex and medulla of both kidneys. What is the diagnosis and its inheritance?",
+      "options": [
+        "PKD; autosomal dominant (PKD1)",
+        "Simple renal cysts; acquired",
+        "Renal dysplasia; X-linked",
+        "Hydronephrosis; acquired"
+      ],
+      "correctIndex": 0,
+      "explanation": "Polycystic kidney disease is autosomal dominant in Persian cats (and Bull Terriers, pigs and lambs) via PKD1/PKD2 (polycystins, cilia). Cysts enlarge over years and compress the parenchyma, leading to chronic kidney failure. Cairn and West Highland white terriers have an autosomal recessive form. Simple cysts are single and thin-walled.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/pkd-cat.jpg",
+      "typedAnswer": {
+        "answers": [
+          "polycystic kidney disease",
+          "PKD"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-white-spotted": {
+      "key": "visual-v4:e3-white-spotted",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Interstitial nephritis",
+      "prompt": "A calf’s lobulated kidney has many white foci on the capsular surface. What is the condition, and the most common initial agent?",
+      "options": [
+        "Renal lymphoma; bovine leukemia virus",
+        "Embolic nephritis; Actinobacillus equuli",
+        "White-spotted kidney; E. coli septicemia",
+        "Renal infarcts; vegetative endocarditis"
+      ],
+      "correctIndex": 2,
+      "explanation": "White-spotted kidney is multifocal lymphoplasmacytic (nonsuppurative) interstitial nephritis in calves. Its hematogenous distribution reflects septicemia, most often E. coli, and also Salmonella, Leptospira and Brucella. Lesions are mostly subacute to chronic, with interstitial lymphocytes, plasma cells and macrophages.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/white-spotted-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "white spotted kidney",
+          "interstitial nephritis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-lepto-ws": {
+      "key": "visual-v4:e3-lepto-ws",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Interstitial nephritis",
+      "prompt": "This is a Warthin–Starry silver stain of a dog kidney with interstitial nephritis; black spiral organisms sit in the tubular lumens. What is the agent?",
+      "options": [
+        "Leptospira interrogans",
+        "Brachyspira hyodysenteriae",
+        "Clostridium piliforme",
+        "Lawsonia intracellularis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Leptospires colonize the proximal tubules (they are shed in urine) and cause tubulointerstitial nephritis with lymphocytes and plasma cells, sometimes with acute tubular necrosis and hepatitis or icterus. Silver stains (Warthin–Starry) or IHC show the spirochetes; grossly there are pale streaks and foci. It is zoonotic.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/lepto-warthin-starry.jpg",
+      "typedAnswer": {
+        "answers": [
+          "leptospira",
+          "leptospira interrogans",
+          "leptospirosis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-fip-kidney": {
+      "key": "visual-v4:e3-fip-kidney",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Granulomatous nephritis",
+      "prompt": "A young cat has multiple irregular, pale gray, bulging subcapsular nodules in the kidney. Which differential is the classic match?",
+      "options": [
+        "Polycystic kidney disease",
+        "Renal amyloidosis",
+        "Ethylene glycol toxicosis",
+        "Feline infectious peritonitis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dry FIP causes multifocal pyogranulomas centered on vessels (vasculitis/phlebitis), which bulge from the renal capsule. The main gross look-alike is renal lymphoma: lymphoma tends to be homogeneous white-tan masses or diffuse infiltrates, but histology decides. Other granulomatous nephritides include fungi, Prototheca, Toxocara and Encephalitozoon.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/fip-kidney.jpg",
+      "typedAnswer": {
+        "answers": [
+          "FIP",
+          "feline infectious peritonitis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-dioctophyma": {
+      "key": "visual-v4:e3-dioctophyma",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Parasites",
+      "prompt": "Huge red nematodes have replaced the renal parenchyma of a dog, leaving only a capsule. Which parasite is it?",
+      "options": [
+        "Stephanurus dentatus",
+        "Dioctophyma renale",
+        "Capillaria plica",
+        "Toxocara canis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dioctophyma renale, the giant kidney worm, lives in the renal pelvis (usually the RIGHT kidney) of dogs, cats and fish-eating mammals and destroys the parenchyma, leaving a capsule full of worms. Stephanurus dentatus is the pig kidney worm, which encysts in perirenal fat. Capillaria plica lives in the bladder.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/dioctophyma.jpg",
+      "typedAnswer": {
+        "answers": [
+          "dioctophyma renale",
+          "dioctophyma",
+          "giant kidney worm"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-renal-carcinoma": {
+      "key": "visual-v4:e3-renal-carcinoma",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Renal neoplasia",
+      "prompt": "An old dog has a large pale mass with hemorrhage and necrosis occupying one pole of the kidney. Which tumor is most likely?",
+      "options": [
+        "Nephroblastoma",
+        "Renal carcinoma",
+        "Renal lymphoma",
+        "Renal adenoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Renal (cell) carcinoma is the most common primary renal tumor of dogs. It forms a large, pale mass at one pole with hemorrhage, necrosis and cysts, and it can metastasize widely. A renal adenoma is a small, well-circumscribed nodule; nephroblastoma occurs in young animals; lymphoma is typically bilateral and part of multicentric disease.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/renal-carcinoma.jpg",
+      "typedAnswer": {
+        "answers": [
+          "renal carcinoma",
+          "renal cell carcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-renal-lymphoma": {
+      "key": "visual-v4:e3-renal-lymphoma",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Renal neoplasia",
+      "prompt": "A cat has bilaterally enlarged kidneys with multiple white-tan, homogeneous, bulging masses. Which is the most common renal neoplasm in cats?",
+      "options": [
+        "Renal carcinoma",
+        "Nephroblastoma",
+        "Hemangiosarcoma",
+        "Lymphoma"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lymphoma is the most common renal neoplasm in cats. It is usually part of multicentric disease, and historically most affected cats were FeLV positive. It forms homogeneous white-tan bulging masses or diffusely enlarges pale kidneys and obliterates the architecture, which leads to renal failure. FIP is the key gross look-alike.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/lymphoma-nodular.jpg",
+      "typedAnswer": {
+        "answers": [
+          "lymphoma",
+          "renal lymphoma"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-hypoplasia": {
+      "key": "visual-v4:e3-hypoplasia",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Developmental",
+      "prompt": "One kidney (right) is much smaller than the other but has normal architecture and no scarring. Which term best describes it?",
+      "options": [
+        "Renal hypoplasia",
+        "Renal atrophy",
+        "Renal dysplasia",
+        "Chronic infarction"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hypoplasia is a kidney that never reached normal size: it has fewer lobules and nephrons, but they are normally formed (inherited in Large White pigs). Atrophy is a kidney that grew normally and then shrank, often with scarring. Dysplasia is disorganized development with persistent fetal structures. A unilateral defect is compatible with life because the other kidney hypertrophies.",
+      "source": "Pathology L33 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/renal-hypoplasia.jpg",
+      "typedAnswer": {
+        "answers": [
+          "renal hypoplasia",
+          "hypoplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-end-stage": {
+      "key": "visual-v4:e3-end-stage",
+      "custom": true,
+      "lecture": "35",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Chronic kidney disease",
+      "prompt": "These kidneys are small, pale, pitted and irregular. Which metabolic derangement is a classic hallmark of this disease?",
+      "options": [
+        "Hypoglycemia",
+        "Hyperkalemic periodic paralysis",
+        "Calcium–phosphate dysregulation",
+        "Primary hypoparathyroidism"
+      ],
+      "correctIndex": 2,
+      "explanation": "End-stage kidneys mean chronic kidney disease. When GFR falls below about 25%, phosphorus is retained (hyperphosphatemia) and the kidneys cannot activate calcitriol, so calcium absorption drops (hypocalcemia). That drives renal secondary hyperparathyroidism (fibrous osteodystrophy) and soft-tissue mineralization. Uremic lesions also appear in the mouth, stomach, pleura and lungs.",
+      "source": "Pathology L35 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L35/end-stage-kidneys.jpg",
+      "typedAnswer": {
+        "answers": [
+          "calcium phosphate dysregulation",
+          "calcium phosphorus imbalance",
+          "hyperphosphatemia",
+          "renal secondary hyperparathyroidism"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-hemorrhagic-cystitis-mdx": {
+      "key": "visual-v4:e3-hemorrhagic-cystitis-mdx",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Bladder",
+      "prompt": "The bladder (top) is diffusely dark red; histology (bottom) shows ulceration and neutrophils. Which morphologic diagnosis is correct (assume acute and severe)?",
+      "options": [
+        "Bladder: cystitis, polypoid, multifocal, chronic, moderate",
+        "Bladder: urothelial carcinoma, trigone, chronic, severe",
+        "Bladder: cystitis, follicular, diffuse, chronic, mild",
+        "Bladder: cystitis, hemorrhagic, diffuse, acute, severe"
+      ],
+      "correctIndex": 3,
+      "explanation": "Morphologic diagnosis order: organ → process (modifier) → distribution → chronicity → severity. Diffuse dark red, hemorrhagic mucosa with ulceration and neutrophils is acute hemorrhagic cystitis. Chronic patterns are diffuse, follicular (lymphoid nodules) or polypoid.",
+      "source": "Pathology L34 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/hemorrhagic-cystitis.jpg"
+    },
+    "visual-v4:e3-polypoid-cystitis": {
+      "key": "visual-v4:e3-polypoid-cystitis",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Bladder",
+      "prompt": "The bladder mucosa (often cranioventrally) has many small polyps and nodules. Which chronic lesion is this, and what must it be distinguished from?",
+      "options": [
+        "Follicular cystitis; lymphoma",
+        "Polypoid cystitis; urothelial carcinoma",
+        "Emphysematous cystitis; clostridial gas",
+        "Encrusting cystitis; struvite crystals"
+      ],
+      "correctIndex": 1,
+      "explanation": "Polypoid cystitis is a chronic inflammatory reaction (often with uroliths or chronic infection) in which the mucosa forms polyps, usually cranioventrally. Grossly it can resemble urothelial carcinoma, which is usually at the trigone and invasive, so histology is needed. The three chronic patterns are diffuse, follicular and polypoid.",
+      "source": "Pathology L34 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/polypoid-cystitis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "polypoid cystitis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-tcc": {
+      "key": "visual-v4:e3-tcc",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Bladder neoplasia",
+      "prompt": "An old Scottish Terrier with stranguria has a raised, irregular mass at the bladder trigone. Which tumor is most likely?",
+      "options": [
+        "Bladder leiomyoma",
+        "Botryoid rhabdomyosarcoma",
+        "Urothelial carcinoma",
+        "Polypoid cystitis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Urothelial (transitional cell) carcinoma is the most common bladder tumor of dogs; Scottish Terriers and other terriers are predisposed. It sits at the TRIGONE, so it can obstruct the ureters and urethra, and it is invasive with frequent metastasis. Rhabdomyosarcoma (botryoid) occurs in young large-breed dogs. Polypoid cystitis is cranioventral and inflammatory.",
+      "source": "Pathology L34 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/tcc-trigone.jpg",
+      "typedAnswer": {
+        "answers": [
+          "urothelial carcinoma",
+          "transitional cell carcinoma",
+          "TCC"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-bracken": {
+      "key": "visual-v4:e3-bracken",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Bladder",
+      "prompt": "A cow had chronic hematuria; her bladder has hemorrhage and proliferative, tumor-like mucosal masses. Ingestion of which plant is most likely responsible?",
+      "options": [
+        "Bracken fern (Pteridium)",
+        "Oak (Quercus)",
+        "Hairy vetch (Vicia villosa)",
+        "Senecio (ragwort)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Enzootic hematuria follows chronic ingestion of bracken fern. Ptaquiloside is a carcinogen, so the bladder develops hemorrhage and then neoplasia, often with bovine papillomavirus as a co-factor. Microscopic hematuria comes first, then macroscopic. Oak causes tubular necrosis, hairy vetch granulomatous disease and Senecio megalocytosis in the liver.",
+      "source": "Pathology L34 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/bracken-bladder.jpg",
+      "typedAnswer": {
+        "answers": [
+          "bracken fern",
+          "bracken",
+          "pteridium"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-urate": {
+      "key": "visual-v4:e3-urate",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Urolithiasis",
+      "prompt": "Smooth, round, yellow-brown calculi were removed from a Dalmatian’s bladder. What type are they?",
+      "options": [
+        "Struvite",
+        "Calcium oxalate",
+        "Urate",
+        "Silica"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dalmatians (SLC2A9 mutation) cannot convert uric acid to allantoin efficiently, so they form urate calculi; dogs with portosystemic shunts do too, because of hyperammonemia. Struvite is white and faceted (infection-associated in dogs), calcium oxalate is spiky white, and silica forms star-shaped “jackstones” in ruminants on native pasture.",
+      "source": "Pathology L34 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/urate-calculi.jpg",
+      "typedAnswer": {
+        "answers": [
+          "urate",
+          "ammonium urate",
+          "uric acid",
+          "urate calculi"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-random-necrosis": {
+      "key": "visual-v4:e3-random-necrosis",
+      "custom": true,
+      "lecture": "36",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Hepatic necrosis patterns",
+      "prompt": "The liver capsule has many discrete, pale pinpoint foci scattered without any lobular relationship. Which pattern is this, and what does it usually mean?",
+      "options": [
+        "Random necrosis; infectious agents",
+        "Centrilobular necrosis; toxins or hypoxia",
+        "Periportal necrosis; direct-acting toxins",
+        "Massive necrosis; hepatosis dietetica"
+      ],
+      "correctIndex": 0,
+      "explanation": "Random (multifocal) necrosis ignores the lobule and usually means blood-borne infectious agents: herpesviruses, Tyzzer’s disease, Salmonella, Listeria, Toxoplasma and others. Zonal patterns point to toxins or hypoxia. Centrilobular zone 3 is most vulnerable because it has the most P450 and the least oxygen.",
+      "source": "Pathology L36 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L36/random-necrosis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "random necrosis",
+          "random"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-centrilobular": {
+      "key": "visual-v4:e3-centrilobular",
+      "custom": true,
+      "lecture": "36",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Hepatic necrosis patterns",
+      "prompt": "In this liver section, necrosis and hemorrhage surround the central veins while periportal hepatocytes are viable. What is the most likely cause category?",
+      "options": [
+        "Ascending bacterial cholangitis",
+        "Portal vein hypoplasia",
+        "Bile duct obstruction",
+        "Hypoxia or bioactivated toxins"
+      ],
+      "correctIndex": 3,
+      "explanation": "Centrilobular (zone 3) necrosis happens because zone 3 receives the least oxygenated blood and has the most cytochrome P450, which turns toxins such as acetaminophen and carbon tetrachloride into reactive metabolites. Causes are therefore hypoxia (anemia, heart failure) and bioactivated toxins. Grossly it gives an enhanced lobular pattern.",
+      "source": "Pathology L36 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L36/centrilobular-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hypoxia",
+          "toxins",
+          "hypoxia or toxins"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-nutmeg": {
+      "key": "visual-v4:e3-nutmeg",
+      "custom": true,
+      "lecture": "37",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Circulatory",
+      "prompt": "The cut liver has red centrilobular areas alternating with pale periportal areas (“nutmeg”). What is the most likely underlying cause?",
+      "options": [
+        "Congenital portosystemic shunt",
+        "Right-sided heart failure",
+        "Diffuse hepatic lipidosis",
+        "Hepatic amyloidosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chronic passive congestion comes from right-sided heart failure (or caudal vena cava obstruction). Blood pools around the central veins (red), centrilobular hepatocytes atrophy or die from hypoxia, and periportal cells undergo fatty change (pale yellow), giving the nutmeg pattern. Chronic cases develop centrilobular fibrosis (“cardiac sclerosis”).",
+      "source": "Pathology L37 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/nutmeg-liver.jpg",
+      "typedAnswer": {
+        "answers": [
+          "right sided heart failure",
+          "right heart failure",
+          "chronic passive congestion"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-shunt-histo": {
+      "key": "visual-v4:e3-shunt-histo",
+      "custom": true,
+      "lecture": "37",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Circulatory",
+      "prompt": "This is a liver biopsy from a stunted young Yorkshire Terrier with hepatic encephalopathy after meals. The portal tracts have tiny or absent portal veins and many arterioles. What is the most likely diagnosis?",
+      "options": [
+        "Chronic hepatitis",
+        "Portosystemic shunt",
+        "Hepatic lipidosis",
+        "Cholangiocarcinoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "In a congenital portosystemic shunt, portal blood (ammonia, toxins, hepatotrophic factors) bypasses the liver. The liver stays small (atrophy), portal veins are small or absent, arterioles reduplicate, and hyperammonemia causes hepatic encephalopathy and urate stones. Small breeds and cats usually have extrahepatic shunts; large-breed dogs have intrahepatic ones (patent ductus venosus).",
+      "source": "Pathology L37 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/shunt-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "portosystemic shunt",
+          "PSS",
+          "portosystemic shunt congenital"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-cirrhosis": {
+      "key": "visual-v4:e3-cirrhosis",
+      "custom": true,
+      "lecture": "37",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Chronic liver injury",
+      "prompt": "These liver lobes are small, firm and irregular, with many regenerative nodules separated by fibrous bands. Which term best describes the liver?",
+      "options": [
+        "Nodular hyperplasia",
+        "Hepatocellular carcinoma, diffuse form",
+        "Steroid hepatopathy",
+        "End-stage liver (cirrhosis)"
+      ],
+      "correctIndex": 3,
+      "explanation": "End-stage liver (cirrhosis) is the common endpoint of chronic injury: regenerative nodules plus bridging fibrosis that disrupts the architecture, causing loss of function and portal hypertension. Nodular hyperplasia in old dogs has a few nodules in an otherwise normal liver, without fibrosis.",
+      "source": "Pathology L37 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/cirrhosis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "cirrhosis",
+          "end stage liver",
+          "end-stage liver"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-tension-lipidosis": {
+      "key": "visual-v4:e3-tension-lipidosis",
+      "custom": true,
+      "lecture": "37",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Incidental findings",
+      "prompt": "There is a discrete pale area at the liver margin of a cow, next to a capsular fibrous adhesion (arrowhead), plus small dark red-blue foci (arrows). What are these findings?",
+      "options": [
+        "Tension lipidosis and telangiectasia; incidental",
+        "Infarcts and hemangiosarcoma; significant",
+        "Abscesses and fluke tracts; significant",
+        "Hepatocellular carcinoma; malignant"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tension lipidosis is hypoxic fatty change in a pale area at the margin next to a capsular adhesion, seen in cattle and horses. Telangiectasia is sinusoidal dilation where hepatocytes were lost, forming dark red-blue foci common in cattle and old cats. Both are incidental; telangiectasia should not be mistaken for a vascular tumor.",
+      "source": "Pathology L37 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L37/tension-lipidosis.jpg"
+    },
+    "visual-v4:e3-tyzzer": {
+      "key": "visual-v4:e3-tyzzer",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Infectious hepatitis",
+      "prompt": "A foal’s liver has random necrosis; a silver stain shows long filamentous bacilli bundled in the hepatocytes at the edges of the foci. What is the etiologic agent?",
+      "options": [
+        "Leptospira interrogans",
+        "Actinobacillus equuli",
+        "Clostridium piliforme",
+        "Rhodococcus equi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tyzzer’s disease is caused by Clostridium piliforme, an obligate intracellular, filamentous bacterium seen in bundles (“pick-up sticks”) with silver (Warthin–Starry) or Giemsa stains. It causes random necrotizing hepatitis (often with colitis and myocarditis) in foals 1–6 weeks old and in lab animals.",
+      "source": "Pathology L38 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/tyzzer-silver.jpg",
+      "typedAnswer": {
+        "answers": [
+          "clostridium piliforme",
+          "C piliforme",
+          "tyzzer"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-ich": {
+      "key": "visual-v4:e3-ich",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Infectious hepatitis",
+      "prompt": "A young dog’s friable liver has centrilobular necrosis with large intranuclear inclusion bodies in hepatocytes (arrows). What is the etiologic agent?",
+      "options": [
+        "Canine herpesvirus 1",
+        "Canine distemper virus",
+        "Canine parvovirus 2",
+        "Canine adenovirus 1"
+      ],
+      "correctIndex": 3,
+      "explanation": "Infectious canine hepatitis is caused by canine adenovirus 1, which targets hepatocytes, endothelium and the kidney. It causes centrilobular to random necrosis with large intranuclear inclusions, an enlarged friable liver with fibrin on the surface, and an edematous gallbladder wall. Recovering dogs may get “blue eye” (immune-complex corneal edema).",
+      "source": "Pathology L38 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/ich-inclusions.jpg",
+      "typedAnswer": {
+        "answers": [
+          "canine adenovirus 1",
+          "CAV-1",
+          "CAV1",
+          "infectious canine hepatitis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-fluke-chronic": {
+      "key": "visual-v4:e3-fluke-chronic",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Parasites",
+      "prompt": "A sheep liver has black-brown pigmented tracts with fibrosis. Leaf-shaped flukes were in the bile ducts. Which parasite is it?",
+      "options": [
+        "Fascioloides magna",
+        "Fasciola hepatica",
+        "Dicrocoelium dendriticum",
+        "Taenia hydatigena"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fasciola hepatica migrates through the liver (acute: hemorrhagic tracts) and then lives in the bile ducts, causing chronic cholangitis, fibrosis and black hematin pigment. Acute heavy infections and migration damage can trigger Clostridium novyi type B (black disease). Fascioloides magna wanders and forms black cysts in cattle and sheep and is fatal in sheep.",
+      "source": "Pathology L38 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/fluke-tracts-chronic.jpg",
+      "typedAnswer": {
+        "answers": [
+          "fasciola hepatica",
+          "fasciola",
+          "liver fluke"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-feedlot-abscess": {
+      "key": "visual-v4:e3-feedlot-abscess",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Bacterial hepatitis",
+      "prompt": "A feedlot steer has encapsulated pale nodules full of pus in the liver. What is the classic pathogenesis?",
+      "options": [
+        "Hardware disease → direct extension",
+        "Umbilical infection → ascending via the umbilical vein",
+        "Grain overload → rumenitis → F. necrophorum to the liver",
+        "Fluke migration → Clostridium novyi activation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ruminal acidosis from grain overload damages the rumen wall (rumenitis), so Fusobacterium necrophorum (with Trueperella pyogenes) enters the portal blood and forms liver abscesses. If an abscess erodes the caudal vena cava, septic emboli go to the lungs, causing caudal vena cava syndrome with hemoptysis or epistaxis and sudden death.",
+      "source": "Pathology L38 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/feedlot-abscess.jpg"
+    },
+    "visual-v4:e3-hydatid": {
+      "key": "visual-v4:e3-hydatid",
+      "custom": true,
+      "lecture": "38",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Parasites",
+      "prompt": "A large fluid-filled cyst is in the liver of a sheep. Which parasite forms this zoonotic hydatid cyst?",
+      "options": [
+        "Echinococcus granulosus",
+        "Taenia hydatigena",
+        "Taenia pisiformis",
+        "Taenia ovis (C. ovis)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hydatid cysts are the metacestode of Echinococcus granulosus. The adult tapeworm lives in dogs, and intermediate hosts (sheep, cattle and people) develop large fluid-filled cysts with brood capsules in the liver and lungs. It is zoonotic. Echinococcus multilocularis forms infiltrative, budding alveolar cysts that behave like a tumor.",
+      "source": "Pathology L38 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/hydatid-cyst.jpg",
+      "typedAnswer": {
+        "answers": [
+          "echinococcus granulosus",
+          "echinococcus",
+          "hydatid cyst"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-feline-lipidosis": {
+      "key": "visual-v4:e3-feline-lipidosis",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Degenerative",
+      "prompt": "An obese, anorectic, icteric cat has an enlarged, yellow, greasy liver. What is the most likely diagnosis?",
+      "options": [
+        "Lymphocytic cholangitis",
+        "Hepatic amyloidosis",
+        "Feline hepatic lipidosis",
+        "Diffuse hepatic lymphoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "In feline hepatic lipidosis, an obese cat stops eating, mobilizes peripheral fat faster than the liver can export it as lipoprotein, and triglycerides fill the hepatocytes. The liver is enlarged, yellow, greasy and friable, with round clear vacuoles; the floating-in-formalin test is positive. It causes intrahepatic cholestasis and icterus.",
+      "source": "Pathology L39 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/feline-lipidosis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hepatic lipidosis",
+          "feline hepatic lipidosis",
+          "fatty liver syndrome",
+          "feline fatty liver syndrome"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-glycogen": {
+      "key": "visual-v4:e3-glycogen",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Degenerative",
+      "prompt": "Which intracellular substance is accumulating in the swollen, pale, feathery hepatocytes of this dog on long-term prednisone?",
+      "options": [
+        "Glycogen",
+        "Lipid",
+        "Amyloid",
+        "Hemosiderin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Steroid hepatopathy: glucocorticoids induce glycogen synthetase, so hepatocytes (mostly midzonal) fill with glycogen and swell. The vacuoles are wispy, feathery and poorly defined, and PAS-positive. Lipid vacuoles are instead round, sharp-edged and Oil Red O positive. Causes are iatrogenic steroids or hyperadrenocorticism.",
+      "source": "Pathology L39 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/steroid-hepatopathy.jpg",
+      "typedAnswer": {
+        "answers": [
+          "glycogen"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-megalocytosis": {
+      "key": "visual-v4:e3-megalocytosis",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Toxic hepatopathy",
+      "prompt": "This horse has chronic liver failure; histology shows huge hepatocytes with enlarged nuclei among fibrosis. Which toxin group is responsible?",
+      "options": [
+        "Aflatoxins",
+        "Microcystins",
+        "Cocklebur carboxyatractyloside",
+        "Pyrrolizidine alkaloids"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pyrrolizidine alkaloids (Senecio, Amsinckia, Crotalaria and others) are bioactivated by P450 to pyrroles that cross-link DNA. Hepatocytes can’t divide but keep growing (megalocytes), then die, which leads to fibrosis and biliary hyperplasia. Damage is cumulative and continues after exposure stops; contaminated hay is the usual source.",
+      "source": "Pathology L39 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/megalocytosis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "pyrrolizidine alkaloids",
+          "pyrrolizidine alkaloid",
+          "senecio",
+          "PA"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-copper-icterus": {
+      "key": "visual-v4:e3-copper-icterus",
+      "custom": true,
+      "lecture": "39",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Toxic hepatopathy",
+      "prompt": "This sheep carcass is icteric, with an orange liver and black kidneys. What is the most likely cause of the icterus?",
+      "options": [
+        "Biliary obstruction",
+        "Hemolysis",
+        "Hepatic lipidosis",
+        "Fasciola migration"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chronic copper toxicosis releases stored hepatic copper in a stress-triggered hemolytic crisis. The icterus is mostly PREHEPATIC (hemolysis), with hepatocellular necrosis contributing; the kidneys are gunmetal from hemoglobin and the spleen is dark. Rhodanine stain shows the copper granules.",
+      "source": "Pathology L39 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L39/sheep-copper-carcass.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hemolysis",
+          "hemolytic",
+          "prehepatic"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-umbilicated": {
+      "key": "visual-v4:e3-umbilicated",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Hepatic neoplasia",
+      "prompt": "The liver contains firm, pale nodules with depressed (umbilicated) centers. What is the most likely primary tumor type?",
+      "options": [
+        "Hemangiosarcoma",
+        "Carcinoma",
+        "Lymphoma",
+        "Osteosarcoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Umbilication (a central depression) is typical of carcinomas: metastatic carcinomas or cholangiocarcinoma. Central necrosis and fibrosis contract and pull the middle in. Hemangiosarcoma forms dark red, blood-filled nodules, and lymphoma forms pale, soft infiltrates without central depressions. The liver is a common site for metastases.",
+      "source": "Pathology L40 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/umbilicated-carcinoma.jpg",
+      "typedAnswer": {
+        "answers": [
+          "carcinoma",
+          "metastatic carcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-hcc": {
+      "key": "visual-v4:e3-hcc",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Hepatic neoplasia",
+      "prompt": "An old dog has one huge, multilobulated, pale yellow mass replacing a single liver lobe. Which tumor and form is this?",
+      "options": [
+        "Cholangiocarcinoma, multifocal form",
+        "Nodular hyperplasia, multiple",
+        "Metastatic hemangiosarcoma",
+        "Hepatocellular carcinoma, massive form"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hepatocellular carcinoma has massive, nodular and diffuse forms; the massive form (one large mass in a single lobe) is most common in dogs and carries the best prognosis because it can be resected. Distant metastasis is uncommon. Cholangiocarcinoma tends to be multiple, firm, pale and umbilicated.",
+      "source": "Pathology L40 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/hcc-massive.jpg",
+      "typedAnswer": {
+        "answers": [
+          "hepatocellular carcinoma",
+          "HCC",
+          "massive hepatocellular carcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-mucocele": {
+      "key": "visual-v4:e3-mucocele",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Gallbladder",
+      "prompt": "A small-breed dog with hyperadrenocorticism has a gallbladder filled with firm, green-black, gelatinous “kiwi-fruit” mucus. What is the lesion and its main risk?",
+      "options": [
+        "Mucocele; rupture and bile peritonitis",
+        "Cholelithiasis; ascending cholangitis",
+        "Cholecystitis; emphysematous gas",
+        "Biliary adenoma; malignant change"
+      ],
+      "correctIndex": 0,
+      "explanation": "A gallbladder mucocele is a distended gallbladder full of tenacious mucus that obstructs bile flow and can cause wall necrosis and rupture, leading to bile peritonitis. Small breeds are predisposed, and incidence is higher with hyperadrenocorticism. The cut surface has the classic kiwi-fruit pattern.",
+      "source": "Pathology L40 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/mucocele-cut.jpg",
+      "typedAnswer": {
+        "answers": [
+          "gallbladder mucocele",
+          "mucocele"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-hepatic-nodular-hyperplasia": {
+      "key": "visual-v4:e3-hepatic-nodular-hyperplasia",
+      "custom": true,
+      "lecture": "40",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Hepatic proliferative",
+      "prompt": "A 12-year-old dog has a few raised, well-circumscribed nodules in an otherwise normal liver. What is the most likely diagnosis?",
+      "options": [
+        "Regenerative nodules of cirrhosis",
+        "Hepatocellular carcinoma",
+        "Nodular hyperplasia",
+        "Hepatic abscesses"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hepatic nodular hyperplasia is common only in dogs, increases with age from about 6 years, and has no significant dysfunction. The rest of the liver is normal. Regenerative nodules occur in a fibrotic, cirrhotic liver; adenoma and carcinoma are separated by histology.",
+      "source": "Pathology L40 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L40/nodular-hyperplasia.jpg",
+      "typedAnswer": {
+        "answers": [
+          "nodular hyperplasia",
+          "hepatic nodular hyperplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-jpa": {
+      "key": "visual-v4:e3-jpa",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Exocrine pancreas",
+      "prompt": "A 2-year-old German Shepherd has weight loss, ravenous appetite and voluminous, pale, fatty feces. The pancreas is thin and lacy (arrows). What is the most likely diagnosis?",
+      "options": [
+        "Chronic pancreatitis",
+        "Pancreatic hypoplasia",
+        "Pancreatic carcinoma",
+        "Juvenile pancreatic atrophy"
+      ],
+      "correctIndex": 3,
+      "explanation": "Juvenile pancreatic (acinar) atrophy of German Shepherds and rough-coated Collies (usually before 5 years) dramatically reduces the exocrine pancreas. That causes exocrine pancreatic insufficiency: maldigestion, steatorrhea and weight loss despite a good appetite. Islets are spared, so the dogs aren’t diabetic. Chronic pancreatitis instead leaves a firm, nodular, fibrotic pancreas.",
+      "source": "Pathology L41 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/jpa.jpg",
+      "typedAnswer": {
+        "answers": [
+          "juvenile pancreatic atrophy",
+          "JPA",
+          "pancreatic acinar atrophy"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-chronic-pancreatitis-mdx": {
+      "key": "visual-v4:e3-chronic-pancreatitis-mdx",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Exocrine pancreas",
+      "prompt": "Complete the morphologic diagnosis for this pancreas, which has fibrosis, atrophic acini, ductules and lymphoplasmacytic inflammation: “Pancreas: pancreatitis, fibrous, moderate, ____.”",
+      "options": [
+        "Acute",
+        "Chronic",
+        "Peracute",
+        "Subacute"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fibrosis, acinar atrophy, ductular proliferation and lymphoplasmacytic inflammation take time to develop, so the lesion is chronic. Chronic pancreatitis follows repeated mild injury (older toy and non-sporting dogs, older DSH cats). It leaves a shrunken, nodular pancreas with adhesions and may end in EPI or diabetes.",
+      "source": "Pathology L41 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/chronic-pancreatitis-histo.jpg",
+      "typedAnswer": {
+        "answers": [
+          "chronic"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-pancreatic-nodular-hyperplasia": {
+      "key": "visual-v4:e3-pancreatic-nodular-hyperplasia",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Exocrine pancreas",
+      "prompt": "An old dog’s pancreas has many small, raised, uniform gray-white nodules. Which feature separates nodular hyperplasia from an adenoma?",
+      "options": [
+        "Hyperplastic nodules invade the stroma",
+        "Hyperplastic nodules exceed 2 cm",
+        "Hyperplastic nodules lack a fibrous capsule",
+        "Hyperplastic nodules are always solitary"
+      ],
+      "correctIndex": 2,
+      "explanation": "The lecture’s rule for glandular organs: hyperplasia is diffuse or nodular, small (<1–2 cm) and has NO capsule. An adenoma is usually solitary, may be over 2 cm, is encapsulated and compresses the surrounding tissue. A carcinoma breaches the capsule and invades. Pancreatic nodular hyperplasia is a common incidental finding in old dogs, cats and cattle.",
+      "source": "Pathology L41 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/nodular-hyperplasia.jpg",
+      "typedAnswer": {
+        "answers": [
+          "no capsule",
+          "lacks a capsule",
+          "unencapsulated"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-acute-pancreatitis": {
+      "key": "visual-v4:e3-acute-pancreatitis",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Exocrine pancreas",
+      "prompt": "An obese dog vomited after eating garbage. The pancreas is red and hemorrhagic, with chalky white foci in the adjacent fat. What are the white foci, and which enzyme drives the process?",
+      "options": [
+        "Saponified fat; trypsin activates lipase",
+        "Mineralized granulomas; elastase",
+        "Abscesses; amylase",
+        "Fibrous scars; chymotrypsin"
+      ],
+      "correctIndex": 0,
+      "explanation": "In acute necrotizing pancreatitis, premature activation of trypsin in acinar cells activates the other enzymes (elastase, phospholipase, lipase and kallikrein), causing autodigestion. Lipase releases fatty acids that combine with calcium to form chalky saponified fat (enzymatic fat necrosis). Systemic effects include SIRS and DIC. It is most common in dogs.",
+      "source": "Pathology L41 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/acute-pancreatitis.jpg",
+      "typedAnswer": {
+        "answers": [
+          "saponified fat",
+          "fat necrosis",
+          "enzymatic fat necrosis"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-insulinoma": {
+      "key": "visual-v4:e3-insulinoma",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Endocrine pancreas",
+      "prompt": "An old dog had weakness and seizures when fasted; a well-demarcated nodule (arrows) compresses the pancreas. Which tumor is it, and what must be present to call it functional?",
+      "options": [
+        "Gastrinoma; gastric ulcers",
+        "Acinar adenoma; steatorrhea",
+        "Insulinoma; hypoglycemia",
+        "Glucagonoma; skin lesions"
+      ],
+      "correctIndex": 2,
+      "explanation": "A beta cell tumor (insulinoma) secretes insulin inappropriately. To call it functional there must be clinical signs of hypoglycemia (weakness and seizures, especially when fasted) with inappropriately high insulin. Islet tumors look alike on H&E, so the type is confirmed by IHC. Insulinomas are often malignant in dogs, spreading to regional nodes and liver.",
+      "source": "Pathology L41 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/beta-cell-adenoma.jpg",
+      "typedAnswer": {
+        "answers": [
+          "insulinoma",
+          "beta cell tumor",
+          "beta cell adenoma"
+        ],
+        "unordered": false
+      }
+    },
+    "visual-v4:e3-islet-amyloid": {
+      "key": "visual-v4:e3-islet-amyloid",
+      "custom": true,
+      "lecture": "41",
+      "examMembership": [
+        3
+      ],
+      "sourceSection": "Visual mastery · Endocrine pancreas",
+      "prompt": "The islets of this diabetic cat are replaced by pale pink, amorphous material. What is it, and why is it important in cats?",
+      "options": [
+        "Amyloid (amylin); diabetes",
+        "Glycogen; steroid excess",
+        "Fibrin; acute pancreatitis",
+        "Lipid; obesity and lipidosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Islet amyloidosis is described only in cats. Beta cells co-secrete insulin and amylin (islet amyloid polypeptide), which can misfold into amyloid and replace the islets. It is strongly associated with feline type 2-like diabetes, but the lecture stresses that association isn’t proof of causation.",
+      "source": "Pathology L41 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
+      "category": "visual",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "verifiedImage": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L41/islet-amyloid.jpg",
+      "typedAnswer": {
+        "answers": [
+          "amyloid",
+          "islet amyloid",
+          "amylin"
         ],
         "unordered": false
       }
