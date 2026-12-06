@@ -2008,16 +2008,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 3–4 · original question",
-      "prompt": "A canine kidney has numerous merging 1–2 mm red cortical surface foci. In this acute severe case, choose the most precise morphologic description.",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 3–4 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A dog's renal cortex is covered by numerous 1–2 mm red spots, some merging into larger patches. In this adapted scenario the hemorrhage is fresh, with no organization or pigment-laden macrophages. Which morphologic diagnosis best fits?",
       "options": [
-        "Diffuse chronic renal congestion",
-        "Focal acute renal hematoma",
-        "Multifocal chronic renal fibrosis",
+        "Multifocal to coalescing severe chronic renal petechial hemorrhage",
+        "Focal severe acute renal hematoma",
+        "Multifocal moderate acute renal petechial hemorrhage",
         "Multifocal to coalescing severe acute renal petechial hemorrhage"
       ],
       "correctIndex": 3,
-      "explanation": "Pinpoint hemorrhages are petechiae; merging foci are multifocal to coalescing.",
+      "explanation": "**Process:** Pinpoint hemorrhages of this size are petechiae.\n\n**Distribution and severity:** Numerous merging lesions covering the surface support multifocal to coalescing, severe involvement.\n\n**Chronicity:** Fresh hemorrhage without organization favors acute injury; organized clot or hemosiderin-laden macrophages would support older hemorrhage. Gross color alone cannot reliably date a lesion.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -2237,16 +2237,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 300,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 13–14 · original question",
-      "prompt": "A bovine abomasum has scattered red circular defects with depressed centers and some raised pale rims. The supplied case is moderate and acute to subacute. Which diagnosis is best?",
+      "source": "Course practice PDF · GI pp. 13–14 · original question · Course description and answer; supplemental rationale.",
+      "prompt": "A bovine abomasum contains scattered circular red mucosal defects. Some have depressed centers, others slightly raised pale pink rims, and none contract the surrounding tissue. Which morphologic diagnosis best matches the course specimen?",
       "options": [
         "Abomasum: multifocal moderate acute to subacute ulcers",
-        "Abomasum: diffuse severe chronic fibrosis",
-        "Abomasum: focal mild acute hematoma",
-        "Abomasum: diffuse chronic proliferative enteritis"
+        "Abomasum: multifocal moderate chronic fibrosing ulcers",
+        "Abomasum: diffuse severe acute erosions",
+        "Abomasum: focal mild acute ulcer"
       ],
       "correctIndex": 0,
-      "explanation": "The depressed mucosal defects and reactive rims support ulcers of differing ages.",
+      "explanation": "**Process:** Depressed mucosal defects favor ulcers in this course case. Histology establishes depth when erosion versus ulceration is uncertain.\n\n**Distribution:** Separate scattered lesions are multifocal.\n\n**Chronicity:** Reactive pale rims suggest evolving repair, while absence of contraction argues against mature contractile scarring. The course calls these acute to subacute; gross appearance alone does not establish exact age.\n\n**Severity:** Moderate is the course-assigned grade. Ulcerative abomasitis is also accepted terminology on the answer slide.",
       "category": "jeopardy",
       "difficulty": "Applied"
     },
@@ -2863,16 +2863,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 12–13 · original question",
-      "prompt": "A pig's epicardial surface is diffusely covered by fibrin. The course identifies the process as severe and acute. Choose the correct diagnosis.",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 12–13 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A pig's heart has a thick yellow-tan shaggy coating obscuring most of its outer surface. In this adapted scenario the coating consists predominantly of fibrin with minimal organization. Which diagnosis best describes the lesion on the outer surface of the heart itself?",
       "options": [
         "Epicardium: fibrinous epicarditis, diffuse, severe, acute",
-        "Myocardium: suppurative myocarditis, focal, mild, chronic",
-        "Endocardium: fibrosing endocarditis, multifocal, moderate, chronic",
-        "Pericardium: granulomatous pericarditis, focal, severe, chronic"
+        "Epicardium: fibrinous epicarditis, diffuse, severe, chronic",
+        "Epicardium: suppurative epicarditis, diffuse, severe, acute",
+        "Epicardium: fibrinous epicarditis, multifocal, moderate, acute"
       ],
       "correctIndex": 0,
-      "explanation": "Fibrin on the outer cardiac surface is epicarditis, not myocardial or valvular inflammation.",
+      "explanation": "**Location:** The outer surface of the heart itself is the epicardium (visceral pericardium). The course specimen also has pericarditis; this question isolates the epicardial lesion.\n\n**Modifier:** Predominant fibrin supports fibrinous inflammation, not a predominantly neutrophilic suppurative lesion.\n\n**Distribution and severity:** Extensive coating obscuring the surface supports diffuse, severe disease.\n\n**Chronicity:** Minimal organization favors acute rather than chronic inflammation; fibrous adhesions and organization suggest longer duration.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -3011,7 +3011,7 @@
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
       "source": "Course practice PDF · GI pp. 15–16 · original question · Course answer slide; supplemental terminology comparison",
-      "prompt": "Yellow stringy exudate is loosely attached to porcine small intestinal mucosa. The case is moderate, acute and multifocal to locally extensive. What modifier fits the course diagnosis?",
+      "prompt": "Yellow stringy material is loosely attached to porcine small intestinal mucosa. Which inflammatory modifier best describes the material in this course specimen?",
       "options": [
         "Granulomatous",
         "Fibrosing",
@@ -3424,16 +3424,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 400,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 38–39 · original question",
-      "prompt": "A turkey has severe chronic inflammation characterized by merging raised crusted nodules on nonfeathered head and neck skin. Which morphology statement best fits?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 38–39 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "The nonfeathered skin of a turkey's head, neck and snood has numerous firm, slightly raised pink-tan nodules approximately 2 × 3 mm, many merging and covered by black crusts. In this adapted scenario the epidermis is thickened and remodeled after persistent injury. Which morphologic diagnosis best fits?",
       "options": [
-        "Diffuse acute ulcerative dermatitis",
+        "Multifocal to coalescing severe acute ulcerative dermatitis",
         "Multifocal to coalescing severe chronic proliferative dermatitis",
-        "Focal acute hemorrhagic dermatitis",
-        "Diffuse chronic subcutaneous edema"
+        "Multifocal moderate chronic proliferative dermatitis",
+        "Diffuse severe acute proliferative dermatitis"
       ],
       "correctIndex": 1,
-      "explanation": "The raised proliferative lesions and crusting support proliferative dermatitis; the course includes dermatophytosis as a differential.",
+      "explanation": "**Process and modifier:** Raised nodules and epidermal thickening support proliferative dermatitis rather than primary ulceration.\n\n**Distribution:** Separate nodules merging into plaques are multifocal to coalescing.\n\n**Severity:** Extensive involvement of the head, neck and snood supports the course grade of severe.\n\n**Chronicity:** Persistent injury and tissue remodeling favor chronic disease; crust alone does not establish duration. Dermatophytosis is a course-listed differential.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -3754,8 +3754,8 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 100,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 20–21 · original question",
-      "prompt": "The cardiac valve surface bears rough friable red-tan nodules. Which term describes the surface texture?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 20–21 · original question · Course description and answer; supplemental rationale.",
+      "prompt": "A cardiac valve bears irregular red-tan nodules that interrupt its normally even, shiny surface. Which term describes the surface texture?",
       "options": [
         "Smooth",
         "Glassy",
@@ -3763,7 +3763,7 @@
         "Roughened"
       ],
       "correctIndex": 3,
-      "explanation": "Roughened is a direct descriptive feature; friability describes consistency.",
+      "explanation": "**Roughened** describes an uneven surface. Friable describes consistency (material that crumbles easily), while red-tan describes color. Describe the observed feature before interpreting the disease.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -3912,16 +3912,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 25–26 · original question",
-      "prompt": "A puppy has segmental small intestinal hemorrhage and crypt necrosis with severe subacute inflammation. Which morphologic diagnosis best fits?",
+      "source": "Course practice PDF · GI pp. 25–26 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A puppy has sharply demarcated dark red-purple stretches of small intestine separated from less affected bowel. In this adapted scenario microscopy shows widespread crypt epithelial death, extravasated erythrocytes, inflammation and early epithelial repair without mature fibrosis. Which morphologic diagnosis best fits?",
       "options": [
-        "Small intestine: granulomatous enteritis, diffuse, chronic, severe",
-        "Small intestine: catarrhal enteritis, segmental, acute, mild",
+        "Small intestine: necrohemorrhagic enteritis, diffuse, subacute, severe",
+        "Small intestine: hemorrhagic enteritis, segmental, subacute, severe",
         "Small intestine: necrohemorrhagic enteritis, segmental, subacute, severe",
-        "Small intestine: proliferative enteritis, diffuse, chronic, moderate"
+        "Small intestine: necrohemorrhagic enteritis, segmental, chronic, severe"
       ],
       "correctIndex": 2,
-      "explanation": "Crypt necrosis and hemorrhage justify necrohemorrhagic as the modifier.",
+      "explanation": "**Modifier:** Crypt epithelial death plus hemorrhage supports necrohemorrhagic enteritis. Parvovirus targets rapidly dividing crypt cells, disrupting epithelial renewal.\n\n**Distribution:** Affected stretches separated from less affected bowel support segmental disease.\n\n**Severity:** Widespread crypt loss and marked discoloration support severe disease.\n\n**Chronicity:** Early repair with persistent injury and no mature fibrosis supports the course-assigned subacute stage in this adapted scenario; the gross photograph alone cannot reliably establish timing.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -3935,16 +3935,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 400,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 9–10 · original question",
-      "prompt": "A sheep has multifocal merging dark red mucosal lesions and confirmed severe acute hemorrhagic inflammation. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · GI pp. 9–10 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A sheep's small intestinal mucosa is shiny and has numerous variably sized dark red-purple areas, many merging. In this adapted scenario histology shows abundant extravascular erythrocytes and inflammatory cells with little tissue repair. Which morphologic diagnosis best fits?",
       "options": [
         "Small intestine: hemorrhagic enteritis, multifocal to coalescing, acute, severe",
-        "Small intestine: fibrinous enteritis, locally extensive, acute, moderate",
-        "Small intestine: granulomatous enteritis, multifocal, chronic, severe",
-        "Small intestine: lymphocytic enteritis, diffuse, chronic, moderate"
+        "Small intestine: hemorrhagic enteritis, diffuse, acute, severe",
+        "Small intestine: fibrinous enteritis, multifocal to coalescing, acute, severe",
+        "Small intestine: hemorrhagic enteritis, multifocal to coalescing, chronic, severe"
       ],
       "correctIndex": 0,
-      "explanation": "Hemorrhagic enteritis describes the inflammatory process with hemorrhage; multifocal to coalescing describes the distribution.",
+      "explanation": "**Modifier:** Extravascular erythrocytes with inflammation support hemorrhagic enteritis, rather than simple congestion or fibrinous inflammation.\n\n**Distribution:** Multiple lesions merging are multifocal to coalescing, not uniformly diffuse.\n\n**Severity:** Numerous extensive areas support the course grade of severe.\n\n**Chronicity:** Little repair favors acute injury in this adapted scenario. Gross discoloration alone cannot establish duration.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -4051,16 +4051,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question",
-      "prompt": "An ovine cerebrum has multifocal severe acute necrosis restricted to cortical gray matter. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A sheep's cerebral cross section contains several extensive discolored regions confined to the cerebral cortex. In this adapted scenario microscopy shows widespread neuronal death and tissue softening with little established repair; adjacent white matter is relatively spared. Which morphologic diagnosis best fits?",
       "options": [
         "Cerebrum: polioencephalomalacia, multifocal, acute, severe",
-        "Cerebrum: leukoencephalomalacia, diffuse, acute, severe",
-        "Cerebrum: granulomatous encephalitis, multifocal, chronic, severe",
-        "Cerebrum: lymphocytic meningitis, diffuse, chronic, moderate"
+        "Cerebrum: leukoencephalomalacia, multifocal, acute, severe",
+        "Cerebrum: polioencephalomalacia, diffuse, acute, severe",
+        "Cerebrum: polioencephalomalacia, multifocal, chronic, severe"
       ],
       "correctIndex": 0,
-      "explanation": "Polioencephalomalacia denotes necrosis and softening of gray matter; leukoencephalomalacia affects white matter.",
+      "explanation": "**Process and location:** Malacia is necrosis and softening of CNS tissue. Polio refers to gray matter; leuko refers to white matter.\n\n**Distribution:** Separate cortical regions support multifocal involvement.\n\n**Severity:** Extensive neuronal loss supports severe disease.\n\n**Chronicity:** Minimal established repair favors acute injury in this adapted scenario. The course lists thiamine deficiency and sulfur toxicity as causes in small ruminants.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
