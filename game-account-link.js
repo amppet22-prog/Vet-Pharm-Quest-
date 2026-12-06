@@ -27,7 +27,7 @@ if(welcome){
  callout.id="vpqPlayerAccountWelcome";
  callout.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border:2px solid #ddd1f2;background:#fff9ffdd;border-radius:13px;font-size:12px;color:#5c4e7d;max-width:650px";
  const desc=document.createElement("span");
- desc.textContent="🐾 New here? Create a free account to access your player profile. Guest play still works.";
+ desc.textContent="🐾 New here? Create a free account with your official LMU .edu email to access your player profile. Guest play is also available.";
  desc.style.flex="1 1 250px";
  const link=document.createElement("a");
  link.href=BASE;link.textContent="Create account / Sign in";
