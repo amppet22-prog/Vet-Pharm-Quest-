@@ -49,6 +49,13 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal='+arguments[0]+']').click()",action)
         wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
         driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
+    # Mechanism questions must be reachable through the existing focused-skill menu.
+    driver.execute_script("document.querySelector('[data-pfinal=pathhome]').click()")
+    assert driver.execute_script("""
+      const b=document.querySelector('[data-pfinal="pathpractice:skill%3Amechanism"]');
+      return b&&!b.disabled&&b.closest('.pf-box').textContent.includes('Explain pathogenesis and sequelae');
+    """), "Mechanism practice unavailable"
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
     # Phase 1C.2: built-in and published-parent pathways expose four linked questions.
     driver.execute_script("document.querySelector('[data-pfinal=genhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=etiohome]')"))
@@ -77,6 +84,27 @@ try:
         "Which lesion location distinguishes the typical giant liver fluke infection in cattle from chronic Fasciola hepatica infection?",
         "Why may fecal egg detection be limited in cattle infected with Fascioloides magna?",
     }
+    assert driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text in fluke_prompts
+    # Master the four distinct cards; a subsequent ordinary launch must not replay them.
+    reviewed_fluke_prompts = set()
+    for _ in range(4):
+        wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]:not([disabled])')"""))
+        prompt = driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text
+        assert prompt in fluke_prompts and prompt not in reviewed_fluke_prompts
+        reviewed_fluke_prompts.add(prompt)
+        driver.execute_script("""document.querySelector('[data-pfinal^="answer:"]').click();const b=document.querySelector('[data-pfinal=submitmulti]');if(b)b.click();""")
+        wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=got]')"))
+        driver.execute_script("document.querySelector('[data-pfinal=got]').click()")
+    wait.until(lambda _: "Session complete" in driver.find_element(By.ID,"modalBody").text)
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    wait.until(lambda _: "Etiology Pathways" in driver.find_element(By.ID,"modalBody").text)
+    driver.execute_script("""
+      const c=[...document.querySelectorAll('[data-pathway-id]')].find(c=>c.dataset.pathwayId==='pub:fluke-sequence-v1:cattle');
+      c.open=true;c.querySelector('[data-pfinal^="pathpractice:association"]').click();
+    """)
+    wait.until(lambda _: "All questions reviewed" in driver.find_element(By.ID,"modalBody").text)
+    driver.execute_script("""document.querySelector('[data-pfinal^="pathconfirm:"]').click()""")
+    wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]')"""))
     assert driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text in fluke_prompts
     driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
     wait.until(lambda _: "Etiology Pathways" in driver.find_element(By.ID,"modalBody").text)
