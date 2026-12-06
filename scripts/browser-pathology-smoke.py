@@ -88,6 +88,13 @@ try:
     """)
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
     assert "Lawsonia" in driver.find_element(By.ID,"modalBody").text or "proliferative enteropathy" in driver.find_element(By.ID,"modalBody").text.lower()
+    # Built-in etiology cards use the existing editor and retain their question identity.
+    driver.execute_script("document.querySelector('[data-pfinal=edit]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('#pf-ed-prompt')"))
+    assert driver.execute_script("return document.querySelector('#pf-ed-lecture').value==='62'")
+    assert driver.execute_script("return !!document.querySelector('[data-pfinal=publish]')")
+    driver.execute_script("document.querySelector('[data-pfinal=resume]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
     # Back returns to the originating filtered pathway, without replacing a question session.
     driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
     wait.until(lambda _: "Etiology Pathways" in driver.find_element(By.ID,"modalBody").text)
@@ -113,7 +120,13 @@ try:
     """), "Pathway filters or open card lost on Back"
     driver.execute_script("document.querySelector('[data-pathway-id=lawsonia] [data-pfinal^=\"pathpractice:association\"]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=next]')&&!document.querySelector('[data-pfinal=next]').disabled"))
+    # Lawsonia now has four distinct linked questions instead of a single card.
     driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
+    for _ in range(3):
+        wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]:not([disabled])')"))
+        driver.execute_script("""document.querySelector('[data-pfinal^="answer:"]').click();const b=document.querySelector('[data-pfinal=submitmulti]');if(b)b.click();""")
+        wait.until(lambda _: driver.execute_script("return !document.querySelector('[data-pfinal=next]').disabled"))
+        driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
     wait.until(lambda _: "Session complete" in driver.find_element(By.ID,"modalBody").text)
     driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
     assert driver.execute_script("return document.querySelector('[data-pfinal-etio-search]').value==='Lawsonia'")
