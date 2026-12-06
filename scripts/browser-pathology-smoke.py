@@ -49,6 +49,37 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal='+arguments[0]+']').click()",action)
         wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
         driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
+    # Verify the lecture-linked visual etiology collection, search and existing practice routes.
+    driver.execute_script("document.querySelector('[data-pfinal=genhome]').click()")
+    driver.execute_script("document.querySelector('[data-pfinal=etiohome]').click()")
+    wait.until(lambda _: len(driver.find_elements(By.CSS_SELECTOR, ".pf-etio-card")) == 75)
+    assert driver.execute_script("""
+      const cards=[...document.querySelectorAll('.pf-etio-card')];
+      return ['Clostridium chauvoei','Lawsonia intracellularis','Mannheimia haemolytica',
+              'Pseudomonas','Escherichia coli'].every(term=>cards.some(c=>c.textContent.includes(term)));
+    """), "Requested etiology associations missing"
+    driver.execute_script("""
+      document.querySelector('[data-pfinal-etio-search]').value='brainstem';
+      document.querySelector('[data-pfinal=etiosearch]').click();
+    """)
+    assert driver.execute_script("""
+      const cards=[...document.querySelectorAll('.pf-etio-card')];
+      return cards.length>0&&cards.length<75&&cards.every(c=>c.textContent.toLowerCase().includes('brainstem'));
+    """), "Etiology search failed"
+    driver.execute_script("""
+      const s=document.querySelector('[data-pfinal-etio-direction]');
+      s.value='site';s.dispatchEvent(new Event('change',{bubbles:true}));
+    """)
+    assert driver.execute_script("return document.querySelector('.pf-etio-node small').textContent==='Location'")
+    driver.execute_script("document.querySelector('[data-pfinal=etioclear]').click()")
+    driver.execute_script("""
+      const card=[...document.querySelectorAll('.pf-etio-card')].find(c=>c.textContent.includes('Lawsonia intracellularis'));
+      card.open=true;
+      card.querySelector('[data-pfinal="pathpractice:association%3Alawsonia"]').click();
+    """)
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
+    assert "Lawsonia" in driver.find_element(By.ID,"modalBody").text or "proliferative enteropathy" in driver.find_element(By.ID,"modalBody").text.lower()
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
     driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
     driver.execute_script("""const s=document.querySelector('[data-pathdiff-case-style]');s.value='staged';s.dispatchEvent(new Event('change',{bubbles:true}));""")
