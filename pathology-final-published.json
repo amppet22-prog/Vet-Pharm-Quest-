@@ -9490,7 +9490,7 @@
         "Taenia hydatigena"
       ],
       "correctIndex": 2,
-      "explanation": "Hematin is a black-brown iron-containing pigment from digested hemoglobin. The liver fluke Fascioloides magna makes it while it migrates and feeds on blood, leaving black tracts; it is classic in deer, and in cattle and sheep it forms black cysts. Hematin can be confused with melanin or pseudomelanosis.",
+      "explanation": "Hematin is a black-brown iron-containing pigment derived from digested hemoglobin. Migrating blood-feeding Fascioloides magna produce characteristic black tortuous hepatic tracts. Hematin can be confused with melanin or pseudomelanosis. Study note: cattle can harbor either species. F. magna forms thin-walled parenchymal cysts communicating with bile ducts in definitive cervid hosts, closed fibrous cysts in dead-end cattle, and destructive continued migration without effective encapsulation in sheep and goats. F. hepatica adults inhabit bile ducts; chronic bovine infection often produces thickened, fibrotic, calcified ducts. Black tortuous tracts strongly support F. magna but pigmentation alone is not definitive. Compare location, host response and recovered fluke. Supplemental verification: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
       "category": "jeopardy",
       "difficulty": "Applied",
       "needsFigure": true,
@@ -10838,7 +10838,7 @@
         "Taenia hydatigena"
       ],
       "correctIndex": 1,
-      "explanation": "Fasciola hepatica migrates through the liver (acute: hemorrhagic tracts) and then lives in the bile ducts, causing chronic cholangitis, fibrosis and black hematin pigment. Acute heavy infections and migration damage can trigger Clostridium novyi type B (black disease). Fascioloides magna wanders and forms black cysts in cattle and sheep and is fatal in sheep.",
+      "explanation": "Fasciola hepatica migrates through hepatic parenchyma before maturing in bile ducts. Chronic infection produces cholangitis and fibrosis; migration may also predispose to Clostridium novyi type B black disease. The adult flukes in bile ducts are the key distinguishing clue. Study note: cattle can harbor either species. F. magna forms thin-walled parenchymal cysts communicating with bile ducts in definitive cervid hosts, closed fibrous cysts in dead-end cattle, and destructive continued migration without effective encapsulation in sheep and goats. F. hepatica adults inhabit bile ducts; chronic bovine infection often produces thickened, fibrotic, calcified ducts. Black tortuous tracts strongly support F. magna but pigmentation alone is not definitive. Compare location, host response and recovered fluke. Supplemental verification: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
       "source": "Pathology L38 lecture slides · lecture-verified atlas photo · exam-style question modeled on owner’s previous exam questions (Claude)",
       "category": "visual",
       "difficulty": "Applied",
@@ -12309,6 +12309,108 @@
         ],
         "unordered": false
       }
+    },
+    "fluke-sequence-v1:cattle": {
+      "key": "fluke-sequence-v1:cattle",
+      "custom": true,
+      "lecture": "38",
+      "sourceSection": "Comparative liver fluke sequence",
+      "source": "L8 and L38 existing lecture-linked questions; supplemental MSD Veterinary Manual: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "prompt": "At necropsy, a cow has dark hepatic migration tracts and adult flukes enclosed in thick, closed fibrous parenchymal cysts. Which association best explains the finding?",
+      "options": [
+        "Fasciola hepatica — patent biliary infection",
+        "Fascioloides magna — dead-end host",
+        "Dicrocoelium dendriticum — ascending biliary infection",
+        "Fascioloides magna — normal definitive host"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cattle develop intense encapsulation of F. magna. Closed cysts limit access of eggs to bile ducts and feces.",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "fluke-sequence-v1:sheep": {
+      "key": "fluke-sequence-v1:sheep",
+      "custom": true,
+      "lecture": "38",
+      "sourceSection": "Comparative liver fluke sequence",
+      "source": "L8 and L38 existing lecture-linked questions; supplemental MSD Veterinary Manual: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "prompt": "A sheep sharing pasture with deer dies with extensive tortuous hepatic tracks and hemorrhagic parenchymal destruction. Flukes are identified as Fascioloides magna. What explains the severe lesions?",
+      "options": [
+        "Mature flukes remain confined to calcified bile ducts",
+        "Closed fibrous cysts prevent further migration",
+        "Failure to encapsulate flukes allows continued migration",
+        "Eggs accumulate in patent biliary cysts"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sheep and goats are aberrant hosts and fail to effectively encapsulate F. magna. Continued migration can be fatal even with few flukes.",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "fluke-sequence-v1:deer": {
+      "key": "fluke-sequence-v1:deer",
+      "custom": true,
+      "lecture": "38",
+      "sourceSection": "Comparative liver fluke sequence",
+      "source": "L8 and L38 existing lecture-linked questions; supplemental MSD Veterinary Manual: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "prompt": "In a deer infected with Fascioloides magna, which arrangement permits completion of the life cycle?",
+      "options": [
+        "Thin-walled parenchymal cysts communicating with bile ducts",
+        "Closed fibrous cysts without biliary communication",
+        "Adult flukes confined to renal collecting ducts",
+        "Unencapsulated larvae migrating indefinitely"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cervids are definitive hosts. Eggs can reach the intestine through communication between cysts and bile ducts.",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "fluke-sequence-v1:hepatica": {
+      "key": "fluke-sequence-v1:hepatica",
+      "custom": true,
+      "lecture": "38",
+      "sourceSection": "Comparative liver fluke sequence",
+      "source": "L8 and L38 existing lecture-linked questions; supplemental MSD Veterinary Manual: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "prompt": "A cow has enlarged, firm, calcified bile ducts containing adult leaf-shaped flukes. Which interpretation is most consistent?",
+      "options": [
+        "Fascioloides magna in closed parenchymal cysts",
+        "Fascioloides magna in an aberrant host",
+        "Taenia hydatigena migrating through hepatic parenchyma",
+        "Fasciola hepatica in chronic biliary infection"
+      ],
+      "correctIndex": 3,
+      "explanation": "Adult F. hepatica inhabit bile ducts. Chronic bovine infection is characterized by fibrotic, frequently calcified duct walls.",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "fluke-sequence-v1:compare": {
+      "key": "fluke-sequence-v1:compare",
+      "custom": true,
+      "lecture": "38",
+      "sourceSection": "Comparative liver fluke sequence",
+      "source": "L8 and L38 existing lecture-linked questions; supplemental MSD Veterinary Manual: https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fascioloides-magna-in-ruminants ; https://www.msdvetmanual.com/digestive-system/fluke-infections-in-ruminants/fasciola-hepatica-in-ruminants",
+      "prompt": "Which statements correctly compare the two liver flukes? Select all that apply.",
+      "options": [
+        "Cattle can be infected with both species.",
+        "F. magna typically forms closed cysts in cattle.",
+        "Sheep reliably encapsulate F. magna and prevent migration.",
+        "Adult F. hepatica typically inhabit bile ducts.",
+        "Deer are definitive hosts for F. magna."
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Host species alone cannot distinguish the flukes. The key is combining location and host response: cervid patent cysts, bovine closed cysts, ovine destructive migration, and chronic F. hepatica biliary injury.",
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "needsFigure": false
     }
   }
 }
