@@ -137,6 +137,12 @@ try:
     for lecture, caption, ids in figure_sets:
         driver.execute_script("window.VPQ_PATH_MCQ_CENTER.coverage()")
         driver.execute_script("document.querySelector(arguments[0]).click()", f'[data-pathmcq-learn="{lecture}"]')
+        # Learn First may finish rendering after the navigation event.
+        # Wait for the actual credited figures, not merely the modal opening.
+        wait.until(lambda _: driver.execute_script("""
+          return [...document.querySelectorAll('#modalBody figcaption')]
+            .filter(c => c.textContent.includes(arguments[0])).length >= arguments[1];
+        """, caption, len(ids)), message=f"L{lecture}: credited lecture figures did not render")
         captions = driver.find_elements(By.CSS_SELECTOR, "#modalBody figcaption")
         actual_captions = [c.get_attribute("textContent") for c in captions]
         matching_captions = sum(caption in c for c in actual_captions)
