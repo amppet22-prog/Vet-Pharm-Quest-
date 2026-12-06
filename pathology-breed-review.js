@@ -1,0 +1,710 @@
+/* Original practice; separate full-course breed bank, not official final scope. */
+window.VPQ_BREED_REVIEW = [
+  {
+    "key": "breedreview:lad1",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Inherited",
+    "prompt": "Which inherited disorder is classically associated with Irish Setter dogs?",
+    "options": [
+      "Leukocyte adhesion deficiency type I",
+      "Cyclic hematopoiesis",
+      "Trapped neutrophil syndrome",
+      "Pelger-Huët anomaly"
+    ],
+    "correctIndex": 0,
+    "explanation": "CD18 deficiency impairs leukocyte migration, resulting in recurrent infections and marked neutrophilia.",
+    "source": "Original practice · Clinical Pathology review guide; Zachary ch.13",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:blad",
+    "lecture": "0",
+    "breedSpecies": "Cattle",
+    "breedSkill": "Reverse",
+    "prompt": "Which cattle breed is classically associated with bovine leukocyte adhesion deficiency?",
+    "options": [
+      "Jersey",
+      "Holstein",
+      "Hereford",
+      "Angus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Holstein cattle are the characteristic association for BLAD, an inherited CD18 defect.",
+    "source": "Original practice · Clinical Pathology review guide; Zachary ch.13",
+    "sourceSection": "Breed & disease associations · Cattle",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:lad3",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Inherited",
+    "prompt": "A German Shepherd has inherited leukocyte and platelet integrin activation dysfunction. Which disorder fits?",
+    "options": [
+      "LAD I",
+      "Pelger-Huët anomaly",
+      "LAD III",
+      "Cyclic hematopoiesis"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kindlin-3 deficiency impairs integrin activation, affecting leukocyte adhesion and platelet function.",
+    "source": "Original practice · Clinical Pathology review guide · hereditary neutrophil disorders",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:cyclic",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breed and coat phenotype is associated with cyclic hematopoiesis?",
+    "options": [
+      "Black Labrador Retriever",
+      "White West Highland Terrier",
+      "Merle Australian Shepherd",
+      "Gray Collie"
+    ],
+    "correctIndex": 3,
+    "explanation": "AP3B1-associated cyclic hematopoiesis produces recurrent cycles of cytopenias, particularly neutropenia.",
+    "source": "Original practice · Clinical Pathology review guide · hereditary neutrophil disorders",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:trapped",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Inherited",
+    "prompt": "Which disorder is associated with a Border Collie with persistent neutropenia and granulocytic marrow hyperplasia?",
+    "options": [
+      "Trapped neutrophil syndrome",
+      "LAD I",
+      "LAD III",
+      "Pelger-Huët anomaly"
+    ],
+    "correctIndex": 0,
+    "explanation": "VPS13B-associated trapped neutrophil syndrome produces persistent neutropenia despite granulocytic hyperplasia.",
+    "source": "Original practice · Clinical Pathology review guide · hereditary neutrophil disorders",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pelger",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are explicitly named as examples of inherited Pelger-Huët anomaly in the immunodeficiency lecture? Select all that apply.",
+    "options": [
+      "Foxhound",
+      "Australian Shepherd",
+      "Basenji",
+      "Cocker Spaniel",
+      "Border Collie"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "The lecture names foxhounds, Australian Shepherds, cockers and basenjis. Hyposegmented nuclei may resemble a left shift in otherwise healthy dogs.",
+    "source": "Original practice · Immunodeficiency lecture 33 · Pelger-Huët anomaly",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pelger-case",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "A clinically healthy Australian Shepherd has persistently hyposegmented granulocytes without toxic change. Which interpretation is most compatible?",
+    "options": [
+      "Degenerative inflammatory left shift",
+      "Inherited Pelger-Huët anomaly",
+      "LAD type I",
+      "Acute myeloid leukemia"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pelger-Huët anomaly results in incomplete nuclear segmentation; clinical context helps distinguish it from inflammatory left shift.",
+    "source": "Original practice · Immunodeficiency lecture 33; Zachary ch.13",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:tervuren",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which breed has a recognized physiologic pseudoneutropenia association in the clinical pathology review?",
+    "options": [
+      "Irish Setter",
+      "Gray Collie",
+      "Belgian Tervuren",
+      "Border Collie"
+    ],
+    "correctIndex": 2,
+    "explanation": "Marginal redistribution can cause pseudoneutropenia in healthy Belgian Tervurens; disease must still be assessed clinically.",
+    "source": "Original practice · Clinical Pathology review guide · pseudoneutropenia",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:urate",
+    "lecture": "34",
+    "breedSpecies": "Dog",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which calculus composition is particularly associated with inherited urate handling in Dalmatians?",
+    "options": [
+      "Struvite",
+      "Calcium oxalate",
+      "Silica",
+      "Urate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inherited hyperuricosuria predisposes Dalmatians to urate urolithiasis.",
+    "source": "Original practice · Pathology L34 source-linked urinary teaching page",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pancreatitis",
+    "lecture": "41",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are explicitly printed in the pancreatic lecture's acute pancreatitis predisposition list? Select all that apply.",
+    "options": [
+      "Yorkshire Terrier",
+      "Cocker Spaniel",
+      "Dachshund",
+      "Miniature Poodle",
+      "Irish Setter"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "The L41 slide explicitly names these four breeds. Predisposition is not a diagnosis; other breeds can also develop pancreatitis.",
+    "source": "Original practice · Pathology L41 · enzymatic disturbances, breed predisposition",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pancreas-reverse",
+    "lecture": "41",
+    "breedSpecies": "Dog",
+    "breedSkill": "Breed to disease",
+    "prompt": "Yorkshire Terriers, Cocker Spaniels, Dachshunds and Miniature Poodles share a lecture-listed predisposition to which condition?",
+    "options": [
+      "Acute pancreatitis",
+      "Uveodermatologic syndrome",
+      "Familial dermatomyositis",
+      "Trapped neutrophil syndrome"
+    ],
+    "correctIndex": 0,
+    "explanation": "These breeds are listed among acute pancreatitis predispositions.",
+    "source": "Original practice · Pathology L41 · enzymatic disturbances",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:histiocytic",
+    "lecture": "45",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which pair is particularly associated with histiocytic sarcoma?",
+    "options": [
+      "Dachshund and Miniature Poodle",
+      "Bernese Mountain Dog and Flat-coated Retriever",
+      "Irish Setter and Border Collie",
+      "Akita and Samoyed"
+    ],
+    "correctIndex": 1,
+    "explanation": "These breeds are recognized predispositions to histiocytic sarcoma, a malignant histiocytic neoplasm.",
+    "source": "Original practice · Pathology L45 · histiocytic sarcoma; Zachary table 6.3",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:histiocytic-case",
+    "lecture": "45",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "A Bernese Mountain Dog has splenic and pulmonary masses composed of malignant dendritic cells. Which diagnosis fits?",
+    "options": [
+      "Hemangiosarcoma",
+      "Mast cell tumor",
+      "Histiocytic sarcoma",
+      "Plasmacytoma"
+    ],
+    "correctIndex": 2,
+    "explanation": "Histiocytic sarcoma is a characteristic differential given the breed, lineage and distribution.",
+    "source": "Original practice · Pathology L45 · histiocytic sarcoma; Zachary table 6.3",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:hypp",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Inherited",
+    "prompt": "Which disorder is associated with Quarter Horses descended from Impressive?",
+    "options": [
+      "Glycogen branching enzyme deficiency",
+      "Polysaccharide storage myopathy",
+      "Recurrent exertional rhabdomyolysis",
+      "Hyperkalemic periodic paralysis"
+    ],
+    "correctIndex": 3,
+    "explanation": "HYPP is an inherited sodium-channel disorder causing episodic weakness or paralysis; gross muscle lesions may be absent.",
+    "source": "Original practice · Pathology L47 instructor transcript",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:strep-myopathy",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Clinical",
+    "prompt": "A young Quarter Horse develops rapidly progressive paraspinal and gluteal atrophy after exposure to Streptococcus equi. Which disorder is compatible?",
+    "options": [
+      "Streptococcal-associated rhabdomyolysis and muscle atrophy",
+      "HYPP",
+      "Nutritional myodegeneration",
+      "Clostridial malignant edema"
+    ],
+    "correctIndex": 0,
+    "explanation": "Immune-mediated cross-reactivity with muscle proteins is a proposed mechanism; CK and AST may be markedly elevated.",
+    "source": "Original practice · Pathology L47 slides; L70 review transcript",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:strep-reverse",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Most common",
+    "prompt": "Which signalment is most characteristic of streptococcal-associated rhabdomyolysis and muscle atrophy in the course material?",
+    "options": [
+      "Older draft mare",
+      "Young to young adult Quarter Horse",
+      "Neonatal Arabian foal",
+      "Aged Shetland pony"
+    ],
+    "correctIndex": 1,
+    "explanation": "The condition is most frequently described in young Quarter Horses, although other breeds can be affected.",
+    "source": "Original practice · Pathology L47 slides; Zachary ch.15",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pssm",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Inherited",
+    "prompt": "A Quarter Horse or draft horse has abnormal intramyofiber polysaccharide accumulation associated with GYS1. Which condition fits?",
+    "options": [
+      "HYPP",
+      "GBED",
+      "PSSM1",
+      "Congenital myotonia"
+    ],
+    "correctIndex": 2,
+    "explanation": "PSSM1 is associated with a GYS1 mutation; Quarter Horses and draft-related breeds are characteristic groups.",
+    "source": "Original practice · Zachary ch.15 · polysaccharide storage myopathy",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:gbed",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Inherited",
+    "prompt": "A Quarter Horse or American Paint foal has severe congenital weakness and PAS-positive amylase-resistant inclusions in skeletal and cardiac muscle. Which disorder is compatible?",
+    "options": [
+      "HYPP",
+      "RER",
+      "PSSM1",
+      "Glycogen branching enzyme deficiency"
+    ],
+    "correctIndex": 3,
+    "explanation": "GBED is an autosomal recessive glycogen synthesis disorder reported in Quarter Horses and American Paint Horses.",
+    "source": "Original practice · Zachary ch.15 · glycogen branching enzyme deficiency",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:rer",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which muscle disorder in Thoroughbreds is associated with recurrent exercise-related episodes and abnormal muscle calcium homeostasis?",
+    "options": [
+      "Recurrent exertional rhabdomyolysis",
+      "HYPP",
+      "GBED",
+      "Nutritional white muscle disease"
+    ],
+    "correctIndex": 0,
+    "explanation": "Thoroughbred RER has been associated with abnormal calcium regulation in skeletal muscle.",
+    "source": "Original practice · Zachary ch.15 · exertional rhabdomyolysis",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:myotonia",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are described with congenital or early-onset myotonia in the textbook? Select all that apply.",
+    "options": [
+      "Thoroughbred",
+      "Standardbred",
+      "Quarter Horse",
+      "Holstein"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Congenital myotonia is described in these equine breeds; the specific underlying defect is not established in the cited source.",
+    "source": "Original practice · Zachary ch.15 · myotonia and pseudomyotonia",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:burmese",
+    "lecture": "47",
+    "breedSpecies": "Cat",
+    "breedSkill": "Inherited",
+    "prompt": "Which inherited myopathy is associated with Burmese cats and a WNK4 mutation?",
+    "options": [
+      "Hyperkalemic periodic paralysis",
+      "Hypokalemic polymyopathy",
+      "PSSM1",
+      "Glycogen branching enzyme deficiency"
+    ],
+    "correctIndex": 1,
+    "explanation": "WNK4-associated renal potassium wasting can cause hypokalemic muscle weakness.",
+    "source": "Original practice · Zachary ch.15 · breed-associated feline muscle disease",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:rex",
+    "lecture": "47",
+    "breedSpecies": "Cat",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds have a described inherited muscular dystrophy involving alpha-dystroglycan deficiency? Select all that apply.",
+    "options": [
+      "Devon Rex",
+      "Sphynx",
+      "Burmese",
+      "Persian"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1
+    ],
+    "explanation": "The textbook describes autosomal recessive alpha-dystroglycan-associated muscular dystrophy in Devon Rex and Sphynx cats.",
+    "source": "Original practice · Zachary ch.15 · breed-associated feline muscle disease",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:vkh",
+    "lecture": "79",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are listed in the eye lecture as predisposed to uveodermatologic syndrome? Select all that apply.",
+    "options": [
+      "Akita",
+      "Siberian Husky",
+      "Samoyed",
+      "Australian Shepherd",
+      "Miniature Schnauzer"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "L79 lists these four breeds. Immune-mediated melanocyte injury causes uveitis and depigmentation.",
+    "source": "Original practice · Pathology L79 · uveodermatologic syndrome",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:vkh-case",
+    "lecture": "79",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "A Siberian Husky develops bilateral uveitis followed by periocular and nasal depigmentation. Which syndrome best integrates the lesions?",
+    "options": [
+      "Vitiligo alone",
+      "VKH-like uveodermatologic syndrome",
+      "Familial dermatomyositis",
+      "Zinc-responsive dermatosis"
+    ],
+    "correctIndex": 1,
+    "explanation": "VKH-like syndrome links ocular inflammation with cutaneous melanocyte injury.",
+    "source": "Original practice · Pathology L79 · uveodermatologic syndrome",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:dermatomyositis",
+    "lecture": "73",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which pair of breeds is characteristic of familial dermatomyositis?",
+    "options": [
+      "Akita and Samoyed",
+      "Yorkshire Terrier and Cocker Spaniel",
+      "Collie and Shetland Sheepdog",
+      "Irish Setter and Labrador Retriever"
+    ],
+    "correctIndex": 2,
+    "explanation": "Familial dermatomyositis is an ischemic dermatopathy of young Collies and Shetland Sheepdogs.",
+    "source": "Original practice · Path Exam 7 study guide · immune-mediated dermatoses (lecture assignment provisional)",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:copper",
+    "lecture": "39",
+    "breedSpecies": "Dog",
+    "breedSkill": "Inherited",
+    "prompt": "Which breed has the classic COMMD1-associated hepatic copper retention disorder?",
+    "options": [
+      "Boxer",
+      "Miniature Poodle",
+      "Siberian Husky",
+      "Bedlington Terrier"
+    ],
+    "correctIndex": 3,
+    "explanation": "COMMD1-associated copper retention is characteristic of Bedlington Terriers; other breeds can have copper-associated hepatitis.",
+    "source": "Original practice · Zachary ch.8 · copper-associated chronic hepatitis",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:copper-reverse",
+    "lecture": "39",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds have recognized familial copper retention associations in the textbook? Select all that apply.",
+    "options": [
+      "Bedlington Terrier",
+      "Doberman Pinscher",
+      "Labrador Retriever",
+      "West Highland White Terrier",
+      "Border Collie"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "These breeds are described with familial copper retention; mechanisms differ and breed alone does not establish diagnosis.",
+    "source": "Original practice · Zachary ch.8 · copper-associated chronic hepatitis",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:hemangio",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are listed as susceptible to hemangiosarcoma in the textbook table? Select all that apply.",
+    "options": [
+      "German Shepherd",
+      "Golden Retriever",
+      "Boxer",
+      "Burmese"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The table identifies these canine breed associations; this is a susceptibility list, not a prevalence ranking.",
+    "source": "Original practice · Zachary table 6.3 · canine cancer susceptibility",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:urothelial",
+    "lecture": "34",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breed is a recognized urinary bladder carcinoma susceptibility association in the textbook?",
+    "options": [
+      "Siberian Husky",
+      "Scottish Terrier",
+      "Miniature Schnauzer",
+      "Irish Setter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scottish Terriers are a recognized susceptible breed; bladder carcinoma can occur in many breeds.",
+    "source": "Original practice · Zachary table 6.3 · canine cancer susceptibility",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:osteosarcoma",
+    "lecture": "49",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breed is listed as susceptible to skeletal osteosarcoma?",
+    "options": [
+      "Yorkshire Terrier",
+      "Cocker Spaniel",
+      "Rottweiler",
+      "Basenji"
+    ],
+    "correctIndex": 2,
+    "explanation": "The textbook lists Rottweilers and giant breeds among susceptible groups.",
+    "source": "Original practice · Zachary table 6.3 · canine cancer susceptibility",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:manx",
+    "lecture": "64",
+    "breedSpecies": "Cat",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which condition can occur in Manx cats because of distal spinal cord innervation abnormalities associated with caudal vertebral malformation?",
+    "options": [
+      "Acute pancreatitis",
+      "Urothelial carcinoma",
+      "Uveodermatologic syndrome",
+      "Megacolon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Abnormal caudal vertebral and neural development may compromise colonic innervation.",
+    "source": "Original practice · Pathology L64 · megacolon",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:overo",
+    "lecture": "64",
+    "breedSpecies": "Horse",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which congenital intestinal lesion is associated with affected overo foals?",
+    "options": [
+      "Aganglionic megacolon",
+      "Histiocytic ulcerative colitis",
+      "Acquired rectal stricture",
+      "Intestinal adenocarcinoma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Failure of neural crest-derived enteric ganglion development can cause functional obstruction in affected overo foals.",
+    "source": "Original practice · Pathology L64 · congenital megacolon",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:zinc",
+    "lecture": "0",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are listed in the course notes as characteristic of type I zinc-responsive dermatosis? Select all that apply.",
+    "options": [
+      "Siberian Husky",
+      "Samoyed",
+      "Alaskan Malamute",
+      "Cocker Spaniel"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Nordic breeds may develop type I zinc-responsive dermatosis despite a balanced diet; this differs from diet-related type II disease.",
+    "source": "Original practice · Dermatology course question notes · type I zinc-responsive dermatosis",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  }
+];
