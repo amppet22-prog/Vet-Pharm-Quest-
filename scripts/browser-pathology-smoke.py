@@ -49,6 +49,36 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal='+arguments[0]+']').click()",action)
         wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
         driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
+    # Phase 1C.2: built-in and published-parent pathways expose four linked questions.
+    driver.execute_script("document.querySelector('[data-pfinal=etiohome]').click()")
+    wait.until(lambda _: len(driver.find_elements(By.CSS_SELECTOR, ".pf-etio-card")) == 100)
+    assert driver.execute_script("""
+      const ids=['ehv','fip','tyzzer','cav-hep','rumen-liver','bacillary-hb',
+        'sys-salmonella','parvo-crypt','rota','phf','ovis','bcanis','lepto-renal',
+        'renal-fip','fasciola','sys-ascaris','pub:pathogen-v1:032',
+        'pub:pathogen-v1:038','pub:fluke-sequence-v1:cattle',
+        'pub:fluke-sequence-v1:sheep','pub:fluke-sequence-v1:deer'];
+      return ids.every(id=>{
+        const card=[...document.querySelectorAll('[data-pathway-id]')].find(c=>c.dataset.pathwayId===id);
+        const b=card?.querySelector('[data-pfinal^="pathpractice:association"]');
+        return b&&!b.disabled&&/\\(4 questions\\)/.test(b.textContent);
+      });
+    """), "Expanded pathway question counts incorrect"
+    driver.execute_script("""
+      const c=[...document.querySelectorAll('[data-pathway-id]')].find(c=>c.dataset.pathwayId==='pub:fluke-sequence-v1:cattle');
+      c.open=true;c.querySelector('[data-pfinal^="pathpractice:association"]').click();
+    """)
+    wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]')"""))
+    fluke_prompts = {
+        "At necropsy, a cow has dark hepatic migration tracts and adult flukes enclosed in thick, closed fibrous parenchymal cysts. Which association best explains the finding?",
+        "A cow has adult giant liver flukes in closed fibrous parenchymal cysts with limited egg access to bile ducts. What host role does this represent?",
+        "Which lesion location distinguishes the typical giant liver fluke infection in cattle from chronic Fasciola hepatica infection?",
+        "Why may fecal egg detection be limited in cattle infected with Fascioloides magna?",
+    }
+    assert driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text in fluke_prompts
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    wait.until(lambda _: "Etiology Pathways" in driver.find_element(By.ID,"modalBody").text)
+    driver.execute_script("window.VPQ_PATH_FINAL.open()")
     # Verify the lecture-linked visual etiology collection, search and existing practice routes.
     driver.execute_script("document.querySelector('[data-pfinal=genhome]').click()")
     driver.execute_script("document.querySelector('[data-pfinal=etiohome]').click()")
