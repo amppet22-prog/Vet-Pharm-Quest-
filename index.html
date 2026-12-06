@@ -5631,10 +5631,12 @@ document.head.appendChild(vpqPharmNewStyle);
    original(...args);
    const body=$('modalBody');
    if(body&&!body.querySelector('[data-vpqabxopen]')){
-     body.insertAdjacentHTML('afterbegin','<section class="vpqAbxBanner"><b>🧫 Antibiotic Selection &amp; PK/PD Learning Center</b><p>Compare 1st–3rd generation cephalosporins, MIC, AUC, Cmax, fT&gt;MIC, resistance, clinical decisions and worked examples from Lecture 1–2 principles.</p><button type="button" data-vpqabxopen="1">Open antibiotic &amp; PK/PD guide</button></section>');
+     body.insertAdjacentHTML('afterbegin','<section class="vpqAbxBanner"><b>📚 Looking for Pharmacology lectures?</b><p>The Pharmacy is your drug reference library. For guided lectures, Quick Checks, flashcards, clinical cases and mastery review, visit the Student Study Lounge.</p><button type="button" data-vpqpharmstudyshortcut="1">📖 Open Pharmacology Learning Center</button></section><section class="vpqAbxBanner"><b>🧫 Antibiotic Selection &amp; PK/PD Learning Center</b><p>Compare 1st–3rd generation cephalosporins, MIC, AUC, Cmax, fT&gt;MIC, resistance, clinical decisions and worked examples from Lecture 1–2 principles.</p><button type="button" data-vpqabxopen="1">Open antibiotic &amp; PK/PD guide</button></section>');
    }
  };
  $('modalBody').addEventListener('click',function(e){
+   const shortcut=e.target.closest('[data-vpqpharmstudyshortcut]');
+   if(shortcut){e.preventDefault();e.stopImmediatePropagation();changeRoom('study');doAction('learningHub');return;}
    const b=e.target.closest('[data-vpqabxopen]');
    if(!b)return;
    e.preventDefault();e.stopImmediatePropagation();
