@@ -139,10 +139,23 @@ try:
         driver.execute_script("document.querySelector(arguments[0]).click()", f'[data-pathmcq-learn="{lecture}"]')
         # Learn First may finish rendering after the navigation event.
         # Wait for the actual credited figures, not merely the modal opening.
-        wait.until(lambda _: driver.execute_script("""
-          return [...document.querySelectorAll('#modalBody figcaption')]
-            .filter(c => c.textContent.includes(arguments[0])).length >= arguments[1];
-        """, caption, len(ids)), message=f"L{lecture}: credited lecture figures did not render")
+        started = time.monotonic()
+        try:
+            wait.until(lambda _: driver.execute_script("""
+              return [...document.querySelectorAll('#modalBody figcaption')]
+                .filter(c => c.textContent.includes(arguments[0])).length >= arguments[1];
+            """, caption, len(ids)), message=f"L{lecture}: credited lecture figures did not render")
+        except Exception:
+            print('LECTURE DIAGNOSTICS', driver.execute_script("""
+              return {title:document.querySelector('#modalTitle')?.textContent,
+                captions:[...document.querySelectorAll('#modalBody figcaption')].map(c=>c.textContent),
+                sections:window.VPQ_PATH_LECTURE_LEARN?.[arguments[0]]?.sections?.map(s=>({title:s.title,figures:s.figs?.length||0,verified:(s.practiceQuestions||[]).filter(q=>q.verifiedImage).length})),
+                navigation:performance.getEntriesByType('navigation').map(n=>({domInteractive:n.domInteractive,loadEnd:n.loadEventEnd})),
+                resources:performance.getEntriesByType('resource').length};
+            """, str(lecture)), flush=True)
+            shot(f'pathology-L{lecture}-failure')
+            raise
+        print(f'L{lecture} credited captions ready after {time.monotonic()-started:.2f}s', flush=True)
         captions = driver.find_elements(By.CSS_SELECTOR, "#modalBody figcaption")
         actual_captions = [c.get_attribute("textContent") for c in captions]
         matching_captions = sum(caption in c for c in actual_captions)
