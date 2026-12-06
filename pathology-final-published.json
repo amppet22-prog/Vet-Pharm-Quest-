@@ -3010,7 +3010,7 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 15–16 · original question",
+      "source": "Course practice PDF · GI pp. 15–16 · original question · Course answer slide; supplemental terminology comparison",
       "prompt": "Yellow stringy exudate is loosely attached to porcine small intestinal mucosa. The case is moderate, acute and multifocal to locally extensive. What modifier fits the course diagnosis?",
       "options": [
         "Granulomatous",
@@ -3019,12 +3019,14 @@
         "Lymphocytic"
       ],
       "correctIndex": 2,
-      "explanation": "Loosely adherent fibrin supports fibrinous enteritis; firmly adherent necrotic mucosa would support a different modifier.",
+      "explanation": "**Fibrinous enteritis:** The yellow, stringy material is loosely attached to the intestinal mucosa. This is the key clue emphasized in the course practice case.\n\n**Why not fibrinonecrotic or diphtheritic?** Fibrin associated with mucosal necrosis would support these terms; firmly adherent material and underlying tissue damage are useful clues. Necrosis is not established by this stem.\n\n**Why not pseudomembranous?** A pseudomembrane is a layer of exudate and cellular debris on a mucosal surface. This term can overlap with fibrinous or fibrinonecrotic inflammation, but the course specifically uses fibrinous here.\n\n**Why not ulcerative?** Ulceration requires epithelial loss extending into underlying tissue. Absence of reported ulcers alone does not exclude a pseudomembrane.\n\n**Course morphologic diagnosis:** Small intestine: Enteritis, fibrinous, multifocal to locally extensive, moderate, acute.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
         "answers": [
-          "fibrinous"
+          "fibrinous",
+          "fibrinous enteritis",
+          "fibrinous inflammation"
         ],
         "unordered": false
       }
@@ -3830,7 +3832,7 @@
         "Melanin"
       ],
       "correctIndex": 0,
-      "explanation": "The supplied specimen demonstrates fibrinous enteritis.",
+      "explanation": "**Fibrin** is the component of the yellow, stringy, loosely adherent exudate emphasized in the course specimen. It supports fibrinous enteritis. Firm attachment with underlying necrosis would instead support fibrinonecrotic inflammation.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
