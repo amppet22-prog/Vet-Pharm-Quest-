@@ -30,7 +30,7 @@ function install(api){
  const stage=document.getElementById('stage'),scene=document.getElementById('scene'),body=document.getElementById('modalBody'),wrap=document.getElementById('modalWrap');
  let practice=null, difficulty='All', currentCabinet='training',openRequest=0;
  const head=wrap.querySelector('.modalhead');
- const showArcadeModal=(title,html)=>{head.querySelector('.vpqArcadeHeaderHelp')?.remove();api.showModal(title,html);const help=body.querySelector('.vpqArcadeHelp');if(help){help.classList.add('vpqArcadeHeaderHelp');help.open=false;head.insertBefore(help,head.querySelector('#closeModal'));}};
+ const showArcadeModal=(title,html)=>{head.querySelector('.vpqArcadeHeaderHelp')?.remove();api.showModal(title,html);const help=body.querySelector('.vpqArcadeHelp');if(help){const panel=document.createElement('div');panel.className='vpqArcadeHelpPopover';for(const node of [...help.childNodes]){if(node.nodeType===1&&node.tagName==='SUMMARY')continue;panel.appendChild(node);}help.appendChild(panel);help.classList.add('vpqArcadeHeaderHelp');help.open=false;head.insertBefore(help,head.querySelector('#closeModal'));}};
  const filtered=c=>{const questions=c.questions.filter(q=>difficulty==='All'||(q.difficulty||'Applied')===difficulty);return {...c,questions,hp:questions.reduce((sum,q)=>sum+window.VPQArcadeEngine.TIERS[q.difficulty||'Applied'].hp,0)}};
  const eligible=id=>Object.keys(window.VPQArcadePilots||{}).filter(k=>(id==='training'||window.VPQArcadePilots[k].mode===({bug:'bug-battles',path:'pathology-pursuit',pharma:'pharma-fighters'})[id])&&filtered(window.VPQArcadePilots[k]).questions.length);
  function nextBattle(id,random=false){const ids=eligible(currentCabinet);if(!ids.length)return open(currentCabinet);const others=ids.filter(k=>k!==id);const next=random?(others.length?others[Math.floor(Math.random()*others.length)]:ids[0]):ids[(ids.indexOf(id)+1)%ids.length];launch(next)}
@@ -201,7 +201,7 @@ function install(api){
  .vpqArcadeHeaderHelp{position:relative;margin:0 8px 0 auto;flex:0 0 auto;color:#f5efff}
  .vpqArcadeHeaderHelp summary{cursor:pointer;list-style:none;background:#32284e;color:#fff;border:1px solid #a5c7e9;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:750;white-space:nowrap}
  .vpqArcadeHeaderHelp summary::-webkit-details-marker{display:none}
- .vpqArcadeHeaderHelp[open] .vpqBattleInstructions{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,78vw);max-height:60dvh;overflow:auto;z-index:30;background:#252741;color:#fff;border:1px solid #a5c7e9;border-radius:10px;padding:14px;font-size:15px;line-height:1.5;box-shadow:0 8px 28px #0008}
+ .vpqArcadeHeaderHelp[open] > .vpqArcadeHelpPopover{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,78vw);max-height:60dvh;overflow:auto;z-index:30;background:#252741;color:#fff;border:1px solid #a5c7e9;border-radius:10px;padding:14px;font-size:15px;line-height:1.5;box-shadow:0 8px 28px #0008}
  #modalBody .vpqBattleContent :is([data-arcade-event="answer"],[data-side="answer"]){display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.45;padding:12px 14px;margin:6px 0;min-height:44px}
  #modalBody .vpqDrugMatch .vpqDMTiles{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;margin:16px 0}
  #modalBody .vpqDrugMatch .vpqDMTiles>div{display:grid;grid-template-rows:auto repeat(4,minmax(68px,auto));gap:10px;min-width:0}
@@ -275,6 +275,10 @@ function install(api){
  #modalBody .vpqBattleContent .vpqScenarioClue{font-size:16px;line-height:1.5;border-left:3px solid #91a7d3;padding:8px 12px}
  #modalBody [data-side="answer"][data-grade="best"]{border:2px solid #98f5b4!important;opacity:1}
  #modalBody [data-side="answer"][data-grade="incorrect"]{border:2px solid #ffd0a0!important;opacity:1}
+ .vpqArcadeHeaderHelp > .vpqArcadeHelpPopover :is(p,div,li,strong,b){color:#f5efff!important;white-space:normal;overflow-wrap:anywhere;text-shadow:none!important}
+ .vpqArcadeHeaderHelp > .vpqArcadeHelpPopover p{margin:0 0 8px}
+ .vpqArcadeHeaderHelp > .vpqArcadeHelpPopover > :last-child{margin-bottom:0}
+ #modalWrap:has(.vpqRoyalPanel) .modalhead #modalTitle{min-width:0;overflow-wrap:normal;word-break:normal}
  @media(max-width:600px){.vpqArcadeHeaderHelp summary{font-size:12px;padding:7px}.vpqArcadeHeaderHelp{margin-right:4px}#modalBody .vpqBattleContent :is([data-arcade-event="answer"],[data-side="answer"]){font-size:16px}}
  `;document.head.appendChild(css);
  const mechanismChoices=()=> (window.VPQMechanismBattles?.scenarios||[]) .filter(s=>(difficulty==='All'||(s.difficulty||'Applied')===difficulty)&&(currentCabinet==='training'||(currentCabinet==='bug'&&s.boss.startsWith('BB'))||(currentCabinet==='pharma'&&s.boss.startsWith('PF'))||(currentCabinet==='path'&&s.boss.startsWith('PP'))));
