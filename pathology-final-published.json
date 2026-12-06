@@ -12443,6 +12443,31 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": false
+    },
+    "73:l73-upload-027": {
+      "key": "73:l73-upload-027",
+      "custom": false,
+      "lecture": "73",
+      "typedAnswer": null,
+      "sourceSection": "Chigger dermatitis / trombiculiasis",
+      "prompt": "A horse develops intensely pruritic, small red papules and nodules along areas of the limbs frequently contacting vegetation. Examination reveals clusters of orange-red larvae within the lesions. Which condition is most likely?",
+      "options": [
+        "Chorioptic mange",
+        "Sarcoptic mange",
+        "Dermatophilosis",
+        "Trombiculiasis"
+      ],
+      "correctIndex": 3,
+      "correctIndices": null,
+      "category": "general",
+      "difficulty": "Applied",
+      "explanation": "Trombiculiasis are chigger mites",
+      "source": "73",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": false
     }
   }
 }
