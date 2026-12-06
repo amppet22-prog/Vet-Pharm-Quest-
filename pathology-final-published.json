@@ -5097,6 +5097,273 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v2:where-renal-cortex": {
+      "key": "jeopardy-v2:where-renal-cortex",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 31 slide 31; existing renal ecchymoses teaching case · original location-recall variant",
+      "prompt": "A neonatal puppy has multiple petechiae and ecchymoses on the outer portion of the renal parenchyma immediately beneath the capsule. Which renal region is affected?",
+      "options": [
+        "Renal cortex",
+        "Renal medulla",
+        "Renal pelvis",
+        "Renal papilla"
+      ],
+      "correctIndex": 0,
+      "explanation": "The cortex is the peripheral renal parenchyma beneath the capsule; the medulla is deeper.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Renal cortex",
+          "renal cortex",
+          "cortex",
+          "renal cortical region"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-epicardium": {
+      "key": "jeopardy-v2:where-epicardium",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Cardiac, Respiratory course practice pp. 12–13 · original location-recall variant",
+      "prompt": "A pig has a shaggy exudate coating the external surface of the heart itself. Which anatomical layer is directly covered?",
+      "options": [
+        "Myocardium",
+        "Epicardium",
+        "Endocardium",
+        "Fibrous pericardium"
+      ],
+      "correctIndex": 1,
+      "explanation": "The epicardium is the visceral layer of the serous pericardium covering the heart. The myocardium is muscular and the endocardium lines the chambers.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Epicardium",
+          "epicardium",
+          "visceral pericardium",
+          "visceral layer of serous pericardium"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-crypt": {
+      "key": "jeopardy-v2:where-crypt",
+      "custom": true,
+      "lecture": "63",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 63 GI viral inflammatory diseases recording · original location-recall variant",
+      "prompt": "A puppy with viral enteritis loses rapidly dividing epithelial progenitor cells that normally replenish the villus epithelium. Which intestinal structure contains these cells?",
+      "options": [
+        "Villus tips",
+        "Submucosal glands",
+        "Intestinal crypts",
+        "Muscularis externa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Parvovirus targets rapidly dividing crypt epithelial cells; loss of renewal contributes to villus injury and enteritis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Intestinal crypts",
+          "intestinal crypts",
+          "crypts",
+          "crypt of lieberkuhn",
+          "crypts of lieberkuhn",
+          "crypt epithelium",
+          "intestinal crypt"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-gray-matter": {
+      "key": "jeopardy-v2:where-gray-matter",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Neuro, Derm, Repro, Eyes, Ears course practice pp. 15–16 · original location-recall variant",
+      "prompt": "In ovine polioencephalomalacia the lesion involves neuronal cell bodies in the cerebral cortex. Which broad CNS tissue compartment is affected?",
+      "options": [
+        "White matter",
+        "Meninges",
+        "Ventricular ependyma",
+        "Gray matter"
+      ],
+      "correctIndex": 3,
+      "explanation": "Polio refers to gray matter; leuko refers to white matter. The course specimen involves the cerebral cortex.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Gray matter",
+          "gray matter",
+          "grey matter",
+          "cortical gray matter",
+          "cortical grey matter",
+          "cerebral gray matter"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-trigeminal": {
+      "key": "jeopardy-v2:where-trigeminal",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Neuro, Derm, Repro, Eyes, Ears course practice pp. 13–14 · original location-recall variant",
+      "prompt": "An older dog has a nerve sheath tumor arising from cranial nerve V. Name the affected nerve.",
+      "options": [
+        "Trigeminal nerve",
+        "Facial nerve",
+        "Vestibulocochlear nerve",
+        "Vagus nerve"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cranial nerve V is the trigeminal nerve, a characteristic location emphasized in the canine schwannoma course case.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Trigeminal nerve",
+          "trigeminal nerve",
+          "trigeminal",
+          "cn v",
+          "cranial nerve v",
+          "cn 5",
+          "cranial nerve 5"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-epididymal-tail": {
+      "key": "jeopardy-v2:where-epididymal-tail",
+      "custom": true,
+      "lecture": "75",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 75 slide 20; existing ram epididymitis teaching case · original location-recall variant",
+      "prompt": "A breeding ram with Brucella ovis infection develops chronic inflammation and enlargement of the distal portion of the epididymis. Which anatomical region is characteristically involved?",
+      "options": [
+        "Head of the epididymis",
+        "Tail of the epididymis",
+        "Seminiferous tubules",
+        "Prostate"
+      ],
+      "correctIndex": 1,
+      "explanation": "The epididymal tail is a characteristic site in ovine brucellosis; inflammation can impair sperm transport and fertility.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Tail of the epididymis",
+          "epididymal tail",
+          "tail of epididymis",
+          "tail of the epididymis",
+          "cauda epididymidis",
+          "cauda epididymis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-palate": {
+      "key": "jeopardy-v2:where-palate",
+      "custom": true,
+      "lecture": "60",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "GI course practice pp. 23–24 · original location-recall variant",
+      "prompt": "A newborn calf has milk emerging from its nostrils during feeding because a defect connects the mouth with the nasal cavity. Which anatomical partition failed to fuse in the supplied hard-palate case?",
+      "options": [
+        "Nasal septum",
+        "Epiglottis",
+        "Hard palate",
+        "Esophageal sphincter"
+      ],
+      "correctIndex": 2,
+      "explanation": "The hard palate separates the oral and nasal cavities; a cleft permits oral contents to enter the nose and potentially be aspirated.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Hard palate",
+          "hard palate",
+          "palate",
+          "bony palate"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-right-outflow": {
+      "key": "jeopardy-v2:where-right-outflow",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Cardiac, Respiratory course practice; existing pulmonic stenosis teaching case · original location-recall variant",
+      "prompt": "A congenital stenosis narrows the exit from the right ventricle into the pulmonary arterial circulation. Which ventricular region is involved?",
+      "options": [
+        "Left ventricular outflow tract",
+        "Right atrioventricular inlet",
+        "Interatrial septum",
+        "Right ventricular outflow tract"
+      ],
+      "correctIndex": 3,
+      "explanation": "The right ventricular outflow tract conveys blood toward the pulmonary valve and pulmonary artery.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Right ventricular outflow tract",
+          "right ventricular outflow tract",
+          "rvot",
+          "right ventricle outflow tract",
+          "pulmonary outflow tract"
+        ],
+        "unordered": false
+      }
     }
   }
 }
