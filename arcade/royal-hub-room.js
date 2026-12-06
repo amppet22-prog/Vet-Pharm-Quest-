@@ -215,7 +215,8 @@ function install(api){
  #modalBody .vpqDrugMatch button.vpqDMFormatCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:7px;min-height:144px;padding:16px;border:2px solid #b6a6e4;border-radius:15px;background:#574575;color:#fff!important;white-space:normal}
  #modalBody .vpqDrugMatch button.vpqDMFormatCard[data-value="table"]{background:#365d68;border-color:#93d3d4}
  #modalBody .vpqDrugMatch button.vpqDMFormatCard[data-value="tiles"]{background:#485d88;border-color:#a6c7ff}
- #modalBody .vpqDrugMatch button.vpqDMFormatCard[aria-pressed="true"]{background:#e4dcff!important;color:#282039!important;border-color:#b9eaff!important;box-shadow:0 0 0 2px #a9d9ef}
+ #modalBody .vpqDrugMatch button.vpqDMFormatCard[aria-pressed="true"]{background:#b9e4ff!important;color:#172c49!important;border-color:#e4f6ff!important;box-shadow:0 0 0 2px #a9d9ef}
+ #modalBody .vpqDrugMatch button.vpqDMFormatCard[aria-pressed="true"] :is(strong,span){color:#172c49!important;text-shadow:none!important}
  #modalBody .vpqDrugMatch .vpqDMFormatCard strong{font-size:19px;line-height:1.25}
  #modalBody .vpqDrugMatch .vpqDMFormatIcon{font-size:27px;line-height:1}
  #modalBody .vpqDrugMatch .vpqDMFormatDesc{font-size:14px;font-weight:500;line-height:1.4}
