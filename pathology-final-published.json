@@ -11352,6 +11352,963 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v5:exam2-18-urticaria-dog": {
+      "key": "jeopardy-v5:exam2-18-urticaria-dog",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "L18 lecture PDF · slide/page 14 · original visual study question",
+      "prompt": "Identify the cutaneous lesion in this dog.",
+      "options": [
+        "Urticaria",
+        "Purpura",
+        "Comedones",
+        "Lichenification"
+      ],
+      "correctIndex": 0,
+      "explanation": "Raised wheals reflect localized dermal edema; purpura is hemorrhage, not a transient wheal.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/urticaria-dog.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Urticaria"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-19-amyloid-congo": {
+      "key": "jeopardy-v5:exam2-19-amyloid-congo",
+      "custom": true,
+      "lecture": "19",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "L19 lecture PDF · slide/page 16 · original visual study question",
+      "prompt": "Which extracellular substance is demonstrated by the illustrated stain under polarized light?",
+      "options": [
+        "Fibrin",
+        "Amyloid",
+        "Collagen",
+        "Hemosiderin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Congo red with apple-green birefringence supports amyloid.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L19/amyloid-congo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Amyloid"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-20-eosinophil-cyto": {
+      "key": "jeopardy-v5:exam2-20-eosinophil-cyto",
+      "custom": true,
+      "lecture": "20",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "L20 lecture PDF · slide/page 4 · original visual study question",
+      "prompt": "Identify the illustrated inflammatory cell.",
+      "options": [
+        "Neutrophil",
+        "Basophil",
+        "Eosinophil",
+        "Monocyte"
+      ],
+      "correctIndex": 2,
+      "explanation": "Granule morphology and nuclear segmentation distinguish eosinophils from the other leukocytes.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L20/eosinophil-cyto.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Eosinophil"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-22-giant-cell": {
+      "key": "jeopardy-v5:exam2-22-giant-cell",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "L22 lecture PDF · slide/page 11 · original visual study question",
+      "prompt": "Identify the large multinucleated inflammatory cell indicated in the tissue.",
+      "options": [
+        "Megakaryocyte",
+        "Reactive fibroblast",
+        "Plasma cell",
+        "Multinucleated giant cell"
+      ],
+      "correctIndex": 3,
+      "explanation": "Macrophage fusion can produce multinucleated giant cells in granulomatous inflammation.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/giant-cell.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Multinucleated giant cell",
+          "giant cell",
+          "multinucleate giant cell"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-18-pemphigus-histo": {
+      "key": "jeopardy-v5:exam2-18-pemphigus-histo",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "L18 lecture PDF · slide/page 23 · original visual study question",
+      "prompt": "What is the term for loss of adhesion between keratinocytes in this pustule?",
+      "options": [
+        "Acantholysis",
+        "Spongiosis",
+        "Hyperkeratosis",
+        "Dyskeratosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acantholysis produces detached rounded keratinocytes, unlike intercellular edema (spongiosis).",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/pemphigus-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Acantholysis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-27-hemangioma-histo": {
+      "key": "jeopardy-v5:exam2-27-hemangioma-histo",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "L27 lecture PDF · slide/page 16 · original visual study question",
+      "prompt": "Identify the benign vascular tumor illustrated.",
+      "options": [
+        "Hemangiosarcoma",
+        "Hemangioma",
+        "Leiomyoma",
+        "Lymphoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Well-formed vascular spaces lined by bland flattened endothelial cells favor hemangioma.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/hemangioma-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Hemangioma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-26-scc-keratin-pearl": {
+      "key": "jeopardy-v5:exam2-26-scc-keratin-pearl",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "L26 lecture PDF · slide/page 23 · original visual study question",
+      "prompt": "Which epithelial malignancy characteristically produces the illustrated concentric keratin structures?",
+      "options": [
+        "Adenocarcinoma",
+        "Transitional cell carcinoma",
+        "Squamous cell carcinoma",
+        "Basal cell carcinoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Keratin pearls support squamous differentiation; assess invasion to establish malignancy.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/scc-keratin-pearl.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Squamous cell carcinoma",
+          "scc"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-27-osteosarcoma-histo": {
+      "key": "jeopardy-v5:exam2-27-osteosarcoma-histo",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "L27 lecture PDF · slide/page 22 · original visual study question",
+      "prompt": "Identify the malignancy in which neoplastic cells directly produce the illustrated osteoid.",
+      "options": [
+        "Chondrosarcoma",
+        "Fibrosarcoma",
+        "Hemangiosarcoma",
+        "Osteosarcoma"
+      ],
+      "correctIndex": 3,
+      "explanation": "Malignant osteoid production is the defining feature of osteosarcoma.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/osteosarcoma-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Osteosarcoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-28-mct-cytology": {
+      "key": "jeopardy-v5:exam2-28-mct-cytology",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "L28 lecture PDF · slide/page 21 · original visual study question",
+      "prompt": "Which round-cell neoplasm is most consistent with these cytoplasmic granules?",
+      "options": [
+        "Mast cell tumor",
+        "Plasmacytoma",
+        "Lymphoma",
+        "Histiocytoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Metachromatic cytoplasmic granules support mast cell lineage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/mct-cytology.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Mast cell tumor",
+          "mastocytoma",
+          "mast cell tumour",
+          "mct"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-28-tvt-cytology": {
+      "key": "jeopardy-v5:exam2-28-tvt-cytology",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "L28 lecture PDF · slide/page 27 · original visual study question",
+      "prompt": "A dog has a friable genital mass. Identify the round-cell tumor suggested by the illustrated punctate cytoplasmic vacuoles.",
+      "options": [
+        "Mast cell tumor",
+        "Transmissible venereal tumor",
+        "Plasmacytoma",
+        "Lymphoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "The genital location and discrete vacuolated round cells favor TVT.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/tvt-cytology.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Transmissible venereal tumor",
+          "tvt",
+          "transmissible venereal tumour"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-18-neonatal-isoerythrolysis": {
+      "key": "jeopardy-v5:exam2-18-neonatal-isoerythrolysis",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "L18 lecture PDF · slide/page 21 · original visual study question",
+      "prompt": "A foal becomes icteric after nursing. Maternal antibodies target neonatal erythrocytes. Which hypersensitivity category applies?",
+      "options": [
+        "Type I",
+        "Type III",
+        "Type II",
+        "Type IV"
+      ],
+      "correctIndex": 2,
+      "explanation": "Antibody-mediated injury directed at erythrocyte surface antigens is type II.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/neonatal-isoerythrolysis.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Type II",
+          "type 2",
+          "ii",
+          "2"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-18-gn-immunofluorescence": {
+      "key": "jeopardy-v5:exam2-18-gn-immunofluorescence",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 200,
+      "sourceSection": "Cases",
+      "source": "L18 lecture PDF · slide/page 32 · original visual study question",
+      "prompt": "The illustrated glomerulus shows granular immunofluorescence. Which hypersensitivity mechanism is most consistent with immune-complex deposition?",
+      "options": [
+        "Type I",
+        "Type II",
+        "Type IV",
+        "Type III"
+      ],
+      "correctIndex": 3,
+      "explanation": "Granular deposits support immune complexes; type II targets fixed cellular or tissue antigens directly.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/gn-immunofluorescence.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Type III",
+          "type 3",
+          "iii",
+          "3"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-19-chediak-higashi-neutrophil": {
+      "key": "jeopardy-v5:exam2-19-chediak-higashi-neutrophil",
+      "custom": true,
+      "lecture": "19",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "L19 lecture PDF · slide/page 10 · original visual study question",
+      "prompt": "A cat has abnormally large leukocyte granules as illustrated. Which inherited syndrome is associated?",
+      "options": [
+        "Chédiak-Higashi syndrome",
+        "Severe combined immunodeficiency",
+        "Leukocyte adhesion deficiency",
+        "Cyclic neutropenia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giant cytoplasmic granules are characteristic of Chédiak-Higashi syndrome.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L19/chediak-higashi-neutrophil.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Chédiak-Higashi syndrome",
+          "chediak higashi",
+          "chediak higashi syndrome"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-23-johnes-histo": {
+      "key": "jeopardy-v5:exam2-23-johnes-histo",
+      "custom": true,
+      "lecture": "23",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "L23 lecture PDF · slide/page 36 · original visual study question",
+      "prompt": "An adult cow has chronic diarrhea. The ileal lamina propria contains numerous macrophages and the inset demonstrates acid-fast organisms. Which agent is most consistent?",
+      "options": [
+        "Lawsonia intracellularis",
+        "Mycobacterium avium subsp. paratuberculosis",
+        "Salmonella Dublin",
+        "Brachyspira hyodysenteriae"
+      ],
+      "correctIndex": 1,
+      "explanation": "Macrophage-rich granulomatous enteritis with acid-fast organisms supports Johne disease.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L23/johnes-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Mycobacterium avium subsp. paratuberculosis",
+          "map",
+          "mycobacterium avium subspecies paratuberculosis",
+          "m avium subsp paratuberculosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-26-lung-digit-rad": {
+      "key": "jeopardy-v5:exam2-26-lung-digit-rad",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "L26 lecture PDF · slide/page 36 · original visual study question",
+      "prompt": "A cat has distal phalangeal lysis and a primary pulmonary carcinoma. Which syndrome connects these findings?",
+      "options": [
+        "Hypertrophic osteopathy",
+        "Immune-mediated polyarthritis",
+        "Lung-digit syndrome",
+        "Multiple cartilaginous exostoses"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pulmonary carcinoma can metastasize to feline digits, causing destructive lesions.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/lung-digit-rad.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Lung-digit syndrome"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-22-proud-flesh-horse": {
+      "key": "jeopardy-v5:exam2-22-proud-flesh-horse",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "L22 lecture PDF · slide/page 43 · original visual study question",
+      "prompt": "Which repair complication is illustrated on this equine distal limb?",
+      "options": [
+        "Keloid",
+        "Granulomatous myositis",
+        "Dystrophic mineralization",
+        "Exuberant granulation tissue"
+      ],
+      "correctIndex": 3,
+      "explanation": "Excess granulation tissue protrudes above the wound surface and impedes epithelialization.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/proud-flesh-horse.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Exuberant granulation tissue",
+          "proud flesh"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-23-trichrome-heart": {
+      "key": "jeopardy-v5:exam2-23-trichrome-heart",
+      "custom": true,
+      "lecture": "23",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "L23 lecture PDF · slide/page 7 · original visual study question",
+      "prompt": "The blue-staining material replacing myocardium represents which permanent repair outcome?",
+      "options": [
+        "Fibrosis",
+        "Regeneration of cardiomyocytes",
+        "Fatty degeneration",
+        "Acute edema"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trichrome highlights collagen replacing injured myocardium.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L23/trichrome-heart.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Fibrosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-27-strangulating-lipoma": {
+      "key": "jeopardy-v5:exam2-27-strangulating-lipoma",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "L27 lecture PDF · slide/page 14 · original visual study question",
+      "prompt": "Which complication of a benign pedunculated fatty tumor is illustrated in this horse?",
+      "options": [
+        "Intestinal papillomatosis",
+        "Intestinal strangulation",
+        "Lymphatic metastasis",
+        "Perforating gastric ulcer"
+      ],
+      "correctIndex": 1,
+      "explanation": "A pedunculated lipoma can entrap bowel and compromise its blood supply despite benign histology.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/strangulating-lipoma.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Intestinal strangulation"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-25-neoplastic-emboli": {
+      "key": "jeopardy-v5:exam2-25-neoplastic-emboli",
+      "custom": true,
+      "lecture": "25",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "L25 lecture PDF · slide/page 25 · original visual study question",
+      "prompt": "What metastatic route is supported by neoplastic cells within the vascular lumen?",
+      "options": [
+        "Transcoelomic implantation",
+        "Direct surface extension",
+        "Hematogenous dissemination",
+        "Perineural extension"
+      ],
+      "correctIndex": 2,
+      "explanation": "Intravascular tumor emboli support blood-borne spread.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L25/neoplastic-emboli.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Hematogenous dissemination"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-27-carcinomatosis-cat": {
+      "key": "jeopardy-v5:exam2-27-carcinomatosis-cat",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "L27 lecture PDF · slide/page 7 · original visual study question",
+      "prompt": "Multiple epithelial tumor implants coat serosal surfaces in this cat. Name the dissemination pattern.",
+      "options": [
+        "Sarcomatosis",
+        "Papillomatosis",
+        "Granulomatous serositis",
+        "Carcinomatosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Carcinomatosis denotes widespread epithelial malignant implants on body cavity surfaces.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/carcinomatosis-cat.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Carcinomatosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-18-blue-eye-dog": {
+      "key": "jeopardy-v5:exam2-18-blue-eye-dog",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "L18 lecture PDF · slide/page 29 · original visual study question",
+      "prompt": "Which virus is classically associated with the illustrated canine blue-eye lesion?",
+      "options": [
+        "Canine adenovirus 1",
+        "Canine adenovirus 2",
+        "Canine distemper virus",
+        "Canine parvovirus"
+      ],
+      "correctIndex": 0,
+      "explanation": "CAV-1 is associated with immune-mediated corneal edema.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/blue-eye-dog.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Canine adenovirus 1",
+          "cav1",
+          "cav-1",
+          "cav 1"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-23-bovine-tongue": {
+      "key": "jeopardy-v5:exam2-23-bovine-tongue",
+      "custom": true,
+      "lecture": "23",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "L23 lecture PDF · slide/page 25 · original visual study question",
+      "prompt": "A cow has the illustrated firm enlarged tongue and pyogranulomatous inflammation. Which bacterium is the classic association?",
+      "options": [
+        "Actinomyces bovis",
+        "Actinobacillus lignieresii",
+        "Mycobacterium bovis",
+        "Trueperella pyogenes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wooden tongue affects soft tissue; lumpy jaw classically involves bone.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L23/bovine-tongue.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Actinobacillus lignieresii"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-18-fip-serositis": {
+      "key": "jeopardy-v5:exam2-18-fip-serositis",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "L18 lecture PDF · slide/page 31 · original visual study question",
+      "prompt": "A young cat has fibrin coating abdominal serosal surfaces. Which virus is associated with the FIP syndrome illustrated in the course specimen?",
+      "options": [
+        "Feline panleukopenia virus",
+        "Feline calicivirus",
+        "Feline coronavirus",
+        "Feline herpesvirus 1"
+      ],
+      "correctIndex": 2,
+      "explanation": "FIP is associated with systemic feline coronavirus infection and vascular inflammation.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/fip-serositis.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Feline coronavirus",
+          "fcov",
+          "feline enteric coronavirus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-19-plasmacytoma-amyloid": {
+      "key": "jeopardy-v5:exam2-19-plasmacytoma-amyloid",
+      "custom": true,
+      "lecture": "19",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 400,
+      "sourceSection": "Etiology",
+      "source": "L19 lecture PDF · slide/page 18 · original visual study question",
+      "prompt": "Which amyloid precursor category is associated with the deposits adjacent to neoplastic plasma cells?",
+      "options": [
+        "AA amyloid",
+        "IAPP amyloid",
+        "Aβ amyloid",
+        "AL amyloid"
+      ],
+      "correctIndex": 3,
+      "explanation": "Plasma cell dyscrasias may produce immunoglobulin light-chain-derived AL amyloid.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L19/plasmacytoma-amyloid.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "AL amyloid",
+          "al",
+          "light chain amyloid"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-22-coccidioides-granuloma": {
+      "key": "jeopardy-v5:exam2-22-coccidioides-granuloma",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "L22 lecture PDF · slide/page 34 · original visual study question",
+      "prompt": "Identify the fungal genus suggested by the illustrated spherule within a granuloma.",
+      "options": [
+        "Coccidioides",
+        "Blastomyces",
+        "Histoplasma",
+        "Cryptococcus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Spherules distinguish Coccidioides from budding yeasts.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/coccidioides-granuloma.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Coccidioides"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-21-margination-histo": {
+      "key": "jeopardy-v5:exam2-21-margination-histo",
+      "custom": true,
+      "lecture": "21",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "L21 lecture PDF · slide/page 22 · original visual study question",
+      "prompt": "Which leukocyte recruitment event is illustrated by cells lining the vessel wall?",
+      "options": [
+        "Diapedesis",
+        "Margination",
+        "Chemotaxis",
+        "Phagocytosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Margination brings leukocytes toward the endothelium before transmigration.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L21/margination-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Margination"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-22-granulation-tissue-histo": {
+      "key": "jeopardy-v5:exam2-22-granulation-tissue-histo",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Describe",
+      "source": "L22 lecture PDF · slide/page 40 · original visual study question",
+      "prompt": "Identify the repair tissue characterized by new capillaries and proliferating fibroblasts.",
+      "options": [
+        "Granulomatous inflammation",
+        "Coagulative necrosis",
+        "Granulation tissue",
+        "Mature adipose tissue"
+      ],
+      "correctIndex": 2,
+      "explanation": "Granulation tissue is vascular repair tissue, not a macrophage granuloma.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/granulation-tissue-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Granulation tissue"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-22-abscess-wall": {
+      "key": "jeopardy-v5:exam2-22-abscess-wall",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "L22 lecture PDF · slide/page 31 · original visual study question",
+      "prompt": "Which lesion has a central neutrophilic exudate surrounded by a fibrous wall?",
+      "options": [
+        "Empyema",
+        "Cellulitis",
+        "Hematoma",
+        "Abscess"
+      ],
+      "correctIndex": 3,
+      "explanation": "A localized encapsulated purulent collection favors abscess rather than diffuse cellulitis or pus in a pre-existing cavity.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/abscess-wall.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Abscess"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-26-papilloma-vs-scc-2": {
+      "key": "jeopardy-v5:exam2-26-papilloma-vs-scc-2",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "L26 lecture PDF · slide/page 25 · original visual study question",
+      "prompt": "What microscopic feature distinguishes the illustrated malignant squamous lesion from a benign papilloma?",
+      "options": [
+        "Invasion through the basement membrane",
+        "Surface keratinization",
+        "Papillary architecture",
+        "Increased epithelial thickness"
+      ],
+      "correctIndex": 0,
+      "explanation": "Invasion into underlying tissue establishes malignant behavior; papillary architecture and keratinization can occur in benign lesions.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/papilloma-vs-scc-2.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Invasion through the basement membrane"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v5:exam2-27-hsa-histo": {
+      "key": "jeopardy-v5:exam2-27-hsa-histo",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "L27 lecture PDF · slide/page 19 · original visual study question",
+      "prompt": "Which histologic architecture favors hemangiosarcoma rather than hemangioma?",
+      "options": [
+        "Uniform thin-walled channels with flattened bland endothelium",
+        "Irregular vascular channels lined by atypical endothelial cells",
+        "Orderly mature smooth muscle fascicles",
+        "Sheets of mature adipocytes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Atypical endothelial cells forming irregular vascular channels support malignant vascular differentiation.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/hsa-histo.jpg",
+      "needsFigure": true,
+      "typedAnswer": {
+        "answers": [
+          "Irregular vascular channels lined by atypical endothelial cells"
+        ],
+        "unordered": false
+      }
     }
   }
 }
