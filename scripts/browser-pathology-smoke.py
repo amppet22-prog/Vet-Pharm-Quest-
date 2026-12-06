@@ -156,7 +156,7 @@ try:
       if(!button)throw Error('No practice route');
       button.click();
     """)
-    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\\"answer:\\"]')"))
+    wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]')"""))
     back=driver.find_element(By.CSS_SELECTOR,".pf-context-back")
     assert back.is_displayed() and "Visual study guides" in back.text
     back.click()
