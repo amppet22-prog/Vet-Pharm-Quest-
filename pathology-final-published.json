@@ -3777,16 +3777,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question",
-      "prompt": "A bull has diffuse severe acute fibrinosuppurative inflammation of the tricuspid valve. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question · Course gross image and answer slide; microscopy details are constructed teaching clues, not documented findings from the original case.",
+      "prompt": "At necropsy, a bull's tricuspid valve is extensively covered by bulky, irregular yellow-tan and red deposits, obscuring its normal smooth surface. In this adapted practice scenario, microscopy shows abundant fibrin and neutrophils throughout the affected valve, with little organization or collagen deposition. Which complete morphologic diagnosis best fits?",
       "options": [
-        "Tricuspid valve: fibrosing endocarditis, diffuse, chronic, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, chronic-active, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, multifocal, acute, moderate",
         "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, acute, severe",
-        "Tricuspid valve: granulomatous endocarditis, multifocal, chronic, severe",
-        "Tricuspid valve: hemorrhagic endocarditis, focal, acute, moderate"
+        "Tricuspid valve: fibrinous endocarditis, diffuse, acute, severe"
       ],
       "correctIndex": 1,
-      "explanation": "The valve is the anatomic site, fibrinosuppurative endocarditis the process and modifier, followed by distribution, chronicity and severity.",
+      "explanation": "**Process and location:** Inflammation of the tricuspid valve is endocarditis.\n\n**Modifier:** Fibrin plus abundant neutrophils supports fibrinosuppurative rather than fibrinous inflammation alone.\n\n**Distribution:** Involvement throughout the valve supports diffuse rather than multifocal disease.\n\n**Chronicity:** Predominantly fibrin and neutrophils with little organization or collagen deposition supports acute inflammation. Established fibrosis, granulation tissue or organized vegetations alongside active inflammation would support chronic-active disease. Neutrophils alone cannot establish duration.\n\n**Severity:** Extensive bulky deposits obscuring normal valve architecture support severe involvement rather than moderate disease.\n\n**Course diagnosis:** Tricuspid valve: endocarditis, fibrinosuppurative, diffuse, severe, acute.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
