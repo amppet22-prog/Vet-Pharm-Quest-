@@ -88,6 +88,37 @@ try:
     """)
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
     assert "Lawsonia" in driver.find_element(By.ID,"modalBody").text or "proliferative enteropathy" in driver.find_element(By.ID,"modalBody").text.lower()
+    # Back returns to the originating filtered pathway, without replacing a question session.
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    wait.until(lambda _: "Etiology Pathways" in driver.find_element(By.ID,"modalBody").text)
+    driver.execute_script("""
+      document.querySelector('[data-pfinal-etio-search]').value='Lawsonia';
+      document.querySelector('[data-pfinal=etiosearch]').click();
+      const s=document.querySelector('[data-pfinal-etio-direction]');
+      s.value='site';s.dispatchEvent(new Event('change',{bubbles:true}));
+      const c=document.querySelector('[data-pathway-id=lawsonia]');
+      c.open=true;c.querySelector('[data-pfinal^="pathpractice:association"]').click();
+    """)
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
+    driver.execute_script("""
+      document.querySelector('[data-pfinal^="answer:"]').click();
+      const submit=document.querySelector('[data-pfinal=submitmulti]');if(submit)submit.click();
+    """)
+    wait.until(lambda _: driver.execute_script("return !document.querySelector('[data-pfinal=next]').disabled"))
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    assert driver.execute_script("""
+      return document.querySelector('[data-pfinal-etio-search]').value==='Lawsonia'
+      && document.querySelector('[data-pfinal-etio-direction]').value==='site'
+      && document.querySelector('[data-pathway-id=lawsonia]').open;
+    """), "Pathway filters or open card lost on Back"
+    driver.execute_script("document.querySelector('[data-pathway-id=lawsonia] [data-pfinal^=\"pathpractice:association\"]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=next]')&&!document.querySelector('[data-pfinal=next]').disabled"))
+    driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
+    wait.until(lambda _: "Session complete" in driver.find_element(By.ID,"modalBody").text)
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    assert driver.execute_script("return document.querySelector('[data-pfinal-etio-search]').value==='Lawsonia'")
+    driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
+    assert "General pathology final review" in driver.find_element(By.ID,"modalBody").text
     driver.execute_script("window.VPQ_PATH_FINAL.open()")
     driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
