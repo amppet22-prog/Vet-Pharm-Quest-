@@ -137,8 +137,43 @@ try:
     for lecture, caption, ids in figure_sets:
         driver.execute_script("window.VPQ_PATH_MCQ_CENTER.coverage()")
         driver.execute_script("document.querySelector(arguments[0]).click()", f'[data-pathmcq-learn="{lecture}"]')
-        captions = driver.find_elements(By.CSS_SELECTOR, "#modalBody figcaption")
-        assert sum(caption in c.get_attribute("textContent") for c in captions) >= len(ids)
+        # Validate the actual lecture and each distinct source association, not
+        # the number of caption nodes (one image can carry multiple credits).
+        try:
+            wait.until(lambda _: driver.execute_script("""
+              const title = document.querySelector('#modalTitle')?.textContent || '';
+              return new RegExp('L' + arguments[0] + '\\\\b').test(title);
+            """, lecture))
+            expected_figures = driver.execute_script("""
+              const questions = window.VPQ_PATH_MCQ_CENTER.collect(String(arguments[0]));
+              return arguments[1].map(id => {
+                const q = questions.find(x => x.stableID === id);
+                return q ? {id, url: q.courseReferenceImage, caption: q.figureCaption,
+                            verified: q.verifiedImage === true} : {id};
+              });
+            """, lecture, ids)
+            assert all(q.get("url") and q.get("caption") and q.get("verified")
+                       for q in expected_figures), expected_figures
+            assert all(caption in q["caption"] for q in expected_figures), expected_figures
+            wait.until(lambda _: driver.execute_script("""
+              const figures = [...document.querySelectorAll('#modalBody figure')];
+              return arguments[0].every(q => figures.some(f => {
+                const img = f.querySelector('img'), cap = f.querySelector('figcaption');
+                return img && cap &&
+                  new URL(img.getAttribute('src'), document.baseURI).href ===
+                  new URL(q.url, document.baseURI).href &&
+                  cap.textContent.includes(q.caption);
+              }));
+            """, expected_figures))
+        except Exception:
+            print("Lecture verification failure:", lecture, driver.execute_script("""
+              return {title: document.querySelector('#modalTitle')?.textContent,
+                      captions: [...document.querySelectorAll('#modalBody figcaption')].map(c=>c.textContent),
+                      sectionCount: window.VPQ_PATH_LECTURE_LEARN?.[String(arguments[0])]?.sections?.length};
+            """, lecture), flush=True)
+            print("Browser logs:", driver.get_log("browser"), flush=True)
+            shot("pathology-lecture-" + str(lecture) + "-failure")
+            raise
         for question_id in ids:
             driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, arguments[0])", str(lecture))
             selector = f'[data-pathmcq-openone="{question_id}"]'
