@@ -81,6 +81,15 @@ try:
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=etiohome]')"))
     driver.execute_script("document.querySelector('[data-pfinal=etiohome]').click()")
     wait.until(lambda _: len(driver.find_elements(By.CSS_SELECTOR, ".pf-etio-card")) == 100)
+    # Every visible etiology pathway has at least two eligible linked questions.
+    assert driver.execute_script("""
+      const cards=[...document.querySelectorAll('.pf-etio-card')];
+      return cards.length===100&&cards.every(c=>{
+        const b=c.querySelector('[data-pfinal^="pathpractice:association"]');
+        return b&&!b.disabled&&Number(b.textContent.match(/(\\d+) questions/)?.[1]||0)>=2;
+      });
+    """), "Single-question or unavailable etiology pathway remains"
+
     assert driver.execute_script("""
       const ids=['ehv','fip','tyzzer','cav-hep','rumen-liver','bacillary-hb',
         'sys-salmonella','parvo-crypt','rota','phf','ovis','bcanis','lepto-renal',
