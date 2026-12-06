@@ -1245,8 +1245,9 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-patient-cases-uploaded.js?v=20261121-pharm-comprehensive-audit2"></script>
 <script src="pharm-drug-mastery.js?v=20261206-readable-review1"></script>
 <script src="pharm-library-lecture.js?v=20261204-lib-lecture1"></script>
-<script src="pharm-exam1-unit.js?v=20261204-pe1-cases1"></script>
-<script src="pharm-exam2-unit.js?v=20261204-pe2-cases1"></script>
+<script src="pharm-quick-editor.js?v=20261206-1"></script>
+<script src="pharm-exam1-unit.js?v=20261206-quick-editor1"></script>
+<script src="pharm-exam2-unit.js?v=20261206-quick-editor1"></script>
 <script src="multistep-clinical-rounds-v1.js?v=20261121-clinical-rounds8"></script>
 <script src="hospital-patient-journeys-20261121.js?v=20261121-hospital-flow8"></script>
 <script src="pharm-exam2-objective-cards.js?v=20261123-classib-iv-fix25"></script>
@@ -1708,7 +1709,7 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 /* Explanations support **bold**, *italic*, paragraphs (vpq-rich-text.js); raw HTML stays escaped. */
 function vpqRichWhy(v){return window.VPQ_RICH?window.VPQ_RICH.render(v):escapeHtml(v)}
 function patch(obj,type){return {...obj,...(edits[type]?.[obj.id]||{})}}
-function dataCases(){return D.cases.concat(window.VPQ_CLINICAL_PRACTICE?.caseFiles||[],window.VPQ_NAVLE_EXPANSION?.caseFiles||[],window.VPQ_CLINPATH_LAB?.cases||[],window.VPQ_ADVANCED_LAB?.cases||[],window.VPQ_SURGERY_NECROPSY?.caseFiles||[],window.VPQ_BLOOD_SMEAR_LAB?.cases||[],window.VPQ_PATHOGEN_ATLAS?.cases||[],window.VPQ_PHARM_EXAM2_PATIENT_FILES||[],window.VPQ_MULTISTEP_CLINICAL_ROUNDS?.caseFiles||[],window.VPQ_HOSPITAL_JOURNEYS?.caseFiles||[]).map(x=>patch(x,'cases'))} function dataDrugs(){return D.drugs.map(x=>patch(x,'drugs'))} function dataStudy(){return D.study.map(x=>patch(x,'study'))}
+function dataCases(){return D.cases.concat(window.VPQ_CLINICAL_PRACTICE?.caseFiles||[],window.VPQ_NAVLE_EXPANSION?.caseFiles||[],window.VPQ_CLINPATH_LAB?.cases||[],window.VPQ_ADVANCED_LAB?.cases||[],window.VPQ_SURGERY_NECROPSY?.caseFiles||[],window.VPQ_BLOOD_SMEAR_LAB?.cases||[],window.VPQ_PATHOGEN_ATLAS?.cases||[],window.VPQ_PHARM_EXAM2_PATIENT_FILES||[],window.VPQ_MULTISTEP_CLINICAL_ROUNDS?.caseFiles||[],window.VPQ_HOSPITAL_JOURNEYS?.caseFiles||[]).map(x=>patch(x,'cases'))} function dataDrugs(){return D.drugs.map(x=>patch(x,'drugs'))} function dataStudy(){return D.study.map(x=>window.VPQ_PHARM_QUICK_EDITOR?.study(patch(x,'study'))||patch(x,'study'))}
 // Keep the last visited room independently of large save-state objects.
 const LAST_ROOM_KEY='vpq-v2-last-visited-room';
 const SESSION_ROOM_KEY='vpq-v2-session-room';
@@ -5231,6 +5232,7 @@ const vpqPharmNext=window.VPQ_PHARM_NEXT;
 const vpqExam2QuickRecall=window.VPQ_PHARM_EXAM2_FLASHCARDS;
 vpqExam2QuickRecall?.init($('modalBody'),showModal,id=>{if(vpqPharmNext?.lectures?.some(x=>x.id===id))return vpqPharmNextLesson(id);master27.selected=[id];return launch27('learn')},id=>{if(/^Lecture (1[0-9]|20)$/.test(id))return vpqExam2HighYield('questions',id);master27.selected=[id];return launch27('quiz')},id=>window.VPQ_LAUNCH_PHARM_DRUG_MATCH?.(id));
 window.VPQ_FLASHCARD_OWNER?.load?.().catch(()=>{});
+window.VPQ_PHARM_QUICK_EDITOR?.load().catch(()=>{});
 const vpqExam2Interactive=window.VPQ_PHARM_EXAM2_INTERACTIVE;
 const vpqExam2Anatomy=window.VPQ_PHARM_EXAM2_VISUAL_ANATOMY;
 vpqExam2Anatomy?.init({modalBody:$('modalBody'),showModal,openStudy:()=>vpqPharmNextMenu()});

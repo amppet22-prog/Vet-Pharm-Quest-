@@ -284,17 +284,20 @@ let L={i:0,k:-1,ans:{},ok:{},ord:{},reward:''};
 function lesson(i){L={i,k:-1,ans:{},ok:{},ord:{},reward:''};const l=LESSONS[i];
  shell(l.icon+' Lesson '+(i+1)+' · '+l.title,nb((i>0?btn('lesson-'+(i-1),'‹ Lesson '+i):'')+(i<LESSONS.length-1?btn('lesson-'+(i+1),'Lesson '+(i+2)+' ›'):''))+'<small style="color:#4a6587;font-weight:800">'+E(l.lec)+' · Dr. Carlson</small>'+l.body()+
   '<div style="text-align:center;margin:6px 0">'+btn('check','✅ Quick check (5 questions)','background:#24466e;color:#fff;border-color:#24466e;font-weight:800;padding:8px 16px')+'</div>');}
+function starCard(c,origin){return {id:'study-'+c.id,front:c.q,back:c.a+(c.ex?'\nWhy: '+c.ex:''),subject:'Pharmacology',origin:origin||'Exam 2 lecture review'}}
+function starButton(c){const on=!!window.VPQ_STARRED?.has?.('study-'+c.id);return btn('toggle-star',on?'★ Starred · remove':'☆ Star for review','background:#fff2ce')}
+function toggleLectureStar(c,origin){const a=window.VPQ_STARRED;if(!a||!c)return;if(a.has('study-'+c.id))a.remove('study-'+c.id);else a.save(starCard(c,origin))}
 function quick(){const l=LESSONS[L.i],k=L.k;
  if(k>=l.check.length){const sc=Object.values(L.ok).filter(Boolean).length;save(s=>{s.lessons=s.lessons||{};s.lessons[l.id]={score:Math.max(s.lessons[l.id]?.score||0,sc)}});
   return shell('✅ Quick check · '+l.title,nb()+box('',(sc>=4?'<b style="color:#1d5e36;font-size:16px">🎉 '+sc+' / 5</b><p>Nice, you\'ve got this lesson.</p>':'<b style="color:#8a4a0c;font-size:16px">'+sc+' / 5</b><p>Worth a second look before moving on.</p>')+'<div style="display:flex;flex-wrap:wrap;gap:6px">'+btn('lesson-'+L.i,'↺ Review the lesson')+btn('check','↻ Retake (reshuffled)')+(L.i<LESSONS.length-1?btn('lesson-'+(L.i+1),'Next lesson ›','font-weight:800'):'')+'</div>'))}
- const it=l.check[k],o=L.ord[k]||(L.ord[k]=rshuffle(it.o)),ch=L.ans[k];
- shell('✅ Quick check · '+l.title,nb(btn('lesson-'+L.i,'↺ Back to the lesson'))+'<small style="color:#5d6d84">Question '+(k+1)+' of '+l.check.length+'</small>'+box('','<b style="font-size:14.5px">'+RT(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim')).join('')+
+ const it=window.VPQ_PHARM_QUICK_EDITOR?.apply(l.check[k])||l.check[k],o=L.ord[k]||(L.ord[k]=rshuffle(it.o)),ch=L.ans[k];
+ shell('✅ Quick check · '+l.title,nb(btn('lesson-'+L.i,'↺ Back to the lesson')+btn('edit-quick','✏️ Edit Question')+starButton(it)+btn('star-review','★ Pharmacology starred review'))+'<small style="color:#5d6d84">Question '+(k+1)+' of '+l.check.length+'</small>'+box('','<b style="font-size:14.5px">'+RT(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim')).join('')+
   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+(L.reward?' '+E(L.reward):'')+'</p><div style="margin:4px 0 0;font-size:13.5px">'+RT(it.ex)+'</div><div style="text-align:right">'+btn('qnext',k<l.check.length-1?'Next question ›':'See score ›','font-weight:800')+'</div>':'')));}
 
 let R={list:[],at:0,ch:{},ord:[],title:'',reward:''};
-function run(list,title){if(!list.length)return shell('Nothing here yet',nb()+'<p>No questions in this set.</p>');R={list,at:0,ch:{},ord:list.map(x=>rshuffle(x.o)),title,reward:''};rr()}
+function run(list,title){list=list.map(c=>window.VPQ_PHARM_QUICK_EDITOR?.apply(c)||c);if(!list.length)return shell('Nothing here yet',nb()+'<p>No questions in this set.</p>');R={list,at:0,ch:{},ord:list.map(x=>rshuffle(x.o)),title,reward:''};rr()}
 function rr(){const it=R.list[R.at],n=R.list.length,o=R.ord[R.at],ch=R.ch[R.at];
- shell('🎯 '+R.title,nb()+'<small style="color:#5d6d84">'+(R.at+1)+' of '+n+' · '+E(it.lec)+' · '+E(it.lesson)+'</small>'+box('','<b style="font-size:14.5px">'+RT(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim')).join('')+
+ shell('🎯 '+R.title,nb(btn('edit-run','✏️ Edit Question')+starButton(it)+btn('star-review','★ Pharmacology starred review'))+'<small style="color:#5d6d84">'+(R.at+1)+' of '+n+' · '+E(it.lec)+' · '+E(it.lesson)+'</small>'+box('','<b style="font-size:14.5px">'+RT(it.q)+'</b>'+o.map((x,i)=>optBtn(i,x,ch===undefined?'':x===it.a?'g':i===ch?'o':'dim')).join('')+
   (ch!==undefined?'<p style="margin:6px 0 0;font-weight:700;color:'+(o[ch]===it.a?'#1d5e36':'#8a4a0c')+'">'+(o[ch]===it.a?'✓ Correct.':'Not quite — the answer is in green.')+(R.reward?' '+E(R.reward):'')+'</p><div style="margin:4px 0 0;font-size:13.5px">'+RT(it.ex)+'</div>':''))+
   '<div style="display:flex;justify-content:space-between;gap:6px">'+(R.at>0?btn('prev','‹ Previous'):'<span></span>')+(R.at<n-1?btn('next','Next ›','font-weight:800'):btn('redo','↻ Repeat (reshuffled)'))+'</div>');}
 function rec(id,ok){save(s=>{s.attempts=s.attempts||{};s.attempts[id]={ok}});return award(id,ok)}
@@ -313,7 +316,7 @@ function init(ctx){api=ctx;if(bound||!ctx?.body)return;bound=true;
  ctx.body.addEventListener('click',e=>{const b=e.target.closest('[data-vpqpe2],[data-vpqpe2-opt],[data-vpqpe2-cs]');if(!b||!ctx.body.contains(b))return;e.preventDefault();
   if(b.hasAttribute('data-vpqpe2-cs')){const [k,i]=b.getAttribute('data-vpqpe2-cs').split('|').map(Number),c=CASES[CS.i];if(CS.ch[k]!==undefined||k!==CS.step)return;CS.ch[k]=i;const ok=CS.ord[k][i]===c.steps[k].a;award(c.steps[k].id,ok);if(k<c.steps.length-1)CS.step=k+1;else{const sc=c.steps.filter((st,j)=>CS.ord[j][CS.ch[j]]===st.a).length;save(s=>{s.cases=s.cases||{};s.cases[c.id]={score:Math.max(s.cases[c.id]?.score||0,sc)}})}return cr()}
   if(b.hasAttribute('data-vpqpe2-opt')){const i=+b.getAttribute('data-vpqpe2-opt');
-   if(MODE==='quiz'){const l=LESSONS[L.i],k=L.k;if(k<0||k>=l.check.length||L.ans[k]!==undefined)return;L.ans[k]=i;const ok=L.ord[k][i]===l.check[k].a;L.ok[k]=ok;L.reward=rec(l.check[k].id,ok);return quick()}
+   if(MODE==='quiz'){const l=LESSONS[L.i],k=L.k;if(k<0||k>=l.check.length||L.ans[k]!==undefined)return;L.ans[k]=i;const ok=L.ord[k][i]===(window.VPQ_PHARM_QUICK_EDITOR?.apply(l.check[k])||l.check[k]).a;L.ok[k]=ok;L.reward=rec(l.check[k].id,ok);return quick()}
    if(MODE!=='run'||R.ch[R.at]!==undefined)return;R.ch[R.at]=i;const it=R.list[R.at];R.reward=rec(it.id,R.ord[R.at][i]===it.a);return rr()}
   const a=b.getAttribute('data-vpqpe2');
   if(a==='home'){MODE='';return home()}if(a==='back'){MODE='';return back?.onBack?back.onBack():home()}
@@ -321,7 +324,10 @@ function init(ctx){api=ctx;if(bound||!ctx?.body)return;bound=true;
   if(a.startsWith('lec|')){MODE='';back=null;return openLecture(a.slice(4))}
   if(a.startsWith('lesson-')){MODE='';return lesson(+a.slice(7))}
   if(a.startsWith('case-')){MODE='';return caseOpen(+a.slice(5))}
-  if(a==='check'){MODE='quiz';L.k=0;L.ord={};L.ans={};L.ok={};L.reward='';return quick()}
+  if(a==='check'){MODE='quiz';L.k=0;L.ord={};L.ans={};L.ok={};L.reward='';return window.VPQ_PHARM_QUICK_EDITOR?.load().then(()=>quick())||quick()}
+  if(a==='star-review')return window.VPQ_STARRED?.open?.('Pharmacology');
+  if(a==='toggle-star'){if(MODE==='quiz'){const l=LESSONS[L.i],c=l.check[L.k];if(c)toggleLectureStar(window.VPQ_PHARM_QUICK_EDITOR?.apply(c)||c,l.lec);return quick()}if(MODE==='run'){const c=R.list[R.at];if(c)toggleLectureStar(c,c.lec);return rr()}return}
+  if(a==='edit-quick'||a==='edit-run'){const editor=window.VPQ_PHARM_QUICK_EDITOR;if(!editor)return;const isQuick=a==='edit-quick',card=isQuick?LESSONS[L.i].check[L.k]:R.list[R.at];if(!card)return;return editor.editor(api,card,"Exam 2 lecture run-through · Dr. Carlson slides and recordings (your Exam 2 study guide)",changed=>{if(changed){const updated=editor.apply(card);if(window.VPQ_STARRED?.has?.('study-'+card.id))window.VPQ_STARRED.save(starCard(updated,isQuick?LESSONS[L.i].lec:card.lec));if(isQuick){delete L.ord[L.k];delete L.ans[L.k];delete L.ok[L.k];L.reward=''}else{R.list[R.at]=editor.apply(card);R.ord[R.at]=rshuffle(R.list[R.at].o);delete R.ch[R.at];R.reward=''}}return isQuick?quick():rr()})}
   if(a==='qnext'){L.k++;L.reward='';return quick()}
   if(a.startsWith('run|')){MODE='run';const c=a.slice(4),at=store().attempts||{},all=allChecks();
    if(c==='miss')return run(rshuffle(all.filter(x=>at[x.id]?.ok===false)),'Exam 2 · review missed');
@@ -332,6 +338,6 @@ function init(ctx){api=ctx;if(bound||!ctx?.body)return;bound=true;
 function open(o){back=o||back;home()}
 function openLecture(lec,o){back=o||back;const i=LESSONS.findIndex(l=>l.lec===lec||l.lec.replace('Lectures','Lecture')===lec);return i<0?home():lesson(i)}
 /* Exam 2 study-pool format: {id, lecture, topic, q, options, answer(index), why, source} */
-function studyItems(){return [...LESSONS.flatMap(l=>l.check.map(c=>({lec:l.lec,title:l.title,c}))),...PRACTICE.map(c=>({lec:c.lec,title:'Extra practice',c}))].map(({lec,title,c})=>({id:c.id,lecture:lec,topic:'Lecture run-through · '+title,q:c.q,options:c.o.slice(),answer:c.o.indexOf(c.a),why:c.ex,source:'Exam 2 lecture run-through · Dr. Carlson slides and recordings (your Exam 2 study guide)'}))}
+function studyItems(){return [...LESSONS.flatMap(l=>l.check.map(c=>({lec:l.lec,title:l.title,c}))),...PRACTICE.map(c=>({lec:c.lec,title:'Extra practice',c}))].map(({lec,title,c})=>({id:c.id,lecture:lec,topic:'Lecture run-through · '+title,q:c.q,options:c.o.slice(),answer:c.o.indexOf(c.a),why:c.ex,source:'Exam 2 lecture run-through · Dr. Carlson slides and recordings (your Exam 2 study guide)'})).map(c=>window.VPQ_PHARM_QUICK_EDITOR?.study(c)||c)}
 window.VPQ_PHARM_EXAM2_UNIT=Object.freeze({init,open,home:open,openLecture,studyItems,lessons:LESSONS.length,cases:CASES.length,audit:()=>({lessons:LESSONS.map(l=>({id:l.id,lec:l.lec,title:l.title,check:l.check})),cases:CASES,practice:PRACTICE})});
 })();
