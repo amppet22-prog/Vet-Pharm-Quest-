@@ -2054,8 +2054,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 400,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question",
-      "prompt": "A bovid has a large thick-walled hepatic cavity filled with opaque yellow necrotic material. Which diagnosis best identifies the primary lesion rather than the adjacent reaction?",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 30–33 · original question · Representative teaching photograph (not necessarily original case specimen): Lecture 61 · slide 38 (original practice question)",
+      "prompt": "A bovid has a large thick-walled hepatic cavity filled with opaque yellow necrotic material. Which diagnosis best identifies the primary lesion rather than the adjacent reaction? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Diffuse hepatitis",
         "Locally extensive chronic hepatic abscess",
@@ -2065,7 +2065,9 @@
       "correctIndex": 1,
       "explanation": "The encapsulated collection of purulent necrotic debris supports an abscess; adjacent hepatitis is secondary.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam3/L38/feedlot-abscess.jpg",
+      "needsFigure": true
     },
     "jeopardy-v1:concentric": {
       "key": "jeopardy-v1:concentric",
@@ -2214,8 +2216,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 500,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 37–42 · original question",
-      "prompt": "A calf has sharply demarcated firm dark red pulmonary consolidation. Bronchioles and adjacent alveoli contain abundant neutrophils and increased macrophages. The course case is severe and subacute. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 37–42 · original question · Representative teaching photograph (not necessarily original case specimen): L57 lecture PDF · slide/page 12",
+      "prompt": "A calf has sharply demarcated firm dark red pulmonary consolidation. Bronchioles and adjacent alveoli contain abundant neutrophils and increased macrophages. The course case is severe and subacute. Which morphologic diagnosis fits? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Lung: pneumonia, interstitial, diffuse, chronic, moderate",
         "Lung: pneumonia, granulomatous, multifocal, chronic, severe",
@@ -2225,7 +2227,9 @@
       "correctIndex": 3,
       "explanation": "Airway-centered neutrophilic inflammation spreading into the adjacent alveoli is suppurative bronchopneumonia; a sharply demarcated area of consolidation is locally extensive. Morphologic diagnoses follow organ → process → distribution → chronicity → severity, and the stem supplies subacute and severe. Macrophages accompany the subacute reaction.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/suppurative-bp-cranioventral.jpg",
+      "needsFigure": true
     },
     "jeopardy-v1:gi-ulcer": {
       "key": "jeopardy-v1:gi-ulcer",
@@ -2490,8 +2494,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 500,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 3–6 · original question",
-      "prompt": "A dog's brain has multifocal black-red rounded lesions throughout gray and white matter. Histology shows irregular blood-filled channels lined by atypical spindle cells. Which diagnosis best integrates distribution and architecture?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 3–6 · original question · Representative teaching photograph (not necessarily original case specimen): L69 lecture PDF · slide/page 24",
+      "prompt": "A dog's brain has multifocal black-red rounded lesions throughout gray and white matter. Histology shows irregular blood-filled channels lined by atypical spindle cells. Which diagnosis best integrates distribution and architecture? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Multifocal metastatic melanoma",
         "Metastatic hemangiosarcoma",
@@ -2501,7 +2505,9 @@
       "correctIndex": 1,
       "explanation": "Neoplastic vascular channels support hemangiosarcoma. Widespread multifocal distribution favors metastasis in this case.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam7/L69/metastatic-hsa.jpg",
+      "needsFigure": true
     },
     "jeopardy-v1:papilloma": {
       "key": "jeopardy-v1:papilloma",
@@ -2833,8 +2839,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 200,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 24–25 · original question",
-      "prompt": "At necropsy a patent fetal vessel connects the pulmonary artery and aorta. Which developmental abnormality is present?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 24–25 · original question · Representative teaching photograph (not necessarily original case specimen): L51 lecture PDF · slide/page 19",
+      "prompt": "At necropsy a patent fetal vessel connects the pulmonary artery and aorta. Which developmental abnormality is present? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Persistent right aortic arch",
         "Patent foramen ovale",
@@ -2851,7 +2857,9 @@
           "PDA"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/pda-ductus.jpg",
+      "needsFigure": true
     },
     "jeopardy-v2:pig-epicarditis": {
       "key": "jeopardy-v2:pig-epicarditis",
@@ -4109,8 +4117,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 300,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 9–10 · original question",
-      "prompt": "A calf is born with a small cerebellum. The lesion is attributed to fetal BVDV infection. Which interpretation best describes the timing of injury?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 9–10 · original question · Representative teaching photograph (not necessarily original case specimen): L6 lecture PDF · slide/page 14",
+      "prompt": "A calf is born with a small cerebellum. The lesion is attributed to fetal BVDV infection. Which interpretation best describes the timing of injury? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Acquired degeneration in adulthood",
         "Disruption of prenatal cerebellar development",
@@ -4120,7 +4128,9 @@
       "correctIndex": 1,
       "explanation": "Congenital cerebellar hypoplasia reflects disrupted development before birth.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/cerebellar-hypoplasia.jpg",
+      "needsFigure": true
     },
     "jeopardy-v2:neuro-mass-ddx": {
       "key": "jeopardy-v2:neuro-mass-ddx",
@@ -4312,8 +4322,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 100,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · GI pp. 23–24 · original question",
-      "prompt": "A newborn calf has milk emerging from its nostrils during feeding. Examination reveals a cleft in the hard palate. Which organ system is particularly vulnerable to secondary aspiration injury?",
+      "source": "Course practice PDF · GI pp. 23–24 · original question · Representative teaching photograph (not necessarily original case specimen): L59 lecture PDF · slide/page 29",
+      "prompt": "A newborn calf has milk emerging from its nostrils during feeding. Examination reveals a cleft in the hard palate. Which organ system is particularly vulnerable to secondary aspiration injury? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Urinary system",
         "Integumentary system",
@@ -4335,7 +4345,9 @@
           "pulmonary"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam6/L59/cleft-palate-gross.jpg",
+      "needsFigure": true
     },
     "jeopardy-v2:bvd-etiology": {
       "key": "jeopardy-v2:bvd-etiology",
@@ -4467,8 +4479,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 100,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 22–25 · original question",
-      "prompt": "A calf has a persistent communication between the two atria at the site of a normal fetal opening. Which developmental structure failed to close?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 22–25 · original question · Representative teaching photograph (not necessarily original case specimen): L52 lecture PDF · slide/page 8",
+      "prompt": "A calf has a persistent communication between the two atria at the site of a normal fetal opening. Which developmental structure failed to close? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Ductus arteriosus",
         "Ductus venosus",
@@ -4484,7 +4496,9 @@
           "foramen ovale"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L52/pfo-probe.jpg",
+      "needsFigure": true
     },
     "jeopardy-v2:haemonchus-etiology": {
       "key": "jeopardy-v2:haemonchus-etiology",
@@ -4613,8 +4627,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 100,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question",
-      "prompt": "One kidney in a goat has a markedly dilated renal pelvis while the opposite kidney is unaffected. Which primary lesion is represented?",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 9–10 · original question · Representative teaching photograph (not necessarily original case specimen): L33 lecture PDF · slide/page 4",
+      "prompt": "One kidney in a goat has a markedly dilated renal pelvis while the opposite kidney is unaffected. Which primary lesion is represented? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Hydronephrosis",
         "Renal aplasia",
@@ -4630,7 +4644,9 @@
           "Hydronephrosis"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/hydronephrosis.jpg",
+      "needsFigure": true
     },
     "jeopardy-v2:renal-pulpy-etiology": {
       "key": "jeopardy-v2:renal-pulpy-etiology",
@@ -5558,8 +5574,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 400,
       "sourceSection": "Cases",
-      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question",
-      "prompt": "A growing pig has intestinal hemorrhage and a markedly thickened, corrugated mucosa centered near the ileocecal junction. Histology shows epithelial proliferation within crypts. Which agent best fits?",
+      "source": "Lecture 62 · GI – Small Intestines, Inflammatory Diseases (Bacteria) · course slides; original study question · Representative teaching photograph (not necessarily original case specimen): L62 lecture PDF · slide/page 35",
+      "prompt": "A growing pig has intestinal hemorrhage and a markedly thickened, corrugated mucosa centered near the ileocecal junction. Histology shows epithelial proliferation within crypts. Which agent best fits? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Salmonella Typhimurium",
         "Lawsonia intracellularis",
@@ -5577,7 +5593,9 @@
           "l intracellularis"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam6/L62/lawsonia-acute-hemorrhagic.jpg",
+      "needsFigure": true
     },
     "jeopardy-v3:lawsonia-hosepipe": {
       "key": "jeopardy-v3:lawsonia-hosepipe",
@@ -5885,8 +5903,8 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 400,
       "sourceSection": "Cases",
-      "source": "Pathology L62 Lawsonia; supplemental Microbiology Lecture 23, equine proliferative enteropathy · original study question",
-      "prompt": "A five-month-old foal has severe weight loss and ultrasonographic thickening of the small intestinal wall. Histology shows crypt epithelial hyperplasia rather than predominant mucosal necrosis. Which bacterial agent best fits?",
+      "source": "Pathology L62 Lawsonia; supplemental Microbiology Lecture 23, equine proliferative enteropathy · original study question · Representative teaching photograph (not necessarily original case specimen): L62 lecture PDF · slide/page 36",
+      "prompt": "A five-month-old foal has severe weight loss and ultrasonographic thickening of the small intestinal wall. Histology shows crypt epithelial hyperplasia rather than predominant mucosal necrosis. Which bacterial agent best fits? The accompanying photograph illustrates the lesion pattern; interpret the case using the supplied findings.",
       "options": [
         "Salmonella Typhimurium",
         "Lawsonia intracellularis",
@@ -5904,7 +5922,9 @@
           "l intracellularis"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam6/L62/lawsonia-horse.jpg",
+      "needsFigure": true
     },
     "jeopardy-v3:lawsonia-foal-region": {
       "key": "jeopardy-v3:lawsonia-foal-region",
