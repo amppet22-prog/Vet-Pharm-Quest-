@@ -4320,7 +4320,12 @@
       "typedAnswer": {
         "answers": [
           "respiratory system",
-          "respiratory tract"
+          "respiratory tract",
+          "respiratory",
+          "pulmonary system",
+          "lungs",
+          "lung",
+          "pulmonary"
         ],
         "unordered": false
       }
