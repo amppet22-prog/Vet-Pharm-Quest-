@@ -82,7 +82,7 @@ try:
         "At necropsy, a cow has dark hepatic migration tracts and adult flukes enclosed in thick, closed fibrous parenchymal cysts. Which association best explains the finding?",
         "A cow has adult giant liver flukes in closed fibrous parenchymal cysts with limited egg access to bile ducts. What host role does this represent?",
         "Which lesion location distinguishes the typical giant liver fluke infection in cattle from chronic Fasciola hepatica infection?",
-        "Why may fecal egg detection be limited in cattle infected with Fascioloides magna?",
+        "A cow and a deer both harbor adult Fascioloides magna. The cow has closed fibrous hepatic cysts; the deer has patent cysts. Why is fecal egg detection less reliable in the cow?",
     }
     assert driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text in fluke_prompts
     # Master the four distinct cards; a subsequent ordinary launch must not replay them.
@@ -152,7 +152,7 @@ try:
         "Which findings support porcine proliferative enteropathy? Select all that apply.",
         "In proliferative enteropathy caused by Lawsonia intracellularis, where does the characteristic proliferative response originate?",
         "A growing pig has marked ileal crypt hyperplasia and thickened corrugated mucosa. Which disease mechanism best accounts for this pattern?",
-        "Which patient is especially characteristic of porcine proliferative enteropathy?",
+        "A necropsy reveals markedly corrugated ileal mucosa with proliferation of immature crypt enterocytes. Which patient best matches the classic course association?",
     }
     actual_prompt = driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text
     assert actual_prompt in lawsonia_prompts, f"Unexpected Lawsonia pathway question: {actual_prompt}"
