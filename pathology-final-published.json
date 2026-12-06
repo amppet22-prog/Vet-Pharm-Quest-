@@ -12474,6 +12474,31 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": false
+    },
+    "75:l75-upload-081": {
+      "key": "75:l75-upload-081",
+      "custom": false,
+      "lecture": "75",
+      "typedAnswer": null,
+      "sourceSection": "Weather ulcerative posthitis (pizzle rot): gross progression",
+      "prompt": "An animal develops a small yellow necrotic lesion at the preputial orifice. Over time, the lesion ulcerates and expands, resulting in granulation tissue formation, stenosis, and accumulation of urine within the prepuce. Which diagnosis is most likely?",
+      "options": [
+        "Penile fibropapilloma",
+        "Squamous cell carcinoma",
+        "Ulcerative posthitis",
+        "Persistent frenulum"
+      ],
+      "correctIndex": 2,
+      "correctIndices": null,
+      "category": "general",
+      "difficulty": "Applied",
+      "explanation": "",
+      "source": "75",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": false
     }
   }
 }
