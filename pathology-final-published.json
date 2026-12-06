@@ -3721,7 +3721,7 @@
       "jeopardyPoints": 100,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Cardiac, Respiratory pp. 32–33 · original question",
-      "prompt": "Which cell lineage defines lymphoma involving the bovine heart?",
+      "prompt": "Which specific cell lineage defines lymphoma involving the bovine heart (rather than its broad cytologic category)?",
       "options": [
         "Lymphoid cells",
         "Cardiomyocytes",
@@ -3729,7 +3729,7 @@
         "Fibroblasts"
       ],
       "correctIndex": 0,
-      "explanation": "Lymphoma is a neoplasm of lymphoid cells, regardless of affected organ.",
+      "explanation": "Lymphoma arises from lymphoid cells. Round cell is its broad cytologic category; lymphoid cells are the specific lineage.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
@@ -4014,7 +4014,7 @@
       "jeopardyPoints": 100,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 3–6 · original question",
-      "prompt": "Hemangiosarcoma is a malignant neoplasm of which cell lineage?",
+      "prompt": "Hemangiosarcoma arises from which specific cell type (not the broad neoplastic category)?",
       "options": [
         "Meningothelial cells",
         "Melanocytes",
@@ -4022,14 +4022,17 @@
         "Lymphoid cells"
       ],
       "correctIndex": 2,
-      "explanation": "Hemangiosarcoma arises from vascular endothelial lineage.",
+      "explanation": "Hemangiosarcoma is a malignant mesenchymal neoplasm of vascular endothelial cells. Mesenchymal is the broad category; vascular endothelial cells are the specific cell of origin.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
         "answers": [
           "Vascular endothelial cells",
           "endothelial cells",
-          "vascular endothelium"
+          "vascular endothelium",
+          "endothelium",
+          "vascular endothelial cell",
+          "endothelial cell"
         ],
         "unordered": false
       }
@@ -4266,7 +4269,7 @@
       "jeopardyPoints": 200,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question",
-      "prompt": "Schwannoma, neurofibroma and perineurioma are differential diagnoses for a mass arising from a peripheral nerve. Which broad neoplastic category links them?",
+      "prompt": "What collective tumor family includes schwannomas, neurofibromas and perineuriomas?",
       "options": [
         "Peripheral nerve sheath tumors",
         "Neuroendocrine tumors",
@@ -4274,7 +4277,7 @@
         "Meningothelial tumors"
       ],
       "correctIndex": 0,
-      "explanation": "These neoplasms are associated with constituents of peripheral nerve sheaths. Specific classification requires histopathologic assessment.",
+      "explanation": "These are peripheral nerve sheath tumors (PNSTs), arising from components of peripheral nerve sheaths. This is a specific tumor family, not a broad cytologic category. Neural origin does not imply neuroendocrine differentiation.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
@@ -4282,7 +4285,10 @@
           "peripheral nerve sheath tumors",
           "peripheral nerve sheath tumours",
           "peripheral nerve sheath tumor",
-          "PNST"
+          "PNST",
+          "PNSTs",
+          "peripheral nerve sheath neoplasms",
+          "peripheral nerve sheath neoplasm"
         ],
         "unordered": false
       }
@@ -4825,6 +4831,260 @@
         "answers": [
           "Listeria monocytogenes",
           "L monocytogenes"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:hsa-broad-category": {
+      "key": "jeopardy-v2:hsa-broad-category",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Lecture 28 Neoplasia classification; course practice Neuro, Derm, Repro, Eyes, Ears pp. 3–6; original study question",
+      "prompt": "To which broad neoplastic category does hemangiosarcoma belong?",
+      "options": [
+        "Epithelial",
+        "Round cell",
+        "Mesenchymal",
+        "Neuroendocrine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hemangiosarcoma is mesenchymal; its specific cell of origin is vascular endothelium.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "mesenchymal",
+          "mesenchymal tumor",
+          "mesenchymal neoplasm",
+          "mesenchymal tumour",
+          "sarcoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:lymphoma-broad-category": {
+      "key": "jeopardy-v2:lymphoma-broad-category",
+      "custom": true,
+      "lecture": "53",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Lecture 28 Neoplasia – Round Cell; original study question",
+      "prompt": "In broad cytologic classification, to which category does lymphoma belong?",
+      "options": [
+        "Mesenchymal",
+        "Round cell",
+        "Neuroendocrine",
+        "Epithelial"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lymphoma is a round-cell neoplasm of lymphoid origin.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "round cell",
+          "round cells",
+          "round cell tumor",
+          "round cell neoplasm",
+          "round cell tumour"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:virchow-three-components": {
+      "key": "jeopardy-v2:virchow-three-components",
+      "custom": true,
+      "lecture": "12",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Virchow triad",
+      "source": "Pathology Exam 1 study guide and Exam 1 review recording; original study question",
+      "prompt": "Select all three independent components of Virchow’s triad.",
+      "options": [
+        "Endothelial injury",
+        "Abnormal blood flow",
+        "Hypercoagulability",
+        "Reduced plasma oncotic pressure",
+        "Increased lymphatic drainage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endothelial injury, abnormal flow (stasis or turbulence), and hypercoagulability predispose to thrombosis. Stasis and turbulence are examples of the same component.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "correctIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "jeopardy-v2:virchow-stasis": {
+      "key": "jeopardy-v2:virchow-stasis",
+      "custom": true,
+      "lecture": "12",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Virchow triad",
+      "source": "Pathology Exam 1 study guide and Exam 1 review recording; original study question",
+      "prompt": "An immobilized animal develops sluggish venous blood flow. Which component of Virchow’s triad does this illustrate?",
+      "options": [
+        "Endothelial injury",
+        "Hypercoagulability",
+        "Abnormal blood flow",
+        "Increased vascular permeability"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stasis is abnormal blood flow, one of the three components of Virchow’s triad.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "abnormal blood flow",
+          "stasis",
+          "blood stasis",
+          "venous stasis",
+          "altered blood flow"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:edema-four-mechanisms": {
+      "key": "jeopardy-v2:edema-four-mechanisms",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "Select all four mechanisms of edema taught in Lecture 10.",
+      "options": [
+        "Increased microvascular permeability",
+        "Increased intravascular hydrostatic pressure",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage",
+        "Increased plasma oncotic pressure",
+        "Decreased hydrostatic pressure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The four mechanisms are increased permeability, increased hydrostatic pressure, decreased oncotic pressure and decreased lymphatic drainage.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "correctIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "jeopardy-v2:edema-hydrostatic": {
+      "key": "jeopardy-v2:edema-hydrostatic",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "An animal with venous obstruction develops distal edema. Which primary fluid-balance mechanism explains it?",
+      "options": [
+        "Increased hydrostatic pressure",
+        "Increased microvascular permeability",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Venous obstruction increases upstream hydrostatic pressure and favors fluid filtration.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "increased hydrostatic pressure",
+          "increased intravascular hydrostatic pressure",
+          "increased capillary hydrostatic pressure"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:edema-permeability": {
+      "key": "jeopardy-v2:edema-permeability",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "Acute inflammation produces protein-rich interstitial fluid. Which edema mechanism is most directly responsible?",
+      "options": [
+        "Increased hydrostatic pressure",
+        "Increased microvascular permeability",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage"
+      ],
+      "correctIndex": 1,
+      "explanation": "Inflammatory mediators increase microvascular permeability, permitting protein and fluid escape.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "increased vascular permeability",
+          "increased microvascular permeability",
+          "increased permeability",
+          "increased capillary permeability"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:edema-lymphatic": {
+      "key": "jeopardy-v2:edema-lymphatic",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "A mass compresses local lymphatic vessels and regional edema develops. Which mechanism explains this?",
+      "options": [
+        "Increased hydrostatic pressure",
+        "Increased microvascular permeability",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage"
+      ],
+      "correctIndex": 3,
+      "explanation": "Obstruction reduces lymphatic removal of interstitial fluid.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "decreased lymphatic drainage",
+          "lymphatic obstruction",
+          "impaired lymphatic drainage",
+          "reduced lymphatic drainage"
         ],
         "unordered": false
       }
