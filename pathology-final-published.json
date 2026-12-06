@@ -6050,6 +6050,1657 @@
         ],
         "unordered": false
       }
+    },
+    "jeopardy-v4:resp-chylothorax": {
+      "key": "jeopardy-v4:resp-chylothorax",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L56 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "The opened thorax in this image is filled with opaque, milky white fluid. What is this effusion called?",
+      "options": [
+        "Hydrothorax",
+        "Chylothorax",
+        "Pyothorax",
+        "Hemothorax"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chylothorax is milky white fluid with fat droplets, caused by impaired lymphatic drainage of chyle from the thoracic duct or right lymphatic duct (thoracic neoplasia, displaced organs such as PPDH, congenital anomaly, trauma or idiopathic). Hydrothorax is clear and watery, pyothorax is pus, and hemothorax is blood. Severe effusion causes compressive atelectasis.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/chylothorax.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "chylothorax",
+          "chylous effusion"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-eiph": {
+      "key": "jeopardy-v4:resp-eiph",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "These lungs are from a racehorse, viewed dorsally. Both dorsocaudal lobes have large areas of dark blue-brown discoloration. What is this condition?",
+      "options": [
+        "Pulmonary thromboembolism",
+        "Equine multinodular pulmonary fibrosis",
+        "Exercise-induced pulmonary hemorrhage",
+        "Pulmonary congestion from heart failure"
+      ],
+      "correctIndex": 2,
+      "explanation": "EIPH causes dark brown discoloration of the dorsocaudal lobes from repeated bleeding. The lecture calls the cause controversial: laryngeal paralysis, bronchiolitis, very high pulmonary vascular pressure with low alveolar pressure during exercise, alveolar hypoxia and preexisting injury. Bilateral epistaxis points more to the lungs; unilateral epistaxis points more to the upper tract.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/eiph-lungs.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "exercise induced pulmonary hemorrhage",
+          "exercise-induced pulmonary hemorrhage",
+          "EIPH"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-atrophic-rhinitis": {
+      "key": "jeopardy-v4:resp-atrophic-rhinitis",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "These are snout cross-sections from pigs, ranging from normal to severe. The nasal conchae are progressively lost. What disease is this?",
+      "options": [
+        "Inclusion body rhinitis",
+        "Necrotic rhinitis (bullnose)",
+        "Enzootic nasal tumor",
+        "Progressive atrophic rhinitis"
+      ],
+      "correctIndex": 3,
+      "explanation": "In progressive atrophic rhinitis, toxin from toxigenic Pasteurella multocida (often with Bordetella bronchiseptica) blocks osteoblasts and promotes osteoclastic resorption of the conchal bone. The result is atrophic, asymmetric conchae, a deviated septum and, in severe cases, facial deformity. Genetics, environment and nutrition predispose.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/atrophic-rhinitis-grades.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "atrophic rhinitis",
+          "progressive atrophic rhinitis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-interstitial": {
+      "key": "jeopardy-v4:resp-interstitial",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "These lungs did not collapse when the chest was opened, and the arrows mark rib impressions. The airways had no visible exudate. Which pneumonia pattern is this?",
+      "options": [
+        "Interstitial pneumonia",
+        "Suppurative bronchopneumonia",
+        "Embolic pneumonia",
+        "Granulomatous pneumonia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Interstitial pneumonia is diffuse (sometimes dorsocaudal). The lungs are elastic or rubbery, fail to collapse and may show rib impressions, with no airway exudate. Acute injury hits type I pneumocytes or capillary endothelium (viruses, toxins, sepsis); the chronic hallmark is alveolar wall fibrosis. Bronchopneumonia is cranioventral with exudate in the airways.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/interstitial-1.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "interstitial pneumonia",
+          "interstitial"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-fipf": {
+      "key": "jeopardy-v4:resp-fipf",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This cat lung has a firm, nodular, cobblestone pleural surface that resembles a cirrhotic liver. What is it?",
+      "options": [
+        "Aelurostrongylus abstrusus infection",
+        "Feline idiopathic pulmonary fibrosis",
+        "Metastatic mammary carcinoma",
+        "Pulmonary cryptococcosis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Feline idiopathic pulmonary fibrosis is rare, progressive and fatal, with an uncertain cause. It forms multifocal firm, fibrotic subpleural nodules, and the lecture compares the pleura to nodular cirrhosis of the liver. Collagen expands the alveolar septa and limits gas exchange.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/fipf.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "feline idiopathic pulmonary fibrosis",
+          "idiopathic pulmonary fibrosis",
+          "pulmonary fibrosis",
+          "FIPF"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-metastatic-hsa": {
+      "key": "jeopardy-v4:resp-metastatic-hsa",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L58 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Many dark red nodules are scattered randomly through all lobes of this dog’s lung (histology below). Which tumor is most likely?",
+      "options": [
+        "Primary pulmonary carcinoma",
+        "Malignant mesothelioma",
+        "Metastatic hemangiosarcoma",
+        "Histiocytic sarcoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Random, multiple masses of varying size in several lobes mean metastasis: tumor emboli lodge first in the pulmonary capillaries. The lecture lists mesenchymal sources (osteosarcoma, hemangiosarcoma, malignant melanoma) and epithelial sources (mammary, thyroid, uterine). Blood-red nodules fit hemangiosarcoma. A primary carcinoma is usually a solitary mass.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/metastatic-hsa.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hemangiosarcoma",
+          "metastatic hemangiosarcoma",
+          "HSA"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-pulmonary-carcinoma": {
+      "key": "jeopardy-v4:resp-pulmonary-carcinoma",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L58 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An older dog has a single pale mass in one lung lobe (A). Histology (B) shows epithelial cells forming tubules. Which tumor is most likely?",
+      "options": [
+        "Pulmonary abscess",
+        "Metastatic osteosarcoma",
+        "Malignant mesothelioma",
+        "Primary pulmonary carcinoma"
+      ],
+      "correctIndex": 3,
+      "explanation": "Primary lung tumors are mostly malignant, and carcinomas (adenocarcinomas) are the most common. They usually form a solitary white-gray nodular mass, whereas metastases are random and multiple. Benign primary tumors (papilloma, adenoma) are rare.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/pulmonary-carcinoma-dog.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "pulmonary carcinoma",
+          "primary pulmonary carcinoma",
+          "pulmonary adenocarcinoma",
+          "lung carcinoma",
+          "adenocarcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-mesothelioma": {
+      "key": "jeopardy-v4:resp-mesothelioma",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L58 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Countless nodular and villous growths cover the parietal pleura of this animal, with effusion. Which tumor arises from the cells that line this surface?",
+      "options": [
+        "Mesothelioma",
+        "Thymoma",
+        "Hemangiosarcoma",
+        "Pulmonary carcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mesothelioma arises from mesothelial cells, the most numerous pleural cells, and forms innumerable nodular or villous growths with effusion. Chronic irritation also makes mesothelial cells reactive and proliferative, forming plaques or villi that are hard to tell from mesothelioma (L54).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/mesothelioma-pleura.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "mesothelioma",
+          "malignant mesothelioma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-nasal-carcinoma": {
+      "key": "jeopardy-v4:resp-nasal-carcinoma",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L58 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This dog’s CT (A) and nasal cross-section (B) show a mass destroying the turbinates. Which primary nasal tumor type is most common overall?",
+      "options": [
+        "Nasal chondrosarcoma",
+        "Nasal carcinoma",
+        "Nasal lymphoma",
+        "Squamous papilloma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Most nasal tumors are malignant. Carcinoma is the most common epithelial type and the most common overall, and chondrosarcoma is the most common mesenchymal type. They are locally destructive, metastasize late, and carry a poor prognosis because of local invasion. Benign papillomas and adenomas are uncommon.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/nasal-carcinoma-dog.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "nasal carcinoma",
+          "carcinoma",
+          "nasal adenocarcinoma",
+          "adenocarcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-ent-sheep": {
+      "key": "jeopardy-v4:resp-ent-sheep",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L58 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This sheep head (A) has a mass in the ethmoid region; histology (B) shows glandular epithelium. Which diagnosis and behavior fit?",
+      "options": [
+        "Nasal adenocarcinoma; frequent metastasis to the lungs",
+        "Squamous cell carcinoma; spread to regional lymph nodes",
+        "Enzootic nasal tumor; locally invasive, does not metastasize",
+        "Oestrus ovis granuloma; inflammatory, not a neoplasm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Enzootic nasal tumor arises from the surface epithelium and glands of the ethmoidal conchae and is caused by retroviruses: ENTV-1 in sheep and ENTV-2 in goats. It is invasive but does not metastasize. Don’t confuse it with jaagsiekte (JSRV), the retroviral pulmonary adenocarcinoma.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/ent-sheep.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "enzootic nasal tumor",
+          "enzootic nasal tumour",
+          "enzootic nasal adenocarcinoma",
+          "ENT"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-edema-froth": {
+      "key": "jeopardy-v4:resp-edema-froth",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Pathology L56 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An animal with congestive heart failure died, and its opened trachea is shown (inset: alveoli). What does the stable white froth indicate?",
+      "options": [
+        "Aspiration pneumonia",
+        "Pulmonary hemorrhage",
+        "Pulmonary emphysema",
+        "Pulmonary edema"
+      ],
+      "correctIndex": 3,
+      "explanation": "Stable white froth in the airways, with heavy, wet, rubbery lungs and fluid oozing from cut surfaces, is pulmonary edema; the inset shows alveoli filled with pink fluid. Cardiogenic (hemodynamic) edema comes from raised hydrostatic pressure in CHF. Permeability edema comes from injury to pneumocytes or endothelium.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/edema-froth.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "pulmonary edema",
+          "edema",
+          "cardiogenic pulmonary edema"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-gp-mycosis": {
+      "key": "jeopardy-v4:resp-gp-mycosis",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 200,
+      "sourceSection": "Cases",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A horse had repeated unilateral epistaxis and then died of severe hemorrhage. The opened guttural pouch is shown. What caused the fatal bleeding?",
+      "options": [
+        "Fungal erosion of the internal carotid artery wall",
+        "Rupture of a progressive ethmoid hematoma",
+        "Exercise-induced pulmonary hemorrhage",
+        "Empyema eroding the maxillary artery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Guttural pouch mycosis (most often Aspergillus from moldy hay) forms dark necrotic plaques, usually unilateral. The fungus invades the mucosa and the internal carotid artery wall, causing erosion and hemorrhage. Damage to cranial nerves VII, IX, X, XI and XII in the pouch wall causes dysphagia and other signs. Empyema usually does NOT erode the artery.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/gp-mycosis.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:resp-requi": {
+      "key": "jeopardy-v4:resp-requi",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A 2-month-old foal had fever and cough. Its lungs, shown here, have many raised yellow-white abscesses. Which agent is most likely?",
+      "options": [
+        "Streptococcus equi subsp. zooepidemicus",
+        "Rhodococcus equi",
+        "Actinobacillus equuli",
+        "Klebsiella pneumoniae"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rhodococcus equi causes suppurative bronchopneumonia in foals that progresses to pulmonary abscesses (pyogranulomas). It is an intracellular gram-positive bacterium that survives inside macrophages by blocking phagosome–lysosome fusion. It persists in soil from fecal shedding and also has an intestinal form (L62).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/requi-lung.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "rhodococcus equi",
+          "R equi",
+          "rhodococcus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-app": {
+      "key": "jeopardy-v4:resp-app",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A grower pig died suddenly. The lung has a dark red-black necrotic area in the caudodorsal lobe with fibrin on the pleura. Which agent is most likely?",
+      "options": [
+        "Mycoplasma hyopneumoniae",
+        "Pasteurella multocida",
+        "Actinobacillus pleuropneumoniae",
+        "Swine influenza virus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Porcine pleuropneumonia (A. pleuropneumoniae) is a highly contagious, necrotizing fibrinohemorrhagic pneumonia with extensive pleural fibrin, usually caudodorsal. Apx exotoxins kill macrophages and endothelium, and it can cause disease without a primary viral infection. M. hyopneumoniae (enzootic pneumonia) is a cranioventral consolidation.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/app-lung.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "actinobacillus pleuropneumoniae",
+          "APP",
+          "A pleuropneumoniae",
+          "porcine pleuropneumonia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-paraquat": {
+      "key": "jeopardy-v4:resp-paraquat",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog got into an herbicide shed. Its lungs are heavy, dark red, hemorrhagic and edematous. Which cell turns the toxin into free radicals, and what follows if the dog survives?",
+      "options": [
+        "Alveolar macrophages; granulomatous pneumonia",
+        "Type II pneumocytes; bronchiectasis",
+        "Goblet cells; chronic bronchitis",
+        "Club cells; progressive interstitial fibrosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Paraquat accumulates in the lung. Club cells produce toxic metabolites through redox cycling and free radicals, injuring club cells, type I and II pneumocytes and endothelium. Early lesions are diffuse edema and hemorrhage; survivors develop progressive interstitial fibrosis. Exposure is by ingestion or inhalation, and it is often fatal.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/paraquat.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:resp-dictyocaulus": {
+      "key": "jeopardy-v4:resp-dictyocaulus",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "The opened bronchi of a grazing calf contain frothy fluid and many slender white worms. Which parasite is this?",
+      "options": [
+        "Dictyocaulus viviparus",
+        "Muellerius capillaris",
+        "Aelurostrongylus abstrusus",
+        "Metastrongylus apri"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dictyocaulus viviparus is the bovine lungworm. It causes verminous bronchitis/pneumonia; adults live in the bronchi, mainly in the caudal lobes, and the dorsocaudal lung has dark gray depressed areas of atelectasis. Muellerius affects sheep and goats, Aelurostrongylus cats, and Metastrongylus pigs.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/dictyocaulus-2.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "dictyocaulus viviparus",
+          "D viviparus",
+          "dictyocaulus",
+          "bovine lungworm"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-oestrus": {
+      "key": "jeopardy-v4:resp-oestrus",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In this sagittal sheep head, the arrows point to larvae in the nasal passages and sinuses. Which agent is this?",
+      "options": [
+        "Dictyocaulus filaria",
+        "Oestrus ovis",
+        "Linguatula serrata",
+        "Gasterophilus intestinalis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oestrus ovis (the nasal bot) is a fly that deposits first-stage larvae in the nostrils. The larvae mature in the nasal passages and sinuses and cause catarrhal to suppurative rhinitis/sinusitis and obstruction. Mature larvae drop to the ground and pupate. Rarely, larvae penetrate the ethmoidal plate and cause meningitis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/oestrus-bots.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "oestrus ovis",
+          "nasal bot",
+          "O ovis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-histoplasma": {
+      "key": "jeopardy-v4:resp-histoplasma",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In this H&E section of dog lung, the macrophages are packed with tiny oval yeasts (arrow). Which fungus is this?",
+      "options": [
+        "Blastomyces dermatitidis",
+        "Cryptococcus neoformans",
+        "Histoplasma capsulatum",
+        "Coccidioides immitis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Histoplasma appears as tiny yeasts packed inside macrophages. Blastomyces is a larger yeast with a thick, double-contoured wall and broad-based budding; Cryptococcus has a thick clear capsule; Coccidioides forms large spherules with endospores. Histoplasmosis can also involve lymph nodes, spleen, intestine and liver.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/histo-histo.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "histoplasma capsulatum",
+          "histoplasma",
+          "histoplasmosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-mbovis": {
+      "key": "jeopardy-v4:resp-mbovis",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 400,
+      "sourceSection": "Etiology",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This calf lung has a consolidated lobe full of well-delineated white caseonecrotic nodules (n = normal lung). Which agent is most likely?",
+      "options": [
+        "Mannheimia haemolytica",
+        "Mycobacterium bovis",
+        "Histophilus somni",
+        "Mycoplasma bovis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mycoplasma bovis causes caseonecrotic bronchopneumonia: numerous well-delineated caseonecrotic foci inside consolidated lung, worsened by stress, with bronchiectasis when long-standing. Bovine tuberculosis (Mycobacterium bovis) instead forms larger yellow caseous, often mineralized granulomas. Mannheimia causes fibrinous bronchopneumonia with marbling.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/mbovis-1.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "mycoplasma bovis",
+          "mycoplasma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-aelurostrongylus": {
+      "key": "jeopardy-v4:resp-aelurostrongylus",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This cat lung has many small gray-white subpleural nodules. Which agent is the classic cause?",
+      "options": [
+        "Aelurostrongylus abstrusus",
+        "Cryptococcus neoformans",
+        "Toxoplasma gondii",
+        "Dirofilaria immitis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aelurostrongylus abstrusus, the feline lungworm, causes many small gray-white subpleural nodules where eggs and larvae lodge in the alveoli and small airways. Cryptococcus forms gelatinous granulomas, Toxoplasma causes mottled, heavy lungs with necrosis, and other feline pneumonias in the lecture include FeHV-1/FCV, FIP and Pasteurella.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/aelurostrongylus.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "aelurostrongylus abstrusus",
+          "aelurostrongylus",
+          "feline lungworm"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-cranioventral": {
+      "key": "jeopardy-v4:resp-cranioventral",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Describe the distribution of the dark red consolidated lung in this image, compared with the pink lung behind it.",
+      "options": [
+        "Diffuse",
+        "Cranioventral",
+        "Random multifocal",
+        "Caudodorsal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bronchopneumonia (aerogenous) consolidates the cranioventral lobes; gravity and short airways favor this region. Distribution is the first clue to the pneumonia type: cranioventral = bronchopneumonia, diffuse = interstitial, random small foci = embolic, random nodules = granulomatous.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/suppurative-bp-cranioventral.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "cranioventral"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-fibrinous-rhinitis": {
+      "key": "jeopardy-v4:resp-fibrinous-rhinitis",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Describe",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In this sagittal head, the arrows point to a yellow-tan, friable mat on the nasal conchae. Which type of rhinitis is this?",
+      "options": [
+        "Catarrhal rhinitis",
+        "Serous rhinitis",
+        "Fibrinous rhinitis",
+        "Granulomatous rhinitis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fibrinous rhinitis forms a yellow, tan or gray friable mat from increased vascular permeability. If the mat peels off leaving an intact mucosa it is pseudodiphtheritic (croupous); if it leaves ulcers it is diphtheritic. Serous rhinitis is clear fluid, catarrhal is thick mucus with goblet cell hyperplasia, and granulomatous rhinitis forms nodules.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/fibrinous-rhinitis.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "fibrinous rhinitis",
+          "fibrinous"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-granulomatous": {
+      "key": "jeopardy-v4:resp-granulomatous",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Many nodules cover the pleura (A), and the cut surface is full of tan nodules (B). Which description and pneumonia type fit?",
+      "options": [
+        "Cranioventral consolidation; bronchopneumonia",
+        "Diffuse, non-collapsed lung; interstitial pneumonia",
+        "Dorsocaudal atelectasis; verminous pneumonia",
+        "Random multifocal nodules; granulomatous pneumonia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Granulomatous pneumonia has multifocal, randomly distributed, firm, well-circumscribed caseous or noncaseous granulomas, sometimes with calcified centers. Organisms arrive by air or blood and persist (fungi, mycobacteria). Histology shows epithelioid macrophages and giant cells.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/granulomatous-2.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:resp-embolic-route": {
+      "key": "jeopardy-v4:resp-embolic-route",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "The foci in this lung (arrows) are scattered randomly in all lobes and are progressing to abscesses. By which route did the agent most likely arrive?",
+      "options": [
+        "Hematogenous (septic emboli)",
+        "Aerogenous (inhaled)",
+        "Direct extension from the pleura",
+        "Aspiration of feed or fluid"
+      ],
+      "correctIndex": 0,
+      "explanation": "Embolic pneumonia is hematogenous. Bacteria trapped in arterioles and alveolar capillaries cause small foci with red rims in all lobes that become abscesses. Sources in the lecture: hepatic abscesses rupturing into the caudal vena cava, omphalophlebitis and vegetative (right-sided) valvular endocarditis. Aspiration usually hits the right cranial lobe.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/embolic-3.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hematogenous",
+          "haematogenous",
+          "septic emboli",
+          "bloodborne"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-shipping-fever-mdx": {
+      "key": "jeopardy-v4:resp-shipping-fever-mdx",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This is a cut lung from a feedlot steer with shipping fever. The lesion was cranioventral; assume it is acute and severe. Which morphologic diagnosis is correct?",
+      "options": [
+        "Lung: pneumonia, interstitial, diffuse, acute, severe",
+        "Lung: bronchopneumonia, fibrinous, cranioventral, acute, severe",
+        "Lung: bronchopneumonia, suppurative, cranioventral, chronic, mild",
+        "Lung: pneumonia, embolic, random multifocal, acute, severe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Morphologic diagnosis order: organ → process (modifier) → distribution → chronicity → severity. The marbled cut surface (septa distended by yellow fibrin and edema, dark foci of coagulative necrosis) fits fibrinous bronchopneumonia. Mannheimia haemolytica leukotoxin kills leukocytes after stress or viral injury impairs defenses.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/mannheimia-marbling.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:resp-bulla-pneumothorax": {
+      "key": "jeopardy-v4:resp-bulla-pneumothorax",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L56 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This lung has emphysematous bullae. If one of them ruptures, what is the most likely result?",
+      "options": [
+        "Hemothorax",
+        "Chylothorax",
+        "Pneumothorax",
+        "Pyothorax"
+      ],
+      "correctIndex": 2,
+      "explanation": "A ruptured bulla lets air into the pleural space (pneumothorax). Loss of negative pleural pressure makes the lung collapse into atelectasis. Other causes in the lecture: penetrating wounds, a perforated esophagus, iatrogenic biopsy or thoracoscopy, and tracheal rupture from intubation. Pneumothorax is best appreciated on radiographs.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/bulla.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "pneumothorax"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-gp-empyema": {
+      "key": "jeopardy-v4:resp-gp-empyema",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This horse’s guttural pouch is filled with thick pus (sagittal head). This empyema is most often a sequel to infection with which agent?",
+      "options": [
+        "Aspergillus fumigatus (fungal)",
+        "Rhodococcus equi (soil-borne)",
+        "Equine herpesvirus 1 (EHV-1)",
+        "Streptococcus equi subsp. equi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Guttural pouch empyema (neutrophils/pus in a potential space) usually follows suppurative inflammation of the nasal cavity or pharynx, most often strangles (Streptococcus equi subsp. equi). Signs resemble mycosis, but empyema typically does not erode the internal carotid artery; Aspergillus causes mycosis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/gp-empyema-head.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "streptococcus equi",
+          "strep equi",
+          "streptococcus equi equi",
+          "strangles",
+          "S equi"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:resp-calf-diphtheria": {
+      "key": "jeopardy-v4:resp-calf-diphtheria",
+      "custom": true,
+      "lecture": "55",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L55 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This feedlot calf’s larynx has a dry, yellow-gray, caseous necrotic area. Which of these is a recognized sequela?",
+      "options": [
+        "Bronchopneumonia from aspirated exudate",
+        "Hypertrophic osteopathy of the limbs",
+        "Diffuse interstitial pulmonary fibrosis",
+        "Reactive mesothelial hyperplasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Calf diphtheria (necrotic laryngitis) is caused by Fusobacterium necrophorum, an opportunist that enters through viral lesions (e.g. IBR) or trauma from sharp feed, specula or balling guns. The lecture lists three sequelae: death from toxemia, laryngeal obstruction, and bronchopneumonia from aspirated exudate.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L55/calf-diphtheria.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:resp-heart-failure-cells": {
+      "key": "jeopardy-v4:resp-heart-failure-cells",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L56 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "These lungs are patchy red-brown, and the inset shows blue-stained macrophages full of hemosiderin (“heart failure cells”). What do they most likely indicate?",
+      "options": [
+        "Acute septicemia",
+        "Chronic left-sided heart failure",
+        "Acute aspiration of gastric contents",
+        "Right-sided heart failure"
+      ],
+      "correctIndex": 1,
+      "explanation": "In chronic congestion, failure of the left heart backs blood up in the pulmonary veins. Raised hydrostatic pressure causes edema, and red cells leak into alveoli, where macrophages eat them and store hemosiderin (Prussian blue stain). The lungs become patchy red-brown and may fail to collapse from edema and fibrosis. Right-sided failure congests the systemic circulation instead.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L56/chronic-congestion.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:resp-boas-sequela": {
+      "key": "jeopardy-v4:resp-boas-sequela",
+      "custom": true,
+      "lecture": "58",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L58 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This brachycephalic dog’s soft palate extends past the tip of the epiglottis. Which change is a SEQUEL to the extra inspiratory effort, not an inherited part of the anatomy?",
+      "options": [
+        "Hypoplastic (narrow) trachea",
+        "Stenotic (narrow) nares",
+        "Laryngeal and nasal edema",
+        "Cleft (open) hard palate"
+      ],
+      "correctIndex": 2,
+      "explanation": "BOAS combines inherited narrow-airway anatomy (stenotic nares, an elongated soft palate, tracheal hypoplasia, everted saccules/tonsils). Resistance to inspiration then causes nasal and laryngeal edema, respiratory distress, and heat and exercise intolerance. Edema narrows the airway further, which makes a vicious cycle.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L58/boas-soft-palate.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:neuro-rabies": {
+      "key": "jeopardy-v4:neuro-rabies",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Outside reference photo (owner list) · L68 lecture content · original Claude question",
+      "prompt": "This dog had behavior change and paralysis. Neurons in the brain section contain round eosinophilic cytoplasmic inclusions. Which virus is this?",
+      "options": [
+        "Canine distemper virus",
+        "Rabies virus",
+        "Canine herpesvirus 1",
+        "Pseudorabies virus"
+      ],
+      "correctIndex": 1,
+      "explanation": "These are Negri bodies: eosinophilic intracytoplasmic inclusions in neurons, the hallmark of rabies (nonsuppurative polioencephalomyelitis). Distemper inclusions are often intranuclear in astrocytes and also occur in epithelium. Rabies is zoonotic: confirm with FA on brain. Image: Davis-Thompson Foundation Arkive F04741 (WARD, Mississippi State University), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-01.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "rabies",
+          "rabies virus",
+          "lyssavirus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-crypto": {
+      "key": "jeopardy-v4:neuro-crypto",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Outside reference photo (owner list) · L68/L55 lecture content · original Claude question",
+      "prompt": "This is a nasal imprint from a cat with a nasal mass. Which organism has a thick clear capsule like this one?",
+      "options": [
+        "Blastomyces dermatitidis",
+        "Histoplasma capsulatum",
+        "Coccidioides immitis",
+        "Cryptococcus neoformans"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cryptococcus is a yeast with a thick polysaccharide capsule (a clear halo; “soap bubbles” in tissue). In cats it causes nasal granulomas that can reach the brain through the cribriform plate. Image: Davis-Thompson Foundation Arkive F05914 (FRENCH, Cornell University), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-08.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "cryptococcus",
+          "cryptococcus neoformans",
+          "cryptococcosis",
+          "cryptococcus gattii"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-epm": {
+      "key": "jeopardy-v4:neuro-epm",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Outside reference photo (owner list) · L68 lecture content · original Claude question",
+      "prompt": "This horse with asymmetric ataxia has protozoal schizonts inside a spinal cord neuron. Name the main agent and its definitive host.",
+      "options": [
+        "Sarcocystis neurona; opossum",
+        "Neospora caninum; dog",
+        "Toxoplasma gondii; cat",
+        "Sarcocystis cruzi; dog"
+      ],
+      "correctIndex": 0,
+      "explanation": "Equine protozoal myeloencephalitis is mainly caused by Sarcocystis neurona, with sporocysts shed in opossum feces (Neospora hughesi is the other agent). It causes random, asymmetric foci of hemorrhage and necrosis in the spinal cord and brainstem. Image: Davis-Thompson Foundation Arkive F33069 (Raquel Rech, University of Georgia), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-04.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "sarcocystis neurona",
+          "S neurona",
+          "sarcocystis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:skin-habronema": {
+      "key": "jeopardy-v4:skin-habronema",
+      "custom": true,
+      "lecture": "73",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Outside reference photo (owner list) · L73 lecture content · original Claude question",
+      "prompt": "This horse has an ulcerated, granulating, bleeding wound that comes back every summer. Larvae of which parasite are classically involved?",
+      "options": [
+        "Onchocerca cervicalis",
+        "Habronema or Draschia",
+        "Parelaphostrongylus tenuis",
+        "Strongylus vulgaris"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cutaneous habronemiasis (summer sores): flies deposit Habronema or Draschia larvae on wounds and moist skin, causing an eosinophilic granulomatous reaction with gritty yellow foci. Lesions are seasonal. Adult worms live in the stomach. Image: Davis-Thompson Foundation Arkive F09328 (SAUNDERS, Virginia-Maryland CVM), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L73/ext-01.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "habronema",
+          "draschia",
+          "habronema or draschia",
+          "habronemiasis",
+          "summer sores"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-hydrocephalus-rad": {
+      "key": "jeopardy-v4:neuro-hydrocephalus-rad",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Outside reference photo (owner list) · L69 lecture content · original Claude question",
+      "prompt": "This lateral skull radiograph shows a dog with an enlarged, domed calvarium, thin bone and a homogeneous cranial vault. What is the condition?",
+      "options": [
+        "Hydranencephaly",
+        "Hydrocephalus",
+        "Cerebellar hypoplasia",
+        "Lissencephaly"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hydrocephalus is dilation of the ventricular system by CSF; the congenital form can enlarge and dome the skull. Hydranencephaly is prenatal destruction of the cerebrum, usually with a normal skull. Cerebellar hypoplasia and lissencephaly don’t enlarge the cranium. Image: Davis-Thompson Foundation Arkive F00162 (WRIGHT, NC State University), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L69/ext-03.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hydrocephalus",
+          "congenital hydrocephalus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ear-tympanokeratoma": {
+      "key": "jeopardy-v4:ear-tympanokeratoma",
+      "custom": true,
+      "lecture": "78",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Outside reference photo (Acta Vet Scand, CC BY) · L78 · original Claude question",
+      "prompt": "This dog had chronic otitis externa and then a head tilt. Its tympanic bulla (t) is packed with pearly white keratin. What is this lesion?",
+      "options": [
+        "Inflammatory polyp",
+        "Ceruminous adenocarcinoma",
+        "Tympanokeratoma (cholesteatoma)",
+        "Cholesterol granuloma"
+      ],
+      "correctIndex": 2,
+      "explanation": "A tympanokeratoma is an epidermoid (keratin) cyst of the middle ear, not a true tumor. It expands, erodes the petrous temporal bone and can spread infection to the inner ear and meninges. Image: Østevik et al., Acta Vet Scand 2018;60:31, Fig. 1, CC BY 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L78/ext-01.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "tympanokeratoma",
+          "cholesteatoma",
+          "aural cholesteatoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-nme": {
+      "key": "jeopardy-v4:neuro-nme",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Outside reference photo (owner list) · L68 lecture content · original Claude question",
+      "prompt": "A 15-month-old Pug had seizures. Its cerebrum is soft, with necrosis of the cortex and loss of the gray–white boundary. What is the disease?",
+      "options": [
+        "Necrotizing meningoencephalitis",
+        "Necrotizing leukoencephalitis",
+        "Granulomatous meningoencephalitis",
+        "Cerebral abscess"
+      ],
+      "correctIndex": 0,
+      "explanation": "Necrotizing meningoencephalitis (“pug encephalitis”) affects young small-breed dogs (Pug, Maltese, Chihuahua) and centers on the cerebral cortex and meninges. Necrotizing leukoencephalitis centers on white matter. GME forms granulomatous perivascular cuffs. Image: Davis-Thompson Foundation Arkive F62778 (ILLANES, Atlantic Veterinary College), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-06.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "necrotizing meningoencephalitis",
+          "NME",
+          "pug encephalitis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:skin-dgatoi": {
+      "key": "jeopardy-v4:skin-dgatoi",
+      "custom": true,
+      "lecture": "73",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Outside reference photo (Acta Vet Scand, CC BY) · L73 lecture content · original Claude question",
+      "prompt": "Several itchy cats in one household have the short, stubby mites shown in this scraping. Which mite is this?",
+      "options": [
+        "Demodex cati",
+        "Notoedres cati",
+        "Cheyletiella blakei",
+        "Demodex gatoi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Demodex gatoi is short and stubby, lives in the superficial keratin (stratum corneum), spreads between cats and is itchy. D. cati is long and lives in hair follicles, usually in immunosuppressed cats. Image: Saari et al., Acta Vet Scand 2009;51:40, Fig. 2, CC BY 2.0.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L73/ext-08.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "demodex gatoi",
+          "D gatoi",
+          "gatoi"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-oligodendroglioma": {
+      "key": "jeopardy-v4:neuro-oligodendroglioma",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Outside reference photo (owner list) · L69 lecture content · original Claude question",
+      "prompt": "An older brachycephalic dog had seizures. This transverse section shows a soft, gelatinous, hemorrhagic mass beside a lateral ventricle. Which tumor is most likely?",
+      "options": [
+        "Meningioma",
+        "Oligodendroglioma",
+        "Choroid plexus papilloma",
+        "Ependymoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oligodendroglioma is the most common glioma and is classically seen in brachycephalic breeds. It forms a soft, gelatinous, gray-pink, often hemorrhagic intra-axial mass, frequently near the lateral ventricles. Meningioma is extra-axial and firm. Image: Davis-Thompson Foundation Arkive F08073 (METRO, Ohio State University), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L69/ext-08.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "oligodendroglioma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-bromethalin": {
+      "key": "jeopardy-v4:neuro-bromethalin",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Outside reference photo (owner list) · L69 lecture content · original Claude question",
+      "prompt": "This cat ate a non-anticoagulant rodenticide. Describe the white-matter change and its type of edema.",
+      "options": [
+        "Diffuse vacuoles; intramyelinic (cytotoxic) edema",
+        "Perivascular cuffs; vasogenic edema from BBB leak",
+        "Focal malacia; interstitial (hydrocephalic) edema",
+        "Gliosis with axonal spheroids; no edema present"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bromethalin blocks mitochondrial energy production in neural cells. Ion pumps fail and fluid builds up inside myelin, so the white matter is diffusely vacuolated (intramyelinic, cytotoxic edema). Vasogenic edema instead follows blood–brain barrier leakage. Image: Davis-Thompson Foundation Arkive F28533 (HOWERTH, University of Georgia), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L69/ext-02.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "intramyelinic edema",
+          "cytotoxic edema",
+          "white matter vacuolation",
+          "spongy change"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-fip-hydrocephalus": {
+      "key": "jeopardy-v4:neuro-fip-hydrocephalus",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Outside reference photo (owner list) · L68 lecture content · original Claude question",
+      "prompt": "These are transverse brain slices from a young cat with neurologic FIP. What secondary change is shown, and why?",
+      "options": [
+        "Hydrocephalus; exudate blocks the flow of CSF",
+        "Ex vacuo dilation; loss of neurons",
+        "Cerebellar hypoplasia; in utero infection",
+        "Polioencephalomalacia; thiamine deficiency"
+      ],
+      "correctIndex": 0,
+      "explanation": "In neurologic FIP, pyogranulomatous ependymitis, fibrin-rich ventricular exudate and periventricular vasculitis obstruct CSF flow and dilate the ventricles. Hydrocephalus and cerebellar herniation are listed sequelae. Image: Davis-Thompson Foundation Arkive F01347 (MOORE, Angell Memorial Animal Hospital), CC BY-SA 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L68/ext-11.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hydrocephalus",
+          "obstructive hydrocephalus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:neuro-dysautonomia-rad": {
+      "key": "jeopardy-v4:neuro-dysautonomia-rad",
+      "custom": true,
+      "lecture": "70",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Outside reference photo (JFMS 2010, owner permission) · L70 lecture content · original Claude question",
+      "prompt": "A cat has regurgitation, dilated pupils, prolapsed third eyelids and dry mucous membranes. Its thoracic radiograph is shown. Where is the primary lesion?",
+      "options": [
+        "Esophageal skeletal muscle",
+        "Vagal nerve sheath",
+        "Neurons of the autonomic ganglia",
+        "Brainstem cranial nerve nuclei"
+      ],
+      "correctIndex": 2,
+      "explanation": "The radiograph shows a gas-filled megaesophagus. Dysautonomia (Key-Gaskell syndrome) is degeneration of autonomic ganglion neurons, which causes megaesophagus, gastric distension, ileus and bladder distension. Gross lesions are minimal. Image: Novellas et al., J Feline Med Surg 2010;12:584–591, Fig. 1 (used with owner-reported permission).",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L70/ext-02.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "autonomic ganglia",
+          "autonomic ganglion neurons",
+          "dysautonomia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ear-mbovis-otitis": {
+      "key": "jeopardy-v4:ear-mbovis-otitis",
+      "custom": true,
+      "lecture": "78",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Outside reference photo (Vet Clin N Am 2009, owner permission) · L78 lecture content · original Claude question",
+      "prompt": "These calves with Mycoplasma bovis infection show ear scratching (A), ear droop and epiphora (B, C), and a head tilt (D). What does the head tilt mean?",
+      "options": [
+        "Infection has spread to the inner ear",
+        "Otitis externa has ruptured the pinna",
+        "Polioencephalomalacia has developed",
+        "The facial nerve has fully recovered"
+      ],
+      "correctIndex": 0,
+      "explanation": "M. bovis otitis media starts with ear scratching, followed by ear droop and epiphora (facial nerve involvement). A head tilt indicates otitis interna (vestibular involvement) and more advanced disease. Necropsy shows suppurative exudate in the tympanic bulla and petrous temporal bone. Image: Maunsell & Donovan, Vet Clin North Am Food Anim Pract 2009, Fig. 2 (used with owner-reported permission).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L78/ext-09.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "otitis interna",
+          "inner ear",
+          "inner ear infection"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-nephroblastoma": {
+      "key": "jeopardy-v4:uro-nephroblastoma",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L33 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Both kidneys of this young pig were found at slaughter replaced by huge, multilobulated, tan-gray masses. Which tumor is most likely?",
+      "options": [
+        "Renal carcinoma",
+        "Nephroblastoma",
+        "Renal lymphoma",
+        "Renal adenoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nephroblastoma (Wilms tumor) arises from the metanephric blastema in young animals. It is the most common renal tumor of pigs and chickens (often incidental at slaughter) and the second most common primary renal tumor in dogs. It is very large, soft-rubbery, multilobulated and tan-gray with hemorrhage. Renal carcinoma is typically a large pale mass at one pole of an older animal’s kidney.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/nephroblastoma.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "nephroblastoma",
+          "wilms tumor",
+          "wilms tumour",
+          "embryonal nephroma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-pyelonephritis-case": {
+      "key": "jeopardy-v4:uro-pyelonephritis-case",
+      "custom": true,
+      "lecture": "33",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 200,
+      "sourceSection": "Cases",
+      "source": "Pathology L33 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A cow had a recent urinary tract infection. The cut kidney (B) shows pus in the pelvis and red-gray radial streaks in the medulla (arrows). How did the bacteria most likely get there?",
+      "options": [
+        "Hematogenous seeding of the glomeruli",
+        "Direct extension from peritonitis",
+        "Ascending infection after vesicoureteral reflux",
+        "Descending spread from the renal capsule"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acute pyelonephritis is usually an ascending infection: a lower UTI (catheters, uroliths, urine stasis) plus vesicoureteral reflux carries bacteria into the pelvis and up the collecting ducts, producing radial medullary streaks. It is more common in females (short urethra). E. coli is the most common agent overall; Corynebacterium renale is classic in cows.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L33/pyelo-acute.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "ascending infection",
+          "ascending",
+          "vesicoureteral reflux"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-ckd-case": {
+      "key": "jeopardy-v4:uro-ckd-case",
+      "custom": true,
+      "lecture": "35",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "Outside reference photo (DTF exercise 276, owner permission) · L35 lecture content · original Claude question",
+      "prompt": "A vomiting dog with melena had (1–2) small, pale, pitted kidneys, (3) a dark red stomach serosa and (4) a thick, red-black gastric mucosa. Enlarged parathyroids were also found. What is the underlying disease?",
+      "options": [
+        "Chronic kidney disease with uremia",
+        "Primary hyperparathyroidism",
+        "Acute leptospirosis",
+        "Gastric adenocarcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Small, pale, pitted kidneys indicate chronic (end-stage) kidney disease. Uremia caused the gastropathy (vascular necrosis, mineralization, hemorrhage) and the melena. Phosphorus retention and lack of calcitriol cause hypocalcemia, which drives the parathyroids to enlarge (renal secondary hyperparathyroidism), not a primary parathyroid disease. Image: Davis-Thompson Foundation / LCPG diagnostic exercise #276 (used with owner-reported permission).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L35/ext-01.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "chronic kidney disease",
+          "CKD",
+          "chronic renal failure",
+          "end stage kidney disease",
+          "uremia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-hydroureter": {
+      "key": "jeopardy-v4:uro-hydroureter",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L34 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Both ureters in this specimen are dilated and tortuous, and the renal pelves are widened. What is this a sequel to?",
+      "options": [
+        "Ascending bacterial pyelonephritis",
+        "Renal amyloidosis",
+        "Glomerulonephritis",
+        "Obstruction of the lower urinary tract"
+      ],
+      "correctIndex": 3,
+      "explanation": "Obstruction distal to the ureters (calculi, urethral plugs, masses, accidental ligation) creates back-pressure, which dilates the ureters (hydroureter) and the renal pelves. The result is hydronephrosis with pressure atrophy of the medulla and then the cortex. Uroliths are most common in the bladder; the narrow male urethra is where obstruction usually happens.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/hydroureter.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "urinary obstruction",
+          "obstruction",
+          "lower urinary tract obstruction",
+          "urethral obstruction"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-intercostal-mineralization": {
+      "key": "jeopardy-v4:uro-intercostal-mineralization",
+      "custom": true,
+      "lecture": "35",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L35 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "White-gray granular bands run along the intercostal pleura in a “ladder” pattern (arrows). This mineralization is a sequel to which disease?",
+      "options": [
+        "Chronic kidney disease (uremia)",
+        "Vitamin E/selenium deficiency",
+        "Pulmonary tuberculosis",
+        "Chronic fibrinous pleuritis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Intercostal uremic mineralization is calcification of the subpleural connective tissue of the intercostal spaces, caused by the deranged calcium–phosphorus metabolism of chronic renal failure. The intercostal muscles are calcified only superficially. Other uremic lesions: nephrocalcinosis, mineralization of the stomach and lungs, and ulcerative stomatitis and gastritis. It is not specific to one cause of renal failure.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L35/intercostal-mineralization.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "chronic kidney disease",
+          "uremia",
+          "CKD",
+          "chronic renal failure",
+          "renal failure"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-uremic-stomatitis": {
+      "key": "jeopardy-v4:uro-uremic-stomatitis",
+      "custom": true,
+      "lecture": "35",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L35 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An animal in renal failure has bilaterally symmetric ulcers on the underside of the tongue (A). Which mechanism produces these ulcers?",
+      "options": [
+        "Immune complexes deposit in mucosal capillaries",
+        "Hypercalcemia mineralizes the mucosa",
+        "Oral bacteria convert salivary urea to ammonia",
+        "Herpesvirus reactivates during immunosuppression"
+      ],
+      "correctIndex": 2,
+      "explanation": "In uremic stomatitis, oral bacteria break down salivary urea into caustic ammonia, which ulcerates the mucosa. Uremic toxins also damage endothelium, causing vasculitis, hemorrhage and necrosis. The lecture describes uremia as the clinical syndrome of renal failure with lesions in distant organs, with severity depending on how long the animal survives.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L35/uremic-stomatitis.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "ammonia",
+          "urea converted to ammonia",
+          "bacterial urease",
+          "urease"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:uro-feline-cystitis": {
+      "key": "jeopardy-v4:uro-feline-cystitis",
+      "custom": true,
+      "lecture": "34",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Outside reference photo (J Comp Pathol 2026, CC BY) · L34 · original Claude question",
+      "prompt": "This opened bladder from a young male cat with urethral obstruction has petechiae, mucosal hemorrhage and clots; histology shows submucosal hemorrhage. Which cystitis pattern is it?",
+      "options": [
+        "Fibrinous-ulcerative cystitis",
+        "Hemorrhagic cystitis",
+        "Encrusting cystitis",
+        "Polypoid cystitis"
+      ],
+      "correctIndex": 1,
+      "explanation": "In a 2026 necropsy series of 75 cats, hemorrhagic cystitis was the most common gross pattern (about two-thirds of cases), followed by fibrinous-hemorrhagic and fibrinous-ulcerative cystitis. Most cats were male, and fibrinoid necrosis of bladder vessel walls was common. This is an ADDED source. Image: Hartmann et al., J Comp Pathol 2026, Fig. 3, CC BY 4.0.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam3/L34/ext-02.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hemorrhagic cystitis",
+          "hemorrhagic",
+          "haemorrhagic cystitis"
+        ],
+        "unordered": false
+      }
     }
   }
 }
