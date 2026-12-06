@@ -229,6 +229,13 @@ try:
     assert driver.execute_script("return document.querySelector('[data-pfinal-etio-search]').value==='Lawsonia'")
     driver.execute_script("document.querySelector('[data-pfinal=contextback]').click()")
     assert "General pathology final review" in driver.find_element(By.ID,"modalBody").text
+    # Broader foundation topics must be visible and playable without replacing the seven-question review.
+    assert driver.execute_script("""
+      return ['injury','death','adaptation','accumulation','mixed'].every(k=>{
+        const b=document.querySelector('[data-pfinal="gen:'+k+'"]');return b&&!b.disabled;
+      });
+    """), "Foundation topic routes or mixed review missing"
+
     driver.execute_script("window.VPQ_PATH_FINAL.open()")
     driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
