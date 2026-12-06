@@ -49,6 +49,26 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal='+arguments[0]+']').click()",action)
         wait.until(lambda _: expected.lower() in driver.find_element(By.ID,"modalBody").text.lower())
         driver.execute_script("document.querySelector('[data-pfinal=home]').click()")
+    # All audited difficulty levels must be selectable and return eligible pathogen cards.
+    driver.execute_script("""
+      const s=document.querySelector('[data-pfinal-filter=category]');
+      s.value='pathogen';s.dispatchEvent(new Event('change',{bubbles:true}));
+    """)
+    for level in ("Foundation","Understanding","Applied","Advanced"):
+        count = driver.execute_script("""
+          const s=document.querySelector('[data-pfinal-filter=difficulty]');
+          if(![...s.options].some(o=>o.value===arguments[0]))return -1;
+          s.value=arguments[0];s.dispatchEvent(new Event('change',{bubbles:true}));
+          const text=document.querySelector('#modalBody').innerText;
+          return Number(text.match(/(\\d+) matching questions/)?.[1]||0);
+        """, level)
+        assert count > 0, f"No eligible pathogen questions for {level}"
+    driver.execute_script("""
+      for(const key of ['difficulty','category']){
+        const s=document.querySelector('[data-pfinal-filter='+key+']');
+        s.value='all';s.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    """)
     # Mechanism questions must be reachable through the existing focused-skill menu.
     driver.execute_script("document.querySelector('[data-pfinal=pathhome]').click()")
     assert driver.execute_script("""
