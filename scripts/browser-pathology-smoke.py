@@ -138,7 +138,12 @@ try:
         driver.execute_script("window.VPQ_PATH_MCQ_CENTER.coverage()")
         driver.execute_script("document.querySelector(arguments[0]).click()", f'[data-pathmcq-learn="{lecture}"]')
         captions = driver.find_elements(By.CSS_SELECTOR, "#modalBody figcaption")
-        assert sum(caption in c.get_attribute("textContent") for c in captions) >= len(ids)
+        actual_captions = [c.get_attribute("textContent") for c in captions]
+        matching_captions = sum(caption in c for c in actual_captions)
+        assert matching_captions >= len(ids), (
+            f"L{lecture}: expected {len(ids)} captions containing {caption!r}, "
+            f"found {matching_captions}; rendered captions: {actual_captions!r}"
+        )
         for question_id in ids:
             driver.execute_script("window.VPQ_PATH_MCQ_CENTER.open(undefined, arguments[0])", str(lecture))
             selector = f'[data-pathmcq-openone="{question_id}"]'
