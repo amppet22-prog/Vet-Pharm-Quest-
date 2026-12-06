@@ -12416,6 +12416,33 @@
       "category": "pathogen",
       "difficulty": "Applied",
       "needsFigure": false
+    },
+    "74:l74-clinical-039": {
+      "key": "74:l74-clinical-039",
+      "custom": false,
+      "lecture": "74",
+      "typedAnswer": null,
+      "sourceSection": "HERDA",
+      "prompt": "Which disorder best fits: Hereditary equine regional dermal asthenia listed among fragile collagen disorders; source slide does not give separate mutation details.?",
+      "options": [
+        "HERDA- Hereditary equine regional dermal asthenia",
+        "Bullous disease versus pemphigus",
+        "Uveodermatologic syndrome / VKH-like disease",
+        "Feline eosinophilic granuloma complex overview",
+        "Warmblood Fragile Foal Syndrome (WFFS)",
+        "Junctional Epidermolysis Bullosa (JEB"
+      ],
+      "correctIndex": 0,
+      "correctIndices": null,
+      "category": "general",
+      "difficulty": "Applied",
+      "explanation": "Hereditary equine regional dermal asthenia (HERDA) is an inherited connective tissue and skin disorder in horses caused by a mutation in the **PPIB gen**e that interferes with normal collagen formation. Weakened collagen makes the skin abnormally stretchy, fragile, and prone to splitting, sloughing, and slow-healing wounds—most often along the back and saddle area.\n\n **Most affected breeds: **Seen primarily in American Quarter Horses and related breeds with Quarter Horse bloodlines (such as cutting and cow horses), with pedigrees tracing back to the stallion Poco Bueno.\n• Contagiousness: HERDA is not contagious. It is passed down strictly through genetics in an autosomal recessive pattern.\n\nC**ommon Symptoms & Long-Term Effects**\n• **Onset: **Foals usually appear normal at birth; signs commonly show up around 18 months to 2 years of age (sometimes up to 4 years), often when saddle training starts.\n**• Skin & tissue signs:** Hyperextensible (\"stretchy\") or loose skin, fluid-filled swellings, open lesions, sloughing skin, and permanent scarring—especially along the back, withers, neck, and rump. Sunlight/UV exposure and friction can worsen damage.\n**• Other complications: **Some horses also develop corneal ulcers or internal tissue abnormalities.\n\n• **Warmblood Fragile Foal Syndrome (WFFS)**: Another inherited collagen/connective tissue disorder that causes fragile skin, though it affects Warmbloods and typically appears at birth or shortly after rather than when starting under saddle.\n**• Junctional Epidermolysis Bullosa (JEB)**: A genetic blistering skin disease that causes erosions and mouth ulcers, usually evident right at birth and seen in breeds like Belgians and American Saddlebreds.\n• Other Ehlers-Danlos-like syndromes: Broader connective tissue disorders that involve stretchy or fragile skin and collagen defects",
+      "source": "Derm source is merck etc for other condtions",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": false
     }
   }
 }
