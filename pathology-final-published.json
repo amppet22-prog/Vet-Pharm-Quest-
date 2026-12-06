@@ -3561,24 +3561,6 @@
       "key": "jeopardy-v2:hepatic-virus",
       "custom": true,
       "lecture": "38",
-      "examMembership": [
-        3
-      ],
-      "jeopardyCategory": "Etiology",
-      "jeopardyPoints": 300,
-      "sourceSection": "Etiology",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 36–37 · original question",
-      "prompt": "A dog has a friable liver and centrilobular hepatocellular necrosis. Which viral agent is a classic differential in the course?",
-      "options": [
-        "Canine distemper virus",
-        "Canine adenovirus type 1",
-        "Canine parvovirus type 2",
-        "Canine herpesvirus type 1"
-      ],
-      "correctIndex": 1,
-      "explanation": "Canine adenovirus 1 causes infectious canine hepatitis. The lesion pattern is not sufficient to confirm the agent.",
-      "category": "jeopardy",
-      "difficulty": "Applied",
       "typedAnswer": {
         "answers": [
           "canine adenovirus type 1",
@@ -3587,8 +3569,32 @@
           "CAV1"
         ],
         "unordered": false,
-        "fuzzy": false
-      }
+        "fuzzy": false,
+        "prompt": ""
+      },
+      "sourceSection": "Etiology",
+      "prompt": "A dog has a friable liver and centrilobular hepatocellular necrosis. Which viral agent is a classic differential in the course?",
+      "options": [
+        "Canine distemper virus",
+        "Canine adenovirus type 1",
+        "Canine parvovirus type 2",
+        "Canine herpesvirus type 1"
+      ],
+      "correctIndex": 1,
+      "correctIndices": null,
+      "category": "jeopardy",
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "examMembership": [
+        3
+      ],
+      "difficulty": "Applied",
+      "explanation": "Canine adenovirus 1 causes infectious canine hepatitis. The lesion pattern is not sufficient to confirm the agent.",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 36–37",
+      "image": "pathology-final-photos/1e02ce0a-5f43-4599-b706-4c7e23ff7c71.jpg",
+      "verifiedImage": true,
+      "needsFigure": false,
+      "finalExcluded": false
     },
     "jeopardy-v2:renal-paired": {
       "key": "jeopardy-v2:renal-paired",
