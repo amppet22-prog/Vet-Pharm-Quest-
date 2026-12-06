@@ -2008,16 +2008,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 3–4 · original question",
-      "prompt": "A canine kidney has numerous merging 1–2 mm red cortical surface foci. In this acute severe case, choose the most precise morphologic description.",
+      "source": "Course practice PDF · Urinary, Liver, Pancreas pp. 3–4 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A dog's renal cortex is covered by numerous 1–2 mm red spots, some merging into larger patches. In this adapted scenario the hemorrhage is fresh, with no organization or pigment-laden macrophages. Which morphologic diagnosis best fits?",
       "options": [
-        "Diffuse chronic renal congestion",
-        "Focal acute renal hematoma",
-        "Multifocal chronic renal fibrosis",
+        "Multifocal to coalescing severe chronic renal petechial hemorrhage",
+        "Focal severe acute renal hematoma",
+        "Multifocal moderate acute renal petechial hemorrhage",
         "Multifocal to coalescing severe acute renal petechial hemorrhage"
       ],
       "correctIndex": 3,
-      "explanation": "Pinpoint hemorrhages are petechiae; merging foci are multifocal to coalescing.",
+      "explanation": "**Process:** Pinpoint hemorrhages of this size are petechiae.\n\n**Distribution and severity:** Numerous merging lesions covering the surface support multifocal to coalescing, severe involvement.\n\n**Chronicity:** Fresh hemorrhage without organization favors acute injury; organized clot or hemosiderin-laden macrophages would support older hemorrhage. Gross color alone cannot reliably date a lesion.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -2237,16 +2237,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 300,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 13–14 · original question",
-      "prompt": "A bovine abomasum has scattered red circular defects with depressed centers and some raised pale rims. The supplied case is moderate and acute to subacute. Which diagnosis is best?",
+      "source": "Course practice PDF · GI pp. 13–14 · original question · Course description and answer; supplemental rationale.",
+      "prompt": "A bovine abomasum contains scattered circular red mucosal defects. Some have depressed centers, others slightly raised pale pink rims, and none contract the surrounding tissue. Which morphologic diagnosis best matches the course specimen?",
       "options": [
         "Abomasum: multifocal moderate acute to subacute ulcers",
-        "Abomasum: diffuse severe chronic fibrosis",
-        "Abomasum: focal mild acute hematoma",
-        "Abomasum: diffuse chronic proliferative enteritis"
+        "Abomasum: multifocal moderate chronic fibrosing ulcers",
+        "Abomasum: diffuse severe acute erosions",
+        "Abomasum: focal mild acute ulcer"
       ],
       "correctIndex": 0,
-      "explanation": "The depressed mucosal defects and reactive rims support ulcers of differing ages.",
+      "explanation": "**Process:** Depressed mucosal defects favor ulcers in this course case. Histology establishes depth when erosion versus ulceration is uncertain.\n\n**Distribution:** Separate scattered lesions are multifocal.\n\n**Chronicity:** Reactive pale rims suggest evolving repair, while absence of contraction argues against mature contractile scarring. The course calls these acute to subacute; gross appearance alone does not establish exact age.\n\n**Severity:** Moderate is the course-assigned grade. Ulcerative abomasitis is also accepted terminology on the answer slide.",
       "category": "jeopardy",
       "difficulty": "Applied"
     },
@@ -2863,16 +2863,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 12–13 · original question",
-      "prompt": "A pig's epicardial surface is diffusely covered by fibrin. The course identifies the process as severe and acute. Choose the correct diagnosis.",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 12–13 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A pig's heart has a thick yellow-tan shaggy coating obscuring most of its outer surface. In this adapted scenario the coating consists predominantly of fibrin with minimal organization. Which diagnosis best describes the lesion on the outer surface of the heart itself?",
       "options": [
         "Epicardium: fibrinous epicarditis, diffuse, severe, acute",
-        "Myocardium: suppurative myocarditis, focal, mild, chronic",
-        "Endocardium: fibrosing endocarditis, multifocal, moderate, chronic",
-        "Pericardium: granulomatous pericarditis, focal, severe, chronic"
+        "Epicardium: fibrinous epicarditis, diffuse, severe, chronic",
+        "Epicardium: suppurative epicarditis, diffuse, severe, acute",
+        "Epicardium: fibrinous epicarditis, multifocal, moderate, acute"
       ],
       "correctIndex": 0,
-      "explanation": "Fibrin on the outer cardiac surface is epicarditis, not myocardial or valvular inflammation.",
+      "explanation": "**Location:** The outer surface of the heart itself is the epicardium (visceral pericardium). The course specimen also has pericarditis; this question isolates the epicardial lesion.\n\n**Modifier:** Predominant fibrin supports fibrinous inflammation, not a predominantly neutrophilic suppurative lesion.\n\n**Distribution and severity:** Extensive coating obscuring the surface supports diffuse, severe disease.\n\n**Chronicity:** Minimal organization favors acute rather than chronic inflammation; fibrous adhesions and organization suggest longer duration.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -3010,8 +3010,8 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 200,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 15–16 · original question",
-      "prompt": "Yellow stringy exudate is loosely attached to porcine small intestinal mucosa. The case is moderate, acute and multifocal to locally extensive. What modifier fits the course diagnosis?",
+      "source": "Course practice PDF · GI pp. 15–16 · original question · Course answer slide; supplemental terminology comparison",
+      "prompt": "Yellow stringy material is loosely attached to porcine small intestinal mucosa. Which inflammatory modifier best describes the material in this course specimen?",
       "options": [
         "Granulomatous",
         "Fibrosing",
@@ -3019,12 +3019,14 @@
         "Lymphocytic"
       ],
       "correctIndex": 2,
-      "explanation": "Loosely adherent fibrin supports fibrinous enteritis; firmly adherent necrotic mucosa would support a different modifier.",
+      "explanation": "**Fibrinous enteritis:** The yellow, stringy material is loosely attached to the intestinal mucosa. This is the key clue emphasized in the course practice case.\n\n**Why not fibrinonecrotic or diphtheritic?** Fibrin associated with mucosal necrosis would support these terms; firmly adherent material and underlying tissue damage are useful clues. Necrosis is not established by this stem.\n\n**Why not pseudomembranous?** A pseudomembrane is a layer of exudate and cellular debris on a mucosal surface. This term can overlap with fibrinous or fibrinonecrotic inflammation, but the course specifically uses fibrinous here.\n\n**Why not ulcerative?** Ulceration requires epithelial loss extending into underlying tissue. Absence of reported ulcers alone does not exclude a pseudomembrane.\n\n**Course morphologic diagnosis:** Small intestine: Enteritis, fibrinous, multifocal to locally extensive, moderate, acute.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
         "answers": [
-          "fibrinous"
+          "fibrinous",
+          "fibrinous enteritis",
+          "fibrinous inflammation"
         ],
         "unordered": false
       }
@@ -3201,8 +3203,8 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 400,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question",
-      "prompt": "An older dog has a mass arising from the trigeminal nerve. Which tumor is prioritized in the supplied case?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question · Exam 7 study guide p. 25 (location and differential frequency); supplemental cell-of-origin explanation",
+      "prompt": "An older dog has a mass arising from the trigeminal nerve (CN V). Based on the characteristic location and species, what is the top neoplastic differential?",
       "options": [
         "Meningioma",
         "Schwannoma",
@@ -3210,12 +3212,14 @@
         "Choroid plexus papilloma"
       ],
       "correctIndex": 1,
-      "explanation": "A peripheral nerve sheath tumor is favored by the nerve origin. The course prioritizes schwannoma; neurofibroma and perineurioma remain differentials.",
+      "explanation": "**Schwannoma** is the course-prioritized differential. Schwann cells are associated with peripheral nerves.\n\n**Species and location:** Dogs are commonly affected; the trigeminal nerve and brachial plexus are characteristic locations emphasized in the course.\n\n**Why not the alternatives?** Meningioma arises from meningothelial cells; ependymoma from ependymal cells; choroid plexus papilloma from choroid plexus epithelium. Oligodendroglioma arises from CNS glial lineage rather than peripheral nerve sheaths.\n\n**Other valid differentials:** Neurofibroma and perineurioma are rarer nerve sheath tumors. Histopathology is needed to distinguish these definitively; location supports the top differential but does not establish it.\n\n**Remember:** Dog + trigeminal nerve or brachial plexus mass → consider schwannoma.",
       "category": "jeopardy",
       "difficulty": "Advanced",
       "typedAnswer": {
         "answers": [
-          "schwannoma"
+          "schwannoma",
+          "schwann cell tumor",
+          "schwann cell tumour"
         ],
         "unordered": false
       }
@@ -3420,16 +3424,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 400,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 38–39 · original question",
-      "prompt": "A turkey has severe chronic inflammation characterized by merging raised crusted nodules on nonfeathered head and neck skin. Which morphology statement best fits?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 38–39 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "The nonfeathered skin of a turkey's head, neck and snood has numerous firm, slightly raised pink-tan nodules approximately 2 × 3 mm, many merging and covered by black crusts. In this adapted scenario the epidermis is thickened and remodeled after persistent injury. Which morphologic diagnosis best fits?",
       "options": [
-        "Diffuse acute ulcerative dermatitis",
+        "Multifocal to coalescing severe acute ulcerative dermatitis",
         "Multifocal to coalescing severe chronic proliferative dermatitis",
-        "Focal acute hemorrhagic dermatitis",
-        "Diffuse chronic subcutaneous edema"
+        "Multifocal moderate chronic proliferative dermatitis",
+        "Diffuse severe acute proliferative dermatitis"
       ],
       "correctIndex": 1,
-      "explanation": "The raised proliferative lesions and crusting support proliferative dermatitis; the course includes dermatophytosis as a differential.",
+      "explanation": "**Process and modifier:** Raised nodules and epidermal thickening support proliferative dermatitis rather than primary ulceration.\n\n**Distribution:** Separate nodules merging into plaques are multifocal to coalescing.\n\n**Severity:** Extensive involvement of the head, neck and snood supports the course grade of severe.\n\n**Chronicity:** Persistent injury and tissue remodeling favor chronic disease; crust alone does not establish duration. Dermatophytosis is a course-listed differential.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -3721,7 +3725,7 @@
       "jeopardyPoints": 100,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Cardiac, Respiratory pp. 32–33 · original question",
-      "prompt": "Which cell lineage defines lymphoma involving the bovine heart?",
+      "prompt": "Which specific cell lineage defines lymphoma involving the bovine heart (rather than its broad cytologic category)?",
       "options": [
         "Lymphoid cells",
         "Cardiomyocytes",
@@ -3729,7 +3733,7 @@
         "Fibroblasts"
       ],
       "correctIndex": 0,
-      "explanation": "Lymphoma is a neoplasm of lymphoid cells, regardless of affected organ.",
+      "explanation": "Lymphoma arises from lymphoid cells. Round cell is its broad cytologic category; lymphoid cells are the specific lineage.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
@@ -3750,8 +3754,8 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 100,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 20–21 · original question",
-      "prompt": "The cardiac valve surface bears rough friable red-tan nodules. Which term describes the surface texture?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 20–21 · original question · Course description and answer; supplemental rationale.",
+      "prompt": "A cardiac valve bears irregular red-tan nodules that interrupt its normally even, shiny surface. Which term describes the surface texture?",
       "options": [
         "Smooth",
         "Glassy",
@@ -3759,7 +3763,7 @@
         "Roughened"
       ],
       "correctIndex": 3,
-      "explanation": "Roughened is a direct descriptive feature; friability describes consistency.",
+      "explanation": "**Roughened** describes an uneven surface. Friable describes consistency (material that crumbles easily), while red-tan describes color. Describe the observed feature before interpreting the disease.",
       "category": "jeopardy",
       "difficulty": "Basic"
     },
@@ -3773,16 +3777,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question",
-      "prompt": "A bull has diffuse severe acute fibrinosuppurative inflammation of the tricuspid valve. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question · Course gross image and answer slide; microscopy details are constructed teaching clues, not documented findings from the original case.",
+      "prompt": "At necropsy, a bull's tricuspid valve is extensively covered by bulky, irregular yellow-tan and red deposits, obscuring its normal smooth surface. In this adapted practice scenario, microscopy shows abundant fibrin and neutrophils throughout the affected valve, with little organization or collagen deposition. Which complete morphologic diagnosis best fits?",
       "options": [
-        "Tricuspid valve: fibrosing endocarditis, diffuse, chronic, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, chronic-active, severe",
+        "Tricuspid valve: fibrinosuppurative endocarditis, multifocal, acute, moderate",
         "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, acute, severe",
-        "Tricuspid valve: granulomatous endocarditis, multifocal, chronic, severe",
-        "Tricuspid valve: hemorrhagic endocarditis, focal, acute, moderate"
+        "Tricuspid valve: fibrinous endocarditis, diffuse, acute, severe"
       ],
-      "correctIndex": 1,
-      "explanation": "The valve is the anatomic site, fibrinosuppurative endocarditis the process and modifier, followed by distribution, chronicity and severity.",
+      "correctIndex": 2,
+      "explanation": "**Process and location:** Inflammation of the tricuspid valve is endocarditis.\n\n**Modifier:** Fibrin plus abundant neutrophils supports fibrinosuppurative rather than fibrinous inflammation alone.\n\n**Distribution:** Involvement throughout the valve supports diffuse rather than multifocal disease.\n\n**Chronicity:** Predominantly fibrin and neutrophils with little organization or collagen deposition supports acute inflammation. Established fibrosis, granulation tissue or organized vegetations alongside active inflammation would support chronic-active disease. Neutrophils alone cannot establish duration.\n\n**Severity:** Extensive bulky deposits obscuring normal valve architecture support severe involvement rather than moderate disease.\n\n**Course diagnosis:** Tricuspid valve: endocarditis, fibrinosuppurative, diffuse, severe, acute.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -3828,7 +3832,7 @@
         "Melanin"
       ],
       "correctIndex": 0,
-      "explanation": "The supplied specimen demonstrates fibrinous enteritis.",
+      "explanation": "**Fibrin** is the component of the yellow, stringy, loosely adherent exudate emphasized in the course specimen. It supports fibrinous enteritis. Firm attachment with underlying necrosis would instead support fibrinonecrotic inflammation.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
@@ -3908,16 +3912,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 25–26 · original question",
-      "prompt": "A puppy has segmental small intestinal hemorrhage and crypt necrosis with severe subacute inflammation. Which morphologic diagnosis best fits?",
+      "source": "Course practice PDF · GI pp. 25–26 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A puppy has sharply demarcated dark red-purple stretches of small intestine separated from less affected bowel. In this adapted scenario microscopy shows widespread crypt epithelial death, extravasated erythrocytes, inflammation and early epithelial repair without mature fibrosis. Which morphologic diagnosis best fits?",
       "options": [
-        "Small intestine: granulomatous enteritis, diffuse, chronic, severe",
-        "Small intestine: catarrhal enteritis, segmental, acute, mild",
+        "Small intestine: necrohemorrhagic enteritis, diffuse, subacute, severe",
+        "Small intestine: hemorrhagic enteritis, segmental, subacute, severe",
         "Small intestine: necrohemorrhagic enteritis, segmental, subacute, severe",
-        "Small intestine: proliferative enteritis, diffuse, chronic, moderate"
+        "Small intestine: necrohemorrhagic enteritis, segmental, chronic, severe"
       ],
       "correctIndex": 2,
-      "explanation": "Crypt necrosis and hemorrhage justify necrohemorrhagic as the modifier.",
+      "explanation": "**Modifier:** Crypt epithelial death plus hemorrhage supports necrohemorrhagic enteritis. Parvovirus targets rapidly dividing crypt cells, disrupting epithelial renewal.\n\n**Distribution:** Affected stretches separated from less affected bowel support segmental disease.\n\n**Severity:** Widespread crypt loss and marked discoloration support severe disease.\n\n**Chronicity:** Early repair with persistent injury and no mature fibrosis supports the course-assigned subacute stage in this adapted scenario; the gross photograph alone cannot reliably establish timing.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -3931,16 +3935,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 400,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · GI pp. 9–10 · original question",
-      "prompt": "A sheep has multifocal merging dark red mucosal lesions and confirmed severe acute hemorrhagic inflammation. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · GI pp. 9–10 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A sheep's small intestinal mucosa is shiny and has numerous variably sized dark red-purple areas, many merging. In this adapted scenario histology shows abundant extravascular erythrocytes and inflammatory cells with little tissue repair. Which morphologic diagnosis best fits?",
       "options": [
         "Small intestine: hemorrhagic enteritis, multifocal to coalescing, acute, severe",
-        "Small intestine: fibrinous enteritis, locally extensive, acute, moderate",
-        "Small intestine: granulomatous enteritis, multifocal, chronic, severe",
-        "Small intestine: lymphocytic enteritis, diffuse, chronic, moderate"
+        "Small intestine: hemorrhagic enteritis, diffuse, acute, severe",
+        "Small intestine: fibrinous enteritis, multifocal to coalescing, acute, severe",
+        "Small intestine: hemorrhagic enteritis, multifocal to coalescing, chronic, severe"
       ],
       "correctIndex": 0,
-      "explanation": "Hemorrhagic enteritis describes the inflammatory process with hemorrhage; multifocal to coalescing describes the distribution.",
+      "explanation": "**Modifier:** Extravascular erythrocytes with inflammation support hemorrhagic enteritis, rather than simple congestion or fibrinous inflammation.\n\n**Distribution:** Multiple lesions merging are multifocal to coalescing, not uniformly diffuse.\n\n**Severity:** Numerous extensive areas support the course grade of severe.\n\n**Chronicity:** Little repair favors acute injury in this adapted scenario. Gross discoloration alone cannot establish duration.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -4014,7 +4018,7 @@
       "jeopardyPoints": 100,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 3–6 · original question",
-      "prompt": "Hemangiosarcoma is a malignant neoplasm of which cell lineage?",
+      "prompt": "Hemangiosarcoma arises from which specific cell type (not the broad neoplastic category)?",
       "options": [
         "Meningothelial cells",
         "Melanocytes",
@@ -4022,14 +4026,17 @@
         "Lymphoid cells"
       ],
       "correctIndex": 2,
-      "explanation": "Hemangiosarcoma arises from vascular endothelial lineage.",
+      "explanation": "Hemangiosarcoma is a malignant mesenchymal neoplasm of vascular endothelial cells. Mesenchymal is the broad category; vascular endothelial cells are the specific cell of origin.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
         "answers": [
           "Vascular endothelial cells",
           "endothelial cells",
-          "vascular endothelium"
+          "vascular endothelium",
+          "endothelium",
+          "vascular endothelial cell",
+          "endothelial cell"
         ],
         "unordered": false
       }
@@ -4044,16 +4051,16 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question",
-      "prompt": "An ovine cerebrum has multifocal severe acute necrosis restricted to cortical gray matter. Which morphologic diagnosis fits?",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "prompt": "A sheep's cerebral cross section contains several extensive discolored regions confined to the cerebral cortex. In this adapted scenario microscopy shows widespread neuronal death and tissue softening with little established repair; adjacent white matter is relatively spared. Which morphologic diagnosis best fits?",
       "options": [
         "Cerebrum: polioencephalomalacia, multifocal, acute, severe",
-        "Cerebrum: leukoencephalomalacia, diffuse, acute, severe",
-        "Cerebrum: granulomatous encephalitis, multifocal, chronic, severe",
-        "Cerebrum: lymphocytic meningitis, diffuse, chronic, moderate"
+        "Cerebrum: leukoencephalomalacia, multifocal, acute, severe",
+        "Cerebrum: polioencephalomalacia, diffuse, acute, severe",
+        "Cerebrum: polioencephalomalacia, multifocal, chronic, severe"
       ],
       "correctIndex": 0,
-      "explanation": "Polioencephalomalacia denotes necrosis and softening of gray matter; leukoencephalomalacia affects white matter.",
+      "explanation": "**Process and location:** Malacia is necrosis and softening of CNS tissue. Polio refers to gray matter; leuko refers to white matter.\n\n**Distribution:** Separate cortical regions support multifocal involvement.\n\n**Severity:** Extensive neuronal loss supports severe disease.\n\n**Chronicity:** Minimal established repair favors acute injury in this adapted scenario. The course lists thiamine deficiency and sulfur toxicity as causes in small ruminants.",
       "category": "jeopardy",
       "difficulty": "Advanced"
     },
@@ -4266,7 +4273,7 @@
       "jeopardyPoints": 200,
       "sourceSection": "Name That Neoplasia",
       "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 13–14 · original question",
-      "prompt": "Schwannoma, neurofibroma and perineurioma are differential diagnoses for a mass arising from a peripheral nerve. Which broad neoplastic category links them?",
+      "prompt": "What collective tumor family includes schwannomas, neurofibromas and perineuriomas?",
       "options": [
         "Peripheral nerve sheath tumors",
         "Neuroendocrine tumors",
@@ -4274,7 +4281,7 @@
         "Meningothelial tumors"
       ],
       "correctIndex": 0,
-      "explanation": "These neoplasms are associated with constituents of peripheral nerve sheaths. Specific classification requires histopathologic assessment.",
+      "explanation": "These are peripheral nerve sheath tumors (PNSTs), arising from components of peripheral nerve sheaths. This is a specific tumor family, not a broad cytologic category. Neural origin does not imply neuroendocrine differentiation.",
       "category": "jeopardy",
       "difficulty": "Basic",
       "typedAnswer": {
@@ -4282,7 +4289,10 @@
           "peripheral nerve sheath tumors",
           "peripheral nerve sheath tumours",
           "peripheral nerve sheath tumor",
-          "PNST"
+          "PNST",
+          "PNSTs",
+          "peripheral nerve sheath neoplasms",
+          "peripheral nerve sheath neoplasm"
         ],
         "unordered": false
       }
@@ -4312,7 +4322,12 @@
       "typedAnswer": {
         "answers": [
           "respiratory system",
-          "respiratory tract"
+          "respiratory tract",
+          "respiratory",
+          "pulmonary system",
+          "lungs",
+          "lung",
+          "pulmonary"
         ],
         "unordered": false
       }
@@ -4825,6 +4840,527 @@
         "answers": [
           "Listeria monocytogenes",
           "L monocytogenes"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:hsa-broad-category": {
+      "key": "jeopardy-v2:hsa-broad-category",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Lecture 28 Neoplasia classification; course practice Neuro, Derm, Repro, Eyes, Ears pp. 3–6; original study question",
+      "prompt": "To which broad neoplastic category does hemangiosarcoma belong?",
+      "options": [
+        "Epithelial",
+        "Round cell",
+        "Mesenchymal",
+        "Neuroendocrine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hemangiosarcoma is mesenchymal; its specific cell of origin is vascular endothelium.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "mesenchymal",
+          "mesenchymal tumor",
+          "mesenchymal neoplasm",
+          "mesenchymal tumour",
+          "sarcoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:lymphoma-broad-category": {
+      "key": "jeopardy-v2:lymphoma-broad-category",
+      "custom": true,
+      "lecture": "53",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Lecture 28 Neoplasia – Round Cell; original study question",
+      "prompt": "In broad cytologic classification, to which category does lymphoma belong?",
+      "options": [
+        "Mesenchymal",
+        "Round cell",
+        "Neuroendocrine",
+        "Epithelial"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lymphoma is a round-cell neoplasm of lymphoid origin.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "round cell",
+          "round cells",
+          "round cell tumor",
+          "round cell neoplasm",
+          "round cell tumour"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:virchow-three-components": {
+      "key": "jeopardy-v2:virchow-three-components",
+      "custom": true,
+      "lecture": "12",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Virchow triad",
+      "source": "Pathology Exam 1 study guide and Exam 1 review recording; original study question",
+      "prompt": "Select all three independent components of Virchow’s triad.",
+      "options": [
+        "Endothelial injury",
+        "Abnormal blood flow",
+        "Hypercoagulability",
+        "Reduced plasma oncotic pressure",
+        "Increased lymphatic drainage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endothelial injury, abnormal flow (stasis or turbulence), and hypercoagulability predispose to thrombosis. Stasis and turbulence are examples of the same component.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "correctIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "jeopardy-v2:virchow-stasis": {
+      "key": "jeopardy-v2:virchow-stasis",
+      "custom": true,
+      "lecture": "12",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Virchow triad",
+      "source": "Pathology Exam 1 study guide and Exam 1 review recording; original study question",
+      "prompt": "An immobilized animal develops sluggish venous blood flow. Which component of Virchow’s triad does this illustrate?",
+      "options": [
+        "Endothelial injury",
+        "Hypercoagulability",
+        "Abnormal blood flow",
+        "Increased vascular permeability"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stasis is abnormal blood flow, one of the three components of Virchow’s triad.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "abnormal blood flow",
+          "stasis",
+          "blood stasis",
+          "venous stasis",
+          "altered blood flow"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:edema-four-mechanisms": {
+      "key": "jeopardy-v2:edema-four-mechanisms",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "Select all four mechanisms of edema taught in Lecture 10.",
+      "options": [
+        "Increased microvascular permeability",
+        "Increased intravascular hydrostatic pressure",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage",
+        "Increased plasma oncotic pressure",
+        "Decreased hydrostatic pressure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The four mechanisms are increased permeability, increased hydrostatic pressure, decreased oncotic pressure and decreased lymphatic drainage.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "correctIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "jeopardy-v2:edema-hydrostatic": {
+      "key": "jeopardy-v2:edema-hydrostatic",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "An animal with venous obstruction develops distal edema. Which primary fluid-balance mechanism explains it?",
+      "options": [
+        "Increased hydrostatic pressure",
+        "Increased microvascular permeability",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Venous obstruction increases upstream hydrostatic pressure and favors fluid filtration.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "increased hydrostatic pressure",
+          "increased intravascular hydrostatic pressure",
+          "increased capillary hydrostatic pressure"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:edema-permeability": {
+      "key": "jeopardy-v2:edema-permeability",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "Acute inflammation produces protein-rich interstitial fluid. Which edema mechanism is most directly responsible?",
+      "options": [
+        "Increased hydrostatic pressure",
+        "Increased microvascular permeability",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage"
+      ],
+      "correctIndex": 1,
+      "explanation": "Inflammatory mediators increase microvascular permeability, permitting protein and fluid escape.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "increased vascular permeability",
+          "increased microvascular permeability",
+          "increased permeability",
+          "increased capillary permeability"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:edema-lymphatic": {
+      "key": "jeopardy-v2:edema-lymphatic",
+      "custom": true,
+      "lecture": "10",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Mechanisms of edema",
+      "source": "Pathology Exam 1 study guide, Lecture 10 Edema, Congestion & Hyperemia; original study question",
+      "prompt": "A mass compresses local lymphatic vessels and regional edema develops. Which mechanism explains this?",
+      "options": [
+        "Increased hydrostatic pressure",
+        "Increased microvascular permeability",
+        "Decreased oncotic pressure",
+        "Decreased lymphatic drainage"
+      ],
+      "correctIndex": 3,
+      "explanation": "Obstruction reduces lymphatic removal of interstitial fluid.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "decreased lymphatic drainage",
+          "lymphatic obstruction",
+          "impaired lymphatic drainage",
+          "reduced lymphatic drainage"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-renal-cortex": {
+      "key": "jeopardy-v2:where-renal-cortex",
+      "custom": true,
+      "lecture": "31",
+      "examMembership": [
+        3
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 31 slide 31; existing renal ecchymoses teaching case · original location-recall variant",
+      "prompt": "A neonatal puppy has multiple petechiae and ecchymoses on the outer portion of the renal parenchyma immediately beneath the capsule. Which renal region is affected?",
+      "options": [
+        "Renal cortex",
+        "Renal medulla",
+        "Renal pelvis",
+        "Renal papilla"
+      ],
+      "correctIndex": 0,
+      "explanation": "The cortex is the peripheral renal parenchyma beneath the capsule; the medulla is deeper.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Renal cortex",
+          "renal cortex",
+          "cortex",
+          "renal cortical region"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-epicardium": {
+      "key": "jeopardy-v2:where-epicardium",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Cardiac, Respiratory course practice pp. 12–13 · original location-recall variant",
+      "prompt": "A pig has a shaggy exudate coating the external surface of the heart itself. Which anatomical layer is directly covered?",
+      "options": [
+        "Myocardium",
+        "Epicardium",
+        "Endocardium",
+        "Fibrous pericardium"
+      ],
+      "correctIndex": 1,
+      "explanation": "The epicardium is the visceral layer of the serous pericardium covering the heart. The myocardium is muscular and the endocardium lines the chambers.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Epicardium",
+          "epicardium",
+          "visceral pericardium",
+          "visceral layer of serous pericardium"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-crypt": {
+      "key": "jeopardy-v2:where-crypt",
+      "custom": true,
+      "lecture": "63",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 63 GI viral inflammatory diseases recording · original location-recall variant",
+      "prompt": "A puppy with viral enteritis loses rapidly dividing epithelial progenitor cells that normally replenish the villus epithelium. Which intestinal structure contains these cells?",
+      "options": [
+        "Villus tips",
+        "Submucosal glands",
+        "Intestinal crypts",
+        "Muscularis externa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Parvovirus targets rapidly dividing crypt epithelial cells; loss of renewal contributes to villus injury and enteritis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Intestinal crypts",
+          "intestinal crypts",
+          "crypts",
+          "crypt of lieberkuhn",
+          "crypts of lieberkuhn",
+          "crypt epithelium",
+          "intestinal crypt"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-gray-matter": {
+      "key": "jeopardy-v2:where-gray-matter",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Neuro, Derm, Repro, Eyes, Ears course practice pp. 15–16 · original location-recall variant",
+      "prompt": "In ovine polioencephalomalacia the lesion involves neuronal cell bodies in the cerebral cortex. Which broad CNS tissue compartment is affected?",
+      "options": [
+        "White matter",
+        "Meninges",
+        "Ventricular ependyma",
+        "Gray matter"
+      ],
+      "correctIndex": 3,
+      "explanation": "Polio refers to gray matter; leuko refers to white matter. The course specimen involves the cerebral cortex.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Gray matter",
+          "gray matter",
+          "grey matter",
+          "cortical gray matter",
+          "cortical grey matter",
+          "cerebral gray matter"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-trigeminal": {
+      "key": "jeopardy-v2:where-trigeminal",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Neuro, Derm, Repro, Eyes, Ears course practice pp. 13–14 · original location-recall variant",
+      "prompt": "An older dog has a nerve sheath tumor arising from cranial nerve V. Name the affected nerve.",
+      "options": [
+        "Trigeminal nerve",
+        "Facial nerve",
+        "Vestibulocochlear nerve",
+        "Vagus nerve"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cranial nerve V is the trigeminal nerve, a characteristic location emphasized in the canine schwannoma course case.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Trigeminal nerve",
+          "trigeminal nerve",
+          "trigeminal",
+          "cn v",
+          "cranial nerve v",
+          "cn 5",
+          "cranial nerve 5"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-epididymal-tail": {
+      "key": "jeopardy-v2:where-epididymal-tail",
+      "custom": true,
+      "lecture": "75",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Lecture 75 slide 20; existing ram epididymitis teaching case · original location-recall variant",
+      "prompt": "A breeding ram with Brucella ovis infection develops chronic inflammation and enlargement of the distal portion of the epididymis. Which anatomical region is characteristically involved?",
+      "options": [
+        "Head of the epididymis",
+        "Tail of the epididymis",
+        "Seminiferous tubules",
+        "Prostate"
+      ],
+      "correctIndex": 1,
+      "explanation": "The epididymal tail is a characteristic site in ovine brucellosis; inflammation can impair sperm transport and fertility.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "typedAnswer": {
+        "answers": [
+          "Tail of the epididymis",
+          "epididymal tail",
+          "tail of epididymis",
+          "tail of the epididymis",
+          "cauda epididymidis",
+          "cauda epididymis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-palate": {
+      "key": "jeopardy-v2:where-palate",
+      "custom": true,
+      "lecture": "60",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "GI course practice pp. 23–24 · original location-recall variant",
+      "prompt": "A newborn calf has milk emerging from its nostrils during feeding because a defect connects the mouth with the nasal cavity. Which anatomical partition failed to fuse in the supplied hard-palate case?",
+      "options": [
+        "Nasal septum",
+        "Epiglottis",
+        "Hard palate",
+        "Esophageal sphincter"
+      ],
+      "correctIndex": 2,
+      "explanation": "The hard palate separates the oral and nasal cavities; a cleft permits oral contents to enter the nose and potentially be aspirated.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Hard palate",
+          "hard palate",
+          "palate",
+          "bony palate"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v2:where-right-outflow": {
+      "key": "jeopardy-v2:where-right-outflow",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I? / Where Am I?",
+      "source": "Cardiac, Respiratory course practice; existing pulmonic stenosis teaching case · original location-recall variant",
+      "prompt": "A congenital stenosis narrows the exit from the right ventricle into the pulmonary arterial circulation. Which ventricular region is involved?",
+      "options": [
+        "Left ventricular outflow tract",
+        "Right atrioventricular inlet",
+        "Interatrial septum",
+        "Right ventricular outflow tract"
+      ],
+      "correctIndex": 3,
+      "explanation": "The right ventricular outflow tract conveys blood toward the pulmonary valve and pulmonary artery.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "typedAnswer": {
+        "answers": [
+          "Right ventricular outflow tract",
+          "right ventricular outflow tract",
+          "rvot",
+          "right ventricle outflow tract",
+          "pulmonary outflow tract"
         ],
         "unordered": false
       }
