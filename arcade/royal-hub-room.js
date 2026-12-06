@@ -317,8 +317,8 @@ function install(api){
  }
  scene.addEventListener('click',e=>{const b=e.target.closest('[data-royal-station]');if(b&&stage.dataset.room==='royalArcade'){e.stopPropagation();open(b.dataset.royalStation)}});
  body.addEventListener('click',e=>{const diff=e.target.closest('[data-royal-difficulty]');if(diff){difficulty=diff.dataset.royalDifficulty;open(currentCabinet);return}if(e.target.closest('[data-royal-random]')){nextBattle(null,true);return}const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){openRequest++;dispose();api.closeModal();}});
- new MutationObserver(()=>{if(wrap.classList.contains('hidden'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
- new MutationObserver(()=>{if(!body.querySelector('.vpqRoyalPanel'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(practice&&!body.querySelector('.vpqBattle'))dispose();}).observe(body,{childList:true});
+ new MutationObserver(()=>{if(wrap.classList.contains('hidden'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle,[data-studio]'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{if(!body.querySelector('.vpqRoyalPanel'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(practice&&!body.querySelector('.vpqBattle,[data-studio]'))dispose();}).observe(body,{childList:true});
  new MutationObserver(()=>{if(stage.dataset.room!=='royalArcade'){openRequest++;dispose();}}).observe(stage,{attributes:true,attributeFilter:['data-room']});
  new MutationObserver(refresh).observe(scene,{childList:true});refresh();
  return {open,enter:()=>{api.closeModal();api.changeRoom('royalArcade')}};
