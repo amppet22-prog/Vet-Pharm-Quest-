@@ -87,7 +87,15 @@ try:
       card.querySelector('[data-pfinal="pathpractice:association%3Alawsonia"]').click();
     """)
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal^=\"answer:\"]')"))
-    assert "Lawsonia" in driver.find_element(By.ID,"modalBody").text or "proliferative enteropathy" in driver.find_element(By.ID,"modalBody").text.lower()
+    # Every shuffled starting card must be an exact member of the linked Lawsonia set.
+    lawsonia_prompts = {
+        "Which findings support porcine proliferative enteropathy? Select all that apply.",
+        "In proliferative enteropathy caused by Lawsonia intracellularis, where does the characteristic proliferative response originate?",
+        "A growing pig has marked ileal crypt hyperplasia and thickened corrugated mucosa. Which disease mechanism best accounts for this pattern?",
+        "Which patient is especially characteristic of porcine proliferative enteropathy?",
+    }
+    actual_prompt = driver.find_element(By.CSS_SELECTOR, "#modalBody h3").text
+    assert actual_prompt in lawsonia_prompts, f"Unexpected Lawsonia pathway question: {actual_prompt}"
     # Built-in etiology cards use the existing editor and retain their question identity.
     driver.execute_script("document.querySelector('[data-pfinal=edit]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('#pf-ed-prompt')"))
