@@ -747,5 +747,114 @@ window.VPQ_BREED_REVIEW = [
     "category": "breed-review",
     "difficulty": "Applied",
     "finalExcluded": true
+  },
+  {
+    "key": "breedreview:equine-steatosis",
+    "lecture": "39",
+    "breedSpecies": "Horse",
+    "breedSkill": "Reverse",
+    "prompt": "Which equine groups are specifically listed in Lecture 39 as predisposed to hepatocellular steatosis? Select all that apply.",
+    "options": [
+      "Ponies",
+      "Miniature horses",
+      "Donkeys",
+      "Thoroughbreds specifically"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "**Ponies, miniature horses and donkeys.** Negative energy balance and excessive lipid mobilization can produce hyperlipemia and hepatic steatosis in these equids.",
+    "source": "Original practice · Pathology L39 instructor slide",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:gb-mucocele",
+    "lecture": "40",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which canine size group is described as predisposed to gallbladder mucoceles in Lecture 40?",
+    "options": [
+      "Giant breeds",
+      "Smaller breeds",
+      "Large sighthounds",
+      "Large working breeds"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Smaller breeds.** Lecture 40 describes this predisposition without identifying individual breeds on the slide. Tenacious mucus and bile may obstruct drainage or contribute to gallbladder rupture.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:gb-adenoma",
+    "lecture": "40",
+    "breedSpecies": "Cattle",
+    "breedSkill": "Most common",
+    "prompt": "Which host group is described in Lecture 40 as the most common association for gallbladder adenomas?",
+    "options": [
+      "Older cats",
+      "Adult sheep",
+      "Young cattle",
+      "Adult dogs"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Young cattle.** These are rare benign epithelial neoplasms; the lecture also notes reports in dogs, cats and sheep.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Cattle",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:nodular-hyperplasia",
+    "lecture": "40",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which signalment association is supported for incidental hepatocellular nodular hyperplasia in Lecture 40?",
+    "options": [
+      "Young male giant-breed dogs",
+      "Young female toy-breed dogs",
+      "Middle-aged female herding dogs",
+      "Older dogs without a specific breed or sex predilection"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Older dogs without a breed or sex predilection.** Incidence increases with age; multiple incidental nodules can occur without significant dysfunction.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:hcc-host",
+    "lecture": "40",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which domestic animal groups does Lecture 40 describe as relatively more frequently affected by hepatocellular carcinoma? Select all that apply.",
+    "options": [
+      "Dogs",
+      "Ruminants, particularly sheep",
+      "Horses",
+      "Pigs"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1
+    ],
+    "explanation": "**Dogs and ruminants, particularly sheep.** The tumor is uncommon overall. This is a relative species association, not a claim of high prevalence.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
   }
 ];
