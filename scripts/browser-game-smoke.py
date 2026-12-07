@@ -173,6 +173,32 @@ try:
     assert "5 / 5 correct" in driver.find_element(By.ID,"modalBody").text
     shot("drug-match-results")
     driver.execute_script("document.querySelector('[data-dm=exit]').click()")
+    # Drug Match alternate formats: exercise actual loaded modal before unrelated studio checks.
+    driver.execute_script("document.querySelector('[data-royal-station=match]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-dm=format][data-value=tiles]')"))
+    driver.execute_script("document.querySelector('[data-dm=format][data-value=tiles]').click();document.querySelector('[data-dm=mode][data-value=group]').click();document.querySelector('[data-dm=size][data-value=\"5\"]').click();document.querySelector('[data-dm=start]').click()")
+    for board in range(2):
+        while driver.execute_script("return !!document.querySelector('[data-dm=tile][data-side-name=drug]')"):
+            driver.execute_script("""const d=document.querySelector('[data-dm=tile][data-side-name=drug]');
+                const profile=window.VPQDrugMatchContent.drugs.find(x=>x.name===d.textContent);
+                const a=[...document.querySelectorAll('[data-dm=tile][data-side-name=answer]')].find(x=>x.textContent===profile.group);
+                if(!a)throw Error('No valid matching tile');const idx=a.dataset.index;d.click();
+                document.querySelector('[data-dm=tile][data-side-name=answer][data-index="'+idx+'"]').click()""")
+        assert driver.execute_script("return !!document.querySelector('[data-dm=tile-next]')"), "Tile board did not complete"
+        driver.execute_script("document.querySelector('[data-dm=tile-next]').click()")
+    assert "5 / 5 correct" in driver.find_element(By.ID,"modalBody").text
+    driver.execute_script("document.querySelector('[data-dm=exit]').click();document.querySelector('[data-royal-station=match]').click()")
+    wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-dm=format][data-value=table]')"))
+    driver.execute_script("document.querySelector('[data-dm=format][data-value=table]').click();document.querySelector('[data-dm=mode][data-value=group]').click();document.querySelector('[data-dm=size][data-value=\"5\"]').click();document.querySelector('[data-dm=start]').click()")
+    for board in range(2):
+        driver.execute_script("""for(const row of document.querySelectorAll('.vpqDMRow')){
+            const d=window.VPQDrugMatchContent.drugs.find(x=>x.name===row.querySelector('strong').textContent);
+            const s=row.querySelector('select');s.value=[...s.options].find(o=>o.textContent===d.group).value;
+            s.dispatchEvent(new Event('change',{bubbles:true}));}document.querySelector('[data-dm=table-check]').click()""")
+        driver.execute_script("document.querySelector('[data-dm=table-next]').click()")
+    assert "5 / 5 correct" in driver.find_element(By.ID,"modalBody").text
+    print("Drug Match MCQ, tiles and table browser checks passed", flush=True)
+    driver.execute_script("document.querySelector('[data-dm=exit]').click()")
     for cabinet in ("imaging","anatomy","outbreak"):
         driver.execute_script("document.querySelector('[data-royal-station='+arguments[0]+']').click()",cabinet)
         wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-cabinet-game=start]')"))
@@ -241,7 +267,7 @@ try:
     driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
     driver.execute_script("""const s=document.querySelector('[data-pathdiff-case-style]');s.value='staged';s.dispatchEvent(new Event('change',{bubbles:true}));""")
-    assert driver.execute_script("return document.querySelectorAll('[data-pathdiff-open]').length===14"), "Staged case filter missing cases"
+    assert driver.execute_script("""const actual=[...document.querySelectorAll('[data-pathdiff-open]')].map(b=>b.dataset.pathdiffOpen);const expected=window.VPQ_PATH_FINAL.stagedCaseIndex().map(c=>c.id);return actual.length===expected.length&&new Set(actual).size===expected.length&&expected.every(id=>actual.includes(id))&&['dd2:foal-lung','dd2:reasoning-bovine','dd2:reasoning-equine-cns','dd2:reasoning-cns-tumors','dd2:reasoning-clostridia'].every(id=>actual.includes(id));"""), "Staged case filter missing cases"
     driver.execute_script("""[...document.querySelectorAll('[data-pathdiff-open]')].find(b=>b.dataset.pathdiffOpen==='dd2:foal-lung').click()""")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=zoom] img')"))
     wait.until(lambda _: driver.execute_script("const i=document.querySelector('[data-pfinal=zoom] img');return i.complete&&i.naturalWidth>0"))

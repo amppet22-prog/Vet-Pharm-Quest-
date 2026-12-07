@@ -36,7 +36,10 @@ function apply(){
    if(p.slides)x.lectureSourceSlides=p.slides;
   }
  }
- applied=true;return n;
+ applied=true;
+ /* Hook for add-on modules (e.g. pathology-external-photos.js) that append to cards after each pass. */
+ for(const f of (window.VPQ_ATLAS_AFTER_APPLY||[])){try{f()}catch(e){}}
+ return n;
 }
 function add(lec,cards){pending[lec]=Object.assign(pending[lec]||{},cards);if(applied&&!window.VPQ_ATLAS_BUNDLE_LOADING)apply()}
 window.VPQ_ATLAS_LAYER={add,apply,pending:()=>pending};

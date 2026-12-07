@@ -18,7 +18,7 @@ const stations=[
 const descriptions={bug:'Identify organisms, virulence factors and antimicrobial targets.',path:'Recognize cells, predict findings and explain disease mechanisms.',pharma:'Choose and justify appropriate treatment decisions.',match:'Match drugs, classes and mechanisms.',imaging:'Practice diagnostic imaging principles and artifacts.',anatomy:'Practice anatomical identification and function.',outbreak:'One Health outbreak investigation and containment.',surprise:'Reserved for a future game.',gallery:'Defeated and mastered boss collection.',training:'Practice and tutorial battles.',studio:'Owner content editing, master uploads and publishing.'};
 const room={name:'The Royal Arcade',color:'#101022',banner:'THE ROYAL ARCADE',decor:[],props:stations.filter(s=>!['gallery','training','studio'].includes(s[0])).map(s=>({x:s[2],emoji:'🎮',label:s[1],action:'royalArcade:'+s[0],bubble:'Interact'}))};
 const art=()=>'<img class="vpqRoyalArt" src="royal-arcade-hub.webp" alt="Retro neon Royal Arcade with eight cabinets and veterinary team mural" draggable="false"><div class="vpqRoyalFallback" hidden>Arcade artwork is not installed yet. The cabinet controls remain available.</div>'+stations.map(s=>'<button type="button" class="vpqRoyalHot" data-royal-station="'+s[0]+'" aria-label="'+s[1]+'" title="'+s[1]+'" style="left:'+s[4]+'%;top:'+s[5]+'%;width:'+s[6]+'%;height:'+s[7]+'%"><span>?</span></button>').join('');
-const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-phase6-1","arcade/ui/mechanism-effects.js?v=20261202-phase3-1","arcade/content/mechanism-battles.js?v=20261202-clinical-prompts","arcade/ui/mechanism-mode.js?v=20261202-phase9","arcade/ui/practice-shell.js?v=20261202-attacks-visible"],side:["arcade/ui/side-games.js?v=20261202-phase1-1","arcade/content/drug-match.js?v=20261202-phase10","arcade/ui/drug-match-mode.js?v=20261202-phase11","arcade/content/cabinet-questions.js?v=20261202-phase8","arcade/ui/cabinet-mode.js?v=20261202-phase9"]};
+const lazyGroups={battle:["arcade/core/battle-engine.js?v=20261202-difficulty14","arcade/content/boss-registry.js?v=20261202-roster6","arcade/content/pilot-encounters.js?v=20261202-phase6-1","arcade/ui/mechanism-effects.js?v=20261202-phase3-1","arcade/content/mechanism-battles.js?v=20261202-clinical-prompts","arcade/ui/mechanism-mode.js?v=20261202-phase9","arcade/ui/practice-shell.js?v=20261202-attacks-visible"],side:["arcade/ui/side-games.js?v=20261202-phase1-1","arcade/content/drug-match.js?v=20261202-phase10","arcade/ui/drug-match-mode.js?v=20261206-polish1","arcade/content/cabinet-questions.js?v=20261202-phase8","arcade/ui/cabinet-mode.js?v=20261202-phase9"]};
 const pendingScripts=new Map();
 function loadScript(src){
  if(pendingScripts.has(src))return pendingScripts.get(src);
@@ -203,6 +203,52 @@ function install(api){
  .vpqArcadeHeaderHelp summary::-webkit-details-marker{display:none}
  .vpqArcadeHeaderHelp[open] .vpqBattleInstructions{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,78vw);max-height:60dvh;overflow:auto;z-index:30;background:#252741;color:#fff;border:1px solid #a5c7e9;border-radius:10px;padding:14px;font-size:15px;line-height:1.5;box-shadow:0 8px 28px #0008}
  #modalBody .vpqBattleContent :is([data-arcade-event="answer"],[data-side="answer"]){display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.45;padding:12px 14px;margin:6px 0;min-height:44px}
+ #modalBody .vpqDrugMatch .vpqDMTiles{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;margin:16px 0}
+ #modalBody .vpqDrugMatch .vpqDMTiles>div{display:grid;grid-template-rows:auto repeat(4,minmax(68px,auto));gap:10px;min-width:0}
+ #modalBody .vpqDrugMatch .vpqDMTiles h4{margin:0;color:#b9e8ff}
+ #modalBody .vpqDrugMatch button.vpqDMTile{display:block;width:100%;margin:0;padding:12px;min-height:68px;font-size:17px;line-height:1.4;overflow-wrap:anywhere;border:2px solid #8b83b3;background:#51466f;color:#fff!important}
+ #modalBody .vpqDrugMatch button.vpqDMTile[aria-pressed="true"]{background:#b9e4ff!important;color:#172c49!important;border-color:#e4f6ff!important;outline:2px solid #b9eeff;outline-offset:2px}
+ #modalBody .vpqDrugMatch .vpqDMTileDone{min-height:68px;visibility:hidden}
+ @media(max-width:480px){#modalBody .vpqDrugMatch .vpqDMTiles{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#modalBody .vpqDrugMatch button.vpqDMTile{font-size:14px;padding:8px}}
+ #modalBody .vpqDrugMatch h4{color:#d8eaff!important;font-size:18px!important;font-weight:800;margin:18px 0 10px}
+ #modalBody .vpqDrugMatch .vpqDMFormats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+ #modalBody .vpqDrugMatch button.vpqDMFormatCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:7px;min-height:144px;padding:16px;border:2px solid #b6a6e4;border-radius:15px;background:#574575;color:#fff!important;white-space:normal}
+ #modalBody .vpqDrugMatch button.vpqDMFormatCard[data-value="table"]{background:#365d68;border-color:#93d3d4}
+ #modalBody .vpqDrugMatch button.vpqDMFormatCard[data-value="tiles"]{background:#485d88;border-color:#a6c7ff}
+ #modalBody .vpqDrugMatch button.vpqDMFormatCard[aria-pressed="true"]{background:#e4dcff!important;color:#282039!important;border-color:#b9eaff!important;box-shadow:0 0 0 2px #a9d9ef}
+ #modalBody .vpqDrugMatch .vpqDMFormatCard strong{font-size:19px;line-height:1.25}
+ #modalBody .vpqDrugMatch .vpqDMFormatIcon{font-size:27px;line-height:1}
+ #modalBody .vpqDrugMatch .vpqDMFormatDesc{font-size:14px;font-weight:500;line-height:1.4}
+ #modalBody .vpqDrugMatch .vpqDMFormatState{font-size:12px;font-weight:800;opacity:.95}
+ #modalBody .vpqDrugMatch .vpqDMHint{color:#d9e5f8;font-size:15px!important}
+ #modalBody .vpqDrugMatch .vpqBattleVisual{background:#262940;border:1px solid #666e91;border-radius:14px;padding:16px}
+ #modalBody .vpqDrugMatch .vpqBattleVisual progress{height:14px;accent-color:#a9d9ff;width:100%}
+ #modalBody .vpqDrugMatch button.vpqDMTile[data-side-name="answer"]{background:#3d6075;border-color:#95c3df}
+ #modalBody .vpqDrugMatch button.vpqDMTile:hover:not([aria-pressed="true"]){filter:brightness(1.2)}
+ #modalBody .vpqDrugMatch button:focus-visible{outline:3px solid #e3f4ff;outline-offset:3px}
+ #modalBody .vpqDrugMatch .vpqDMNotice{padding:10px 13px;border-radius:9px;background:#303853;color:#e5efff!important}
+ #modalBody .vpqDrugMatch .vpqDMNotice[data-tone="correct"]{background:#28523f;color:#c9ffda!important}
+ #modalBody .vpqDrugMatch .vpqDMNotice[data-tone="incorrect"]{background:#5e392d;color:#ffe0ba!important}
+ @media(max-width:620px){#modalBody .vpqDrugMatch .vpqDMFormats{grid-template-columns:1fr}#modalBody .vpqDrugMatch button.vpqDMFormatCard{min-height:100px}}
+ #modalBody .vpqDrugMatch .vpqDMTable{display:grid;gap:10px;margin:16px 0}
+ #modalBody .vpqDrugMatch .vpqDMRow{display:grid;grid-template-columns:minmax(115px,.65fr) minmax(0,1.35fr);gap:10px;align-items:center;padding:14px;background:#242d43;border:1px solid #8198b8;border-radius:12px;font-size:18px}
+ #modalBody .vpqDrugMatch .vpqDMRow label{display:grid;gap:5px;min-width:0}
+ #modalBody .vpqDrugMatch .vpqDMRow select{width:100%;min-width:0;min-height:48px;background:#f3f6ff;color:#263452;border:1px solid #a5c7e9;border-radius:8px;padding:9px;font-size:17px}
+ #modalBody .vpqDrugMatch .vpqDMRow>div{grid-column:1/-1;border-top:1px solid #8198b8;padding-top:8px}
+ #modalBody .vpqDrugMatch .vpqDMRow>div p{margin:4px 0}
+ @media(max-width:520px){#modalBody .vpqDrugMatch .vpqDMRow{grid-template-columns:1fr}}
+ /* Drug Match has no combat art: reserve more space for the actual question. */
+ #modalBody .vpqBattle.vpqDrugMatch{grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:24px}
+ #modalBody .vpqDrugMatch .vpqBattleContent .vpqQuestionPrompt{font-size:clamp(22px,2.1vw,28px);line-height:1.4}
+ #modalBody .vpqDrugMatch .vpqBattleContent p{font-size:17px;line-height:1.5}
+ #modalBody .vpqDrugMatch .vpqBattleContent button[data-dm="answer"]{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:18px;line-height:1.4;padding:12px 16px;margin:8px 0;min-height:50px}
+ #modalBody .vpqDrugMatch button[data-dm="answer"][data-grade="best"]{opacity:1;border:2px solid #98f5b4!important;background:#234635!important;color:#c9ffda!important}
+ #modalBody .vpqDrugMatch button[data-dm="answer"][data-grade="incorrect"]{opacity:1;border:2px solid #ffd0a0!important;background:#4c3028!important}
+ #modalBody .vpqDrugMatch button[data-dm="answer"][data-grade="neutral"]{opacity:.85}
+ #modalBody .vpqDrugMatch .vpqMechanismCard{padding:16px}
+ #modalBody .vpqDrugMatch .vpqMechanismCard h3{font-size:22px}
+ #modalBody .vpqDrugMatch button[data-dm="advance"]{font-size:17px;background:#354c65;border-color:#a5eaff;margin-right:8px}
+ @media(max-width:760px){#modalBody .vpqBattle.vpqDrugMatch{display:block;height:auto}#modalBody .vpqDrugMatch .vpqBattleVisual{margin-bottom:14px}#modalBody .vpqDrugMatch .vpqBattleContent{overflow:visible}}
  #modalBody .vpqBattleContent .vpqQuestionPrompt{font-size:clamp(20px,2vw,26px);font-weight:800!important;color:#a8dfff!important;line-height:1.45;margin:10px 0 14px}
  #modalBody .vpqBattleContent .vpqAttackPicker{margin:8px 0 12px;color:#e8edff}
  #modalBody .vpqAttackDeck{padding:10px;border:1px solid #776eaa;border-radius:12px;background:#211d3a}
@@ -271,8 +317,8 @@ function install(api){
  }
  scene.addEventListener('click',e=>{const b=e.target.closest('[data-royal-station]');if(b&&stage.dataset.room==='royalArcade'){e.stopPropagation();open(b.dataset.royalStation)}});
  body.addEventListener('click',e=>{const diff=e.target.closest('[data-royal-difficulty]');if(diff){difficulty=diff.dataset.royalDifficulty;open(currentCabinet);return}if(e.target.closest('[data-royal-random]')){nextBattle(null,true);return}const mech=e.target.closest('[data-royal-mechanism]');if(mech){launchMechanism(mech.dataset.royalMechanism);return}const b=e.target.closest('[data-royal-launch]');if(b){launch(b.dataset.royalLaunch);return;}if(e.target.closest('[data-royal-close]')){openRequest++;dispose();api.closeModal();}});
- new MutationObserver(()=>{if(wrap.classList.contains('hidden'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
- new MutationObserver(()=>{if(!body.querySelector('.vpqRoyalPanel'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(practice&&!body.querySelector('.vpqBattle'))dispose();}).observe(body,{childList:true});
+ new MutationObserver(()=>{if(wrap.classList.contains('hidden'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(wrap.classList.contains('hidden')||!body.querySelector('.vpqBattle,[data-studio]'))dispose();}).observe(wrap,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{if(!body.querySelector('.vpqRoyalPanel'))head.querySelector('.vpqArcadeHeaderHelp')?.remove();if(practice&&!body.querySelector('.vpqBattle,[data-studio]'))dispose();}).observe(body,{childList:true});
  new MutationObserver(()=>{if(stage.dataset.room!=='royalArcade'){openRequest++;dispose();}}).observe(stage,{attributes:true,attributeFilter:['data-room']});
  new MutationObserver(refresh).observe(scene,{childList:true});refresh();
  return {open,enter:()=>{api.closeModal();api.changeRoom('royalArcade')}};

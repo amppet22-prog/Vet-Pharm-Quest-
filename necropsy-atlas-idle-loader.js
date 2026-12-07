@@ -5,17 +5,18 @@
 (function(){
 'use strict';
 if(window.VPQ_NECROPSY_ATLAS_LOADER)return;
-const paths=Array.from({length:6},(_,i)=>'necropsy-atlas-bundle-'+(i+1)+'.js?v='+(i===0?'20261204-cns':i===4?'20261204-feline-heart':'20261201-atlas-bundle-v1'));
+const paths=Array.from({length:6},(_,i)=>'necropsy-atlas-bundle-'+(i+1)+'.js?v='+(i===0?'20261205-ear-reference':i===4?'20261204-feline-heart':'20261201-atlas-bundle-v1'));
 const base=new URL('.',document.currentScript?.src||document.baseURI);
 let promise=null,complete=false;
-const failed=[];
+const loaded=new Set();
+const failed=new Set();
 function inject(path){
  return new Promise(resolve=>{
   const script=document.createElement('script');
   script.src=new URL(path,base).href;
   script.async=false;
-  script.onload=()=>resolve(true);
-  script.onerror=()=>{failed.push(path);console.warn('[Atlas] Bundle could not load:',path);resolve(false)};
+  script.onload=()=>{loaded.add(path);failed.delete(path);resolve()};
+  script.onerror=()=>{script.remove();failed.add(path);console.warn('[Atlas] Bundle could not load:',path);resolve()};
   document.head.appendChild(script);
  });
 }
@@ -25,15 +26,17 @@ function load(){
  promise=(async()=>{
   try{
    // Run in source order. Preserve every original lecture, card ID and photo.
-   for(const path of paths)await inject(path);
+   for(const path of paths){
+    if(!loaded.has(path))await inject(path);
+   }
   }finally{
    window.VPQ_ATLAS_BUNDLE_LOADING=false;
    window.VPQ_ATLAS_LAYER?.apply?.();
-   complete=true;
-   window.dispatchEvent(new Event('vpq-necropsy-atlas-ready'));
+   complete=loaded.size===paths.length;
+   if(complete)window.dispatchEvent(new Event('vpq-necropsy-atlas-ready'));
   }
-  return failed.length===0;
- })();
+  return complete;
+ })().finally(()=>{if(!complete)promise=null});
  return promise;
 }
 function activeRoom(){return /^(necropsy|pathology)$/.test(document.getElementById('stage')?.dataset.room||'')}
@@ -56,7 +59,7 @@ document.addEventListener('click',event=>{
  const action=Object.values(trigger.dataset||{}).join(' ');
  if(/necropsy|pathology|specimen|atlas/i.test(tag+' '+action))load();
 },true);
-window.VPQ_NECROPSY_ATLAS_LOADER={load,ready:()=>complete,failed:()=>failed.slice()};
+window.VPQ_NECROPSY_ATLAS_LOADER={load,ready:()=>complete,failed:()=>Array.from(failed)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
 else boot();
 })();

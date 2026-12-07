@@ -26,7 +26,7 @@
       "topic": "Endocrine",
       "q": "An older, thin tachycardic cat has high total T4 and mildly raised liver enzymes. Most supported?",
       "back": "",
-      "why": "Clinical signs and clearly elevated total T4 support hyperthyroidism.",
+      "why": "Clinical signs and clearly elevated total T4 support hyperthyroidism.\n\n**Why the liver enzymes are up:** hyperthyroidism commonly raises ALT and ALP in cats. Thyroid hormone increases hepatocyte metabolic demand (mild hypoxic or toxic injury), and bone turnover adds bone-isoform ALP. These changes usually resolve once the cat is euthyroid, so they don't need their own work-up unless they persist or other liver signs appear (icterus, high bilirubin or bile acids).\n\n**Why not free T4 in every case?** fT4 helps when total T4 is in the grey zone, or normal in a cat with signs. A clearly high total T4 with matching signs is diagnostic on its own. **Why not primary biliary obstruction?** Nothing proves it: you'd expect icterus, high bilirubin and GGT. **Why not hypothyroidism?** T4 is HIGH, and hypothyroidism in adult cats is rare (usually after treatment).\n\n**Next step:** check kidney function (SDMA, USG), because hyperthyroidism can mask CKD.",
       "source": "Lectures 46–47 case practice",
       "exams": [
         "5",

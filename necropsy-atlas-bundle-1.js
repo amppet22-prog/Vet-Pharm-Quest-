@@ -1287,7 +1287,7 @@ window.VPQ_ATLAS_LAYER?.add('77',{
 /* Atlas layer · Lecture 78 — Special senses: ears (Dr. Andersson). */
 (function(){
 window.VPQ_ATLAS_LAYER?.add('78',{
- 'normal-ear':{photos:[['normal-ear.jpg','Normal ear: external (E), middle (M), inner (I).'],['normal-bulla.jpg','Skull cross-section — tympanic bulla (TB).'],['otitis-histo.jpg','Ear canal histology: epidermis, ceruminous and sebaceous glands, cartilage.']],keys:[['L78-p04.jpg','slide 4']],
+ 'normal-ear':{photos:[['normal-ear.jpg','Normal ear: external (E), middle (M), inner (I).'],['normal-bulla.jpg','Skull cross-section — tympanic bulla (TB).'],['otitis-histo.jpg','Normal feline vertical ear canal, H&E. Arrowhead: hair follicle. Arrow: sebaceous glands. Asterisks: ceruminous glands. L78 slide 7, The External Ear Canal, figure 10-1.']],keys:[['L78-p04.jpg','slide 4']],
   visualClue:'External ear (pinna + canal) · middle ear (tympanic bulla, ossicles) · inner ear (cochlea, vestibular system).'},
  'exam7-35':{photos:[['otitis-acute.jpg','Acute otitis externa — red, swollen, exudative.'],['otitis-chronic.jpg','Chronic otitis externa — thickened, nodular (bosselated), pigmented.']],keys:[['L78-p06.jpg','slide 6'],['L78-p07.jpg','slide 7']],
   visualClue:'Rarely primary — always look for the underlying cause. Acute = red, warm, swollen · chronic = thick, bosselated, pigmented, stenotic canal.',
@@ -1297,7 +1297,7 @@ window.VPQ_ATLAS_LAYER?.add('78',{
   notes:'**Slide 7 clinical:** otorrhea (discharge), otorrhagia (bleeding), otalgia (pain). Ear cytology helps.\n**Your note:** chronic = more nodular.'},
  'pathx-78-1':{dup:'exam7-35'},
  'pathx-78-2':{dx:'External ear canal: otitis externa, acute, suppurative'},
- 'pathx-78-3':{photos:[['otitis-chronic.jpg','Chronic otitis externa — thickened, bosselated, hyperpigmented.'],['otitis-histo.jpg','Ceruminous gland hyperplasia and fibrosis.']],keys:[['L78-p07.jpg','slide 7']],
+ 'pathx-78-3':{photos:[['otitis-chronic.jpg','Chronic otitis externa — thickened, bosselated, hyperpigmented.'],['otitis-histo.jpg','Normal feline vertical ear canal for comparison. The asterisks mark ceruminous glands. Chronic otitis can cause glandular hyperplasia and fibrosis. L78 slide 7, The External Ear Canal, figure 10-1.']],keys:[['L78-p07.jpg','slide 7']],
   visualClue:'Thick, nodular (bosselated), dark ear canal that is narrowed; cartilage less pliable.',
   gross:'Thickened, bosselated, hyperpigmented epidermis; stenosis of the canal; stiff cartilage.',dx:'External ear canal: otitis externa, chronic, hyperplastic, with stenosis',histo:'Ceruminous gland hyperplasia; fibrosis effacing adnexa; mixed inflammation.',
   why:'Persistent primary cause + secondary infection.'},

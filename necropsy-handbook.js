@@ -174,15 +174,43 @@ async function fillLessonPhotos(root){
   }
  }
 }
-function lessonFigures(section){
- const figures=[...(section.figs||[])];
- const urls=new Set(figures.map(f=>f[0]));
- for(const q of section.practiceQuestions||[]){
-  if(q.verifiedImage && q.courseReferenceImage && q.figureCaption && !urls.has(q.courseReferenceImage)){
-   figures.push([q.courseReferenceImage,q.figureCaption]);
-   urls.add(q.courseReferenceImage);
-  }
+// The handbook and case bank use different topic titles. Use only the
+// reviewed cross-references, scoped to their original lecture.
+const referralLessonPhotos = {
+ '37': {
+  'Chronic passive hepatic congestion': ['n37-nutmeg', 'nutmeg-liver'],
+  'Congenital extrahepatic portosystemic shunt': ['n37-shunt', 'shunt-histo']
+ },
+ '38': {
+  'Tyzzer disease (Clostridium piliforme)': ['n38-tyzzer', 'tyzzer-liver', 'tyzzer-silver'],
+  'Infectious canine hepatitis (CAV-1)': ['n38-cav1', 'ich-liver', 'ich-inclusions'],
+  'Feedlot hepatic abscessation': ['n38-feedlot', 'feedlot-abscess']
+ },
+ '39': {'Pyrrolizidine alkaloid toxicosis': ['n39-pyrrolizidine', 'megalocytosis']},
+ '78': {
+  'Auricular chondritis': ['ear79-chondritis', 'chondritis-histo'],
+  'Otitis media — overall': ['ear79-bovis-otitis', 'otitis-media']
  }
+};
+function lessonFigures(section,lecture){
+ const byUrl=new Map();
+ function addFigure(url,caption){
+  if(!url)return;
+  const credits=byUrl.get(url)||new Set();
+  if(caption)credits.add(caption);
+  byUrl.set(url,credits);
+ }
+ for(const [url,caption] of section.figs||[])addFigure(url,caption);
+ for(const q of section.practiceQuestions||[]){
+  if(q.verifiedImage && q.courseReferenceImage && q.figureCaption)addFigure(q.courseReferenceImage,q.figureCaption);
+ }
+ const [caseId,...panels]=referralLessonPhotos[lecture]?.[section.title]||[];
+ const references=window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES?.[caseId]?.images||[];
+ for(const photo of references){
+  if(!panels.some(name=>photo.url?.endsWith('/'+name+'.jpg')) )continue;
+  addFigure(photo.url,'Referral case comparison · '+photo.caption+' · '+photo.credit);
+ }
+ const figures=[...byUrl].map(([url,credits])=>[url,[...credits].join(' · ')]);
  if(!figures.length)return '';
  return '<div class="np-figs">'+figures.map(([url,caption])=>
   '<figure><a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+safe(url)+'" alt="'+safe(caption)+'"></a><figcaption>'+safe(caption)+'</figcaption></figure>'
@@ -203,7 +231,7 @@ function exam6QuickLearn(n){
   (species?'<p><b>Species:</b> '+safe(species)+'</p>':'')+
   (gross?'<p><b>Recognize:</b> '+safe(gross)+'</p>':'')+
   (mechanism?'<p><b>Why:</b> '+safe(mechanism)+'</p>':'')+
-  lessonPhotoSlot(sec,n)+lessonFigures(sec)+
+  lessonPhotoSlot(sec,n)+lessonFigures(sec,n)+
   (distinction?'<p><b>Distinguish:</b> '+safe(distinction)+'</p>':'')+
   '<div class="np-gi-actions"><button data-npatlasentry="'+safe(n)+'" data-npatlasindex="'+index+'">🔬 Full Atlas · photos and histology</button></div></details>';
  }).join('');
@@ -256,13 +284,13 @@ function learnLecture(n){
    '<small>Use these slide numbers to compare the original lecture figures with the credited study images.</small></details>';
  };
 
- const rows=l.sections.map((sec,i)=>'<details class="np-pat" '+(i===0?'open':'')+'><summary><b>'+safe(sec.title)+'</b> <small>slides '+safe(sec.slides)+'</small></summary>'+(photos?((sec.figs?.length||sec.lead)?'<details class="np-own-photo"><summary>📷 Add your own photo</summary>'+photos.card(n,i)+'</details>':photos.card(n,i)):'<p class="np-photo-warning">Image controls failed to load. Refresh the page to restore them.</p>')+lessonPhotoSlot(sec,n)+sourceImageGuide(sec)+diagram(i)+richSection(sec)+sec.points.map(p=>'<p class="np-learn-point">'+pointTag(p[2])+'<b>'+safe(p[0])+':</b> '+safe(p[1])+'</p>').join('')+lessonFigures(sec)+'</details>').join('');
+ const rows=l.sections.map((sec,i)=>'<details class="np-pat" '+(i===0?'open':'')+'><summary><b>'+safe(sec.title)+'</b> <small>slides '+safe(sec.slides)+'</small></summary>'+(photos?((sec.figs?.length||sec.lead)?'<details class="np-own-photo"><summary>📷 Add your own photo</summary>'+photos.card(n,i)+'</details>':photos.card(n,i)):'<p class="np-photo-warning">Image controls failed to load. Refresh the page to restore them.</p>')+lessonPhotoSlot(sec,n)+sourceImageGuide(sec)+diagram(i)+richSection(sec)+(sec.points||[]).map(p=>'<p class="np-learn-point">'+pointTag(p[2])+'<b>'+safe(p[0])+':</b> '+safe(p[1])+'</p>').join('')+lessonFigures(sec,n)+'</details>').join('');
  popup('📖 L'+n+' · Learn the Lecture',nav()+
  (photos?photos.style:'')+
  '<style>.np-pat{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.np-learn-point{margin:8px 0;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.np-lesson-photo{margin:10px 0;padding:10px;background:white;border:1px solid #cdd9e8;border-radius:12px;max-width:100%}.np-lesson-photo img{display:block;max-width:100%;width:100%;max-height:360px;object-fit:contain;background:#f4f6fb;border-radius:8px}.np-lesson-photo figcaption{font-size:12px;line-height:1.45;margin-top:7px}.np-lesson-photo figcaption p{margin:3px 0}.np-edu-diagram{margin:10px 0;padding:12px;border:1px solid #b9d6eb;background:#f3faff;border-radius:12px;font-size:13px}.np-edu-diagram p{margin:7px 0}.np-lead{margin:8px 0;padding:8px 10px;background:#fff7e8;border-left:4px solid #e0a64a;border-radius:8px;font-weight:700;line-height:1.45}.np-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}.np-tbl th{text-align:left;background:#f3eee6;padding:5px 6px;font-size:11.5px}.np-tbl td{border-top:1px solid #eee4d8;padding:5px 6px;vertical-align:top}.np-tbl td:first-child{min-width:92px;hyphens:none;overflow-wrap:normal}.np-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:8px 0}.np-figs figure{margin:0;background:#fff;border:1px solid #e3dccf;border-radius:10px;padding:6px}.np-figs img{display:block;width:100%;max-height:220px;object-fit:contain;background:#f6f3ee;border-radius:6px}.np-figs figcaption{font-size:11.5px;line-height:1.4;margin-top:4px}.np-own-photo{margin:6px 0;font-size:12px}.np-own-photo summary{cursor:pointer;color:#7b6a5c;font-weight:700}</style>'+(l.intro?'<div class="np-lead" style="font-weight:600">'+safe(l.intro)+'</div>':'')+
  '<div class="np-cover"><strong style="font-size:18px">'+safe(l.title)+'</strong><p>📷 Two photo slots are at the TOP of each expanded topic. Save Draft keeps photos on this device. Select 🚀 Publish Now on a photo slot to publish it across devices with your owner password.</p><small>'+safe(l.source)+'</small></div>'+
  '<h4>Learn the material ('+l.sections.length+' sections) · photo slots available</h4>'+rows+
- '<h4>Check your understanding</h4>'+l.checks.map((q,i)=>'<details class="np-pat"><summary><b>Q'+(i+1)+'.</b> '+safe(q[0])+'</summary><p>'+safe(q[1])+'</p></details>').join('')+
+ '<h4>Check your understanding</h4>'+(l.checks||[]).map((q,i)=>'<details class="np-pat"><summary><b>Q'+(i+1)+'.</b> '+safe(q[0])+'</summary><p>'+safe(q[1])+'</p></details>').join('')+
  '<div class="buttonrow"><button data-npchapter="'+safe(n)+'">← Lecture index</button><button data-npstudio="gross">🔬 Practice lesion cases</button></div>');
  fillLessonPhotos(api.body);
  if(photos)photos.hydrate(api.body,n);
