@@ -4,7 +4,7 @@ window.VPQ_PHARM_QUICK_EDITOR=(()=>{
 const FILE='pharm-quick-published.json',OWNER='amppet22-prog',URL='https://api.github.com/repos/'+OWNER+'/Vet-Pharm-Quest-/contents/'+FILE,KEY='vpq-pharm-quick-drafts-v1';
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let records={},loading=null,ready=false;
-const valid=(id,x)=>/^pe[12]-[A-Za-z0-9-]+$/.test(id)&&x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.options)&&x.options.length>=2&&x.options.every(v=>typeof v==='string'&&v.trim())&&new Set(x.options).size===x.options.length&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<x.options.length&&typeof x.why==='string'&&x.why.trim();
+const valid=(id,x)=>/^(?:pe[12]-[A-Za-z0-9-]+|pharm-dm:e[12]-[a-z0-9-]+:[a-z]+|pharm-final-concept-\d+)$/.test(id)&&x&&typeof x.q==='string'&&x.q.trim()&&Array.isArray(x.options)&&x.options.length>=2&&x.options.every(v=>typeof v==='string'&&v.trim())&&new Set(x.options).size===x.options.length&&Number.isInteger(x.answer)&&x.answer>=0&&x.answer<x.options.length&&typeof x.why==='string'&&x.why.trim();
 function load(){if(loading)return loading;if(ready)return Promise.resolve(records);loading=(async()=>{try{const res=await fetch('./'+FILE+'?v='+Date.now(),{cache:'no-store'});if(res.ok){const j=await res.json();records=j.cards||{};ready=true}}catch(e){console.warn('Pharm quick edits unavailable',e)}finally{loading=null}return records})();return loading}
 function apply(c){const x=records[c.id];return valid(c.id,x)?{...c,q:x.q,o:x.options.slice(),a:x.options[x.answer],ex:x.why,source:x.source||c.source}:c}
 function study(c){const x=records[c.id];return valid(c.id,x)?{...c,q:x.q,options:x.options.slice(),answer:x.answer,why:x.why,source:x.source||c.source}:c}
