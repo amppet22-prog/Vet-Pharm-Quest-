@@ -12542,6 +12542,31 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": false
+    },
+    "breedreview:pituitary-cat-gonadotroph": {
+      "key": "breedreview:pituitary-cat-gonadotroph",
+      "custom": false,
+      "lecture": "42",
+      "typedAnswer": null,
+      "sourceSection": "Breed & disease associations · Cat",
+      "prompt": "Which pituitary neoplasm is specifically described as the second most common in cats?",
+      "options": [
+        "Pituicytoma",
+        "Gonadotroph adenoma",
+        "Adrenocortical adenoma",
+        "Pheochromocytoma"
+      ],
+      "correctIndex": 1,
+      "correctIndices": null,
+      "category": "breed-review",
+      "difficulty": "Understanding",
+      "explanation": "**Gonadotroph adenoma.** These can cause compressive signs without recognizable hypergonadotropism, particularly in neutered cats.",
+      "source": "Original practice · Pathology L42 instructor slides",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": true
     }
   }
 }
