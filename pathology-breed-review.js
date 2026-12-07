@@ -555,13 +555,14 @@ window.VPQ_BREED_REVIEW = [
     "lecture": "39",
     "breedSpecies": "Dog",
     "breedSkill": "Reverse",
-    "prompt": "Which breeds have recognized familial copper retention associations in the textbook? Select all that apply.",
+    "prompt": "Which breeds are named in Lecture 39 as having copper-associated hepatic disease? Select all that apply.",
     "options": [
       "Bedlington Terrier",
       "Doberman Pinscher",
-      "Labrador Retriever",
-      "West Highland White Terrier",
-      "Border Collie"
+      "Skye Terrier",
+      "Dalmatian",
+      "Border Collie",
+      "Siberian Husky"
     ],
     "correctIndex": 0,
     "correctIndices": [
@@ -570,8 +571,8 @@ window.VPQ_BREED_REVIEW = [
       2,
       3
     ],
-    "explanation": "These breeds are described with familial copper retention; mechanisms differ and breed alone does not establish diagnosis.",
-    "source": "Original practice · Zachary ch.8 · copper-associated chronic hepatitis",
+    "explanation": "**Bedlington Terrier, Doberman Pinscher, Skye Terrier and Dalmatian.** Lecture 39 additionally names Labrador Retrievers and West Highland White Terriers. Mechanisms differ and breed alone does not establish disease. ⚠ The lecture's statement limiting recognized mutations to Bedlingtons is not a general contemporary rule: Zachary ch.8 also describes Labrador ATP7B/ATP7A variants.",
+    "source": "Original practice · Pathology L39, canine copper-associated chronic hepatitis; Zachary ch.8",
     "sourceSection": "Breed & disease associations · Dog",
     "category": "breed-review",
     "difficulty": "Applied",
@@ -705,6 +706,155 @@ window.VPQ_BREED_REVIEW = [
     "sourceSection": "Breed & disease associations · Dog",
     "category": "breed-review",
     "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:copper-other",
+    "lecture": "39",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which pair of breeds is also listed in Lecture 39 as having familial hepatic copper retention?",
+    "options": [
+      "Irish Setter and Border Collie",
+      "Labrador Retriever and West Highland White Terrier",
+      "Akita and Samoyed",
+      "Shetland Sheepdog and Siberian Husky"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Labrador Retriever and West Highland White Terrier.** These are among the familial associations listed in Lecture 39, along with Dobermans, Skye Terriers and Dalmatians; Bedlington Terriers have the classic inherited copper retention disorder.",
+    "source": "Original practice · Pathology L39, canine copper-associated chronic hepatitis",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:shunt-size",
+    "lecture": "37",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "A young large-breed dog has a congenital vessel bypassing hepatic portal circulation. Compared with small-breed dogs, which shunt location is especially characteristic?",
+    "options": [
+      "Extrahepatic",
+      "Intrahepatic",
+      "Acquired multiple retroperitoneal collaterals",
+      "Acquired multiple splenorenal collaterals"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Intrahepatic.** Large dogs have a recognized tendency toward intrahepatic congenital shunts, whereas extrahepatic shunts are characteristic of small dogs. These are predispositions rather than exclusive rules.",
+    "source": "Original practice · Pathology L37 lecture-derived teaching page, vascular anomalies",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:equine-steatosis",
+    "lecture": "39",
+    "breedSpecies": "Horse",
+    "breedSkill": "Reverse",
+    "prompt": "Which equine groups are specifically listed in Lecture 39 as predisposed to hepatocellular steatosis? Select all that apply.",
+    "options": [
+      "Ponies",
+      "Miniature horses",
+      "Donkeys",
+      "Thoroughbreds specifically"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "**Ponies, miniature horses and donkeys.** Negative energy balance and excessive lipid mobilization can produce hyperlipemia and hepatic steatosis in these equids.",
+    "source": "Original practice · Pathology L39 instructor slide",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:gb-mucocele",
+    "lecture": "40",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which canine size group is described as predisposed to gallbladder mucoceles in Lecture 40?",
+    "options": [
+      "Giant breeds",
+      "Smaller breeds",
+      "Large sighthounds",
+      "Large working breeds"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Smaller breeds.** Lecture 40 describes this predisposition without identifying individual breeds on the slide. Tenacious mucus and bile may obstruct drainage or contribute to gallbladder rupture.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:gb-adenoma",
+    "lecture": "40",
+    "breedSpecies": "Cattle",
+    "breedSkill": "Most common",
+    "prompt": "Which host group is described in Lecture 40 as the most common association for gallbladder adenomas?",
+    "options": [
+      "Older cats",
+      "Adult sheep",
+      "Young cattle",
+      "Adult dogs"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Young cattle.** These are rare benign epithelial neoplasms; the lecture also notes reports in dogs, cats and sheep.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Cattle",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:nodular-hyperplasia",
+    "lecture": "40",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which signalment association is supported for incidental hepatocellular nodular hyperplasia in Lecture 40?",
+    "options": [
+      "Young male giant-breed dogs",
+      "Young female toy-breed dogs",
+      "Middle-aged female herding dogs",
+      "Older dogs without a specific breed or sex predilection"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Older dogs without a breed or sex predilection.** Incidence increases with age; multiple incidental nodules can occur without significant dysfunction.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:hcc-host",
+    "lecture": "40",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which domestic animal groups does Lecture 40 describe as relatively more frequently affected by hepatocellular carcinoma? Select all that apply.",
+    "options": [
+      "Dogs",
+      "Ruminants, particularly sheep",
+      "Horses",
+      "Pigs"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1
+    ],
+    "explanation": "**Dogs and ruminants, particularly sheep.** The tumor is uncommon overall. This is a relative species association, not a claim of high prevalence.",
+    "source": "Original practice · Pathology L40 instructor slide",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
     "finalExcluded": true
   }
 ];
