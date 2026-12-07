@@ -261,6 +261,15 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
     assert "Diagnostic reasoning review" in driver.find_element(By.ID,"modalBody").text
     assert driver.execute_script("return document.querySelectorAll('.pf-correct-summary').length===5"), "Final reasoning feedback missing"
+    # Correct guesses must remain eligible for a blind diagnostic retry.
+    retry = driver.find_element(By.CSS_SELECTOR, '[data-pfinal="remed:reasoning"]')
+    assert retry.is_enabled(), "Weak reasoning retry not available"
+    retry.click()
+    wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]:not([disabled])')"""))
+    driver.execute_script("""document.querySelector('[data-pfinal^="answer:"]').click();const submit=document.querySelector('[data-pfinal=submitmulti]');if(submit)submit.click()""")
+    assert driver.execute_script("""return !document.querySelector('.pf-right,.pf-wrong,.pf-correct-summary')&&document.querySelector('[data-pfinal=next]').disabled"""), "Adaptive retry revealed feedback before confidence"
+    driver.execute_script("""document.querySelector('[data-pfinal="reasonconfidence:guess"]').click()""")
+    assert driver.execute_script("""return !document.querySelector('[data-pfinal=next]').disabled"""), "Adaptive confidence did not unlock next stage"
     # Exercise actual Visual Study Guides route and its visible Back control.
     driver.execute_script("window.VPQ_PATH_FINAL.open();document.querySelector('[data-pfinal=visual]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('.pf-visual-card')"))
