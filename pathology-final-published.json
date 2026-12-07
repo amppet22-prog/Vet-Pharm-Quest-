@@ -12567,6 +12567,34 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": true
+    },
+    "breedreview:rex": {
+      "key": "breedreview:rex",
+      "custom": false,
+      "lecture": "47",
+      "typedAnswer": null,
+      "sourceSection": "Breed & disease associations · Cat",
+      "prompt": "Which breeds have a described inherited muscular dystrophy involving alpha-dystroglycan deficiency? Select all that apply.",
+      "options": [
+        "Devon Rex",
+        "Sphynx",
+        "Burmese",
+        "Persian"
+      ],
+      "correctIndex": 0,
+      "correctIndices": [
+        0,
+        1
+      ],
+      "category": "breed-review",
+      "difficulty": "Applied",
+      "explanation": "This is a rare, inherited muscle disorder seen primarily in Devon Rex and Sphynx cats. It causes slowly progressive skeletal muscle weakness due to reduced levels of alpha-dystroglycan, a protein that helps stabilize muscle fiber",
+      "source": "Original practice · Zachary ch.15 · breed-associated feline muscle disease",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": true
     }
   }
 }
