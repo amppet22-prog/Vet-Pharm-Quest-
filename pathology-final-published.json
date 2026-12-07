@@ -12595,6 +12595,33 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": true
+    },
+    "pathfinal:association-published-posthitis-audit-agent": {
+      "key": "pathfinal:association-published-posthitis-audit-agent",
+      "custom": false,
+      "lecture": "75",
+      "typedAnswer": null,
+      "associationOf": "pathogen-v1:014",
+      "etiologySkill": "agent",
+      "sourceSection": "Published source-linked etiology association",
+      "prompt": "Which bacterium is particularly associated with urea hydrolysis in the lecture description of ulcerative posthitis in wethers? (A castrated ram)",
+      "options": [
+        "Corynebacterium renale",
+        "Corynebacterium pseudotuberculosis",
+        "Brucella ovis",
+        "Trueperella pyogenes"
+      ],
+      "correctIndex": 0,
+      "correctIndices": null,
+      "category": "pathogen",
+      "difficulty": "Applied",
+      "explanation": "**Corynebacterium renale.** Urea-rich urine and bacterial urease activity contribute to local epithelial injury; the other organisms have distinct course associations.",
+      "source": "Original association practice derived from existing source-linked Pathogen Mastery card pathogen-v1:014",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": false
     }
   }
 }
