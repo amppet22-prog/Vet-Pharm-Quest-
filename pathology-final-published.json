@@ -7553,7 +7553,7 @@
         "Descending spread from the renal capsule"
       ],
       "correctIndex": 2,
-      "explanation": "Acute pyelonephritis is usually an ascending infection: a lower UTI (catheters, uroliths, urine stasis) plus vesicoureteral reflux carries bacteria into the pelvis and up the collecting ducts, producing radial medullary streaks. It is more common in females (short urethra). E. coli is the most common agent overall; Corynebacterium renale is classic in cows.",
+      "explanation": "Acute pyelonephritis is most consistent with ascending infection from the lower urinary tract. Bacteria travel through the ureter to the renal pelvis and along collecting ducts, explaining pelvic pus and radial medullary streaks. Vesicoureteral reflux can facilitate ascent. E. coli is a common agent overall; Corynebacterium renale is a classic bovine association.\n\n**Why ascending infection is better than hematogenous seeding:** Both routes can cause bacterial renal infection. Hematogenous seeding of glomerular capillaries typically produces randomly distributed cortical foci or microabscesses (embolic nephritis). This cow instead has a recent lower UTI, pelvic pus and radial medullary streaks following collecting ducts. Seeding does not mean neoplastic metastasis; the distinction is the route and lesion distribution.\n\n**Why not direct extension from peritonitis or descending spread from the capsule?** These routes would favor initial external/peripheral renal involvement rather than a pelvis-centered tubular pattern.\n\n**Memory aid:** Pelvis + radial streaks = ascending; bloodborne + cortical dots = embolic.",
       "category": "jeopardy",
       "difficulty": "Applied",
       "needsFigure": true,
