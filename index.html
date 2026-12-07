@@ -1243,7 +1243,7 @@ body.vpq-reading-large #modalBody .vpq-patient-case .response p{font-size:18px!i
 <script src="pharm-exam2-gastrointestinal-lecture17-user-mcq.js?v=20261204-no-giveaways"></script>
 <script src="pharm-exam2-behavior-neurology-lectures18-20-user-mcq.js?v=20261204-no-giveaways"></script>
 <script src="pharm-exam2-patient-cases-uploaded.js?v=20261121-pharm-comprehensive-audit2"></script>
-<script src="pharm-drug-mastery.js?v=20261207-edit-star1"></script>
+<script src="pharm-drug-mastery.js?v=20261207-edit-star2"></script>
 <script src="pharm-library-lecture.js?v=20261204-lib-lecture1"></script>
 <script src="pharm-quick-editor.js?v=20261207-dm-ids1"></script>
 <script src="pharm-exam1-unit.js?v=20261206-quick-editor1"></script>
@@ -4375,7 +4375,7 @@ function actionForFocus(action,lec){
   try{
    if(d.vpqlfroute!==undefined){if(d.vpqlflecture&&valid.has(d.vpqlflecture))menuState.focus=d.vpqlflecture;actionForFocus(d.vpqlfroute,d.vpqlflecture);return}
    if(d.vpqlfhome!==undefined){menuState.pending=null;showLearning();return}
-   if(d.vpqlfdm!==undefined){if(window.vpqOpenDrugMastery)window.vpqOpenDrugMastery(focusLecture());return}
+   if(d.vpqlfdm!==undefined){if(window.vpqOpenDrugMastery)window.vpqOpenDrugMastery();return}
    if(d.vpqlfstudio!==undefined){if(pending().length)saveSelection();master27.selected=selected();masteryMenu27();return}
    if(d.vpqlfexam2!==undefined){vpqPharmNextMenu();return}
    if(d.vpqlfsave!==undefined){saveSelection();return}
