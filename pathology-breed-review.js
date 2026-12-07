@@ -1096,5 +1096,172 @@ window.VPQ_BREED_REVIEW = [
     "category": "breed-review",
     "difficulty": "Understanding",
     "finalExcluded": true
+  },
+  {
+    "key": "breedreview:lymph-horse",
+    "lecture": "44",
+    "breedSpecies": "Horse",
+    "breedSkill": "Most common",
+    "prompt": "Which neoplasm is described as the most common malignant neoplasm in horses in Lecture 44?",
+    "options": [
+      "Lymphoma",
+      "Hemangiosarcoma",
+      "Osteosarcoma",
+      "Hepatocellular carcinoma"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Lymphoma.** Multicentric, cutaneous and gastrointestinal forms are characteristic.",
+    "source": "Original practice · Pathology L44 instructor slides",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:lymph-dog",
+    "lecture": "44",
+    "breedSpecies": "Dog",
+    "breedSkill": "Most common",
+    "prompt": "Which canine lymphoma subtype accounts for the largest proportion of cases in the lecture?",
+    "options": [
+      "T-zone lymphoma",
+      "Diffuse large B-cell lymphoma",
+      "Hepatosplenic lymphoma",
+      "Splenic marginal zone lymphoma"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Diffuse large B-cell lymphoma.** Lecture 44 identifies it as more than half of canine lymphomas.",
+    "source": "Original practice · Pathology L44 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:lymph-pig",
+    "lecture": "44",
+    "breedSpecies": "Pig",
+    "breedSkill": "Most common",
+    "prompt": "Which anatomic distribution is more common than thymic lymphoma in pigs?",
+    "options": [
+      "Cutaneous",
+      "Isolated renal",
+      "Multicentric",
+      "Isolated ocular"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Multicentric lymphoma.** Multiple visceral and lymphoid organs may be involved.",
+    "source": "Original practice · Pathology L44 instructor slides",
+    "sourceSection": "Breed & disease associations · Pig",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:thymoma-association",
+    "lecture": "44",
+    "breedSpecies": "Cat",
+    "breedSkill": "Clinical",
+    "prompt": "Which tumor is associated with exfoliative dermatitis in cats and goats and megaesophagus in dogs?",
+    "options": [
+      "Lymphoma",
+      "Histiocytic sarcoma",
+      "Pheochromocytoma",
+      "Thymoma"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Thymoma.** A thymic epithelial neoplasm can cause these paraneoplastic syndromes.",
+    "source": "Original practice · Pathology L44 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:histiocytic-breeds",
+    "lecture": "45",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which breeds are explicitly printed as histiocytic sarcoma predispositions on the Lecture 45 slide? Select all that apply.",
+    "options": [
+      "Flat-coated Retriever",
+      "Golden Retriever",
+      "Labrador Retriever",
+      "Rottweiler",
+      "Pug"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "**Flat-coated, Golden and Labrador Retrievers, and Rottweilers.** These are the printed names; Bernese Mountain Dog is additionally supported by Zachary table 6.3 and the existing bank. Predisposition is not diagnostic.",
+    "source": "Original practice · Pathology L45 instructor slides; Zachary table 6.3",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:splenic-plaques",
+    "lecture": "45",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which signalment is characteristic of incidental siderofibrotic splenic plaques?",
+    "options": [
+      "Neonatal piglets",
+      "Aged dogs",
+      "Young horses",
+      "Juvenile cats"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Aged dogs.** Capsular plaques contain pigment-laden macrophages, mineral and fibrosis.",
+    "source": "Original practice · Pathology L45 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:feline-pulmonary-histio",
+    "lecture": "45",
+    "breedSpecies": "Cat",
+    "breedSkill": "Clinical",
+    "prompt": "An older cat develops progressive respiratory disease with pulmonary Langerhans-cell proliferation. Which disease is particularly compatible?",
+    "options": [
+      "Canine cutaneous histiocytoma",
+      "Reactive cutaneous histiocytosis",
+      "Feline pulmonary Langerhans-cell histiocytosis",
+      "Thymic epithelial adenoma"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Feline pulmonary Langerhans-cell histiocytosis.** Lecture 45 describes a fatal progressive respiratory disease in cats older than ten years.",
+    "source": "Original practice · Pathology L45 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:hemal-sheep",
+    "lecture": "45",
+    "breedSpecies": "Sheep",
+    "breedSkill": "Clinical",
+    "prompt": "A sheep has small dark red-brown nodes with blood-filled sinuses and lymphoid follicles. Which normal structure is particularly characteristic?",
+    "options": [
+      "Thymic lymphoma",
+      "Splenic choristoma",
+      "Caseous lymphadenitis",
+      "Hemal node"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Hemal node.** The lecture highlights sheep as a common host; blood-filled sinuses distinguish these from conventional lymph nodes.",
+    "source": "Original practice · Pathology L45 instructor slides",
+    "sourceSection": "Breed & disease associations · Sheep",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
   }
 ];
