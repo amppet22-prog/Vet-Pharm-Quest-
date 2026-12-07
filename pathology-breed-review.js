@@ -1263,5 +1263,149 @@ window.VPQ_BREED_REVIEW = [
     "category": "breed-review",
     "difficulty": "Understanding",
     "finalExcluded": true
+  },
+  {
+    "key": "breedreview:goat-myotonia",
+    "lecture": "47",
+    "breedSpecies": "Goat",
+    "breedSkill": "Inherited",
+    "prompt": "Which inherited channel disorder explains the characteristic stiffness and collapse of fainting goats?",
+    "options": [
+      "Skeletal muscle chloride channel dysfunction",
+      "Sodium channel delayed inactivation",
+      "Ryanodine receptor dysfunction",
+      "Dystrophin deficiency"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Chloride channel dysfunction.** Congenital myotonia causes delayed muscle relaxation; the lecture describes an autosomal dominant trait.",
+    "source": "Original practice · Pathology L47 instructor slides",
+    "sourceSection": "Breed & disease associations · Goat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pig-stress",
+    "lecture": "47",
+    "breedSpecies": "Pig",
+    "breedSkill": "Inherited",
+    "prompt": "Which inherited disorder in pigs involves abnormal calcium release from the sarcoplasmic reticulum and stress-associated hyperthermia?",
+    "options": [
+      "Hyperkalemic periodic paralysis",
+      "Porcine stress syndrome",
+      "Congenital myotonia",
+      "Duchenne muscular dystrophy"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Porcine stress syndrome.** Ryanodine receptor dysfunction causes sustained muscle contraction and heat generation; the lecture describes autosomal recessive inheritance.",
+    "source": "Original practice · Pathology L47 instructor slides",
+    "sourceSection": "Breed & disease associations · Pig",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:equine-ionophore",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Clinical",
+    "prompt": "Which species is particularly sensitive to low-level ionophore contamination of feed according to Lecture 47?",
+    "options": [
+      "Cattle",
+      "Sheep",
+      "Horse",
+      "Goat"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Horses.** Disruption of ion balance and calcium overload damages cardiac and skeletal muscle. Acute death or chronic myocardial fibrosis may follow.",
+    "source": "Original practice · Pathology L47 instructor slides",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:working-dog-exertional",
+    "lecture": "46",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which canine groups are specifically named in Lecture 46 as examples of working dogs with exertional myofiber injury? Select all that apply.",
+    "options": [
+      "Racing sled dogs",
+      "Greyhounds",
+      "Pugs",
+      "Basset Hounds"
+    ],
+    "correctIndex": 0,
+    "correctIndices": [
+      0,
+      1
+    ],
+    "explanation": "**Racing sled dogs and Greyhounds.** The lecture mentions these groups and notes uncertainty about the underlying cause.",
+    "source": "Original practice · Pathology L46 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:equine-pigeon",
+    "lecture": "47",
+    "breedSpecies": "Horse",
+    "breedSkill": "Clinical",
+    "prompt": "Which infection is associated with pectoral swelling and abscessation in horses?",
+    "options": [
+      "Blackleg",
+      "Tyzzer disease",
+      "Wooden tongue",
+      "Pigeon fever"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Pigeon fever.** Corynebacterium pseudotuberculosis can produce pectoral muscle abscesses.",
+    "source": "Original practice · Pathology L47 instructor slides",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:muscle-white-cattle",
+    "lecture": "47",
+    "breedSpecies": "Cattle",
+    "breedSkill": "Clinical",
+    "prompt": "Which disease is associated with pale postural and locomotor muscle lesions in young cattle and impaired antioxidant defenses?",
+    "options": [
+      "White muscle disease",
+      "Blackleg",
+      "Hyperkalemic periodic paralysis",
+      "Porcine stress syndrome"
+    ],
+    "correctIndex": 0,
+    "explanation": "**White muscle disease.** Vitamin E and/or selenium deficiency predisposes young livestock to oxidative myofiber injury.",
+    "source": "Original practice · Pathology L47 instructor slides",
+    "sourceSection": "Breed & disease associations · Cattle",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:trich-pig",
+    "lecture": "47",
+    "breedSpecies": "Pig",
+    "breedSkill": "Clinical",
+    "prompt": "Which parasite preferentially encysts in porcine tongue, diaphragm and intercostal muscle?",
+    "options": [
+      "Ascaris suum",
+      "Trichinella spiralis",
+      "Fasciola hepatica",
+      "Dirofilaria immitis"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Trichinella spiralis.** Encysted larvae can transmit infection through undercooked pork.",
+    "source": "Original practice · Pathology L47 instructor slides",
+    "sourceSection": "Breed & disease associations · Pig",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
   }
 ];
