@@ -956,5 +956,145 @@ window.VPQ_BREED_REVIEW = [
     "category": "breed-review",
     "difficulty": "Understanding",
     "finalExcluded": true
+  },
+  {
+    "key": "breedreview:adrenal-dog-cortisol",
+    "lecture": "42",
+    "breedSpecies": "Dog",
+    "breedSkill": "Breed to disease",
+    "prompt": "In dogs, which hormone is characteristically produced by functional adrenocortical adenomas according to Lecture 42?",
+    "options": [
+      "Cortisol",
+      "Insulin",
+      "Calcitonin",
+      "Vasopressin"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Cortisol.** Functional canine adrenocortical adenomas can produce cortisol and induce adrenal-dependent hyperadrenocorticism.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:adrenal-cat-aldosterone",
+    "lecture": "42",
+    "breedSpecies": "Cat",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which hormone is characteristically associated with feline functional adrenocortical adenomas in Lecture 42?",
+    "options": [
+      "Growth hormone",
+      "Aldosterone",
+      "Prolactin",
+      "Glucagon"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Aldosterone.** Autonomous aldosterone production can cause hypertension and potassium loss.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:adrenal-ferret-androgen",
+    "lecture": "42",
+    "breedSpecies": "Ferret",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which hormonal product is emphasized for functional adrenocortical adenomas in ferrets?",
+    "options": [
+      "Insulin",
+      "Antidiuretic hormone",
+      "Androgens",
+      "Calcitonin"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Androgens.** Lecture 42 emphasizes sex steroid production in ferret adrenal cortical disease.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Ferret",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:adrenal-medullary-host",
+    "lecture": "42",
+    "breedSpecies": "Cattle",
+    "breedSkill": "Most common",
+    "prompt": "Which host groups are listed as most common for adrenal medullary hyperplasia?",
+    "options": [
+      "Dogs and cats",
+      "Pigs and sheep",
+      "Goats and ferrets",
+      "Dairy bulls and horses"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Dairy bulls and horses.** The lecture describes diffuse and nodular medullary hyperplasia in these hosts.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Cattle",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pituitary-corticotroph-dog",
+    "lecture": "42",
+    "breedSpecies": "Dog",
+    "breedSkill": "Most common",
+    "prompt": "Which pituitary adenoma is most common in dogs according to Lecture 42?",
+    "options": [
+      "Corticotroph adenoma",
+      "Somatotroph adenoma",
+      "Gonadotroph adenoma",
+      "Pituicytoma"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Corticotroph adenoma.** Excess ACTH stimulates the adrenal cortex, producing pituitary-dependent hyperadrenocorticism.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pituitary-cat-gonadotroph",
+    "lecture": "42",
+    "breedSpecies": "Cat",
+    "breedSkill": "Most common",
+    "prompt": "Which pituitary neoplasm is specifically described as the second most common in cats in Lecture 42?",
+    "options": [
+      "Pituicytoma",
+      "Gonadotroph adenoma",
+      "Adrenocortical adenoma",
+      "Pheochromocytoma"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Gonadotroph adenoma.** These can cause compressive signs without recognizable hypergonadotropism, particularly in neutered cats.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pituitary-ppid-equid",
+    "lecture": "42",
+    "breedSpecies": "Horse",
+    "breedSkill": "Clinical",
+    "prompt": "Which age group is particularly associated with equine pituitary pars intermedia dysfunction (PPID)?",
+    "options": [
+      "Neonatal foals",
+      "Yearlings",
+      "Older equids, generally over 15 years",
+      "Recently weaned foals"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Older equids.** Loss of dopaminergic inhibition of melanotrophs contributes to PPID.",
+    "source": "Original practice · Pathology L42 instructor slides",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
   }
 ];
