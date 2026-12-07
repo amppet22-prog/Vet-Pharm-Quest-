@@ -12515,6 +12515,33 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": false
+    },
+    "pathfinal:glasser": {
+      "key": "pathfinal:glasser",
+      "custom": false,
+      "lecture": "49",
+      "typedAnswer": null,
+      "courseReferenceImage": "pathology-course-photos/exam5/L57/glasser.jpg",
+      "inventoryId": "L49-30-32",
+      "sourceSection": "Glaesserella parasuis",
+      "prompt": "A nursery pig has fibrinous polyserositis, arthritis and meningitis. Which agent is classically associated with this systemic syndrome following upper respiratory colonization?",
+      "options": [
+        "Glaesserella parasuis",
+        "Streptococcus suis",
+        "Mycoplasma hyorhinis",
+        "Mycoplasma hyosynoviae"
+      ],
+      "correctIndex": 0,
+      "correctIndices": null,
+      "category": "pathogen",
+      "difficulty": "Advanced",
+      "explanation": "G. parasuis classically produces the combination. \nThink of Glassiers as the \"glue,\" aka fibrin around the body, in a tight glass bottle to think of meningitis. \n\nS. suis can also cause meningitis and arthritis; M. hyorhinis causes polyserositis and arthritis, while M. hyosynoviae principally causes arthritis. Culture or PCR from affected sterile sites is needed.",
+      "source": "Original practice linked to provisional lecture inventory L49 slide 30",
+      "image": "",
+      "verifiedImage": false,
+      "uploadPhoto": "",
+      "needsFigure": false,
+      "finalExcluded": false
     }
   }
 }
