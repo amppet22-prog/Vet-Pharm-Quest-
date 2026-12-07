@@ -1407,5 +1407,145 @@ window.VPQ_BREED_REVIEW = [
     "category": "breed-review",
     "difficulty": "Understanding",
     "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-osteopetrosis-cattle",
+    "lecture": "48",
+    "breedSpecies": "Cattle",
+    "breedSkill": "Inherited",
+    "prompt": "A stillborn Angus calf has unusually dense, fragile bones. Which inherited skeletal disorder is especially associated with Angus, Hereford and Simmental cattle?",
+    "options": [
+      "Osteopetrosis",
+      "Spider lamb chondrodysplasia",
+      "Hypertrophic osteopathy",
+      "Fibrous osteodystrophy"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Osteopetrosis.** L48 names Angus, Hereford and Simmental cattle; impaired osteoclastic resorption produces dense yet fragile bone.\n\n**Why not spider lamb chondrodysplasia?** It is a developmental skeletal disorder in sheep.\n\n**Why not hypertrophic osteopathy?** This is secondary periosteal bone formation associated with a distant lesion.\n\n**Why not fibrous osteodystrophy?** PTH-associated bone resorption and fibrous replacement, not impaired resorption, characterize it.",
+    "source": "Original practice · Pathology L48 instructor slides",
+    "sourceSection": "Breed & disease associations · Cattle",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-wobbler-horse",
+    "lecture": "48",
+    "breedSpecies": "Horse",
+    "breedSkill": "Clinical",
+    "prompt": "A young Tennessee Walking Horse develops ataxia due to cervical spinal canal narrowing. Which syndrome is specifically associated with this breed, Thoroughbreds and Warmbloods in L48?",
+    "options": [
+      "Exertional rhabdomyolysis",
+      "Cervical vertebral stenotic myelopathy",
+      "Fibrous osteodystrophy",
+      "Osteochondrosis dissecans"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Cervical vertebral stenotic myelopathy (Wobbler syndrome).** Abnormal cervical vertebral development can compress the spinal cord; L48 names these horse breeds.\n\n**Why not exertional rhabdomyolysis?** It involves muscle injury rather than cervical canal narrowing.\n\n**Why not fibrous osteodystrophy?** It produces PTH-associated bone loss and fibrous replacement.\n\n**Why not osteochondrosis dissecans?** Its characteristic lesion is retained cartilage with articular disruption and a flap or fragment.",
+    "source": "Original practice · Pathology L48 instructor slides",
+    "sourceSection": "Breed & disease associations · Horse",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-irish-setter-hod",
+    "lecture": "49",
+    "breedSpecies": "Dog",
+    "breedSkill": "Breed to disease",
+    "prompt": "A four-month-old Irish Setter has painful distal long-bone metaphyses and a double physis line. Which breed-associated disorder is favored?",
+    "options": [
+      "Panosteitis",
+      "Hypertrophic osteopathy",
+      "Hypertrophic osteodystrophy",
+      "Osteochondroma"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Hypertrophic osteodystrophy (metaphyseal osteopathy).** L49 names Irish Setters and young growing large/giant breeds; acute metaphyseal inflammation and a double physis line are characteristic.\n\n**Why not panosteitis?** Its characteristic medullary lesion is diaphyseal rather than metaphyseal.\n\n**Why not hypertrophic osteopathy?** It is secondary periosteal proliferation associated with a distant lesion.\n\n**Why not osteochondroma?** It is a cartilage-capped bony projection.",
+    "source": "Original practice · Pathology L49 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-large-dog-pano",
+    "lecture": "49",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "A growing large-breed dog has diaphyseal medullary woven bone proliferation near the nutrient foramen, without histologic inflammation. Which condition fits this age and size group?",
+    "options": [
+      "Discospondylitis",
+      "Osteosarcoma",
+      "Hypertrophic osteodystrophy",
+      "Panosteitis"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Panosteitis.** L49 associates this condition with growing large-breed dogs, usually 5–12 months old.\n\n**Why not discospondylitis?** Inflammation involves an intervertebral disc and adjacent vertebrae.\n\n**Why not osteosarcoma?** Malignant osteoid production defines this neoplasm.\n\n**Why not hypertrophic osteodystrophy?** Metaphyseal inflammation and the double physis line favor that disorder.",
+    "source": "Original practice · Pathology L49 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-dog-chondrosarcoma",
+    "lecture": "49",
+    "breedSpecies": "Dog",
+    "breedSkill": "Clinical",
+    "prompt": "Which neoplasm is associated in L49 with mature large-breed dogs and malignant cartilage production in nasal bones, ribs or pelvis?",
+    "options": [
+      "Chondrosarcoma",
+      "Osteosarcoma",
+      "Synovial myxoma",
+      "Osteochondroma"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Chondrosarcoma.** Malignant cells produce cartilage but not osteoid; the lecture names mature large-breed dogs and these skeletal sites.\n\n**Why not osteosarcoma?** Malignant osteoid production is its hallmark.\n\n**Why not synovial myxoma?** It is a benign synovial tumor.\n\n**Why not osteochondroma?** It forms a cartilage-capped osseous projection rather than a malignant cartilage-producing mass.",
+    "source": "Original practice · Pathology L49 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-sheep-chondrosarcoma",
+    "lecture": "49",
+    "breedSpecies": "Sheep",
+    "breedSkill": "Clinical",
+    "prompt": "In sheep, which cartilage-producing malignant tumor is reported particularly in ribs and sternum?",
+    "options": [
+      "Osteochondroma",
+      "Chondrosarcoma",
+      "Synovial myxoma",
+      "Osteosarcoma"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Chondrosarcoma.** L49 names ribs and sternum as sites in sheep; tumor cells produce cartilaginous matrix rather than osteoid.\n\n**Why not osteochondroma?** This is a cartilage-capped bony projection.\n\n**Why not synovial myxoma?** This is a benign synovial lesion.\n\n**Why not osteosarcoma?** The defining matrix is malignant osteoid.",
+    "source": "Original practice · Pathology L49 instructor slides",
+    "sourceSection": "Breed & disease associations · Sheep",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:skeletal-cat-lung-digit",
+    "lecture": "49",
+    "breedSpecies": "Cat",
+    "breedSkill": "Clinical",
+    "prompt": "Which metastatic pattern is particularly associated with clinically silent pulmonary carcinoma in cats?",
+    "options": [
+      "Mandibular osteomyelitis",
+      "Synovial myxoma of the stifle",
+      "Metastasis to the third phalanx",
+      "Metaphyseal osteopathy"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Metastasis to the third phalanx.** Feline lung-digit syndrome is specifically described in L49.\n\n**Why not mandibular osteomyelitis?** It is infectious bone inflammation, not a carcinoma metastatic pattern.\n\n**Why not synovial myxoma?** It is a benign joint tumor.\n\n**Why not metaphyseal osteopathy?** This is a developmental inflammatory bone disorder of growing dogs.",
+    "source": "Original practice · Pathology L49 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Applied",
+    "finalExcluded": true
   }
 ];
