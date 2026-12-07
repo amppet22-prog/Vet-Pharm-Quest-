@@ -2107,7 +2107,7 @@
       "jeopardyCategory": "Sequelae",
       "jeopardyPoints": 400,
       "sourceSection": "Sequelae",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–19 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–19 · original question · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L51 slide 33",
       "prompt": "A bull has friable fibrinosuppurative vegetations on the tricuspid valve. Where are emboli from this lesion most directly carried?",
       "options": [
         "Renal arteries",
@@ -2125,7 +2125,9 @@
           "pulmonary arterial circulation"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/vve.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:valve-compare": {
       "key": "jeopardy-v1:valve-compare",
@@ -2408,7 +2410,7 @@
       "jeopardyCategory": "Name That Neoplasia",
       "jeopardyPoints": 300,
       "sourceSection": "Name That Neoplasia",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 7–8 · original question",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 7–8 · original question · Related teaching photograph (not confirmed as original case specimen): Owner-supplied pathology teaching image; publication rights recorded as confirmed in the Master Photo Reference Bank",
       "prompt": "An older cat has a smoothly marginated tan-red mass loosely attached to the leptomeninges. What is the leading differential?",
       "options": [
         "Infiltrative astrocytoma",
@@ -2425,7 +2427,9 @@
           "Meningioma"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-69-13-1795065501071-0.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:pem": {
       "key": "jeopardy-v1:pem",
@@ -2437,7 +2441,7 @@
       "jeopardyCategory": "Etiology",
       "jeopardyPoints": 400,
       "sourceSection": "Etiology",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16, 29–30 · original question",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16, 29–30 · original question · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L69; UV autofluorescence reference",
       "prompt": "A sheep has acute cerebral cortical necrosis. Which pair contains two classic etiologic differentials for polioencephalomalacia?",
       "options": [
         "Copper deficiency and selenium deficiency",
@@ -2448,7 +2452,9 @@
       "correctIndex": 3,
       "explanation": "Thiamine-associated disease and sulfur toxicity are classic differentials for cortical gray matter necrosis in small ruminants.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-69-31-1795074810146-0.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v1:cerebellum": {
       "key": "jeopardy-v1:cerebellum",
@@ -2932,7 +2938,7 @@
       "jeopardyCategory": "Cases",
       "jeopardyPoints": 400,
       "sourceSection": "Cases",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–19 · original question",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–19 · original question · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L51 slide 33 (histology)",
       "prompt": "In a bull with destructive infective tricuspid endocarditis, which component of Virchow's triad is most directly represented by the damaged valvular lining?",
       "options": [
         "Systemic hypercoagulability",
@@ -2950,7 +2956,9 @@
           "endothelial damage"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/vve-histo.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:myocardial-ddx": {
       "key": "jeopardy-v2:myocardial-ddx",
@@ -3452,7 +3460,7 @@
       "jeopardyCategory": "Sequelae",
       "jeopardyPoints": 300,
       "sourceSection": "Sequelae",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 7–8; reasoning extension · original question",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 7–8; reasoning extension · original question · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L69; slide number not recorded",
       "prompt": "An enlarging extra-axial meningeal mass remains sharply demarcated but occupies substantial intracranial space. Which secondary effect can occur even without infiltrative growth?",
       "options": [
         "Primary spinal dysraphism",
@@ -3463,7 +3471,9 @@
       "correctIndex": 2,
       "explanation": "An expansile intracranial mass can compress adjacent brain despite a relatively discrete interface.",
       "category": "jeopardy",
-      "difficulty": "Applied"
+      "difficulty": "Applied",
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-69-13-1795062621949-0.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:renal-distribution": {
       "key": "jeopardy-v2:renal-distribution",
@@ -3788,7 +3798,7 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question · Course gross image and answer slide; microscopy details are constructed teaching clues, not documented findings from the original case.",
+      "source": "Course practice PDF · Cardiac, Respiratory pp. 16–17 · original question · Course gross image and answer slide; microscopy details are constructed teaching clues, not documented findings from the original case. · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L51 slide 36",
       "prompt": "At necropsy, a bull's tricuspid valve is extensively covered by bulky, irregular yellow-tan and red deposits, obscuring its normal smooth surface. In this adapted practice scenario, microscopy shows abundant fibrin and neutrophils throughout the affected valve, with little organization or collagen deposition. Which complete morphologic diagnosis best fits?",
       "options": [
         "Tricuspid valve: fibrinosuppurative endocarditis, diffuse, chronic-active, severe",
@@ -3799,7 +3809,9 @@
       "correctIndex": 2,
       "explanation": "**Process and location:** Inflammation of the tricuspid valve is endocarditis.\n\n**Modifier:** Fibrin plus abundant neutrophils supports fibrinosuppurative rather than fibrinous inflammation alone.\n\n**Distribution:** Involvement throughout the valve supports diffuse rather than multifocal disease.\n\n**Chronicity:** Predominantly fibrin and neutrophils with little organization or collagen deposition supports acute inflammation. Established fibrosis, granulation tissue or organized vegetations alongside active inflammation would support chronic-active disease. Neutrophils alone cannot establish duration.\n\n**Severity:** Extensive bulky deposits obscuring normal valve architecture support severe involvement rather than moderate disease.\n\n**Course diagnosis:** Tricuspid valve: endocarditis, fibrinosuppurative, diffuse, severe, acute.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/vve-closeup.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:cardiac-failure-mech": {
       "key": "jeopardy-v2:cardiac-failure-mech",
@@ -4062,7 +4074,7 @@
       "jeopardyCategory": "Describe",
       "jeopardyPoints": 500,
       "sourceSection": "Describe",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings.",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16 · original question · Adapted teaching scenario: added microscopic or timing clues are hypothetical, not documented case findings. · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L69; cortical softening reference",
       "prompt": "A sheep's cerebral cross section contains several extensive discolored regions confined to the cerebral cortex. In this adapted scenario microscopy shows widespread neuronal death and tissue softening with little established repair; adjacent white matter is relatively spared. Which morphologic diagnosis best fits?",
       "options": [
         "Cerebrum: polioencephalomalacia, multifocal, acute, severe",
@@ -4073,7 +4085,9 @@
       "correctIndex": 0,
       "explanation": "**Process and location:** Malacia is necrosis and softening of CNS tissue. Polio refers to gray matter; leuko refers to white matter.\n\n**Distribution:** Separate cortical regions support multifocal involvement.\n\n**Severity:** Extensive neuronal loss supports severe disease.\n\n**Chronicity:** Minimal established repair favors acute injury in this adapted scenario. The course lists thiamine deficiency and sulfur toxicity as causes in small ruminants.",
       "category": "jeopardy",
-      "difficulty": "Advanced"
+      "difficulty": "Advanced",
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-69-31-1795074811381-1.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:neuro-vascular-ddx": {
       "key": "jeopardy-v2:neuro-vascular-ddx",
@@ -4220,7 +4234,7 @@
       "jeopardyCategory": "What Am I?",
       "jeopardyPoints": 400,
       "sourceSection": "What Am I?",
-      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16, 29–30 · original question",
+      "source": "Course practice PDF · Neuro, Derm, Repro, Eyes, Ears pp. 15–16, 29–30 · original question · Related teaching photograph (not confirmed as original case specimen): LMU-CVM Pathology L69; polioencephalomalacia reference",
       "prompt": "A sheep has cerebral cortical malacia. Microscopy identifies necrosis of gray matter with relative preservation of underlying white matter. Which term most specifically identifies the affected tissue and process?",
       "options": [
         "Leukoencephalomalacia",
@@ -4238,7 +4252,9 @@
           "PEM"
         ],
         "unordered": false
-      }
+      },
+      "courseReferenceImage": "necropsy-photos/specimens/pathx-69-31-1795074812444-2.jpg",
+      "referenceOnly": true
     },
     "jeopardy-v2:hepatic-remodeling": {
       "key": "jeopardy-v2:hepatic-remodeling",
