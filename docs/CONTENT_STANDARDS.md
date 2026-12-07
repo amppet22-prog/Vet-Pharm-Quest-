@@ -38,9 +38,11 @@ This file sets the standard. It does not mean every existing module already meet
   - Keep the answer short and put the reasoning in the rationale.
   - An explanatory tail is written "Answer — tail". The game hides the tail until the player answers, so both sides of the " — " must make sense on their own.
   - The part before the " — " must not be identical across two options.
-- **Rationale:** every question gets one. Explain why the answer is right and "Why not X" for close alternatives. Explanations should teach the mechanism, especially for students who answered wrong.
+- **Rationale:** every question gets one. Explain why the answer is right and provide a specific **Why not X?** for every incorrect option (including each unselected option in select-all questions). Explanations should teach the mechanism, especially for students who answered wrong.
   - **Minimum:** at least one complete explanatory sentence that says WHY the answer is right (the mechanism or the reasoning), not just a label, lecture number or slide reference. Add more whenever the question has values, distractors that need a "why not", or a clinical point.
   - Open with the answer in **bold**, then the mechanism.
+  - For each distractor, explain what findings would favor that alternative and which stem finding makes it less likely. Compare lesion location/distribution, morphology, etiology, species/breed, pathogenesis and sequelae as relevant; acknowledge overlap and limits of gross diagnosis. Avoid generic dismissal.
+  - Prioritize original comparative visual questions and reverse-identification practice in Pathology Final Mastery. Reuse canonical questions and approved images; independently verify concepts against course sources. Never reproduce recalled graded questions or their images. Audit existing rationales incrementally; preserve IDs, answers, progress and owner edits.
   - When the stem quotes lab values, interpret the whole panel, not just the value being asked about. Flag clinically important findings even when the question doesn't ask about them (for example a low glucose in a liver case).
   - Bold each "Why not X?" and give a next step where it helps.
   - Use paragraph breaks and • bullets. One-line rationales such as "L22." or "L21 table." are not enough.
