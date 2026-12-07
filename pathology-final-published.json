@@ -696,7 +696,7 @@
         "Sarcocystis neurona"
       ],
       "correctIndex": 2,
-      "explanation": "EHV-1 targets CNS vascular endothelium and produces thrombosis and ischemic necrosis. WNV and equine alphaviruses preferentially affect gray matter neurons; EPM produces inflammatory necrosis without characteristic vasculitis.",
+      "explanation": "EHV-1 targets CNS vascular endothelium and produces thrombosis and ischemic necrosis. WNV and equine alphaviruses preferentially affect gray matter neurons; EPM produces inflammatory necrosis without characteristic vasculitis.\n\n**Why not West Nile virus?** WNV preferentially injures gray matter neurons, especially in brainstem and thoracolumbar cord; primary endothelial thrombosis favors EHV-1.\n\n**Why not Eastern equine encephalitis virus?** Eastern equine encephalitis primarily targets neurons and produces gray matter inflammation; vasculitis is less characteristic.\n\n**Why not Sarcocystis neurona?** EPM produces irregular necrohemorrhagic inflammatory foci in gray or white matter; primary endothelial thrombosis is not its defining mechanism.",
       "source": "Lecture 68 · slide(s) 18–21 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
@@ -722,7 +722,7 @@
         1,
         3
       ],
-      "explanation": "WNV produces polioencephalomyelitis and preferential brainstem/spinal gray matter involvement. EHV-1 produces endothelial infection and thrombosis with ischemic lesions in either tissue compartment.",
+      "explanation": "WNV produces polioencephalomyelitis and preferential brainstem/spinal gray matter involvement. EHV-1 produces endothelial infection and thrombosis with ischemic lesions in either tissue compartment.\n\n**Why not Thrombosis from primary endothelial infection?** Primary endothelial infection and thrombosis favor EHV-1 rather than WNV neuronal tropism.\n\n**Why not Focal ischemic injury equally involving white and gray matter as the defining pattern?** Ischemic injury in either tissue compartment from vascular occlusion favors EHV-1; WNV preferentially affects gray matter.",
       "source": "Lecture 68 · slide(s) 20–21;34 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
@@ -836,7 +836,7 @@
         "Listeria monocytogenes"
       ],
       "correctIndex": 2,
-      "explanation": "S. neurona is the most common agent of EPM. Asymmetric neurologic deficits and inflammatory hemorrhagic necrosis without characteristic vasculitis favor EPM over EHV-1.",
+      "explanation": "S. neurona is the most common agent of EPM. Asymmetric neurologic deficits and inflammatory hemorrhagic necrosis without characteristic vasculitis favor EPM over EHV-1.\n\n**Why not Equine herpesvirus 1?** EHV-1 characteristically produces small-vessel vasculitis, thrombosis and ischemic necrosis.\n\n**Why not West Nile virus?** WNV preferentially targets brainstem and spinal gray matter; hemorrhage overlaps, but asymmetric deficits with focal atrophy and irregular mixed inflammatory lesions favor EPM.\n\n**Why not Listeria monocytogenes?** Listeriosis primarily affects domestic ruminants and favors brainstem microabscesses following cranial nerve ascent.",
       "source": "Lecture 68 · slide(s) 21;34 (original practice question)",
       "category": "pathogen",
       "difficulty": "Advanced",
@@ -1060,7 +1060,7 @@
         2,
         4
       ],
-      "explanation": "Meningiomas arise from arachnoid cells and commonly compress adjacent brain. Feline meningiomas are often separable, while canine tumors can adhere more closely. Astrocytomas are intra-axial and may infiltrate adjacent parenchyma. The removed specimen does not by itself establish the original attachment site.\n\nImage focus: Observe the separate mass and sagittal brain anatomy. Use the supplied case diagnosis to study growth behavior, rather than assume a precise attachment site from this view.",
+      "explanation": "Meningiomas arise from arachnoid cells and commonly compress adjacent brain. Feline meningiomas are often separable, while canine tumors can adhere more closely. Astrocytomas are intra-axial and may infiltrate adjacent parenchyma. The removed specimen does not by itself establish the original attachment site.\n\nImage focus: Observe the separate mass and sagittal brain anatomy. Use the supplied case diagnosis to study growth behavior, rather than assume a precise attachment site from this view.\n\n**Why not Diffuse infiltration between normal neurons as the defining growth pattern?** Diffuse infiltration between neurons favors an intra-axial glioma such as astrocytoma rather than typical compressive feline meningioma.",
       "source": "Lecture 69 · slides 17; existing owner-approved specimen photograph (publication rights confirmed in atlas record)",
       "category": "visual",
       "difficulty": "Advanced",
@@ -2417,7 +2417,7 @@
         "Oligodendroglioma"
       ],
       "correctIndex": 2,
-      "explanation": "An extra-axial meningeal attachment and older feline signalment favor meningioma; histology is needed for confirmation.",
+      "explanation": "An extra-axial meningeal attachment and older feline signalment favor meningioma; histology is needed for confirmation.\n\n**Why not Infiltrative astrocytoma?** Astrocytoma arises in neural parenchyma and may be poorly demarcated and infiltrative; meningeal attachment favors meningioma.\n\n**Why not Ependymoma?** Ependymoma arises from ependymal cells, typically within the ventricular system.\n\n**Why not Oligodendroglioma?** Oligodendroglioma is often a soft gelatinous cerebral mass near the lateral ventricles rather than attached to meninges.",
       "category": "jeopardy",
       "difficulty": "Applied",
       "typedAnswer": {
@@ -3217,7 +3217,7 @@
         "Choroid plexus papilloma"
       ],
       "correctIndex": 1,
-      "explanation": "**Schwannoma** is the course-prioritized differential. Schwann cells are associated with peripheral nerves.\n\n**Species and location:** Dogs are commonly affected; the trigeminal nerve and brachial plexus are characteristic locations emphasized in the course.\n\n**Why not the alternatives?** Meningioma arises from meningothelial cells; ependymoma from ependymal cells; choroid plexus papilloma from choroid plexus epithelium. Oligodendroglioma arises from CNS glial lineage rather than peripheral nerve sheaths.\n\n**Other valid differentials:** Neurofibroma and perineurioma are rarer nerve sheath tumors. Histopathology is needed to distinguish these definitively; location supports the top differential but does not establish it.\n\n**Remember:** Dog + trigeminal nerve or brachial plexus mass → consider schwannoma.",
+      "explanation": "**Schwannoma** is the course-prioritized differential. Schwann cells are associated with peripheral nerves.\n\n**Species and location:** Dogs are commonly affected; the trigeminal nerve and brachial plexus are characteristic locations emphasized in the course.\n\n**Why not the alternatives?** Meningioma arises from meningothelial cells; ependymoma from ependymal cells; choroid plexus papilloma from choroid plexus epithelium. Oligodendroglioma arises from CNS glial lineage rather than peripheral nerve sheaths.\n\n**Other valid differentials:** Neurofibroma and perineurioma are rarer nerve sheath tumors. Histopathology is needed to distinguish these definitively; location supports the top differential but does not establish it.\n\n**Remember:** Dog + trigeminal nerve or brachial plexus mass → consider schwannoma.\n\n**Why not Meningioma?** Meningioma arises from arachnoid cells; a primary trigeminal nerve sheath origin favors schwannoma, although nearby meningeal tumors can involve nerves.\n\n**Why not Ependymoma?** Ependymoma originates from ventricular or central canal lining cells rather than peripheral nerve sheath cells.\n\n**Why not Choroid plexus papilloma?** Choroid plexus papilloma originates from choroid plexus epithelium within the ventricular system.",
       "category": "jeopardy",
       "difficulty": "Advanced",
       "typedAnswer": {
@@ -7334,7 +7334,7 @@
         "Ependymoma"
       ],
       "correctIndex": 1,
-      "explanation": "Oligodendroglioma is the most common glioma and is classically seen in brachycephalic breeds. It forms a soft, gelatinous, gray-pink, often hemorrhagic intra-axial mass, frequently near the lateral ventricles. Meningioma is extra-axial and firm. Image: Davis-Thompson Foundation Arkive F08073 (METRO, Ohio State University), CC BY-SA 4.0.",
+      "explanation": "Oligodendroglioma is the most common glioma and is classically seen in brachycephalic breeds. It forms a soft, gelatinous, gray-pink, often hemorrhagic intra-axial mass, frequently near the lateral ventricles. Meningioma is extra-axial and firm. Image: Davis-Thompson Foundation Arkive F08073 (METRO, Ohio State University), CC BY-SA 4.0.\n\n**Why not Meningioma?** Meningioma typically arises from meninges and compresses brain; the soft intra-axial lesion favors glioma.\n\n**Why not Choroid plexus papilloma?** Choroid plexus tumors tend to be granular or papillary intraventricular masses, particularly in the fourth ventricle, and may obstruct CSF flow.\n\n**Why not Ependymoma?** Ependymoma typically forms an expansile intraventricular mass and can overlap in location; histology is needed for definitive differentiation.",
       "category": "jeopardy",
       "difficulty": "Applied",
       "needsFigure": true,
