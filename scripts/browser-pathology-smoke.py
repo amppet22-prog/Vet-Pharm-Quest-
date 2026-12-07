@@ -240,7 +240,7 @@ try:
     driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
     driver.execute_script("""const s=document.querySelector('[data-pathdiff-case-style]');s.value='staged';s.dispatchEvent(new Event('change',{bubbles:true}));""")
-    assert driver.execute_script("return document.querySelectorAll('[data-pathdiff-open]').length===14"), "Staged case filter missing cases"
+    assert driver.execute_script("""const actual=[...document.querySelectorAll('[data-pathdiff-open]')].map(b=>b.dataset.pathdiffOpen);const expected=window.VPQ_PATH_FINAL.stagedCaseIndex().map(c=>c.id);return actual.length===expected.length&&new Set(actual).size===expected.length&&expected.every(id=>actual.includes(id))&&['dd2:foal-lung','dd2:reasoning-bovine','dd2:reasoning-equine-cns','dd2:reasoning-cns-tumors','dd2:reasoning-clostridia'].every(id=>actual.includes(id));"""), "Staged case filter missing cases"
     driver.execute_script("""[...document.querySelectorAll('[data-pathdiff-open]')].find(b=>b.dataset.pathdiffOpen==='dd2:foal-lung').click()""")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=zoom] img')"))
     wait.until(lambda _: driver.execute_script("const i=document.querySelector('[data-pfinal=zoom] img');return i.complete&&i.naturalWidth>0"))
@@ -250,6 +250,17 @@ try:
         driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
     assert "Session complete" in driver.find_element(By.ID,"modalBody").text
     assert driver.execute_script("return !!document.querySelector('[data-pfinal^=\"dd:\"]')"), "Next staged case missing"
+    # Verify new reasoning mode without weakening the ordinary staged-case checks above.
+    driver.execute_script("window.VPQ_PATH_FINAL.openStagedCase('reasoning-bovine')")
+    for stage in range(5):
+        wait.until(lambda _: driver.execute_script("""return !!document.querySelector('[data-pfinal^="answer:"]:not([disabled])')"""))
+        driver.execute_script("""document.querySelector('[data-pfinal^="answer:"]').click()""")
+        assert driver.execute_script("""return !document.querySelector('.pf-right,.pf-wrong,.pf-correct-summary')&&document.querySelector('[data-pfinal=next]').disabled"""), "Reasoning answer leaked or confidence not required"
+        driver.execute_script("""document.querySelector('[data-pfinal="reasonconfidence:guess"]').click()""")
+        assert driver.execute_script("""return !document.querySelector('[data-pfinal=next]').disabled&&!document.querySelector('.pf-correct-summary')"""), "Confidence did not unlock next stage"
+        driver.execute_script("document.querySelector('[data-pfinal=next]').click()")
+    assert "Diagnostic reasoning review" in driver.find_element(By.ID,"modalBody").text
+    assert driver.execute_script("return document.querySelectorAll('.pf-correct-summary').length===5"), "Final reasoning feedback missing"
     # Exercise actual Visual Study Guides route and its visible Back control.
     driver.execute_script("window.VPQ_PATH_FINAL.open();document.querySelector('[data-pfinal=visual]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('.pf-visual-card')"))

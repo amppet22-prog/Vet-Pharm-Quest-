@@ -267,7 +267,7 @@ try:
     driver.execute_script("document.querySelector('[data-pfinal=ddhome]').click()")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pathdiff-case-style]')"))
     driver.execute_script("""const s=document.querySelector('[data-pathdiff-case-style]');s.value='staged';s.dispatchEvent(new Event('change',{bubbles:true}));""")
-    assert driver.execute_script("return document.querySelectorAll('[data-pathdiff-open]').length===14"), "Staged case filter missing cases"
+    assert driver.execute_script("""const actual=[...document.querySelectorAll('[data-pathdiff-open]')].map(b=>b.dataset.pathdiffOpen);const expected=window.VPQ_PATH_FINAL.stagedCaseIndex().map(c=>c.id);return actual.length===expected.length&&new Set(actual).size===expected.length&&expected.every(id=>actual.includes(id))&&['dd2:foal-lung','dd2:reasoning-bovine','dd2:reasoning-equine-cns','dd2:reasoning-cns-tumors','dd2:reasoning-clostridia'].every(id=>actual.includes(id));"""), "Staged case filter missing cases"
     driver.execute_script("""[...document.querySelectorAll('[data-pathdiff-open]')].find(b=>b.dataset.pathdiffOpen==='dd2:foal-lung').click()""")
     wait.until(lambda _: driver.execute_script("return !!document.querySelector('[data-pfinal=zoom] img')"))
     wait.until(lambda _: driver.execute_script("const i=document.querySelector('[data-pfinal=zoom] img');return i.complete&&i.naturalWidth>0"))
