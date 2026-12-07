@@ -856,5 +856,105 @@ window.VPQ_BREED_REVIEW = [
     "category": "breed-review",
     "difficulty": "Understanding",
     "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pancreas-atrophy-collie",
+    "lecture": "41",
+    "breedSpecies": "Dog",
+    "breedSkill": "Breed to disease",
+    "prompt": "A young Rough Collie has severe weight loss, steatorrhea and preserved appetite. Which breed-associated pancreatic disorder is particularly compatible?",
+    "options": [
+      "Pancreatic acinar atrophy",
+      "Insulinoma",
+      "Pancreatic ductal carcinoma",
+      "Islet amyloidosis"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Pancreatic acinar atrophy.** Lecture 41 explicitly names rough-coated Collies; loss of exocrine acini causes maldigestion, whereas endocrine islets are generally spared.",
+    "source": "Original practice · Pathology L41 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pancreas-chronic-dog",
+    "lecture": "41",
+    "breedSpecies": "Dog",
+    "breedSkill": "Reverse",
+    "prompt": "Which canine signalment is described as having increased incidence of chronic pancreatitis in Lecture 41?",
+    "options": [
+      "Neonatal giant-breed dogs",
+      "Older neutered dogs in nonsporting and toy breeds",
+      "Young intact working dogs",
+      "Juvenile intact sighthounds"
+    ],
+    "correctIndex": 1,
+    "explanation": "**Older neutered dogs in nonsporting and toy breeds.** The lecture identifies this increased incidence, not an exclusive susceptibility.",
+    "source": "Original practice · Pathology L41 instructor slides",
+    "sourceSection": "Breed & disease associations · Dog",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pancreas-chronic-cat",
+    "lecture": "41",
+    "breedSpecies": "Cat",
+    "breedSkill": "Breed to disease",
+    "prompt": "Which pancreatic condition is associated with older domestic shorthair cats in Lecture 41?",
+    "options": [
+      "Juvenile pancreatic acinar atrophy",
+      "Functional beta-cell adenoma",
+      "Chronic pancreatitis",
+      "Congenital ectopic pancreas"
+    ],
+    "correctIndex": 2,
+    "explanation": "**Chronic pancreatitis.** Older domestic shorthair cats are explicitly listed as a group with increased incidence.",
+    "source": "Original practice · Pathology L41 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:insulinoma-host",
+    "lecture": "41",
+    "breedSpecies": "Ferret",
+    "breedSkill": "Most common",
+    "prompt": "Which contrast in beta-cell tumor behavior is described in Lecture 41?",
+    "options": [
+      "Dogs and ferrets predominantly develop carcinomas",
+      "Dogs predominantly develop adenomas; ferrets carcinomas",
+      "Cats and cattle predominantly develop carcinomas",
+      "Carcinomas are more frequent in dogs; adenomas in ferrets"
+    ],
+    "correctIndex": 3,
+    "explanation": "**Dogs: carcinoma; ferrets: adenoma.** This is the lecture's relative frequency association, not an absolute diagnostic rule.",
+    "source": "Original practice · Pathology L41 instructor slides",
+    "sourceSection": "Breed & disease associations · Ferret",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
+  },
+  {
+    "key": "breedreview:pancreas-alopecia",
+    "lecture": "41",
+    "breedSpecies": "Cat",
+    "breedSkill": "Clinical",
+    "prompt": "A cat has symmetrical glistening alopecia of the ventral trunk and limbs. Which internal tumor has this paraneoplastic association in Lecture 41?",
+    "options": [
+      "Pancreatic carcinoma",
+      "Insulinoma",
+      "Hepatocellular nodular hyperplasia",
+      "Gallbladder adenoma"
+    ],
+    "correctIndex": 0,
+    "explanation": "**Pancreatic carcinoma.** Lecture 41 describes this feline cutaneous paraneoplastic syndrome; it is not diagnostic without investigation.",
+    "source": "Original practice · Pathology L41 instructor slides",
+    "sourceSection": "Breed & disease associations · Cat",
+    "category": "breed-review",
+    "difficulty": "Understanding",
+    "finalExcluded": true
   }
 ];
