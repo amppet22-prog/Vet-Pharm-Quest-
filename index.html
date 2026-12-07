@@ -4375,7 +4375,7 @@ function actionForFocus(action,lec){
   try{
    if(d.vpqlfroute!==undefined){if(d.vpqlflecture&&valid.has(d.vpqlflecture))menuState.focus=d.vpqlflecture;actionForFocus(d.vpqlfroute,d.vpqlflecture);return}
    if(d.vpqlfhome!==undefined){menuState.pending=null;showLearning();return}
-   if(d.vpqlfdm!==undefined){if(window.vpqOpenDrugMastery)window.vpqOpenDrugMastery();return}
+   if(d.vpqlfdm!==undefined){if(window.vpqOpenDrugMastery)window.vpqOpenDrugMastery(focusLecture());return}
    if(d.vpqlfstudio!==undefined){if(pending().length)saveSelection();master27.selected=selected();masteryMenu27();return}
    if(d.vpqlfexam2!==undefined){vpqPharmNextMenu();return}
    if(d.vpqlfsave!==undefined){saveSelection();return}
