@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "cards": {}
+  "cards": {
+    "pharm-dm:e2-zilpaterol-zilmax:moa": {
+      "q": "What is the mechanism of action of Zilpaterol (Zilmax)?",
+      "options": [
+        "Anti-inflammatory",
+        "Repartitioning",
+        "PDE3 inhibitor",
+        "Inhibits NKCC2"
+      ],
+      "answer": 1,
+      "why": "Zilpaterol (Zilmax) (β agonist). MOA: Repartitioning (shifting or alternating how a drug distributes)\nUse: Cattle growth. \nSide effects: Lameness in cattle. \nNotes: Toxic to horses; Withdrawn voluntarily.\n Why not \"Inhibits NKCC2\"? That is Furosemide (Lasix, Salix) (Loop diuretic). Why not \"PDE3 inhibitor\"? That is Amrinone (Inotrope). Why not \"Anti-inflammatory\"? That is Ciclesonide (Corticosteroid).",
+      "source": "SLIDE · Pharmacology Exam 2 Study Guide (Dr. Carlson's slides) · Master Drug Comparison"
+    }
+  }
 }
