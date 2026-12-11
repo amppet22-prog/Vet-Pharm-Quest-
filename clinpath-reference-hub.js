@@ -5,6 +5,11 @@ window.VPQ_CLINPATH_REFERENCE_HUB=(function(){
 let api=null;
 const route={
   hub:()=>open(),lectures:()=>lectures(),
+  parasites:()=>open('parasites'),
+  parasiteatlas:()=>window.VPQ_PATHOGEN_ATLAS?.menu?.(),
+  parasitelab:()=>window.VPQ_PARASITOLOGY_LAB?.home?.(),
+  parasitecases:()=>api?.openCases?.('Parasitology'),
+  samples:()=>window.VPQ_DIAGNOSTIC_SKILLS?.home?.(),
   apply:()=>open('apply'),
   bench:()=>window.VPQ_CLINPATH_BENCH?.open?.(),
   master:()=>window.VPQ_CLINPATH_MASTER?.home?.(),
@@ -67,6 +72,7 @@ function open(only){
   tile('ward','🛏️','Treatment Ward rechecks','4 patients rechecked over days: is it improving, what to monitor. (Also in the Treatment room.)')])+
  section(4,'🧫','Sample & lab skills','Before interpretation: the right tube, the handling mistake, the artifact, then the next step.','#fbf8ff','#e1d6f0',[
   tile('rounds','🧫','Laboratory simulations','3 patients (Mera anemia, Jinx red urine, Oliver coagulation): specimen → instrument → artifact → next step.')]);
+ if(only==='parasites')return api.showModal('Parasitology · Study Center','<p>Learn parasite biology, recognize diagnostic stages and practice specimen interpretation.</p>'+section(1,'🔬','Parasitology','Choose an existing learning activity.','#f6fbf8','#cfe6d9',[tile('parasiteatlas','🪱','Parasite atlas & practice','Organism profiles, lecture and species filters, photo identification and questions.'),tile('parasitelab','🧫','Diagnostic lab','Fecal methods, egg counting, calibration and deworming effectiveness.'),tile('parasitecases','🩺','Clinical cases','Apply diagnostic reasoning to patients.'),tile('samples','🧪','Sample workflow','General specimen collection and handling.'),tile('hub','🧭','Back to Reference Map','Return to the Clinical Pathology study map.') ]));
  if(only==='apply')return api.showModal('🩺 Clinical Case Center','<div class="buttonrow" style="margin-bottom:8px"><button type="button" data-cph-nav="hub">← Start Here</button><button type="button" data-cph-nav="bench">🔬 Cases by machine</button></div><p style="margin:0 0 8px">Every patient case in one place. Want cases about one machine (coag, blood gas, urine…)? Use <b>Cases by machine</b>.</p>'+apply);
  const hero=(key,icon,title,sub,bg,bd,fg)=>'<button type="button" data-cph-nav="'+key+'" style="display:block;text-align:left;width:100%;min-height:112px;padding:14px 16px;border:2px solid '+bd+';border-radius:16px;background:'+bg+';white-space:normal"><span style="display:block;font-size:19px;font-weight:900;color:'+fg+'">'+icon+' '+title+'</span><span style="display:block;margin-top:5px;font-size:13px;line-height:1.45;color:#3e4d63">'+sub+'</span></button>';
  const grid=(min,h)=>'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,'+min+'px),1fr));gap:8px">'+h+'</div>';
@@ -85,6 +91,7 @@ function open(only){
   tile('final','🧾','Final · Comprehensive','Lectures 46–47 · Dr. Helmer: read any panel + his 6 cases.')))+
  door('🔬','Lab bench by machine','The machines in this room. Each one has the same four parts: learn it · practice · games · cases.','#f7fbf9','#cfe6d9',grid(220,window.VPQ_CLINPATH_BENCH?.tiles?.()||tile('advanced','🧪','Lab stations','Coagulation, blood gas, urinalysis and specialty assays.')))+
  door('📖','Look it up & extra games','Reference pages and the all-in-one versions of the games (the machine pages link straight into these).','#fbf8ff','#e1d6f0',grid(200,
+  tile('parasites','🪱','Parasitology','Parasite reference, photo identification, diagnostic lab and clinical cases.')+
   tile('atlas','🔬','Photo Atlas','Every photo: blood cells (with descriptions & species differences), urine sediment, artifacts.')+
   tile('report','📄','How to read a lab report','CBC, chemistry, UA from the start.')+
   tile('dxmaster','🧬','Diagnostic test reference','ACTH stim, LDDST, thyroid, bile acids…')+
