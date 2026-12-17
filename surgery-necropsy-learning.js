@@ -98,6 +98,22 @@ function specimenFoundations(){return specimenReference('Blood specimens · Quic
 ['Dam, placenta and fetus','Consider all three components and the wider herd, including reproductive, health and travel history.','A fetus without obvious lesions does not exclude infectious or noninfectious reproductive failure.'],
 ['Diagnostic investigation','Determine whether histology, maternal serology or other laboratory testing is appropriate in consultation with the supervising clinician and receiving laboratory.','Missing placenta or severe autolysis can limit the investigation. Suspected zoonotic or reportable causes require risk assessment and escalation before routine handling.']
 ])}
+function diseaseSampling(){return specimenReference('Disease clues · Respiratory','Textbook: Zachary &amp; McGavin, ch. 9, Rhodococcus equi and Fig. 9.87.',[
+['Rhodococcus equi · foal','Pyogranulomatous bronchopneumonia and pulmonary abscesses. In a live foal, lower respiratory specimens can support culture or PCR; at necropsy correlate representative lung histology with laboratory findings.','A gross abscess does not identify a bacterial species. Interpret organism detection with clinical disease and inflammation.']
+])+specimenReference('Disease clues · Intestinal','Course: Dr. Kathayat, Microbiology Lecture 23, Gastrointestinal infections IV, diagnosis sections.',[
+['Porcine proliferative enteropathy · Lawsonia intracellularis','Thickened ileum and proliferative crypt epithelium: intestinal histology with organism demonstration by IHC or silver staining; fecal PCR supports detection.','PCR detection alone may have limited diagnostic value in endemic herds; correlate with characteristic crypt proliferation.'],
+['Equine proliferative enteropathy · Lawsonia intracellularis','Weanling foal with weight loss, edema and protein-losing enteropathy; consider small intestinal lesions and validated organism testing.','Hypoproteinemia and thickened bowel support the differential but do not independently establish etiology.'],
+['Swine dysentery · Brachyspira spp.','Mucohemorrhagic diarrhea in growing pigs; large intestinal histology and laboratory identification of strongly beta-hemolytic Brachyspira support confirmation.','Large bowel distribution contrasts with the typical ileal lesion of proliferative enteropathy.']
+])+specimenReference('Disease clues · Renal and skin','Textbook: Zachary &amp; McGavin, ch. 11 p. 732; ch. 17, pemphigus foliaceus and Fig. 17.57.',[
+['Renal amyloidosis','Renal histology with Congo red confirmation; assess both glomerular and medullary distribution.','Cats and Shar-Pei dogs often have medullary deposits. A cortex-only specimen may miss this pattern.'],
+['Pemphigus foliaceus','Active pustular or crusting skin disease: cytology and representative biopsy for acantholytic keratinocytes; exclude infectious mimics.','Acantholysis alone is not specific. Bacterial pyoderma and pustular dermatophytosis can produce similar findings.']
+])+specimenReference('Disease clues · Muscle','Textbook: Zachary &amp; McGavin, ch. 15, muscle biopsy and microscopic evaluation.',[
+['Equine motor neuron disease','Diagnostic muscle selection favors type I predominant postural muscle.','Fiber composition matters when evaluating a neurogenic process.'],
+['Equine polysaccharide storage myopathy','Type II predominant locomotory muscle is a useful diagnostic target; confirm specialized laboratory requirements.','Muscle selection and appropriate evaluation of stored material influence diagnostic yield.'],
+['Canine masticatory myositis','Temporal or masseter muscle is relevant to the targeted muscle group.','A random limb muscle may not represent the disease; coordinate appropriate ancillary testing.']
+])+specimenReference('Disease clues · Reproductive failure','Supplemental uploaded review: Borel et al., The Veterinary Journal 200 (2014), pp. 218–229, neosporosis section; course framework: Pathology Lectures 76–77 Catch-Up.',[
+['Neospora caninum · bovine abortion','Fetal brain, heart, skeletal muscle and placental lesions are relevant to histopathologic assessment; laboratory PCR or IHC may support attribution.','Maternal seropositivity alone does not establish the cause of an individual abortion. Correlate characteristic lesions with organism evidence.']
+])}
 function specimenPrep(){
  stationGroup='necropsy';
  run={name:'specimen',list:[],i:0,choice:null,order:null,score:0};
@@ -109,6 +125,7 @@ function specimenPrep(){
  learningBlock('3 · Select container and handling','Different diagnostics need different preservation.', ['Histology: leakproof labeled formalin container; do not put culture samples in formalin','Bacterial culture: sterile, unfixed sample; transport medium and temperature depend on requested organism','PCR: sterile sample and validated assay-specific transport instructions; some tests accept formalin-fixed tissue but many do not','Cytology: suitable slides / fluid containers; prepare smears promptly if indicated','Toxicology: tightly sealed, uncontaminated samples, according to the receiving toxicology laboratory'])+
  learningBlock('4 · Submission and biosecurity','A good sample without context can still be nondiagnostic.', ['Match patient ID, species, tissue, lesion site, date, and requested tests to each sample','Separate fresh and fixed specimens; prevent leakage and cross-contamination','Provide history, gross findings, differentials, therapies and potential zoonotic hazards','Follow institutional PPE, packaging, shipping and cold-chain protocols'])+
  specimenFoundations()+
+ diseaseSampling()+
  '<p class="tiny">Educational overview; exact sample quantity, site, preservative, shipping temperature and regulatory requirements vary by test, pathogen, laboratory and species.</p>'+
  '<div class="buttonrow">'+btn('start-bio','☣️ Biosafety &amp; Biosecurity')+'</div>');
 }
