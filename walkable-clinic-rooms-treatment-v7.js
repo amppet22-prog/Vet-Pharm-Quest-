@@ -668,6 +668,13 @@ styles.textContent='.vpqWalkArt{position:absolute;inset:0;width:100%;height:100%
 '.vpq25Hit span{position:absolute;bottom:-4%;left:50%;transform:translateX(-50%);padding:4px 7px;border:2px solid #a98cd5;background:linear-gradient(#fff,#f9e9fa);color:#514779;border-radius:16px;font-size:clamp(10px,1.05vw,13px);font-weight:900;white-space:nowrap;box-shadow:0 2px 0 #9473ac44,0 4px 8px #53678722}.vpq25Hit.vpq25Near span{background:linear-gradient(#fff8d8,#ffe8a5);border-color:#e4aa43;color:#714e2e;box-shadow:0 5px 0 #c78e3c60,0 0 15px #ffe89fb0}.vpq25Hit.vpq25Near:after{content:"E · INTERACT";position:absolute;top:2%;left:50%;transform:translateX(-50%);border-radius:13px;border:2px solid #e4ad53;background:#fff9de;color:#765321;font-size:11px;font-weight:900;padding:5px 9px;white-space:nowrap;box-shadow:0 3px 12px #d8b05955;pointer-events:none}'+
 '@media(max-width:620px){.vpq25Hit span{font-size:10px;padding:5px 4px;white-space:normal;min-width:80%;line-height:1.1}}';
 document.head.appendChild(styles);
+function openStation(action){
+ if(stage.dataset.room==='treatment'){
+  if(action==='treatmentDiagnostics'&&window.VPQ_TREATMENT_DIAGNOSTICS?.legacyLabHome)return window.VPQ_TREATMENT_DIAGNOSTICS.legacyLabHome();
+  if(action==='microscopeDetective'&&window.VPQ_TREATMENT_DIAGNOSTICS?.microscopyHome)return window.VPQ_TREATMENT_DIAGNOSTICS.microscopyHome();
+ }
+ return api.doAction(action);
+}
 function refresh(){
  const old=stage.querySelector('#vpq25Hotspots');
  const room=stage.dataset.room;
@@ -677,7 +684,7 @@ function refresh(){
  const div=document.createElement('div');div.id='vpq25Hotspots';div.className='vpq25Hotspots';div.dataset.room=room;
  div.innerHTML=spec[room].map(p=>'<button type="button" class="vpq25Hit" style="left:'+p.x+'%;top:'+p.y+'%;width:'+p.w+'%;height:'+p.h+'%" data-vpq25act="'+p.action+'" aria-label="Open '+p.label+'"><span>'+p.label+'</span></button>').join('')
  if(room==='treatment')div.innerHTML+=wardHelpPins.map(p=>'<button type="button" class="vpqWardHelpPin" style="left:'+p.x+'%;top:'+p.y+'%" data-vpqward-help="'+p.key+'" title="About '+wardHelp[p.key].title+'" aria-label="About '+wardHelp[p.key].title+'">?</button>').join('');
- div.addEventListener('click',event=>{const help=event.target.closest('[data-vpqward-help]');if(help){event.preventDefault();event.stopPropagation();wardHelpModal(help.dataset.vpqwardHelp);return}const b=event.target.closest('[data-vpq25act]');if(b)api.doAction(b.dataset.vpq25act)});
+ div.addEventListener('click',event=>{const help=event.target.closest('[data-vpqward-help]');if(help){event.preventDefault();event.stopPropagation();wardHelpModal(help.dataset.vpqwardHelp);return}const b=event.target.closest('[data-vpq25act]');if(b)openStation(b.dataset.vpq25act)});
  stage.appendChild(div);
 }
 function nearest(room,x){
@@ -705,7 +712,7 @@ function updateNearby(room,x){
 function interactNearest(room,x){
  const active=updateNearby(room,x);
  if(!active)return false;
- api.doAction(active.action);
+ openStation(active.action);
  return true;
 }
 const observer=new MutationObserver(()=>{const room=stage.dataset.room,present=stage.querySelector('#vpq25Hotspots');if((!!spec[room])!==!!present||(present&&present.dataset.room!==room))refresh()});

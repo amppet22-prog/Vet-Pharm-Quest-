@@ -5,6 +5,7 @@
 window.VPQ_UNIFIED_PATIENT_RECORDS=(function(){
 'use strict';
 let api;
+let roomContext='reception', filters={kind:'',species:'',topic:''};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
 const kinds={pharm:'Pharmacology · Patient file',journey:'Advanced patient journey',hospital:'Level 5 · Hospitalization'};
 function store(){if(!api.state.vpqUnifiedPatients||typeof api.state.vpqUnifiedPatients!=='object')api.state.vpqUnifiedPatients={active:null,records:{}};const s=api.state.vpqUnifiedPatients;s.records||={};return s}
@@ -27,17 +28,26 @@ function sync(kind,id,stage,completed){
 function status(patient){
  const r=record(patient.kind,patient.id);
  const done=patient.kind==='pharm'?(api.state.completed||[]).includes(patient.id):patient.kind==='journey'?!!api.state.advancedPatientJourney?.finished?.[patient.id]:!!api.state.advancedHospitalization?.completed?.[patient.id];
- return {done:!!done,stage:r.stage||(done?'Case complete':'Awaiting assessment')};
+ return {done:!!(done||r.completed),stage:r.stage||((done||r.completed)?'Case complete':'Awaiting assessment')};
 }
 function button(kind,id,label,action){return '<button type="button" data-vpq-unified="'+esc(action)+'" data-vpq-kind="'+esc(kind)+'" data-vpq-id="'+esc(id)+'">'+label+'</button>'}
 function panel(title,value){return '<section class="vpq-unified-panel"><b>'+esc(title)+'</b><p>'+esc(value||'Not documented in this learning case')+'</p></section>'}
 function modal(title,html){api.showModal(title,'<div class="vpq-unified">'+html+'</div>')}
-function home(room='reception'){
- const items=catalog(),active=store().active,chosen=active&&get(active.kind,active.id),sections=[['pharm','📋 Original pharmacology patient files'],['journey','🐾 Advanced Patient Journeys'],['hospital','⭐ Level 5 Hospitalization']];
- modal('🐾 Hospital Patient Records','<div class="vpq-unified-hero"><b>One patient record · three connected rooms</b><p>Open the same chart from Reception, Examination or Treatment. Case-specific progress is tracked here; clinical teaching data stays with its original case.</p></div>'+
- (chosen?'<div class="vpq-unified-active"><b>📌 Active patient: '+esc(chosen.name)+'</b><p>'+esc(kinds[chosen.kind])+' · '+esc(status(chosen).stage)+'</p>'+button(chosen.kind,chosen.id,'Open active chart','chart')+'</div>':'')+
- sections.map(([kind,label])=>{const group=items.filter(x=>x.kind===kind);return '<details class="vpq-unified-group" '+(kind!=='pharm'?'open':'')+'><summary>'+label+' <small>('+group.length+')</small></summary><div class="vpq-unified-grid">'+group.map(x=>{const st=status(x);return '<button class="vpq-unified-case" data-vpq-unified="preview" data-vpq-kind="'+esc(kind)+'" data-vpq-id="'+esc(x.id)+'"><b>'+esc(x.emoji)+' '+esc(x.name)+'</b><small>'+esc(x.species)+' · '+(st.done?'✓ Completed':esc(st.stage))+'</small></button>'}).join('')+'</div></details>'}).join('')+
- '<div class="vpq-unified-actions"><button data-vpq-unified="ward">🧪 Original Treatment Ward diagnostics</button></div><p class="vpq-unified-note">Advanced and original pharmacology cases remain separate teaching patients. No clinical values are copied between them.</p>')
+function home(room=roomContext){
+ if(room!==roomContext){roomContext=room;filters={kind:'',species:'',topic:''};}
+ const all=catalog(),active=store().active,chosen=active&&get(active.kind,active.id);
+ const sections=[['pharm','📋 Original pharmacology patient files'],['journey','🐾 Advanced Patient Journeys'],['hospital','⭐ Level 5 Hospitalization']];
+ if(room==='treatment')sections.reverse();
+ const species=[...new Set(all.map(x=>x.species).filter(Boolean))].sort();
+ const topicText=x=>[x.name,x.history,x.species,x.source?.topic,x.source?.category,x.source?.system,x.source?.lecture].filter(Boolean).join(' ').toLowerCase();
+ const items=all.filter(x=>(!filters.kind||x.kind===filters.kind)&&(!filters.species||x.species===filters.species)&&(!filters.topic||topicText(x).includes(filters.topic.toLowerCase())));
+ const select=(name,label,options)=>'<label style="display:block;flex:1;min-width:140px">'+label+'<select data-vpq-record-filter="'+name+'" style="display:block;width:100%;margin-top:4px"><option value="">All</option>'+options.map(([v,t])=>'<option value="'+esc(v)+'" '+(filters[name]===v?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
+ const filterUI='<div class="vpq-unified-panel"><b>Find a patient</b><form data-vpq-record-search><div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">'+select('kind','Case group',sections)+select('species','Species',species.map(v=>[v,v]))+'</div><label style="display:block">Search topic, condition or patient name<input name="topic" type="search" value="'+esc(filters.topic)+'" style="display:block;width:100%;margin:4px 0 8px"></label><button type="submit">Search</button> <button type="button" data-vpq-unified="reset">Clear filters</button></form><p>'+items.length+' of '+all.length+' patient files</p></div>';
+ modal(room==='exam'?'🩺 Examination · Patient Files':room==='treatment'?'🏥 Treatment · Patient Records':'🐾 Hospital Patient Records','<div class="vpq-unified-hero"><b>One patient record · three connected rooms</b><p>'+ (room==='exam'?'Review history and examination findings, then begin clinical decisions.':room==='treatment'?'Continue care, reassess findings or choose a hospitalization round.':'Choose a patient to begin your clinical workflow.')+'</p></div>'+
+ (chosen?'<div class="vpq-unified-active"><b>📌 Active patient: '+esc(chosen.name)+'</b><p>'+esc(kinds[chosen.kind])+' · '+esc(status(chosen).stage)+'</p>'+button(chosen.kind,chosen.id,'📋 Open active chart','chart')+button(chosen.kind,chosen.id,'🩺 Start / resume case','start')+'</div>':'')+
+ filterUI+(items.length?'':'<p>No matching patients. Try a different term or clear the filters.</p>')+
+ sections.map(([kind,label])=>{const group=items.filter(x=>x.kind===kind);if(!group.length)return '';return '<details class="vpq-unified-group" '+(room==='exam'||filters.kind||filters.topic||kind!=='pharm'?'open':'')+'><summary>'+label+' <small>('+group.length+')</small></summary><div class="vpq-unified-grid">'+group.map(x=>{const st=status(x);return '<button class="vpq-unified-case" data-vpq-unified="preview" data-vpq-kind="'+esc(kind)+'" data-vpq-id="'+esc(x.id)+'"><b>'+esc(x.emoji)+' '+esc(x.name)+'</b><small>'+esc(x.species)+' · '+(st.done?'✓ Completed':esc(st.stage))+'</small></button>'}).join('')+'</div></details>'}).join('')+
+ '<div class="vpq-unified-actions"><button type="button" data-vpq-unified="ward">🧪 In-house diagnostic study</button> <button type="button" data-vpq-unified="hospital">🏥 Hospitalization rounds</button> <button type="button" data-vpq-unified="handoff">📋 Ward follow-up cases</button></div><p class="vpq-unified-note">Advanced and original pharmacology cases remain separate teaching patients. No clinical values are copied between them.</p>')
 }
 function preview(kind,id){
  const c=get(kind,id);if(!c)return home();
@@ -67,18 +77,20 @@ function chart(kind,id){
 }
 function begin(kind,id){
  if(!get(kind,id))return home();
- sync(kind,id,kind==='pharm'?'Exam decisions':'Clinical journey begun');
+ sync(kind,id,record(kind,id).stage&&record(kind,id).stage!=='Chart reviewed'?record(kind,id).stage:kind==='pharm'?'Exam decisions':'Clinical journey begun');
  if(kind==='pharm'){api.changeRoom?.('exam');return api.startCase?.(id)}
  if(kind==='journey')return (window.VPQ_ADVANCED_PATIENT_JOURNEY?.resume||window.VPQ_ADVANCED_PATIENT_JOURNEY?.start)?.(id);
  if(kind==='hospital')return (window.VPQ_ADVANCED_HOSPITALIZATION?.resume||window.VPQ_ADVANCED_HOSPITALIZATION?.start)?.(id);
 }
-function go(kind,id,room){if(!get(kind,id))return home();sync(kind,id,'Chart reviewed');api.changeRoom?.(room);chart(kind,id)}
+function go(kind,id,room){if(!get(kind,id))return home();sync(kind,id,'Chart reviewed');roomContext=room;api.changeRoom?.(room);chart(kind,id)}
 function init(context){
  api=context;
  if(!api.body||api.body.dataset?.vpqUnifiedBound)return;
  if(api.body.dataset)api.body.dataset.vpqUnifiedBound='1';
+ api.body.addEventListener('change',e=>{const t=e.target;if(t?.dataset?.vpqRecordFilter){filters[t.dataset.vpqRecordFilter]=t.value;filters.topic=t.closest('form')?.elements?.topic?.value?.trim()||'';home();}});
+ api.body.addEventListener('submit',e=>{if(!e.target?.matches?.('[data-vpq-record-search]'))return;e.preventDefault();filters.topic=e.target.elements.topic.value.trim();home();});
  api.body.addEventListener('click',e=>{const t=e.target?.closest?.('[data-vpq-unified]');if(!t||!api.body.contains(t))return;e.preventDefault();const op=t.dataset.vpqUnified,kind=t.dataset.vpqKind,id=t.dataset.vpqId;
- if(op==='ward')return api.openWardDiagnostics?.();if(op==='back')return home();if(op==='preview')return preview(kind,id);if(op==='chart')return chart(kind,id);if(op==='start')return begin(kind,id);if(op==='treatment'||op==='exam')return go(kind,id,op);
+ if(op==='reset'){filters={kind:'',species:'',topic:''};return home();}if(op==='ward')return window.VPQ_TREATMENT_DIAGNOSTICS?.legacyLabHome?.();if(op==='hospital')return window.VPQ_ADVANCED_HOSPITALIZATION?.home?.();if(op==='handoff')return api.openWardDiagnostics?.();if(op==='back')return home();if(op==='preview')return preview(kind,id);if(op==='chart')return chart(kind,id);if(op==='start')return begin(kind,id);if(op==='treatment'||op==='exam')return go(kind,id,op);
  },true);
 }
 return {init,home,chart,sync,begin,get,catalog,status,active:()=>store().active};

@@ -127,22 +127,22 @@ function drawing(){
 art.roomArt=function(k){return k==='exam'?drawing():previous(k)};
 const p=rooms.exam.props;
 // Preserve the underlying patient/chart/case actions, without the retired Protocols station.
-p[0].x=72;p[0].label='Patient Charts';p[0].action='medicalCharts';
-p[1].x=76;p[1].label='Patient Cases';p[1].action='patients';
+p[0].x=72;p[0].label='Patient Files';p[0].action='patients';
+p[1].x=76;p[1].label='Patient Files';p[1].action='patients';
 p[2].x=94;p[2].label='Clinical Skills';p[2].action='skillsWing';
 // Remove the obsolete Protocols prop from generic proximity/E-key navigation.
-p.splice(3,1);
+p.splice(3,1);p.splice(1,1);
 function refresh(){
  stage.querySelector('#vpqExamHotspots')?.remove();
  if(stage.dataset.room!=='exam')return;
  const el=document.createElement('div');el.id='vpqExamHotspots';
  el.innerHTML=
- '<button type="button" class="vpqExamHot vpqExamPatient" data-vpqexamaction="medicalCharts" aria-label="Open patient medical charts"><span>📋 Patient Charts</span></button>'+
+ '<button type="button" class="vpqExamHot vpqExamPatient" data-vpqexamaction="patients" aria-label="Open patient files and cases"><span>📋 Patient Files</span></button>'+
  '<button type="button" class="vpqExamHelp vpqExamHelpPatient" data-examhelp="patients" aria-label="What can I do at the patient station?">?</button>'+
  '<button type="button" class="vpqExamHelp vpqExamHelpSkills" data-examhelp="skills" aria-label="Where does clinical skills lead?">?</button>'+
  '<div class="vpqExamHelpPopover" id="vpqExamHelpPopover" hidden role="status" aria-live="polite"></div>'+
  '<div class="vpqExamPatientControls"><label class="vpqExamPatientPicker">🐾 Exam animal <select data-vpqexamanimal="1" aria-label="Choose an uploaded animal for the exam table"><option value=""'+(!examAnimal?' selected':'')+'>Select an animal…</option>'+examPatients().map(p=>'<option value="'+escExam(p.id)+'"'+(p.id===examAnimal?' selected':'')+'>'+escExam(p.label)+'</option>').join('')+'</select></label>'+
- '<button type="button" class="vpqExamPatientCases" data-vpqexamaction="patients" aria-label="Start clinical patient cases">🩺 Patient cases</button></div>'+
+ '</div>'+
  '<div id="vpqExamAnimalPreview" class="vpqExamAnimalPreview" hidden aria-live="polite"></div>'+
  '<button type="button" class="vpqExamSkills" data-vpqexamaction="skillsWing" aria-label="Enter the Clinical Skills building">💉 Clinical Skills</button>'+
  '<button type="button" class="vpqExamExit" data-vpqexamreturn="1">← Reception</button>';
@@ -177,8 +177,8 @@ function refresh(){
  }
  if(b.dataset.examhelp){
   const notes={
-   charts:'Patient Charts: open the SOAP notes and medical chart for your practice cases.',
-   patients:'Patient Charts opens the patient record. Choose an exam animal below or open Patient cases for clinical practice.',
+   charts:'Patient Files: review the chart, then start or resume the case.',
+   patients:'Patient Files opens charts and clinical cases in one place. The exam animal picker changes the visual animal only; it does not change the clinical case.',
    skills:'Clinical Skills: practice injections, venipuncture, and sample handling.',
    picker:'The exam animal selector changes only the visual patient on the table, not the clinical case or equipped companion.'
   };
