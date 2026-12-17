@@ -120,6 +120,10 @@ function legacyLabHome(){
  '<p class="small">Read the printed <b>species- and analyzer-specific reference interval</b>. Teaching examples are not universal clinical cutoffs.</p>'+
  '</div>');
 }
+function microscopyHome(){
+ run=null;
+ return out('🔬 Treatment Room · Microscopy','<p>Choose the specimen or skill. These activities use the existing laboratory resources; they are not results for the current patient unless supplied in that case.</p><div class="buttonrow">'+btn('smear','🩸 Blood smear & cell recognition')+btn('detective','🔬 Microscope Detective')+btn('parasites','🪱 Parasite atlas')+btn('wing','🏥 Visit Advanced Clinical Pathology')+btn('diagnosticmenu','← In-house diagnostics')+'</div>');
+}
 function home(){run=null;return api?.doAction?.('hospitalFollowup')||api?.showModal?.('🏥 Treatment Ward','<p>Choose a patient at the treatment bed to begin Assessment → Treatment → Monitoring → Outpatient care.</p>')}
 function start(mode){run={mode,i:0,score:0,order:null,chosen:null,pool:items[mode].slice().sort(()=>Math.random()-.5)};show()}
 function show(){const s=run;if(!s)return;const q=s.pool[s.i];if(!q){out('Lab bench complete','<h3>'+s.score+' / '+s.pool.length+' correct</h3><p>First-time correct answers award study XP through the shared reward ledger. Try again for practice, or move to a patient case.</p>'+btn(s.mode,'🔁 Restart this station'));return}if(!s.order)s.order=[0,1,2,3].sort(()=>Math.random()-.5);const done=s.chosen!==null;out((s.mode==='cbc'?'🩸 CBC Analyzer':'🧪 Chemistry Analyzer')+' · '+(s.i+1)+'/'+s.pool.length,'<p class="small">Specimen reasoning • '+(s.mode==='cbc'?'Hematology':'Clinical chemistry')+'</p><h3>'+e(q.q)+'</h3>'+s.order.map(i=>'<button class="choice '+(done?(i===q.a?'right':i===s.chosen?'wrong':''):'')+'" data-vpqward-answer="'+i+'" '+(done?'disabled':'')+'>'+e(q.opts[i])+'</button>').join('')+(done?'<div class="response '+(s.chosen===q.a?'':'bad')+'"><b>'+(s.chosen===q.a?'Correct':'Review the mechanism')+'</b><p>'+e(q.why)+'</p></div>'+btn('next','Next →'):'<p class="small">Decide what the finding means, why it happens, and what to verify.</p>'))}
@@ -129,6 +133,7 @@ function handleNavigation(action){
  if(action?.startsWith('section-'))return labSection(action.slice(8));
  if(action==='pcvpractice')return window.VPQ_CLINPATH_REPORT_ACADEMY?.open?.('pcv');
  if(action==='sendpractice')return labSection('sendout');
+ if(action==='diagnosticmenu')return legacyLabHome();
  if(action==='home')return home();
  if(action==='labhome')return window.VPQ_ADVANCED_LAB?.home?.();
  if(action==='next'&&run){run.i++;run.order=null;run.chosen=null;return show()}
@@ -158,5 +163,5 @@ window.addEventListener('click',event=>{
  handleNavigation(target.dataset.vpqward);
 },true);
 function init(context){api=context;api.body.addEventListener('click',ev=>{const el=ev.target.closest('[data-vpqward],[data-vpqward-answer]');if(!el)return;if(el.hasAttribute('data-vpqward-answer')){if(!run||run.chosen!==null)return;run.chosen=Number(el.dataset.vpqwardAnswer);const q=run.pool[run.i];if(run.chosen===q.a){run.score++;api.awardQuestion?.('treatment-'+run.mode,q.id,true)}return show()}const action=el.dataset.vpqward;if(action==='speciescbc')return window.VPQ_CLINPATH_SPECIES_GUIDE?.open('cbc');if(action==='specieschem')return window.VPQ_CLINPATH_SPECIES_GUIDE?.open('chem');if(action==='multistage')return window.VPQ_CLINPATH_MULTISTAGE?.home?.();if(action==='reportacademy')return window.VPQ_CLINPATH_REPORT_ACADEMY?.open('start');if(action?.startsWith('section-'))return labSection(action.slice(8));if(action==='pcvpractice')return window.VPQ_DIAGNOSTIC_MASTER?.open?.('pcv');if(action==='sendpractice')return api.doAction?.('advancedHybrid');if(action==='home')return home();if(action==='labhome')return window.VPQ_ADVANCED_LAB?.home?.();if(action==='next'&&run){run.i++;run.order=null;run.chosen=null;return show()}if(action==='detective')return window.VPQ_MICROSCOPE_DETECTIVE.home();if(action==='smear')return window.VPQ_BLOOD_SMEAR_LAB.menu();if(action==='lab')return window.VPQ_CLINPATH_LAB.intro();if(action==='wing'){api.closeModal?.();return api.changeRoom?.('clinpath')}if(action==='parasites')return window.VPQ_PATHOGEN_ATLAS.menu();if(action==='cases')return api.openCases('Clinical Pathology');if(action==='guidedrounds')return window.VPQ_CLINPATH_WARD_ROUNDS?.home();if(items[action])return start(action)})}
-window.VPQ_TREATMENT_DIAGNOSTICS=Object.freeze({init,home,start,legacyLabHome,openSection:labSection,navigate:handleNavigation,items});
+window.VPQ_TREATMENT_DIAGNOSTICS=Object.freeze({init,home,start,legacyLabHome,microscopyHome,openSection:labSection,navigate:handleNavigation,items});
 })();
