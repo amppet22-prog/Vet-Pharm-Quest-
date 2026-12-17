@@ -83,9 +83,11 @@ function specimenFoundations(){return specimenReference('Blood specimens · Quic
 ['Tissue architecture','Representative lesion, interface and relevant comparison tissue are useful in routine histology.','The specimen must retain the structures needed to interpret the lesion. Specialized tissues require laboratory guidance.'],
 ['Processing sequence','Fixation → trimming → processing → embedding → sectioning → mounting → staining.','Artifacts can arise at multiple stages; not every microscopic abnormality reflects disease.'],
 ['Fixative access','Dense capsules and large tissue pieces may impede penetration; tissue-specific guidance matters.','Surface fixation does not guarantee preservation of the interior.']
-])+specimenReference('Organ-specific sampling · verified starting examples','Zachary &amp; McGavin, Appendices F (e89), J (e105), K (e116).',[
+])+specimenReference('Organ-specific sampling · verified starting examples','Zachary &amp; McGavin, Appendices F (e89), J (e105), K (e109–e110, e112, e116).',[
 ['Respiratory','Preserve anatomic orientation and consider pulmonary lymph nodes. Lung expansion affects interpretation of architecture.','Postmortem collapse can resemble atelectasis; fixation method affects assessment of alveolar walls and infiltrates.'],
 ['Nervous system','Preserve orientation and choose regions based on localization and differentials. Routine microscopic evaluation includes multiple brain and spinal cord regions.','Random sectioning before fixation can compromise anatomic assessment. Coordinate special testing with the laboratory; suspected hazardous infections require escalation.'],
+['Hepatobiliary','Compare liver lobes and gallbladder, record lesion distribution and consider separate test-specific specimens.','Postmortem bile staining and rapid autolysis can mimic disease; correlate gross findings with histology and history.'],
+['Cardiovascular','Evaluate myocardium, valves, endocardium, pericardium and outflow regions; representative lesions supplement standard histology sites.','A single myocardial sample can miss regional disease; gross pallor is not always a true microscopic lesion.'],
 ['Lymph nodes, spleen, liver and testes','Recognize that encapsulated or congested organs may bulge and develop processing distortion.','Fixative penetration and capsular compression can affect morphology; consult organ-specific protocols.']
 ])}
 function specimenPrep(){
