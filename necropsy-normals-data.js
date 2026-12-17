@@ -494,5 +494,44 @@ window.VPQ_PATH_NORMALS=[
     "why": "**Normal vs abnormal:** thick, corrugated mucosa (ileum) = granulomatous enteritis (Johne's) or proliferative enteropathy (Lawsonia); blunt/fused villi = villus atrophy; white villi = lymphangiectasia. Villus tips autolyze first after death.",
     "source": "Lecture 62 slides; original educational paraphrase of normal structure.",
     "normal": true
+  },
+  {
+      "id": "normal-physiologic-hyperplasia",
+      "lecture": "6",
+      "system": "General / Cellular adaptation",
+      "title": "Physiologic hyperplasia (pregnancy and lactation)",
+      "species": "All species (cow, bitch shown)",
+      "gross": "Enlarged, firm, symmetric mammary glands in late pregnancy and lactation; teats prominent. The enlargement matches the hormonal state and regresses after weaning.",
+      "dx": "**NORMAL REFERENCE** — Physiologic hyperplasia (pregnancy and lactation)",
+      "histo": "More lobules and alveoli lined by secretory epithelium with milk in the lumens; no atypia, no invasion, no inflammation.",
+      "why": "**Normal vs abnormal:** physiologic hyperplasia is driven by hormones and stops when the stimulus ends. Pathologic hyperplasia (e.g. feline fibroadenomatous hyperplasia from progestins) and neoplasia keep growing or are asymmetric; mastitis adds heat, pain, abnormal secretion and inflammation.",
+      "source": "Lecture 6 slides; original educational paraphrase of normal structure.",
+      "normal": true
+  },
+  {
+      "id": "normal-urine-species",
+      "lecture": "34",
+      "system": "Urinary",
+      "title": "Normal urine — species variation (cloudy horse urine)",
+      "species": "Horse (compared with other species)",
+      "gross": "Normal horse urine is yellow and cloudy, and it may look thick or turn darker on standing because it is full of calcium carbonate crystals and mucus. Rabbit urine is also normally cloudy (calcium carbonate). Dog and cat urine is normally clear yellow.",
+      "dx": "**NORMAL REFERENCE** — Normal urine (species variation)",
+      "histo": "Urinalysis: calcium carbonate crystals and mucus are expected in horses and rabbits.",
+      "why": "**Normal vs abnormal:** cloudiness alone is normal in horses. Red or brown urine (hematuria, hemoglobinuria, myoglobinuria), pus or flocculent debris, and gritty sabulous material in a straining animal are abnormal.",
+      "source": "Lecture 34 slides; original educational paraphrase of normal structure.",
+      "normal": true
+  },
+  {
+      "id": "normal-guttural-pouch",
+      "lecture": "55",
+      "system": "Respiratory",
+      "title": "Equine guttural pouch",
+      "species": "Horse (and other perissodactyls)",
+      "gross": "Air-filled diverticulum of the auditory tube on each side, divided by the stylohyoid bone. Endoscopy shows smooth, thin, pale mucosa, and the internal carotid artery and cranial nerves IX–XII run across it close under the lining.",
+      "dx": "**NORMAL REFERENCE** — Equine guttural pouch",
+      "histo": "Thin respiratory (pseudostratified ciliated) epithelium over loose connective tissue.",
+      "why": "**Normal vs abnormal:** a fungal plaque over the internal carotid artery (mycosis) can erode the artery and cause fatal epistaxis or damage the nerves (dysphagia); pus or chondroids mean empyema (often Streptococcus equi); an air-filled swelling in a foal is tympany.",
+      "source": "Lecture 55 slides; original educational paraphrase of normal structure.",
+      "normal": true
   }
 ];
