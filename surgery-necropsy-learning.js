@@ -66,6 +66,28 @@ function biosafetyHome(){
  learningBlock('4 · Forensic documentation','Traceability protects the integrity of evidence.', ['Maintain documented chain of custody for forensic specimens.'])+
  '<div class="buttonrow">'+btn('practice-bio','📝 Review · '+banks.bio.length+' existing questions')+btn('specimen-prep','🧪 Specimen Prep')+'</div>');
 }
+function specimenReference(title,source,rows){return '<div style="margin:12px 0;border:1px solid #cbd6e5;border-radius:10px;padding:12px;background:#fff;color:#263b53"><h4 style="margin:0 0 8px;color:#314f75;font-size:1.1em">'+title+'</h4>'+rows.map(([name,what,why])=>'<div style="border-top:1px solid #e0e7f0;padding:10px 0;line-height:1.55"><b>'+name+'</b><p style="margin:4px 0">'+what+'</p><p style="margin:4px 0"><b>Why / clue:</b> '+why+'</p></div>').join('')+'<p style="font-size:.85em;color:#43566e;margin:6px 0 0"><b>Source:</b> '+source+'</p></div>'}
+function specimenFoundations(){return specimenReference('Blood specimens · Quick reference','CVM 733 Clinical Pathology, Dr. Helmer, Lecture 1, slides 25–33; Stockham &amp; Scott, Fundamentals of Veterinary Clinical Pathology, 2nd ed., ch. 1.',[
+['Whole blood, plasma and serum','Whole blood retains cells; plasma comes from anticoagulated blood; serum is obtained after clotting.','Select the fraction required by the assay rather than treating these as interchangeable.'],
+['Purple · EDTA','Routine mammalian CBC; EDTA binds calcium.','Preserves cells for counting and morphology; EDTA carryover can compromise chemistry.'],
+['Green · Heparin','Plasma biochemistry where validated; potentiates antithrombin.','Anticoagulation without using EDTA; confirm assay and species requirements.'],
+['Blue · Citrate','Routine coagulation assays; reversibly binds calcium.','Incorrect fill alters the blood-to-anticoagulant ratio and can distort clotting results.'],
+['Red · Plain / tiger-top separator','Serum chemistry when compatible; separator gel separates cells and fluid after centrifugation.','Some assays are incompatible with gel; the lecture specifically identifies falsely decreased phenobarbital measurements.'],
+['Storage and submission','Check required volume, time window, sample fraction, temperature and patient label before collecting.','CBC specimens should not be frozen or centrifuged; chemistry handling depends on the test and laboratory.']
+])+specimenReference('Preanalytical errors · Interpret before diagnosing','CVM 733 Clinical Pathology Lecture 1, slides 32–38.',[
+['Traumatic collection / in vitro hemolysis','Free hemoglobin can produce red plasma; RBC, HCT and PCV may be falsely low, MCHC high.','A low RBC measurement may reflect specimen damage rather than the full extent of in vivo disease.'],
+['Lipemia','Cloudy or milky plasma; HGB, MCHC and refractometric protein may be spuriously increased.','Interference depends on methodology; consider postprandial history and analyzer flags.'],
+['Icterus','Yellow plasma from bilirubin; distinguish physiologic species differences.','Marked bilirubin can interfere with some chemistry methods; the lecture notes little or no CBC interference.']
+])+specimenReference('Histopathology · From tissue to slide','Zachary &amp; McGavin, Pathologic Basis of Veterinary Disease, ch. 1; Appendix F, pp. e88–e89; Appendix K, p. e116.',[
+['Fixation versus autolysis','Prompt appropriate fixation preserves morphology; autolysis is postmortem deterioration, not itself an antemortem lesion.','Delayed or inadequate preservation can obscure diagnostic changes.'],
+['Tissue architecture','Representative lesion, interface and relevant comparison tissue are useful in routine histology.','The specimen must retain the structures needed to interpret the lesion. Specialized tissues require laboratory guidance.'],
+['Processing sequence','Fixation → trimming → processing → embedding → sectioning → mounting → staining.','Artifacts can arise at multiple stages; not every microscopic abnormality reflects disease.'],
+['Fixative access','Dense capsules and large tissue pieces may impede penetration; tissue-specific guidance matters.','Surface fixation does not guarantee preservation of the interior.']
+])+specimenReference('Organ-specific sampling · verified starting examples','Zachary &amp; McGavin, Appendices F (e89), J (e105), K (e116).',[
+['Respiratory','Preserve anatomic orientation and consider pulmonary lymph nodes. Lung expansion affects interpretation of architecture.','Postmortem collapse can resemble atelectasis; fixation method affects assessment of alveolar walls and infiltrates.'],
+['Nervous system','Preserve orientation and choose regions based on localization and differentials. Routine microscopic evaluation includes multiple brain and spinal cord regions.','Random sectioning before fixation can compromise anatomic assessment. Coordinate special testing with the laboratory; suspected hazardous infections require escalation.'],
+['Lymph nodes, spleen, liver and testes','Recognize that encapsulated or congested organs may bulge and develop processing distortion.','Fixative penetration and capsular compression can affect morphology; consult organ-specific protocols.']
+])}
 function specimenPrep(){
  stationGroup='necropsy';
  run={name:'specimen',list:[],i:0,choice:null,order:null,score:0};
@@ -76,6 +98,7 @@ function specimenPrep(){
  learningBlock('2 · When and in what order','Timing, sterility, and autolysis influence diagnostic yield.', ['Record time of death, refrigeration, clinical history and treatments','Photograph and label lesions before dissection','Obtain fresh culture/PCR samples first, using clean instruments and separate containers','Collect histology tissue promptly and fix in adequate 10% neutral buffered formalin as instructed by the laboratory','Follow lab-specific requirements for frozen, chilled, fresh or preservative-free specimens'])+
  learningBlock('3 · Select container and handling','Different diagnostics need different preservation.', ['Histology: leakproof labeled formalin container; do not put culture samples in formalin','Bacterial culture: sterile, unfixed sample; transport medium and temperature depend on requested organism','PCR: sterile sample and validated assay-specific transport instructions; some tests accept formalin-fixed tissue but many do not','Cytology: suitable slides / fluid containers; prepare smears promptly if indicated','Toxicology: tightly sealed, uncontaminated samples, according to the receiving toxicology laboratory'])+
  learningBlock('4 · Submission and biosecurity','A good sample without context can still be nondiagnostic.', ['Match patient ID, species, tissue, lesion site, date, and requested tests to each sample','Separate fresh and fixed specimens; prevent leakage and cross-contamination','Provide history, gross findings, differentials, therapies and potential zoonotic hazards','Follow institutional PPE, packaging, shipping and cold-chain protocols'])+
+ specimenFoundations()+
  '<p class="tiny">Educational overview; exact sample quantity, site, preservative, shipping temperature and regulatory requirements vary by test, pathogen, laboratory and species.</p>'+
  '<div class="buttonrow">'+btn('start-bio','☣️ Biosafety &amp; Biosecurity')+'</div>');
 }
