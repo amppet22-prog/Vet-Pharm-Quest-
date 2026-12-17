@@ -371,7 +371,7 @@ function menu(){
   const selected=visible();
   return modal('🔬 Specimen Cabinet · Normal Atlas',
    tabs+
-   '<div class="buttonrow" style="margin:8px 0"><button data-path7-add="normal" style="background:#e5f6eb;font-weight:800">➕ Add normal card</button><button data-path7-manage-hidden="1">Hidden cards / restore</button></div>'+
+   '<div class="buttonrow" style="margin:8px 0"><button data-path7-normal-quiz="1" style="background:#eef3ff;font-weight:800">🔍 Practice: normal or abnormal?</button><button data-path7-add="normal" style="background:#e5f6eb;font-weight:800">➕ Add normal card</button><button data-path7-manage-hidden="1">Hidden cards / restore</button></div>'+
    '<p style="font-size:13px;margin:6px 0 11px">Recognize <b>healthy gross anatomy and histology</b> before evaluating diseased tissue. Normal variation depends on species, organ site, age, and physiologic state. Photographs are added and published through the existing specimen editor.</p>'+
    '<label style="display:block;font-size:12px;font-weight:700">System<select data-path7-normal-system="1" style="display:block;width:100%;max-width:380px;padding:9px;margin:5px 0 9px;border-radius:8px;background:white"><option value="all">All systems</option>'+systems.filter(x=>x!=='all').map(x=>'<option value="'+h(x)+'"'+(normalSystem===x?' selected':'')+'>'+h(x)+'</option>').join('')+'</select></label>'+
    '<label style="display:block;font-size:12px">Search normal structures<input id="path7Search" data-path7-search="1" style="display:block;width:100%;max-width:380px;padding:9px;margin:5px 0 9px" value="'+h(search)+'" placeholder="e.g. cerebellum, placenta, cornea"></label>'+
@@ -603,6 +603,7 @@ function init(api){
  if(d.path7Scope!==undefined){listPage=0;filtersOpen=true;scopeFilter=['all','course','reference'].includes(d.path7Scope)?d.path7Scope:'all';filter='all';return menu()}
  if(d.path7FilterReset!==undefined){listPage=0;filter='all';scopeFilter='all';etiologyFilter=speciesFilter=frequencyFilter=conditionFilter=subtypeFilter=systemFilter=zoonoticFilter='all';search='';return menu()}
  if(d.path7Add!==undefined)return window.VPQ_NECROPSY_OWNER_PUBLISH?.newSpecimenEditor?.(d.path7Add==='normal'?'normal':'lesion',tab==='normals'?'67':(filter==='all'?'68':filter));
+ if(d.path7NormalQuiz!==undefined)return window.VPQ_NORMAL_VS_ABNORMAL?.open?.(ui,()=>{tab='normals';menu()});
  if(d.path7ManageHidden!==undefined)return window.VPQ_NECROPSY_OWNER_PUBLISH?.hiddenSpecimenMenu?.();
  if(d.path7Hide!==undefined){const item=base[Number(d.path7Hide)];return item&&window.VPQ_NECROPSY_OWNER_PUBLISH?.hideSpecimenEditor?.(item.id,false)}
  if(d.path7Tab!==undefined){tab=d.path7Tab==='normals'?'normals':'lesions';search='';return menu()}
