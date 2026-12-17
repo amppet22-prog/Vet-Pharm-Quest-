@@ -73,6 +73,26 @@ function bioReferences(){return specimenReference('Biosecurity · External and i
 ['Incident response','Follow the responsible veterinarian, facility safety procedures and official animal-health instructions.','Students should recognize and report hazards, not independently manage high-risk investigations.'],
 ['Exposure incident','Report a sharps injury, splash or suspected exposure promptly through the institutional process and seek appropriate medical evaluation.','Documentation supports timely assessment and protects personnel.']
 ])}
+function bioSafetyDetails(){return specimenReference('Chemical and physical hazards','Textbook: Zachary &amp; McGavin, Appendix G, pp. e95–e97; supplemental CFSPH, A Veterinarian’s Role; existing station safety principles.',[
+['Formalin and formaldehyde','Formalin is a tissue fixative, not a harmless storage liquid. Formaldehyde is a recognized carcinogenic and occupational inhalation hazard.','Use designated ventilation and institutional chemical safety controls; ordinary examination gloves alone do not address inhalation risk.'],
+['Sharps and physical injury','Sharp instruments and damaged containers present puncture and laceration hazards.','Use designated sharps disposal and report injuries immediately; never improvise handling of hazardous waste.'],
+['Waste segregation','Chemical waste, sharps, biological waste and ordinary refuse have different approved disposal pathways.','Do not assume fixed tissue or chemical-containing material belongs in routine trash; follow facility requirements.']
+])+specimenReference('Disinfectant comparison · Supplemental professional references','AAHA Infection Control, Prevention and Biosecurity Guidelines, procedures overview and disinfectant properties; Merck Veterinary Manual, Antiseptics and Disinfectants table. Product labels and local protocols govern actual use.',[
+['Antisepsis versus disinfection versus sterilization','Antisepsis concerns living tissue; disinfection concerns objects and surfaces; sterilization eliminates viable microbial forms including spores.','A surface disinfectant is not necessarily suitable for skin or surgical instruments.'],
+['Alcohols','Disrupt membranes and denature proteins; used in appropriate antiseptic products.','Not reliable against bacterial spores and some nonenveloped viruses.'],
+['Quaternary ammonium compounds','Disrupt microbial membranes; common surface disinfectant ingredients.','Spectrum varies by formulation; do not assume activity against resistant nonenveloped viruses or spores.'],
+['Hypochlorite','Oxidizing disinfectant with broad antimicrobial activity in appropriate products.','Organic debris can reduce effectiveness; never mix cleaning chemicals.'],
+['Hydrogen peroxide and other oxidizing products','Oxidative damage to microbial components; spectrum depends on formulation.','Check the approved label for intended organism and material compatibility.'],
+['Chlorhexidine','Membrane-active antiseptic used in appropriate skin preparations.','Not a substitute for validated surface disinfection or sterilization.'],
+['Selection and contact time','Choose a facility-approved product for the target organism, surface and risk.','Cleaning, labeled wet contact time and material compatibility affect efficacy; stronger is not automatically safer or more effective.']
+])+specimenReference('Disease recognition · Protect people and animals','Course: CVM 723B Porcine Virology; Microbiology Lecture 15; supplemental AAEP Salmonellosis Guidelines and EHV-1 outbreak case study; CFSPH, A Veterinarian’s Role.',[
+['Equine salmonellosis','Diarrhea and fever warrant assessment for infectious enteric disease and zoonotic exposure.','Clinical recovery does not guarantee absence of shedding.'],
+['Equine herpesvirus','Respiratory, neurologic or reproductive disease can warrant isolation assessment.','Equipment and personnel may transmit infectious material even without direct horse-to-horse contact.'],
+['Suspected reportable disease','Unusual outbreaks, vesicular disease or unexplained mortality warrant immediate veterinary escalation.','Do not independently move animals, perform routine necropsy or handle suspect high-risk material; follow official instructions.']
+])+specimenReference('Documentation and evidence','Existing station forensic documentation principle; One Health III study assessment, chain of custody topic (secondary course study material, not original lecture).',[
+['Chain of custody','Maintain traceable specimen identity, documented transfers and authorized access according to the applicable evidence protocol.','A routine lab label is not a complete record of evidence custody.'],
+['Submission record','Record patient identity, clinical history, specimen site, requested test and known hazards.','Missing context can compromise interpretation and personnel safety.']
+])}
 function biosafetyHome(){
  stationGroup='necropsy';run={name:'bio',list:[],i:0,choice:null,order:null,score:0};
  show('☣️ Biosafety & Biosecurity',learningIntro('Recognize risk before proceeding','Use the existing safety principles to consider exposure, specimen integrity and contamination. Follow facility protocols and supervisor guidance.',['Assess risk','Protect','Prevent spread','Document'])+
@@ -81,6 +101,7 @@ function biosafetyHome(){
  learningBlock('3 · Waste and disinfection','Exposure prevention continues after the procedure.', ['Segregate waste and use appropriate facility-approved disinfection.','Follow defined cleaning and occupational safety protocols.'])+
  learningBlock('4 · Forensic documentation','Traceability protects the integrity of evidence.', ['Maintain documented chain of custody for forensic specimens.'])+
  bioReferences()+
+ bioSafetyDetails()+
  '<div class="buttonrow">'+btn('practice-bio','📝 Review · '+banks.bio.length+' existing questions')+btn('specimen-prep','🧪 Specimen Prep')+'</div>');
 }
 function specimenReference(title,source,rows){return '<div style="margin:12px 0;border:1px solid #cbd6e5;border-radius:10px;padding:12px;background:#fff;color:#263b53"><h4 style="margin:0 0 8px;color:#314f75;font-size:1.1em">'+title+'</h4>'+rows.map(([name,what,why])=>'<div style="border-top:1px solid #e0e7f0;padding:10px 0;line-height:1.55"><b>'+name+'</b><p style="margin:4px 0">'+what+'</p><p style="margin:4px 0"><b>Why / clue:</b> '+why+'</p></div>').join('')+'<p style="font-size:.85em;color:#43566e;margin:6px 0 0"><b>Source:</b> '+source+'</p></div>'}
