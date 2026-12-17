@@ -20,10 +20,15 @@ const SKIP_PHOTO=/diagram|table|flow|patterns|layers|locations|keys\//i;
 function cards(){return (window.VPQ_PATH_EXAM7?.cards||window.VPQ_PATH_EXAM7_DATA||[]).filter(c=>c&&!c.canonicalDuplicateOf&&c.title)}
 function usable(p){return p&&p.asset&&!SKIP_PHOTO.test(p.asset)&&!SKIP_PHOTO.test(p.caption||'')}
 function lesionPhoto(p){return usable(p)&&!/\bnormal\b/i.test(p.caption||'')&&!/normal/i.test(p.asset.split('/').pop())}
+/* A normal photo whose caption contrasts it with a lesion ("Normal ileum vs Johne's") would be graded "normal" while showing disease, so it is left out of the normal pool. "Right vs left ventricle" compares two normal structures and stays. */
+function normalPhoto(p){return usable(p)&&!(/\bvs\.?\b/i.test(p.caption||'')&&!/right vs left/i.test(p.caption||''))}
+const base=a=>String(a||'').split('/').pop();
 function pools(){
  const all=cards(),inExam=c=>exam==='all'||EXAM(c.lecture)===+exam;
- const normals=all.filter(c=>c.normal&&inExam(c)).map(c=>({c,photos:(c.publicLecturePhotos||[]).filter(usable)})).filter(x=>x.photos.length);
- const lesions=all.filter(c=>isLesion(c)&&inExam(c)).map(c=>({c,photos:(c.publicLecturePhotos||[]).filter(lesionPhoto)})).filter(x=>x.photos.length);
+ const normals=all.filter(c=>c.normal&&inExam(c)).map(c=>({c,photos:(c.publicLecturePhotos||[]).filter(normalPhoto)})).filter(x=>x.photos.length);
+ /* A photo filed under a normal reference (e.g. lactating udder, incidental melanosis) is never shown as "abnormal" from a lesion card. */
+ const normalAssets=new Set(all.filter(c=>c.normal).flatMap(c=>(c.publicLecturePhotos||[]).map(p=>base(p.asset))));
+ const lesions=all.filter(c=>isLesion(c)&&inExam(c)).map(c=>({c,photos:(c.publicLecturePhotos||[]).filter(p=>lesionPhoto(p)&&!normalAssets.has(base(p.asset)))})).filter(x=>x.photos.length);
  return {normals,lesions};
 }
 function build(n=12){
