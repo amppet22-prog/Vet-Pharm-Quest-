@@ -122,6 +122,12 @@ function diseaseSamplingCourse(){return specimenReference('Disease clues · Bovi
 ])+specimenReference('Disease clues · Abortion and occupational risk','Course: Dr. Verma, Microbiology Lecture 15, enzootic abortion of ewes diagnosis and control; Pathology Lectures 76–77.',[
 ['Enzootic abortion of ewes · Chlamydia abortus','Placental disease and flock abortion history warrant veterinary laboratory investigation. Recognize the occupational hazard, especially during pregnancy; escalate before specimen handling.','The lecture notes that staining appearances can overlap with Coxiella burnetii. Morphology alone is insufficient for species attribution.']
 ])}
+function diseaseSamplingAncillary(){return specimenReference('Disease clues · Lungworms','Course: CVM 713 Parasitology Lecture 15, slide 32; Georgis, Parasitology for Veterinarians, 10th ed., ch. 7, p. 361.',[
+['Dictyocaulus spp.','Respiratory disease in grazing livestock; first-stage larvae in feces are the diagnostic target, with Baermann recovery emphasized in lecture.','The diagnostic stage is a larva rather than a typical strongyle egg. Prepatent infection can limit fecal detection.']
+])+specimenReference('Disease clues · Lymphoid neoplasia','Textbook: Stockham &amp; Scott, Fundamentals of Veterinary Clinical Pathology, 2nd ed., p. 364; Zachary &amp; McGavin, lymphoid clonality and flow cytometry sections.',[
+['Lymphoma versus reactive lymphoid hyperplasia','Lymph node cytology assesses cell populations; histology may be needed when small or intermediate lymphocytes predominate.','Architecture is not fully represented by cytology. A heterogeneous lymphoid population is different from a nearly uniform atypical population, but overlap exists.'],
+['Lymphoma classification','Coordinate specimen requirements for immunophenotyping, flow cytometry or PCR for antigen receptor rearrangements (PARR).','Clonality supports but does not independently prove malignancy; reactive clonal populations can occur. Interpret alongside morphology and clinical findings.']
+])}
 function specimenPrep(){
  stationGroup='necropsy';
  run={name:'specimen',list:[],i:0,choice:null,order:null,score:0};
@@ -135,6 +141,7 @@ function specimenPrep(){
  specimenFoundations()+
  diseaseSampling()+
  diseaseSamplingCourse()+
+ diseaseSamplingAncillary()+
  '<p class="tiny">Educational overview; exact sample quantity, site, preservative, shipping temperature and regulatory requirements vary by test, pathogen, laboratory and species.</p>'+
  '<div class="buttonrow">'+btn('start-bio','☣️ Biosafety &amp; Biosecurity')+'</div>');
 }
