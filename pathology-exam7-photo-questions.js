@@ -1,5 +1,5 @@
 /* Exam 7 photo questions for atlas topics that had no photo question yet (Phase 3 of the pathology coverage plan).
-   L67–74 (CNS, PNS, skin). Adds to the "Photo ID (lecture photos)" section of each lecture in the MCQ center (VPQ_PATH_LECTURE_LEARN). */
+   L75–79 (repro, obstetrics, ear, eye). Adds to the "Photo ID (lecture photos)" section of each lecture in the MCQ center (VPQ_PATH_LECTURE_LEARN). */
 (function(){'use strict';
 const QS={
 "67": [
@@ -1358,6 +1358,1087 @@ const QS={
 "atlasCard": "pathx-74-47",
 "difficulty": "photo ID",
 "source": "Pathology L74 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"75": [
+{
+"id": "photo-e7-75-01",
+"lecture": "75",
+"prompt": "An old boar has several dark, raised nodules on the scrotal skin. What are they most likely?",
+"options": [
+"Melanoma metastases",
+"Scrotal hemangiomas (benign)",
+"Swine pox pustules",
+"Hematomas from fighting"
+],
+"correctIndex": 1,
+"explanation": "Multiple scrotal hemangiomas are common in boars (and scrotal hemangiomas/hemangiosarcomas occur in dogs). They are benign proliferations of blood-filled vascular channels lined by well-differentiated endothelium.",
+"topic": "Scrotal hemangioma",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/boar-hemangioma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-6",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-02",
+"lecture": "75",
+"prompt": "One testis of this animal is small and lies in the abdomen. Which tumor risk rises in the retained testis?",
+"options": [
+"Leydig cell tumor only",
+"Mast cell tumor",
+"Sertoli cell tumor and seminoma",
+"Hemangiosarcoma of the scrotum"
+],
+"correctIndex": 2,
+"explanation": "Cryptorchid testes are small, have degenerate tubules (body temperature blocks spermatogenesis) and are at much higher risk of Sertoli cell tumors (feminization) and seminomas. Cryptorchidism is heritable (dogs, horses, pigs; Persian cats over-represented).",
+"topic": "Cryptorchidism",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/cryptorchid.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "exam7-26",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-03",
+"lecture": "75",
+"prompt": "The left testis is small and soft compared with the normal right. What process best explains this?",
+"options": [
+"Seminoma (germ cell tumor)",
+"Orchitis with an abscess",
+"Normal variation between the testes",
+"Degeneration/atrophy (heat, toxins, ischemia)"
+],
+"correctIndex": 3,
+"explanation": "Testicular degeneration (loss of germ cells, vacuolated Sertoli cells, small tubules) follows heat (fever, insulation), toxins, ischemia, malnutrition, hormones, or ageing; it may progress to atrophy and fibrosis. Unilateral lesions suggest a local cause (torsion, inguinal hernia).",
+"topic": "Testicular degeneration",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/degeneration-gross.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-15",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-04",
+"lecture": "75",
+"prompt": "A bull has an enlarged, painful testis with necrosis and inflammation. Which bacterium is a classic cause in bulls and rams?",
+"options": [
+"Brucella (abortus/ovis)",
+"Mycoplasma hyopneumoniae",
+"Clostridium chauvoei",
+"Trueperella only"
+],
+"correctIndex": 0,
+"explanation": "Orchitis and epididymitis are classic for Brucella spp. (B. abortus in bulls, B. ovis in rams, B. canis in dogs, B. suis in boars) — zoonotic and reportable. Lesions: necrosis, abscesses, granulomas, sperm granulomas, infertility.",
+"topic": "Orchitis",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/orchitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-17",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-05",
+"lecture": "75",
+"prompt": "A ram has an enlarged, firm epididymal tail and poor fertility. Which agent should you test for?",
+"options": [
+"Chlamydia abortus",
+"Brucella ovis",
+"Toxoplasma gondii",
+"Campylobacter fetus"
+],
+"correctIndex": 1,
+"explanation": "Brucella ovis is the classic cause of epididymitis in rams (often the tail), producing spermatic granulomas and infertility; Actinobacillus seminis and Histophilus somni cause it in young rams. Screen with palpation and serology.",
+"topic": "Epididymitis",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/epididymitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-20",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-06",
+"lecture": "75",
+"prompt": "An old dog's testis has a soft, fleshy, white-gray mass that bulges on cut. Which tumor fits best?",
+"options": [
+"Sertoli cell tumor",
+"Leydig cell tumor",
+"Seminoma",
+"Testicular hemangioma"
+],
+"correctIndex": 2,
+"explanation": "Testicular tumors in dogs: seminoma (soft, white-gray, bulging; sheets of round germ cells with lymphocytes), Sertoli cell tumor (firm, white, lobulated; estrogen → feminization, bone marrow suppression) and interstitial (Leydig) cell tumor (soft, yellow-tan, often small and incidental).",
+"topic": "Seminoma",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/seminoma-bulge.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-29",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-07",
+"lecture": "75",
+"prompt": "Sheets of large, uniform round cells with central nuclei and many mitoses fill the testis. What is the tumor?",
+"options": [
+"Sertoli cell tumor (palisades)",
+"Interstitial cell tumor (lipid)",
+"Lymphoma of the testis",
+"Seminoma (germ cell tumor)"
+],
+"correctIndex": 3,
+"explanation": "Seminomas are germ-cell tumors: diffuse sheets of large round cells with prominent nucleoli and frequent mitoses, often with lymphocyte clusters. They rarely metastasize in dogs. Sertoli cell tumors form palisading cells along fibrous septa.",
+"topic": "Seminoma histology",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/seminoma-histo.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-29",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-75-08",
+"lecture": "75",
+"prompt": "An intact male dog has fever, pain on rectal palpation and pus in urine; the prostate has abscessed areas. What predisposes to this?",
+"options": [
+"Benign prostatic hyperplasia with cysts",
+"Castration at a young age",
+"Hypothyroidism in middle age",
+"A diet that is high in salt"
+],
+"correctIndex": 0,
+"explanation": "Bacterial prostatitis and abscesses (E. coli most often, ascending from the urethra) develop mainly in intact dogs with benign prostatic hyperplasia and cysts. Castration reduces BPH. Prostatic carcinoma occurs in castrated and intact dogs.",
+"topic": "Prostatitis",
+"courseReferenceImage": "pathology-course-photos/exam7/L75/prostatitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-75-32",
+"difficulty": "photo ID",
+"source": "Pathology L75 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"76": [
+{
+"id": "photo-e7-76-01",
+"lecture": "76",
+"prompt": "A cow that calved hours ago has an everted, congested, edematous uterus hanging from the vulva. What complication often kills them?",
+"options": [
+"Ketosis alone",
+"Hemorrhage or shock",
+"Acute mastitis",
+"Ruminal acidosis"
+],
+"correctIndex": 1,
+"explanation": "Uterine prolapse occurs soon after parturition (hypocalcemia, uterine atony, excessive traction). The everted uterus becomes congested, edematous and necrotic; uterine arteries can rupture, causing fatal hemorrhage. Prompt replacement is needed.",
+"topic": "Uterine prolapse",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/prolapse.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "exam7-30",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-02",
+"lecture": "76",
+"prompt": "A cow's pregnant uterus is dark red-purple, distended and twisted. What type of infarction results?",
+"options": [
+"Pale (arterial) infarction",
+"No change to blood flow",
+"Hemorrhagic (venous) infarction",
+"Fat necrosis"
+],
+"correctIndex": 2,
+"explanation": "Uterine torsion (late gestation, cattle and mares) twists the uterus on its long axis; thin-walled veins are compressed first so blood keeps entering, producing congestion, edema and hemorrhagic infarction, fetal death and sometimes rupture.",
+"topic": "Uterine torsion",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/torsion.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-6",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-03",
+"lecture": "76",
+"prompt": "A calf and its membranes lie free in the abdomen of a cow that died after a hard calving. What is the lesion?",
+"options": [
+"Normal postmortem displacement",
+"Ectopic pregnancy",
+"Mummified fetus",
+"Uterine rupture during dystocia"
+],
+"correctIndex": 3,
+"explanation": "Uterine rupture occurs during dystocia, manipulation or torsion; the fetus and membranes may enter the abdomen, with hemorrhage and peritonitis. Antemortem rupture shows hemorrhage at the torn edges.",
+"topic": "Uterine rupture",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/rupture.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "repro-info-76-uterine-rupture",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-04",
+"lecture": "76",
+"prompt": "Smooth, rounded, pedunculated masses project into the uterine lumen (arrow) of an old bitch. What are they?",
+"options": [
+"Endometrial polyps (benign)",
+"Uterine adenocarcinoma",
+"Pyometra",
+"Placental sites"
+],
+"correctIndex": 0,
+"explanation": "Endometrial polyps are benign, pedunculated overgrowths of endometrial glands and stroma, common in older bitches and queens, often with cystic endometrial hyperplasia; they may cause discharge or prolapse.",
+"topic": "Endometrial polyps",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/polyp.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-16",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-05",
+"lecture": "76",
+"prompt": "The opened uterus has a thickened, inflamed endometrium covered by exudate. Which conditions favor uterine infection?",
+"options": [
+"High estrogen with an open cervix",
+"Retained placenta, dystocia or progesterone",
+"Normal involution after an easy birth",
+"Ovariectomy in the previous year"
+],
+"correctIndex": 1,
+"explanation": "The uterus is most susceptible under progesterone (closed cervix, reduced immunity), after dystocia or retained fetal membranes. Endometritis can progress to metritis or pyometra; Trueperella pyogenes and E. coli are common.",
+"topic": "Endometritis",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/endometritis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-23",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-06",
+"lecture": "76",
+"prompt": "An aborted piglet's liver has many small white foci of necrosis; cells show intranuclear inclusions. Which virus?",
+"options": [
+"Porcine circovirus 2",
+"PRRS virus (arterivirus)",
+"Suid herpesvirus 1",
+"Porcine parvovirus 1"
+],
+"correctIndex": 2,
+"explanation": "Pseudorabies (Aujeszky's disease, suid herpesvirus 1) causes abortion with multifocal necrosis in fetal liver, spleen, lung and tonsil with intranuclear inclusions, plus fatal encephalitis in piglets and \"mad itch\" in cattle and dogs. Reportable.",
+"topic": "Pseudorabies",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/suhv-liver.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-28",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-07",
+"lecture": "76",
+"prompt": "Kidneys from a 2-week-old puppy are mottled with many red hemorrhagic foci. Which virus?",
+"options": [
+"Canine parvovirus 2",
+"Canine distemper virus",
+"Canine adenovirus 1",
+"Canine herpesvirus 1"
+],
+"correctIndex": 3,
+"explanation": "Canine herpesvirus 1 kills puppies under ~3 weeks with multifocal hemorrhagic necrosis (\"speckled kidneys\"), lungs and liver, with intranuclear inclusions; in older dogs it causes mild genital or respiratory disease and abortion.",
+"topic": "Neonatal canine herpesvirus",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/chv-kidney.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-29",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-08",
+"lecture": "76",
+"prompt": "A cow aborted an autolyzed fetus in late gestation. Which virus causes abortion with necrotizing hepatitis and intranuclear inclusions?",
+"options": [
+"Bovine herpesvirus 1 (IBR)",
+"Bovine coronavirus",
+"Bovine leukemia virus",
+"Bovine papillomavirus"
+],
+"correctIndex": 0,
+"explanation": "BoHV-1 (IBR) causes late-term abortion, often with a fetus autolyzed in utero (death occurs days before expulsion); multifocal necrosis in liver and other organs with intranuclear inclusions. Vaccinating pregnant cows with modified-live vaccine can cause it.",
+"topic": "Bovine abortion",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/bohv-fetus.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-30",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-09",
+"lecture": "76",
+"prompt": "A cow's udder quarter is cold, dark, oozing and sloughing. Which organism type is classic?",
+"options": [
+"Streptococcus agalactiae",
+"Staphylococcus aureus",
+"Mycoplasma bovis",
+"Corynebacterium bovis"
+],
+"correctIndex": 1,
+"explanation": "Gangrenous mastitis (Staph aureus alpha-toxin; also Clostridium perfringens, E. coli) causes thrombosis and ischemic necrosis: cold, blue-black, sloughing quarter with systemic toxemia. Coliform mastitis is a peracute toxic mastitis; Strep agalactiae causes chronic contagious mastitis.",
+"topic": "Gangrenous mastitis",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/bovine-mastitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-34",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-10",
+"lecture": "76",
+"prompt": "A sow that just farrowed is feverish with red, swollen, hard glands, and her piglets are starving. What is this syndrome?",
+"options": [
+"Swine erysipelas (diamonds)",
+"Normal early lactation",
+"Postpartum dysgalactia (MMA)",
+"African swine fever"
+],
+"correctIndex": 2,
+"explanation": "Postpartum dysgalactia syndrome (mastitis–metritis–agalactia) in sows within 72 h of farrowing: coliform mastitis with endotoxemia, fever and reduced milk; piglets starve. Management, hygiene and constipation contribute.",
+"topic": "Postpartum dysgalactia",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/sow-mastitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-40",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-11",
+"lecture": "76",
+"prompt": "A firm, round, white mass arises from the uterine wall of an old bitch. Which hormone is linked to these tumors?",
+"options": [
+"Thyroxine",
+"Cortisol",
+"Insulin",
+"Estrogen"
+],
+"correctIndex": 3,
+"explanation": "Uterine and vaginal leiomyomas are common in old, intact bitches and are estrogen-dependent (often with ovarian follicular cysts or granulosa cell tumors); spaying prevents them. Leiomyosarcomas are less common.",
+"topic": "Uterine leiomyoma",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/leiomyoma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-44",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-12",
+"lecture": "76",
+"prompt": "A sexually active stray dog has a red, friable, cauliflower-like mass protruding from the vulva. What is unique about this tumor?",
+"options": [
+"Tumor cells transfer between dogs as an allograft",
+"It is caused by a papillomavirus",
+"It only occurs in neutered dogs",
+"It is always benign and self-limiting in cats"
+],
+"correctIndex": 0,
+"explanation": "Canine transmissible venereal tumor is spread by coitus, licking or sniffing — the neoplastic round cells themselves are transplanted (a clonal cell line descended from one ancient dog). It is a round-cell tumor with vacuolated cytoplasm, usually responsive to vincristine and may regress.",
+"topic": "Transmissible venereal tumor",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/tvt-2.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-46",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-13",
+"lecture": "76",
+"prompt": "A mass from a dog's ovary contains hair and other tissues. What is it?",
+"options": [
+"Granulosa cell tumor",
+"Teratoma (several germ layers)",
+"Serous cystadenoma",
+"Skin dermoid cyst"
+],
+"correctIndex": 1,
+"explanation": "Teratomas arise from germ cells and contain tissues from two or three germ layers (hair, skin, bone, teeth, neural tissue). Ovarian tumors are grouped as epithelial (adenomas/carcinomas), sex cord-stromal (granulosa cell) and germ cell (dysgerminoma, teratoma).",
+"topic": "Ovarian teratoma",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/ovarian-teratoma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-47",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-76-14",
+"lecture": "76",
+"prompt": "A smooth, large ovarian mass from a bitch shows sheets of round germ cells resembling seminoma. What is it?",
+"options": [
+"Granulosa cell tumor",
+"Teratoma",
+"Dysgerminoma",
+"Ovarian adenocarcinoma"
+],
+"correctIndex": 2,
+"explanation": "Dysgerminoma is the ovarian counterpart of the testicular seminoma — a germ-cell tumor of large round cells in sheets. Granulosa cell tumors (sex cord-stromal) are most common in mares (aggressive stallion-like behavior from testosterone, inhibin) and can secrete estrogen.",
+"topic": "Dysgerminoma",
+"courseReferenceImage": "pathology-course-photos/exam7/L76/dysgerminoma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-76-52",
+"difficulty": "photo ID",
+"source": "Pathology L76 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"77": [
+{
+"id": "photo-e7-77-01",
+"lecture": "77",
+"prompt": "A dark, dry, leathery fetus with its shape intact was found in a cow's uterus. What conditions produce mummification?",
+"options": [
+"Fetal death with bacterial infection",
+"Death just before birth",
+"Gas-producing bacteria in the uterus",
+"Fetal death with a closed cervix and no bacteria"
+],
+"correctIndex": 3,
+"explanation": "Mummification: the fetus dies after bone formation, fluids are resorbed, the cervix stays closed and no bacteria enter (sterile); the corpus luteum persists. Maceration needs bacteria (open cervix): soft tissue liquefies, leaving bones. Emphysematous fetus = putrefaction with gas.",
+"topic": "Fetal mummification",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s18_1.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-compare-77-fetal-outcomes",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-02",
+"lecture": "77",
+"prompt": "Only bones and dark tissue remnants of a fetus remain inside a uterus with pus. What process occurred?",
+"options": [
+"Maceration (bacterial digestion after fetal death)",
+"Mummification (sterile dehydration)",
+"Normal fetal development",
+"Fetal emphysema without bacteria"
+],
+"correctIndex": 0,
+"explanation": "Maceration occurs when a dead fetus is retained with an open cervix and bacteria: soft tissues liquefy, leaving bones, with suppurative endometritis/metritis. Bone fragments can embed in the endometrium and cause infertility.",
+"topic": "Fetal maceration",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s19_2.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-compare-77-fetal-outcomes",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-03",
+"lecture": "77",
+"prompt": "A calf delivered after a prolonged dystocia is bloated with gas under the skin and hair slipping. What is this?",
+"options": [
+"Fetal anasarca (fluid edema)",
+"Fetal emphysema (putrefaction)",
+"Normal neonatal edema",
+"Fetal mummification"
+],
+"correctIndex": 1,
+"explanation": "Emphysematous fetus: the fetus dies during prolonged dystocia and putrefactive (gas-producing) bacteria invade within 24–48 h, causing gas in tissues, hair loss and septic metritis that threatens the dam. Anasarca is generalized fluid edema, not gas.",
+"topic": "Emphysematous fetus",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s20_1.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-compare-77-fetal-outcomes",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-04",
+"lecture": "77",
+"prompt": "An aborted equine fetus has a twisted, hemorrhagic, edematous umbilical cord. Why is this a cause of abortion in mares?",
+"options": [
+"The cord releases toxins",
+"It causes uterine infection",
+"Twisting blocks blood flow to the fetus",
+"It is a postmortem change only"
+],
+"correctIndex": 2,
+"explanation": "Excessively long umbilical cords in horses can twist, compressing umbilical vessels and causing fetal death; look for edema, hemorrhage and thrombosis along the twisted cord and urachal dilation. Some cord twisting is normal, so lesions are needed to confirm.",
+"topic": "Umbilical cord torsion",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s22_1.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-info-77-mare-umbilical-cord-torsion",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-05",
+"lecture": "77",
+"prompt": "Twin equine fetuses were aborted; the chorion is pale and avillous where the two placentas touched. What caused abortion?",
+"options": [
+"Brucella abortus infection",
+"Equine herpesvirus 1 infection",
+"Fescue (ergot alkaloid) toxicosis",
+"Placental insufficiency for two fetuses"
+],
+"correctIndex": 3,
+"explanation": "The equine diffuse placenta cannot support twins; where membranes touch, the chorion is avillous and cannot exchange nutrients, so one or both fetuses die (placental insufficiency). Twins are a major non-infectious cause of abortion in mares.",
+"topic": "Equine twins",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s23_2.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-info-77-equine-twin-pregnancy-and-placental-insufficiency",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-06",
+"lecture": "77",
+"prompt": "A newborn lamb has a single central eye and facial deformity. Which plant eaten on day 14 of gestation causes this?",
+"options": [
+"Veratrum californicum (cyclopamine)",
+"Locoweed (swainsonine)",
+"Lupine (anagyrine)",
+"Bracken fern (ptaquiloside)"
+],
+"correctIndex": 0,
+"explanation": "Cyclopamine in Veratrum californicum (skunk cabbage) blocks Sonic hedgehog signalling around day 14 of gestation in ewes, causing cyclopia/holoprosencephaly and prolonged gestation (no fetal pituitary–adrenal signal). Lupine causes crooked calf syndrome.",
+"topic": "Veratrum cyclopia",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s24_1.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-info-77-veratrum-californicum-cyclopamine-prolonged-gestation",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-07",
+"lecture": "77",
+"prompt": "Prepubertal gilts have swollen, reddened vulvas and some have vaginal/rectal prolapse. Which mycotoxin causes this?",
+"options": [
+"Chlamydia abortus",
+"Toxoplasma gondii",
+"Campylobacter fetus",
+"Coxiella burnetii"
+],
+"correctIndex": 1,
+"explanation": "Zearalenone from Fusarium (moldy corn) is estrogenic: vulvovaginitis, vulvar swelling, prolapses and infertility in pigs. Fumonisin causes pulmonary edema in pigs (and leukoencephalomalacia in horses); aflatoxin is hepatotoxic.",
+"topic": "Zearalenone",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s25_2.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-info-77-endophyte-infected-fescue-ergot-alkaloids",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-08",
+"lecture": "77",
+"prompt": "An ewe's placenta has dark red cotyledons with small white foci of necrosis; intercotyledonary areas look normal. Which organism?",
+"options": [
+"Chlamydia abortus",
+"Campylobacter fetus",
+"Toxoplasma gondii",
+"Coxiella burnetii"
+],
+"correctIndex": 2,
+"explanation": "Ovine toxoplasmosis (from cat feces) causes abortion with multifocal white necrotic foci in cotyledons (\"frosted strawberry\") and spared intercotyledonary areas. Chlamydia abortus (enzootic abortion) and Coxiella cause intercotyledonary thickening and exudate.",
+"topic": "Toxoplasma abortion",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s45_1.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-77-14",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-77-09",
+"lecture": "77",
+"prompt": "Raised, tan bands are found in the endometrium of the pregnant horn of a mare. What are they?",
+"options": [
+"Endometrial polyps (benign)",
+"Placental infarcts (ischemic)",
+"Fungal placentitis plaques",
+"Normal endometrial cups (eCG)"
+],
+"correctIndex": 3,
+"explanation": "Endometrial cups are formed around days 36–38 by invading chorionic girdle cells and secrete equine chorionic gonadotropin (eCG) until ~day 120; if the fetus dies after they form, they persist and the mare stays in pseudopregnancy.",
+"topic": "Endometrial cups",
+"courseReferenceImage": "pathology-course-photos/exam7/L77/l77-s13_1.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "obstetric-info-77-mare-endometrial-cups-pseudopregnancy-after-fetal-death",
+"difficulty": "photo ID",
+"source": "Pathology L77 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"78": [
+{
+"id": "photo-e7-78-01",
+"lecture": "78",
+"prompt": "A Cocker Spaniel's ear canal is thickened, nodular and hyperpigmented, nearly closing the lumen. What changes cause this?",
+"options": [
+"Epidermal and ceruminous gland hyperplasia",
+"Acute neutrophilic inflammation only",
+"A single benign inflammatory polyp",
+"Normal anatomy for the breed"
+],
+"correctIndex": 0,
+"explanation": "Chronic otitis externa leads to epidermal hyperplasia, hyperkeratosis, ceruminous gland hyperplasia/dilation, fibrosis and eventually ossification, narrowing the canal (often needing total ear canal ablation). Underlying causes: allergy, parasites, foreign bodies, conformation.",
+"topic": "Chronic otitis externa",
+"courseReferenceImage": "pathology-course-photos/exam7/L78/otitis-chronic.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "exam7-35",
+"difficulty": "photo ID",
+"source": "Pathology L78 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-78-02",
+"lecture": "78",
+"prompt": "A dog's ear canal opening is red, swollen and exudative. Which category of cause is most common underneath?",
+"options": [
+"Primary bacterial infection alone",
+"Allergic skin disease (atopy, food)",
+"Ear canal tumors",
+"Hypothyroidism alone"
+],
+"correctIndex": 1,
+"explanation": "Otitis externa is classified into primary causes (allergy — most common, parasites like Otodectes, foreign bodies, keratinization disorders), predisposing factors (moisture, conformation) and perpetuating factors (bacteria, Malassezia, chronic changes). Treat the primary cause.",
+"topic": "Acute otitis externa",
+"courseReferenceImage": "pathology-course-photos/exam7/L78/otitis-acute.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "exam7-35",
+"difficulty": "photo ID",
+"source": "Pathology L78 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-78-03",
+"lecture": "78",
+"prompt": "The tip of a calf's ear is black, dry and sharply separated from viable tissue. What is the lesion?",
+"options": [
+"Wet (moist) gangrene",
+"Malignant melanoma",
+"Infarction with dry gangrene",
+"Pinnal hematoma"
+],
+"correctIndex": 2,
+"explanation": "Ear tips have end-arterial supply, so frostbite, ergot/fescue alkaloids (vasoconstriction), vasculitis and septicemic thrombosis (e.g. Salmonella Dublin in calves) cause ischemic necrosis that dries out (dry gangrene) and sloughs.",
+"topic": "Auricular infarction",
+"courseReferenceImage": "pathology-course-photos/exam7/L78/infarct-ear.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "exam7-36",
+"difficulty": "photo ID",
+"source": "Pathology L78 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-78-04",
+"lecture": "78",
+"prompt": "A short-coated dog has nodules on the dorsal ear pinnae; histology shows pyogranulomas with acid-fast bacilli. What is it?",
+"options": [
+"Pemphigus foliaceus",
+"Fly-bite dermatitis",
+"Cutaneous mast cell tumor",
+"Canine leproid granuloma"
+],
+"correctIndex": 3,
+"explanation": "Canine leproid granuloma syndrome is a mycobacterial infection (probably fly-transmitted) of the pinnae in short-coated breeds (Boxers, Dobermans): firm nodules with pyogranulomatous inflammation and few acid-fast bacilli; usually self-limiting.",
+"topic": "Canine leproid granuloma",
+"courseReferenceImage": "pathology-course-photos/exam7/L78/leproid.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-78-10",
+"difficulty": "photo ID",
+"source": "Pathology L78 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-78-05",
+"lecture": "78",
+"prompt": "A young horse has a draining tract at the base of the ear; cut cysts contain tooth-like structures. What is this?",
+"options": [
+"Dentigerous cyst (temporal teratoma)",
+"Guttural pouch empyema",
+"Cholesteatoma of the middle ear",
+"Squamous cell carcinoma of the ear"
+],
+"correctIndex": 0,
+"explanation": "Dentigerous cysts (temporal teratomas, \"ear teeth\") are congenital, from misplaced tooth germ along the first branchial cleft; they form a cyst with tooth tissue near the ear base that drains through a fistula. Surgery cures it.",
+"topic": "Dentigerous cyst",
+"courseReferenceImage": "pathology-course-photos/exam7/L78/dentigerous-cysts.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-78-11",
+"difficulty": "photo ID",
+"source": "Pathology L78 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-78-06",
+"lecture": "78",
+"prompt": "The tympanic bullae (b) of a pig are filled with yellow exudate. Which agent is common in calves with otitis media?",
+"options": [
+"Trichophyton verrucosum",
+"Mycoplasma bovis",
+"Bovine papillomavirus",
+"Fusobacterium necrophorum only"
+],
+"correctIndex": 1,
+"explanation": "Otitis media in calves is often caused by Mycoplasma bovis (with head tilt, ear droop, facial nerve paralysis) and in pigs by Streptococcus suis, Pasteurella and Mycoplasma hyorhinis; infection ascends via the auditory tube. Extension can cause otitis interna and meningitis.",
+"topic": "Otitis media",
+"courseReferenceImage": "pathology-course-photos/exam7/L78/otitis-media.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-78-16",
+"difficulty": "photo ID",
+"source": "Pathology L78 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"79": [
+{
+"id": "photo-e7-79-01",
+"lecture": "79",
+"prompt": "A sectioned globe from a malformed lamb shows one midline orbit containing two partly fused sets of eye structures. What is it?",
+"options": [
+"Microphthalmia (small globe)",
+"Collie eye anomaly",
+"Synophthalmia (partial cyclopia)",
+"Retinal dysplasia (folds)"
+],
+"correctIndex": 2,
+"explanation": "Cyclopia (one eye) and synophthalmia (two partially fused eyes in one orbit) result from failed separation of the forebrain/eye fields (holoprosencephaly), e.g. Veratrum californicum (cyclopamine) on gestation day 14 in sheep.",
+"topic": "Cyclopia/synophthalmia",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/cyclopia.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-8",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-02",
+"lecture": "79",
+"prompt": "An orbit contains a very small, malformed globe. What is this congenital defect?",
+"options": [
+"Anophthalmia",
+"Buphthalmos",
+"Phthisis bulbi",
+"Microphthalmia"
+],
+"correctIndex": 3,
+"explanation": "Microphthalmia = abnormally small globe from developmental failure (inherited, vitamin A deficiency, BVD/teratogens). Anophthalmia = no globe; buphthalmos = enlarged globe from glaucoma; phthisis bulbi = a shrunken, scarred globe after injury.",
+"topic": "Microphthalmia",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/microphthalmia.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-8",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-03",
+"lecture": "79",
+"prompt": "In this globe, tumor tissue fills the iridocorneal angle. How does it cause glaucoma?",
+"options": [
+"It blocks aqueous outflow at the angle",
+"It overproduces aqueous humor",
+"It pushes the lens out of place",
+"It invades the optic nerve directly"
+],
+"correctIndex": 0,
+"explanation": "Secondary glaucoma results from obstruction of aqueous outflow at the iridocorneal angle (tumors such as lymphoma/melanoma, inflammation, lens luxation, synechiae, hyphema). Raised pressure damages retinal ganglion cells and the optic nerve (cupping).",
+"topic": "Secondary glaucoma",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/glaucoma-lymphoma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-12",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-04",
+"lecture": "79",
+"prompt": "A dog's lower eyelid rolls inward so that hairs rub the cornea. What corneal lesion often follows?",
+"options": [
+"Diabetic cataract",
+"Ulcerative keratitis",
+"Anterior lens luxation",
+"Retinal detachment"
+],
+"correctIndex": 1,
+"explanation": "Entropion (inward rolling of the eyelid; Shar-Pei, Chow Chow, lambs) causes trichiasis, irritation, epiphora and corneal ulceration/keratitis. Ectropion (outward rolling) exposes the conjunctiva, causing conjunctivitis.",
+"topic": "Entropion",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/entropion.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-14",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-05",
+"lecture": "79",
+"prompt": "A dog's lower lids droop outward, exposing red conjunctiva. Which problem is most likely?",
+"options": [
+"Corneal ulcer from lashes rubbing",
+"Glaucoma",
+"Chronic exposure conjunctivitis",
+"Uveitis from immune disease"
+],
+"correctIndex": 2,
+"explanation": "Ectropion (eversion of the lid margin; Bloodhounds, St Bernards) exposes the conjunctiva, leading to chronic conjunctivitis and discharge. Entropion turns lashes onto the cornea, causing ulcers.",
+"topic": "Ectropion",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/ectropion.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-15",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-06",
+"lecture": "79",
+"prompt": "A cat has a raised white-pink plaque on the lateral cornea. Cytology shows eosinophils and mast cells. What is the diagnosis?",
+"options": [
+"Corneal sequestrum (black)",
+"Fungal keratitis (hyphae)",
+"Squamous cell carcinoma",
+"Eosinophilic keratitis"
+],
+"correctIndex": 3,
+"explanation": "Feline eosinophilic keratitis forms proliferative white-pink plaques, often lateral, with eosinophils and mast cells on cytology; FeHV-1 is linked. A corneal sequestrum is a dark brown-black plaque of necrotic stroma.",
+"topic": "Eosinophilic keratitis",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/eos-keratitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-24",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-07",
+"lecture": "79",
+"prompt": "A horse's deep corneal ulcer has fungal hyphae in the stroma on histology. Why are horses predisposed?",
+"options": [
+"Fungi enter after injury, helped by drugs",
+"Horses produce no tear film",
+"Horses have no corneal epithelium",
+"Fungi spread to the cornea from blood"
+],
+"correctIndex": 0,
+"explanation": "Equine keratomycosis (Aspergillus, Fusarium) follows corneal trauma with environmental fungi; topical antibiotics or corticosteroids favor it. Hyphae often grow deep near Descemet's membrane, causing melting ulcers and stromal abscesses.",
+"topic": "Keratomycosis",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/keratomycosis-hyphae.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-25",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-08",
+"lecture": "79",
+"prompt": "A dog's cornea has a deep ulcer with surrounding edema and vascularization. Which layer, if exposed, signals imminent rupture?",
+"options": [
+"The corneal epithelium",
+"Descemet's membrane",
+"The anterior stroma",
+"The bulbar conjunctiva"
+],
+"correctIndex": 1,
+"explanation": "Corneal ulcers may be superficial (epithelium), stromal, or reach Descemet's membrane (descemetocele) — which does not stain with fluorescein and can rupture, causing iris prolapse. Melting ulcers involve proteases from bacteria (Pseudomonas) and neutrophils.",
+"topic": "Corneal ulcer",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/ulcer-dog-2.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-26",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-09",
+"lecture": "79",
+"prompt": "An Akita has bilateral uveitis and depigmentation of the nose, lips and eyelids. What is the mechanism?",
+"options": [
+"Bacterial infection of the uvea",
+"Lens protein leakage",
+"Immune attack on melanocytes (VKH-like)",
+"Hypertension"
+],
+"correctIndex": 2,
+"explanation": "Uveodermatologic (Vogt-Koyanagi-Harada-like) syndrome — Akitas, Samoyeds, Huskies — is a T-cell–mediated attack on melanocytes: granulomatous panuveitis with pigment-laden macrophages, plus depigmentation of skin and hair. It can cause blindness from glaucoma and retinal detachment.",
+"topic": "Uveodermatologic syndrome",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/vkh-dog.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-31",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-10",
+"lecture": "79",
+"prompt": "A Cairn Terrier has dark pigment spreading over the sclera and in the iris. Which complication is the main risk?",
+"options": [
+"Highly malignant with early lung spread",
+"Always secondary to oral melanoma",
+"Caused by FeLV infection in dogs",
+"Mostly benign; metastasis is uncommon"
+],
+"correctIndex": 3,
+"explanation": "Ocular melanosis (pigmentary glaucoma) of Cairn Terriers: melanin-laden cells infiltrate the uvea, sclera and drainage angle, causing secondary glaucoma; it is inherited and not a malignant tumor.",
+"topic": "Ocular melanosis",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/melanosis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-34",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-11",
+"lecture": "79",
+"prompt": "A dog's globe has a pigmented mass in the iris/ciliary body. What is the usual behavior of canine anterior uveal melanocytic tumors?",
+"options": [
+"Mostly benign melanocytomas; rarely metastasize",
+"Highly malignant with early lung spread",
+"Always secondary to oral melanoma",
+"Usually caused by FeLV"
+],
+"correctIndex": 0,
+"explanation": "In dogs, anterior uveal melanocytic tumors are mostly benign melanocytomas that cause problems locally (glaucoma, hyphema); metastasis is uncommon. In cats, diffuse iris melanoma is malignant and can metastasize.",
+"topic": "Uveal melanoma",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/uveal-melanoma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-36",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-12",
+"lecture": "79",
+"prompt": "A terrier's lens has moved out of its normal position. Why is anterior luxation an emergency?",
+"options": [
+"It always causes immediate retinal detachment",
+"It blocks aqueous outflow, causing acute glaucoma",
+"It causes uveitis only",
+"It is painless and harmless"
+],
+"correctIndex": 1,
+"explanation": "Primary lens luxation (terriers; ADAMTS17 mutation) results from weak zonules; an anteriorly luxated lens blocks the pupil and drainage angle, causing acute painful glaucoma and corneal edema. Secondary luxation follows glaucoma, uveitis or trauma.",
+"topic": "Lens luxation",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/lens-luxation.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-39",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-13",
+"lecture": "79",
+"prompt": "A diabetic dog developed bilateral white cataracts within weeks. What is the mechanism?",
+"options": [
+"Lens protein leaks out of the capsule",
+"UV damage to the lens epithelium",
+"Sorbitol accumulation draws water into the lens",
+"Autoimmune attack on the lens"
+],
+"correctIndex": 2,
+"explanation": "In diabetes, high glucose in the lens is converted by aldose reductase to sorbitol, which cannot diffuse out; it draws water in, swelling and disrupting lens fibers (rapid, bilateral cataracts). Lens-induced uveitis can follow.",
+"topic": "Diabetic cataract",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/diabetic-cataract.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "exam7-40",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e7-79-14",
+"lecture": "79",
+"prompt": "An old cat with chronic kidney disease went suddenly blind; the retinal arterioles show fibrinoid necrosis, with hemorrhage and edema. What is the cause?",
+"options": [
+"Taurine deficiency",
+"Enrofloxacin toxicity",
+"Progressive retinal atrophy",
+"Systemic hypertension"
+],
+"correctIndex": 3,
+"explanation": "Systemic hypertension (cats with CKD or hyperthyroidism; dogs with kidney or adrenal disease) damages retinal arterioles (fibrinoid necrosis, hyalinization), causing hemorrhage, edema and retinal detachment — a common cause of sudden blindness in old cats.",
+"topic": "Hypertensive retinopathy",
+"courseReferenceImage": "pathology-course-photos/exam7/L79/hypertensive-retina.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "pathx-79-42",
+"difficulty": "photo ID",
+"source": "Pathology L79 lecture photo · original Claude question (2026-12-17)"
 }
 ]
 };
