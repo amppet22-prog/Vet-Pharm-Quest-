@@ -102,16 +102,16 @@ const data={
  clinpath:[
   // Physical equipment hotspots match the approved 1672×941 laboratory artwork.
   // Existing actions are reused, including the clinical reference and patient cases.
-  {x:23,y:34,w:8,h:15,walk:27,label:'CBC / Hematology',hint:'CBC: red cells, white cells, platelets and the smear',action:'vpqStationCBC'},
-  {x:32,y:34,w:8.5,h:15,walk:36,label:'Chemistry / Biochemistry',hint:'Kidney, liver, proteins, glucose and electrolytes',action:'vpqStationChem'},
-  {x:41.5,y:34,w:8.5,h:15,walk:46,label:'Coagulation',hint:'PT, aPTT and hemostasis questions',action:'advancedCoag'},
-  {x:51,y:34,w:8,h:15,walk:55,label:'Blood Gas',hint:'Blood gas and acid-base interpretation',action:'advancedGas'},
-  {x:60,y:34,w:8.5,h:15,walk:64,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
-  {x:68,y:34,w:9,h:15,walk:72,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
-  {x:76,y:34,w:10,h:15,walk:82,label:'Fecal Diagnostics',hint:'Sample collection and diagnostic handling practice',action:'vpqClassicSamples'},
-  {x:39,y:50,w:11,h:15,walk:44,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
-  {x:61,y:50,w:11,h:15,walk:66,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
-  {x:5,y:26,w:13,h:7,walk:11,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
+  {x:23.8,y:35.8,w:7.6,h:13,walk:27.6,label:'CBC / Hematology',hint:'CBC: red cells, white cells, platelets and the smear',action:'vpqStationCBC'},
+  {x:31.8,y:35.8,w:7.6,h:13,walk:35.6,label:'Chemistry / Biochemistry',hint:'Kidney, liver, proteins, glucose and electrolytes',action:'vpqStationChem'},
+  {x:40,y:35.8,w:8,h:13,walk:44,label:'Coagulation',hint:'PT, aPTT and hemostasis questions',action:'advancedCoag'},
+  {x:48.3,y:35.8,w:7.6,h:13,walk:52.1,label:'Blood Gas',hint:'Blood gas and acid-base interpretation',action:'advancedGas'},
+  {x:56.2,y:35.8,w:7.8,h:13,walk:60.1,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
+  {x:64.3,y:35.8,w:8.7,h:13,walk:68.65,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
+  {x:73.3,y:35.8,w:9.5,h:13,walk:78.05,label:'Fecal Diagnostics',hint:'Sample collection and diagnostic handling practice',action:'vpqClassicSamples'},
+  {x:42.5,y:50,w:7.5,h:15,walk:46.25,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
+  {x:66.3,y:50.5,w:7,h:14,walk:69.8,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
+  {x:2.8,y:28.3,w:12,h:5.7,walk:8.8,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
  ],
  isolation:[
   // Targets follow the illustrated physical stations, not decorative floor space.
@@ -767,7 +767,7 @@ function refresh(){
  div.innerHTML=data[room].map(p=>'<button type="button" class="vpqSpecHit" style="left:'+p.x+'%;top:'+p.y+'%;width:'+p.w+'%;height:'+p.h+'%" data-vpqspecact="'+p.action+'" data-vpqspec-kind="'+(p.kind||'practice')+'" title="'+(p.hint||p.label)+'" aria-label="'+p.label+(p.subtitle?' — '+p.subtitle:'')+'"><span>'+p.label+(p.subtitle?'<small>'+p.subtitle+'</small>':'')+'</span></button>').join('')+
  (room==='surgery'?'<button type="button" class="vpqSurgAirwayWall" style="left:25%;top:28%;width:9%;height:22%" data-vpqsurgairway="1" title="Airway equipment: ET tubes and safety" aria-label="Open endotracheal tube wall board"> </button>':'')+
  (room==='surgery'?'<button type="button" class="vpqSurgToolWall" style="left:65%;top:24%;width:17%;height:28%" data-vpqsurgtools="1" title="Surgical instruments: identify each tool and its purpose" aria-label="Open Surgical Tool Quick Guide and practice">?</button>':'')+
- (room==='clinpath'?['coag','gas','urine','hybrid','cases','microscopy'].map((key,i)=>'<button type="button" class="vpqBenchGuide" style="left:'+([13.7,30.1,46.5,62.9,79.3,95.2][i])+'%" data-vpqbench-guide="'+key+'" title="What does this lab equipment do?" aria-label="About '+key+' equipment and specimen interpretation">?</button>').join(''):'')+
+ (room==='clinpath'?[['hybrid',31.2,46],['coag',47.8,46],['gas',55.7,46],['urine',63.8,46],['cases',15.5,31],['microscopy',73.8,58]].map(([key,x,y])=>'<button type="button" class="vpqBenchGuide" style="left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%)" data-vpqbench-guide="'+key+'" title="What does this lab equipment do?" aria-label="About '+key+' equipment and specimen interpretation">?</button>').join(''):'')+
  (room==='isolation'?
  '<button type="button" class="vpqIsoOverview" data-vpqisooverview="1" title="Temporarily fade the player and following companion to inspect the clinical room" aria-label="Show room overview without character obstruction" aria-pressed="false">👁 Room View</button>'+
  
