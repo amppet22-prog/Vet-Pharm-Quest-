@@ -2,13 +2,13 @@
 (function(){
 const FYI='**FYI:** after the closing slide (slide 44).';
 window.VPQ_ATLAS_LAYER?.add('72',{
- 'pathx-72-1':{photos:[['pox-human.jpg','Pox lesions on a human hand — some poxviruses are zoonotic.']],keys:[['L72-p04.jpg','slide 4'],['L72-p05.jpg','slide 5 (family tree)']],title:'Poxviruses — family and how they spread',
+ 'pathx-72-1':{photos:[['pox-human.jpg','Pox lesions on a human hand — some poxviruses are zoonotic.'],['pox-human-2.jpg','Pox lesions on a human finger — zoonotic poxvirus.']],keys:[['L72-p04.jpg','slide 4'],['L72-p05.jpg','slide 5 (family tree)']],title:'Poxviruses — family and how they spread',
   visualClue:'Papule → vesicle → pustule → crust; species-specific DNA viruses; some zoonotic.',
   gross:'Papules, pustules and crusts (the classic pox sequence); species decide distribution.',dx:'Concept card — pox family: capripox, orthopox (cowpox), avipox (fowlpox), parapox (orf, BPS, pseudocowpox), suipox',
   histo:'Ballooning degeneration of keratinocytes with eosinophilic intracytoplasmic inclusions.',
   why:'Large dsDNA viruses replicating in the cytoplasm; spread by aerosol/droplets, skin abrasions, or biting arthropods; narrow host ranges.',
   notes:'**Slide 5 family:** Capripox — sheeppox, goatpox, lumpy skin disease; Orthopox — cowpox; Avipox — fowlpox; Parapox — orf, bovine papular stomatitis, pseudocowpox; Suipox — swinepox.'},
- 'exam7-18':{photos:[['sheeppox-panel.jpg','Sheeppox — papules on sparsely wooled skin (A–C) and lung nodules (D).'],['sheeppox-lung.jpg','Sheeppox — multifocal pulmonary nodules.'],['capripox-1.jpg','Capripox lesions.']],keys:[['L72-p07.jpg','slide 7'],['L72-p06.jpg','slide 6']],
+ 'exam7-18':{photos:[['sheeppox-panel.jpg','Sheeppox — papules on sparsely wooled skin (A–C) and lung nodules (D).'],['sheeppox-lung.jpg','Sheeppox — multifocal pulmonary nodules.'],['capripox-1.jpg','Capripox lesions.'],['capripox-2.jpg','Capripox — papules on sparsely haired skin around the eye.']],keys:[['L72-p07.jpg','slide 7'],['L72-p06.jpg','slide 6']],
   visualClue:'Most serious animal poxvirus; firm papules on sparsely wooled skin (face) + lung nodules in 1/3; lambs 80–100% mortality.',
   gross:'Erythematous, firm papules/pustules with thin crusts on sparsely wooled areas (eyelids, cheeks, nostrils, vulva, udder, scrotum, prepuce, under tail, medial thigh); mucosal papules may be hemorrhagic. Also lymphadenomegaly, GI/respiratory ulcers, pulmonary nodules (1/3), fleshy renal cortical nodules.',
   dx:'Skin, sparsely wooled areas: dermatitis, papular-pustular, multifocal (± pulmonary nodules)',histo:'Ballooning degeneration with intracytoplasmic inclusions; "sheeppox cells" in the dermis.',
@@ -45,7 +45,7 @@ window.VPQ_ATLAS_LAYER?.add('72',{
   visualClue:'Parapox of cow teats → "milker\'s nodules" on people.',
   gross:'Teat lesions in cows; nodules on milkers\' hands.',dx:'Teat skin: dermatitis, papular, crusting (pseudocowpox)',histo:'Pox changes.',why:'Parapoxvirus spread by milking.',notes:'**Slide 12:** bovine papular stomatitis lesions look like milker\'s nodules (pseudocowpox).'},
  'pathx-72-11':{keys:[['L72-p05.jpg','slide 5']],visualClue:'Suipoxvirus of pigs (on the family slide).',gross:'Pox papules and crusts.',dx:'Skin: dermatitis, papular-crusting (swinepox)',histo:'Pox changes.',why:'Suipoxvirus.',notes:'Named on slide 5 only.'},
- 'pathx-72-12':{photos:[['bovine-papilloma.jpg','Bovine papillomas.'],['shope-rabbit.jpg','Shope papillomavirus — horn-like growths in a rabbit.']],keys:[['L72-p13.jpg','slide 13'],['L72-p14.jpg','slide 14']],
+ 'pathx-72-12':{photos:[['bovine-papilloma.jpg','Bovine papillomas.'],['bovine-papilloma-2.jpg','Bovine papillomas — large cauliflower-like warts on the head and neck.'],['papilloma-muzzle.jpg','Papillomas (warts) on the muzzle of a horse.'],['shope-rabbit.jpg','Shope papillomavirus — horn-like growths in a rabbit.']],keys:[['L72-p13.jpg','slide 13'],['L72-p14.jpg','slide 14']],
   visualClue:'Virus enters basal keratinocytes through wounds; outcomes: latency, papilloma, or cancer (SCC).',
   gross:'Exophytic papillomas; some progress to plaques or carcinoma.',dx:'Skin / mucosa: papilloma(s) (papillomavirus)',histo:'Epidermal hyperplasia with koilocytes.',
   why:'Virus reaches basal keratinocytes via small wounds and drives controlled proliferation tied to keratinocyte differentiation.',
