@@ -12622,6 +12622,2392 @@
       "uploadPhoto": "",
       "needsFigure": false,
       "finalExcluded": false
+    },
+    "jeopardy-v4:ex2-abscess": {
+      "key": "jeopardy-v4:ex2-abscess",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L22 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This cut organ has a cavity of thick yellow pus walled off from the surrounding tissue. What is the lesion, and which feature confirms it?",
+      "options": [
+        "Abscess; a fibrous capsule",
+        "Granuloma; epithelioid macrophages",
+        "Cellulitis; spreading pus with no wall",
+        "Empyema; pus in a body cavity"
+      ],
+      "correctIndex": 0,
+      "explanation": "An abscess is a localized collection of pus (neutrophils and liquefied tissue) enclosed by a fibrous capsule; the capsule is what confirms it. Cellulitis is pus spreading through tissue planes without a wall, and empyema is pus in a pre-existing space (pleural cavity, guttural pouch). A granuloma is macrophage-rich, not pus-filled.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/abscess-pus.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "abscess"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-granulation": {
+      "key": "jeopardy-v4:ex2-granulation",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L22 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This healing paw wound is filled with red, moist, granular tissue that bleeds easily. What is it?",
+      "options": [
+        "Granulation tissue",
+        "Fibrous scar",
+        "Squamous cell carcinoma",
+        "Fibrinous exudate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Granulation tissue is new capillaries plus fibroblasts with inflammatory cells; it fills a wound from the base. Histologically the capillaries run perpendicular to the surface and the fibroblasts parallel. It matures into collagen-rich scar, and epithelium covers it from the edges.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L22/granulation-tissue-paw.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "granulation tissue"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-splendore": {
+      "key": "jeopardy-v4:ex2-splendore",
+      "custom": true,
+      "lecture": "23",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L23 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In the center of this pyogranuloma is bright eosinophilic, club-shaped material around organisms. What is it?",
+      "options": [
+        "Splendore–Hoeppli material",
+        "Russell bodies",
+        "Amyloid",
+        "Mott cell inclusions"
+      ],
+      "correctIndex": 0,
+      "explanation": "Splendore–Hoeppli material is antigen–antibody complex and debris deposited around organisms (Actinomyces, Actinobacillus, Staphylococcus in botryomycosis, fungi, parasites) at the center of a pyogranuloma. It forms the “sulfur granules” seen grossly. Russell bodies are immunoglobulin inclusions inside plasma cells.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L23/splendore-hoeppli.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "splendore hoeppli",
+          "splendore-hoeppli material"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-histiocytoma": {
+      "key": "jeopardy-v4:ex2-histiocytoma",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L28 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A 1-year-old dog has a pink, hairless, raised “button” on its ear. Which tumor is most likely?",
+      "options": [
+        "Cutaneous histiocytoma",
+        "Mast cell tumor",
+        "Malignant melanoma",
+        "Fibrosarcoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Canine cutaneous histiocytoma is a benign tumor of Langerhans cells in young dogs. It forms a solitary pink button on the head, ears or limbs and usually regresses on its own, as lymphocytes infiltrate from the base. It is a round cell tumor on cytology; a mast cell tumor would show purple granules.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/histiocytoma-button.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "histiocytoma",
+          "cutaneous histiocytoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-tvt": {
+      "key": "jeopardy-v4:ex2-tvt",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L28 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An intact male stray dog has a friable, cauliflower-like, bleeding mass on the penis. Which tumor is it, and what makes it unique?",
+      "options": [
+        "TVT; tumor cells transfer by direct contact",
+        "Squamous cell carcinoma; caused by UV light",
+        "Papilloma; caused by a viral infection",
+        "Mast cell tumor; releases histamine"
+      ],
+      "correctIndex": 0,
+      "explanation": "Canine transmissible venereal tumor is a round cell tumor that spreads by transplanting living tumor cells during mating, licking or sniffing, so it is effectively a clonal cancer passed between dogs, much like Tasmanian devil facial tumor. Cytology shows round cells with punctate cytoplasmic vacuoles, and many regress.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/tvt-penis.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "transmissible venereal tumor",
+          "TVT",
+          "transmissible venereal tumour"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-teratoma": {
+      "key": "jeopardy-v4:ex2-teratoma",
+      "custom": true,
+      "lecture": "29",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L29 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This ovarian mass contains hair and teeth. Which tumor arises from totipotent germ cells and contains tissues from several germ layers?",
+      "options": [
+        "Dermoid cyst",
+        "Hamartoma",
+        "Teratoma",
+        "Choristoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "A teratoma arises from totipotent germ cells (ovary or testis) and contains tissues from more than one germ layer: hair, skin, teeth, bone, fat, neural tissue. A hamartoma is disorganized overgrowth of tissue normal for that site, and a choristoma (e.g. corneal dermoid) is normal tissue in the wrong place.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L29/teratoma-hair-teeth.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "teratoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-agasaca": {
+      "key": "jeopardy-v4:ex2-agasaca",
+      "custom": true,
+      "lecture": "30",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L30 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old female dog with polyuria/polydipsia and high calcium has a mass beside the anus. Which tumor is the classic cause?",
+      "options": [
+        "Perianal (hepatoid) adenoma",
+        "Anal sac adenocarcinoma (AGASACA)",
+        "Rectal polyp",
+        "Perianal mast cell tumor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Apocrine gland anal sac adenocarcinoma secretes PTH-related peptide (PTHrP), causing humoral hypercalcemia of malignancy. Lymphoma is the other classic HHM tumor. AGASACA metastasizes early to the sublumbar (iliac) nodes, and histology shows rosettes and solid packets. Hepatoid perianal adenomas are benign and testosterone-dependent.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L30/agasaca.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "AGASACA",
+          "apocrine gland anal sac adenocarcinoma",
+          "anal sac adenocarcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-chemodectoma": {
+      "key": "jeopardy-v4:ex2-chemodectoma",
+      "custom": true,
+      "lecture": "29",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L29 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A brachycephalic dog has a firm mass at the heart base; histology shows nests and packets of polygonal cells separated by fine septa. Which tumor is most likely?",
+      "options": [
+        "Hemangiosarcoma",
+        "Chemodectoma (aortic body tumor)",
+        "Ectopic thyroid carcinoma",
+        "Mesothelioma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chemodectoma (aortic body tumor) is a neuroendocrine tumor of chemoreceptor cells at the heart base, more common in brachycephalic breeds (possibly chronic hypoxia). Neuroendocrine tumors grow in nests and packets with fine fibrovascular septa and can form rosettes or pseudorosettes; they are chromogranin- and synaptophysin-positive. Hemangiosarcoma prefers the right atrium.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L29/chemodectoma-heart-base.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "chemodectoma",
+          "aortic body tumor",
+          "heart base tumor"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-imt": {
+      "key": "jeopardy-v4:ex2-imt",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Pathology L18 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This dog has many pinpoint hemorrhages on the skin and a platelet count near zero. Which type of hypersensitivity destroys the platelets?",
+      "options": [
+        "Type I (IgE, mast cells)",
+        "Type II (antibody against cells)",
+        "Type III (immune complexes)",
+        "Type IV (T cells)"
+      ],
+      "correctIndex": 1,
+      "explanation": "In immune-mediated thrombocytopenia, antibodies bind platelets (type II, cytotoxic hypersensitivity), which are then destroyed by macrophages in the spleen. Low platelets fail primary hemostasis, causing petechiae, ecchymoses and mucosal bleeding. IMHA and neonatal isoerythrolysis are other type II examples.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/imt-petechiae.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "type II",
+          "type 2",
+          "cytotoxic"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-ho": {
+      "key": "jeopardy-v4:ex2-ho",
+      "custom": true,
+      "lecture": "30",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L30 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog with a lung mass has swollen limbs; the long bones are covered in rough, palisading periosteal new bone. What is this paraneoplastic lesion?",
+      "options": [
+        "Hypertrophic osteopathy",
+        "Hypertrophic osteodystrophy",
+        "Panosteitis",
+        "Osteosarcoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hypertrophic osteopathy is periosteal new bone along the distal limbs, secondary to an intrathoracic mass (lung tumor, metastases, abscess) or sometimes an abdominal mass. It is thought to involve increased limb blood flow via a neurovascular reflex. It resolves if the thoracic lesion is removed. Hypertrophic osteodystrophy is a metaphyseal disease of young, fast-growing dogs.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L30/ho-bones.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "hypertrophic osteopathy",
+          "marie disease"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-myeloma": {
+      "key": "jeopardy-v4:ex2-myeloma",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Pathology L28 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog has hypercalcemia, a monoclonal gammopathy and Bence Jones proteinuria; red-tan tissue replaces the vertebral marrow. What is the diagnosis?",
+      "options": [
+        "Lymphoma",
+        "Osteosarcoma",
+        "Multiple myeloma",
+        "Histiocytic sarcoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiple myeloma is a malignant plasma cell tumor of the bone marrow. It causes punched-out osteolytic lesions, hypercalcemia, a monoclonal gammopathy (hyperglobulinemia, hyperviscosity), Bence Jones (light-chain) proteinuria and cytopenias. AL amyloid can be deposited. Diagnosis rests on marrow plasmacytosis plus the paraprotein and lytic lesions.\n\nNote: a remembered exam option listed “decreased lymphocytes” as a myeloma finding; the classic findings are the ones above.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/myeloma-vertebra.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "multiple myeloma",
+          "myeloma",
+          "plasma cell myeloma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-cachexia": {
+      "key": "jeopardy-v4:ex2-cachexia",
+      "custom": true,
+      "lecture": "30",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L30 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This sheep with a chronic tumor has severe loss of muscle and fat. What paraneoplastic syndrome is this?",
+      "options": [
+        "Cancer cachexia",
+        "Hypertrophic osteopathy",
+        "Hypercalcemia of malignancy",
+        "Feminization syndrome"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cancer cachexia is progressive wasting of fat and muscle despite adequate intake, driven by tumor- and host-derived cytokines (TNF-α, IL-1, IL-6) that change metabolism. At necropsy look for serous atrophy of fat: gelatinous, translucent fat in the coronary groove and bone marrow.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L30/cachexia-sheep.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "cancer cachexia",
+          "cachexia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-amyloid-kidney": {
+      "key": "jeopardy-v4:ex2-amyloid-kidney",
+      "custom": true,
+      "lecture": "19",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L19 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog with years of chronic infection has enlarged, pale, waxy kidneys. What is the deposit, and what does it lead to?",
+      "options": [
+        "Fibrin; acute renal failure",
+        "AA amyloid; protein-losing nephropathy",
+        "Calcium; nephrocalcinosis",
+        "Glycogen; diabetic nephropathy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chronic inflammation drives the liver to make serum amyloid A (an acute-phase protein), which can deposit as AA (reactive) amyloid in glomeruli. That causes massive proteinuria, hypoalbuminemia, edema and thrombosis (nephrotic syndrome). AL amyloid instead comes from immunoglobulin light chains (plasma cell tumors). Congo red with apple-green birefringence confirms it.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L19/amyloid-kidney.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "amyloid",
+          "AA amyloid",
+          "amyloidosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-vasculitis-ear": {
+      "key": "jeopardy-v4:ex2-vasculitis-ear",
+      "custom": true,
+      "lecture": "18",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L18 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This dog’s pinna tip has a sharply demarcated area of necrosis. Histology shows fibrinoid necrosis of vessel walls with neutrophils. What mechanism caused it?",
+      "options": [
+        "Type I hypersensitivity",
+        "Type II hypersensitivity",
+        "Type III hypersensitivity",
+        "Type IV hypersensitivity"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cutaneous vasculitis is classically type III: immune complexes deposit in small vessel walls, fix complement and attract neutrophils, causing fibrinoid necrosis. The vessels thrombose and the tissue downstream dies, especially at extremities (pinna tips, tail, footpads). Purpura hemorrhagica and blue eye are other type III examples.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L18/vasculitis-ear.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "type III",
+          "type 3",
+          "immune complex"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-papillomavirus": {
+      "key": "jeopardy-v4:ex2-papillomavirus",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Pathology L26 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Many small warty masses cover the muzzle of a young animal. Which agent category is responsible?",
+      "options": [
+        "Retrovirus",
+        "Papillomavirus",
+        "Herpesvirus",
+        "Poxvirus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Viral papillomas (warts) are caused by species-specific papillomaviruses that infect basal keratinocytes. They are common in young animals and often regress as immunity develops. Histology shows papillary epidermal hyperplasia, koilocytes and keratohyaline granules, sometimes with inclusions; some papillomaviruses are oncogenic (e.g. with bracken fern in cattle).",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/viral-papillomas-gross.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "papillomavirus",
+          "papilloma virus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-felv": {
+      "key": "jeopardy-v4:ex2-felv",
+      "custom": true,
+      "lecture": "30",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Pathology L30 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young cat has a large white mass in the cranial mediastinum. Which oncogenic virus is classically linked to this tumor?",
+      "options": [
+        "Feline immunodeficiency virus",
+        "Feline leukemia virus",
+        "Feline herpesvirus 1",
+        "Feline coronavirus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Feline leukemia virus (a retrovirus) causes mediastinal (thymic) lymphoma in young cats, as well as leukemias, anemia and immunosuppression. Vaccination and testing have made FeLV-associated lymphoma less common; today older cats more often get FeLV-negative alimentary lymphoma.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L30/felv-thymic-lymphoma.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "FeLV",
+          "feline leukemia virus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-mareks": {
+      "key": "jeopardy-v4:ex2-mareks",
+      "custom": true,
+      "lecture": "30",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L30 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young chicken is paralysed with one leg stretched forward and one back; others have gray eyes and visceral lymphoid masses. Which agent is it?",
+      "options": [
+        "Avian leukosis virus (a retrovirus)",
+        "Marek’s disease virus (herpesvirus)",
+        "Newcastle disease virus (paramyxovirus)",
+        "Avian influenza virus (orthomyxovirus)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Marek’s disease is caused by an oncogenic alphaherpesvirus (gallid herpesvirus 2) that causes T-cell lymphoma. Lymphocytes infiltrate the peripheral nerves (paralysis with the classic split-leg posture), the iris (gray eye) and the viscera. Avian leukosis is a retrovirus causing B-cell tumors in older birds, usually without nerve lesions.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L30/mareks-chicken.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "mareks disease",
+          "marek's disease",
+          "marek",
+          "gallid herpesvirus 2"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-blv": {
+      "key": "jeopardy-v4:ex2-blv",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 400,
+      "sourceSection": "Etiology",
+      "source": "Pathology L28 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An adult cow has pale tumor tissue in the right atrium; other cows had masses in the abomasum and spinal canal. Which agent is classically involved?",
+      "options": [
+        "Bovine leukemia virus",
+        "Bovine papillomavirus",
+        "Bovine herpesvirus 1",
+        "Bovine viral diarrhea virus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Enzootic bovine leukosis (adult multicentric B-cell lymphoma) is caused by bovine leukemia virus, a retrovirus spread mainly by blood. Use the HAULS mnemonic for common sites: Heart (right atrium), Abomasum, Uterus, Lymph nodes, Spinal canal (epidural). Most infected cattle never develop tumors; some get persistent lymphocytosis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/bovine-lymphoma-heart.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "bovine leukemia virus",
+          "BLV"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-fiss": {
+      "key": "jeopardy-v4:ex2-fiss",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Pathology L27 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A cat has a firm interscapular mass that infiltrates along the fascial planes. What is the suspected cause of this sarcoma?",
+      "options": [
+        "Chronic inflammation at an injection site",
+        "Feline leukemia virus integration",
+        "UV light on unpigmented skin",
+        "Retained foreign body from a bite"
+      ],
+      "correctIndex": 0,
+      "explanation": "Feline injection-site sarcoma (usually fibrosarcoma) arises where injections were given (vaccines, especially older adjuvanted ones, and other drugs). Chronic inflammation is thought to drive fibroblast proliferation and transformation. It is highly invasive along fascial planes and recurs locally, which is why vaccines are now given low on the limbs or tail.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/fiss-cut.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "injection site",
+          "chronic inflammation",
+          "injection-site inflammation"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-round-cell": {
+      "key": "jeopardy-v4:ex2-round-cell",
+      "custom": true,
+      "lecture": "28",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Pathology L28 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This aspirate shows discrete, individual cells with round nuclei that don’t stick together. Which tumor category does it represent?",
+      "options": [
+        "Epithelial (carcinoma)",
+        "Mesenchymal (sarcoma)",
+        "Round cell (discrete cell)",
+        "Neuroendocrine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Round (discrete) cell tumors exfoliate well as individual round cells with round nuclei and no cell junctions. The group includes lymphoma, mast cell tumor, histiocytoma, plasmacytoma, TVT and (variably) melanoma. Epithelial cells come off in cohesive clusters, mesenchymal cells are spindle-shaped and exfoliate poorly, and neuroendocrine cells form clusters with fragile cytoplasm.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L28/round-cell-cytology.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "round cell",
+          "discrete cell",
+          "round cell tumor"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-spindle": {
+      "key": "jeopardy-v4:ex2-spindle",
+      "custom": true,
+      "lecture": "27",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Describe",
+      "source": "Pathology L27 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This tumor is made of elongated cells arranged in streams and interweaving bundles. Which tumor category does that architecture suggest?",
+      "options": [
+        "Epithelial",
+        "Round cell",
+        "Mesenchymal",
+        "Neuroendocrine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Spindle cells in streams, bundles, whorls or herringbone patterns suggest a mesenchymal (connective tissue) tumor: fibroma or fibrosarcoma, smooth muscle tumors, nerve sheath tumors and others. Mesenchymal malignancies are sarcomas and tend to metastasize by the BLOOD (often to the lungs), while carcinomas tend to spread through lymphatics.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L27/spindle-cells.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "mesenchymal",
+          "spindle cell",
+          "sarcoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-rosette": {
+      "key": "jeopardy-v4:ex2-rosette",
+      "custom": true,
+      "lecture": "29",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L29 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In this tumor, cells are arranged in a ring around a real central lumen. What is this arrangement called, and which tumor group is it typical of?",
+      "options": [
+        "True rosette; neuroendocrine tumors",
+        "Keratin pearl; squamous cell carcinoma",
+        "Storiform pattern; fibrous tumors",
+        "Signet ring; gastric carcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "A true rosette is a ring of cells around a real central lumen; a pseudorosette is a ring around a vessel or fibrillar center without a lumen. Rosettes and pseudorosettes, nests and packets with fine fibrovascular septa are typical of neuroendocrine tumors (and occur in AGASACA). Chromogranin A and synaptophysin IHC confirm neuroendocrine origin.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L29/true-rosette.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "rosette",
+          "true rosette"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex2-scirrhous": {
+      "key": "jeopardy-v4:ex2-scirrhous",
+      "custom": true,
+      "lecture": "26",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Pathology L26 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Nests of neoplastic epithelial cells sit within abundant dense collagen in this carcinoma. What is that host response called?",
+      "options": [
+        "Scirrhous (desmoplastic) response",
+        "Mature granulation tissue",
+        "Amyloid deposition in stroma",
+        "Fibrinoid necrosis of vessels"
+      ],
+      "correctIndex": 0,
+      "explanation": "A scirrhous (desmoplastic) response is dense fibrous stroma that the host lays down around invading carcinoma cells. It makes the tumor very firm and white and can cause stricture (e.g. gastric or intestinal carcinoma). It is a reaction to the tumor, not neoplastic tissue itself.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam2/L26/carcinoma-scirrhous.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "scirrhous",
+          "desmoplasia",
+          "desmoplastic response",
+          "scirrhous response"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-strangles": {
+      "key": "jeopardy-v4:ex4-strangles",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 100,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L45 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young horse has fever and a ruptured, draining abscess under the jaw from a swollen lymph node. What is the disease?",
+      "options": [
+        "Strangles",
+        "Pigeon fever",
+        "Lymphangitis",
+        "Rhodococcus equi abscess"
+      ],
+      "correctIndex": 0,
+      "explanation": "Strangles is Streptococcus equi subsp. equi infection of the retropharyngeal and submandibular lymph nodes, which abscess and drain. Complications include guttural pouch empyema (chondroids), “bastard strangles” (abscesses in internal organs) and purpura hemorrhagica (type III vasculitis). Pigeon fever (Corynebacterium pseudotuberculosis) causes pectoral abscesses instead.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/strangles-horse.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "strangles",
+          "streptococcus equi",
+          "S equi"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-cla": {
+      "key": "jeopardy-v4:ex4-cla",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L45 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A goat’s lymph node is filled with green-white caseous pus in concentric “onion-ring” layers. What is the morphologic diagnosis (assume chronic and severe)?",
+      "options": [
+        "Lymph node: lymphadenitis, abscessing, chronic, severe",
+        "Lymph node: lymphoma, diffuse, chronic",
+        "Lymph node: hyperplasia, follicular, chronic, mild",
+        "Lymph node: lymphadenitis, granulomatous, acute, mild"
+      ],
+      "correctIndex": 0,
+      "explanation": "Caseous lymphadenitis (Corynebacterium pseudotuberculosis) causes abscessing lymphadenitis in sheep and goats. The pus becomes inspissated and laminated (onion rings) as the capsule repeatedly forms and breaks down. It spreads by contact with draining pus and shearing wounds, and internal (visceral) forms cause wasting. Morphologic diagnosis order: organ → process → chronicity → severity.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/cla-lamellated.jpg",
+      "verifiedImage": true
+    },
+    "jeopardy-v4:ex4-csf-infarcts": {
+      "key": "jeopardy-v4:ex4-csf-infarcts",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L45 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A pig’s spleen has dark, raised, wedge-shaped infarcts along its margin. Which reportable disease is classic?",
+      "options": [
+        "Classical swine fever",
+        "Porcine circovirus 2",
+        "Erysipelas (acute)",
+        "Salmonellosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Marginal splenic infarcts are classic for classical swine fever (hog cholera, a pestivirus), which damages endothelium and causes thrombosis and hemorrhage. Other lesions include renal petechiae (turkey-egg kidney), hemorrhagic lymph nodes and button ulcers. African swine fever causes a huge, dark, blood-filled spleen. Both are reportable foreign animal diseases.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/csf-infarcts.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "classical swine fever",
+          "hog cholera",
+          "CSF"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-siderotic": {
+      "key": "jeopardy-v4:ex4-siderotic",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 400,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L45 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old dog’s spleen has gray-yellow, dry, crusty plaques along the margin. What are they?",
+      "options": [
+        "Siderotic plaques (incidental)",
+        "Acute splenic infarcts",
+        "Metastatic hemangiosarcoma",
+        "Multifocal splenic abscesses"
+      ],
+      "correctIndex": 0,
+      "explanation": "Siderotic (Gamna–Gandy) plaques are gray-yellow crusty deposits of hemosiderin, hematoidin, calcium and fibrosis along the splenic capsule margin of old dogs, probably from old hemorrhages. They are incidental. Infarcts are dark, raised wedges, and hemangiosarcoma forms dark red, friable, bloody masses.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/siderotic-plaque.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "siderotic plaques",
+          "siderotic plaque",
+          "gamna gandy bodies"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-pcv2": {
+      "key": "jeopardy-v4:ex4-pcv2",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 500,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L45 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A wasting weaned pig has enlarged, pale lymph nodes; histiocytes contain grape-like basophilic inclusions (arrow). What is the agent?",
+      "options": [
+        "Porcine circovirus 2",
+        "Porcine reproductive and respiratory syndrome virus",
+        "African swine fever virus",
+        "Mycobacterium avium"
+      ],
+      "correctIndex": 0,
+      "explanation": "Porcine circovirus 2 causes postweaning multisystemic wasting syndrome (PMWS): wasting, enlarged pale lymph nodes, lymphoid depletion with granulomatous inflammation, and botryoid (grape-like) intracytoplasmic inclusions in histiocytes. PCV2 also causes porcine dermatitis and nephropathy syndrome (PDNS), a type III vasculitis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/pcv2-inclusions.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "porcine circovirus 2",
+          "PCV2",
+          "circovirus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-lymphoma-node": {
+      "key": "jeopardy-v4:ex4-lymphoma-node",
+      "custom": true,
+      "lecture": "44",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 100,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L44 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog has generalized lymphadenopathy; this node is enlarged and effaced by soft, bulging, homogeneous white tissue. Which tumor is most likely?",
+      "options": [
+        "Lymphoma",
+        "Metastatic carcinoma",
+        "Reactive hyperplasia",
+        "Histiocytic sarcoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lymphoma replaces the lymph node with soft, homogeneous, white-tan, bulging tissue that effaces the normal cortex and medulla, often breaching the capsule. Reactive hyperplasia enlarges the node but keeps its follicles and architecture. Lymphoma is the most common hematopoietic tumor of dogs and cats.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L44/lymphoma-node-nodular.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "lymphoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-pheo": {
+      "key": "jeopardy-v4:ex4-pheo",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 200,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L42 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old dog has a dark red-brown, well-circumscribed mass in the adrenal medulla. Which tumor is it?",
+      "options": [
+        "Pheochromocytoma",
+        "Adrenocortical adenoma",
+        "Adrenocortical carcinoma",
+        "Medullary hyperplasia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pheochromocytoma is a tumor of the chromaffin cells of the adrenal medulla, forming packets of cells (neuroendocrine pattern). It can secrete catecholamines (episodic hypertension, tachyarrhythmias), but many are found incidentally or at necropsy. It may invade the caudal vena cava. Cortical tumors are yellow because of their lipid.\n\nNote: an exam question described pheochromocytomas as “usually not functional”; many canine tumors secrete catecholamines without obvious signs, so use your lecture’s wording.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/pheo-1.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "pheochromocytoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-adrenocortical-carcinoma": {
+      "key": "jeopardy-v4:ex4-adrenocortical-carcinoma",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 300,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L42 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old dog has a large, variegated adrenal mass that breaches the capsule and invades nearby vessels. What is the most likely diagnosis?",
+      "options": [
+        "Adrenocortical adenoma",
+        "Adrenocortical carcinoma",
+        "Nodular cortical hyperplasia",
+        "Pheochromocytoma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Size and invasion separate adrenocortical carcinoma from adenoma. Carcinomas are large, breach the capsule and may invade the caudal vena cava; adenomas are smaller, encapsulated and well circumscribed. Functional cortical tumors cause adrenal-dependent Cushing’s, with atrophy of the opposite adrenal from low ACTH.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/carcinoma-1.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "adrenocortical carcinoma",
+          "adrenal carcinoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-dlbcl": {
+      "key": "jeopardy-v4:ex4-dlbcl",
+      "custom": true,
+      "lecture": "44",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 400,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L44 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A lymph node aspirate from a dog with generalized lymphadenopathy shows sheets of large cells with prominent nucleoli and deep blue cytoplasm. Which lymphoma subtype is most common in dogs?",
+      "options": [
+        "Peripheral T-cell lymphoma (PTCL-NOS)",
+        "T-zone lymphoma",
+        "Diffuse large B-cell lymphoma (DLBCL)",
+        "Marginal zone lymphoma"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diffuse large B-cell lymphoma is the most common lymphoma in dogs. Large cells (nuclei 1.5–2× a neutrophil) efface the node; it is high grade and aggressive but often responds well to chemotherapy. T-zone lymphoma is indolent, with small “hand-mirror” cells that push follicles aside. Immunophenotype (CD20 vs CD3) confirms the lineage.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L44/dlbcl-cytology.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "DLBCL",
+          "diffuse large b cell lymphoma",
+          "diffuse large B-cell lymphoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-mycosis-fungoides": {
+      "key": "jeopardy-v4:ex4-mycosis-fungoides",
+      "custom": true,
+      "lecture": "44",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Name That Neoplasia",
+      "jeopardyPoints": 500,
+      "sourceSection": "Name That Neoplasia",
+      "source": "Pathology L44 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old dog has widespread red, depigmented, ulcerated plaques at mucocutaneous junctions and on the nose. Small lymphocytes invade the epidermis. What is the diagnosis?",
+      "options": [
+        "Discoid lupus erythematosus (autoimmune)",
+        "Pemphigus foliaceus (autoimmune)",
+        "Mycosis fungoides (epitheliotropic lymphoma)",
+        "Uveodermatologic (VKH-like) syndrome"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mycosis fungoides is epitheliotropic T-cell lymphoma: neoplastic T cells invade the epidermis and adnexa, forming Pautrier microabscesses. It causes erythema, depigmentation, scaling, plaques and ulcers, especially at mucocutaneous junctions. Autoimmune diseases can look similar grossly, so biopsy is needed.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L44/mf-nose.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "mycosis fungoides",
+          "epitheliotropic lymphoma",
+          "epitheliotropic t cell lymphoma",
+          "cutaneous t cell lymphoma"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-cushing": {
+      "key": "jeopardy-v4:ex4-cushing",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 100,
+      "sourceSection": "Cases",
+      "source": "Pathology L42 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old Poodle has a pot belly, thin coat, bilateral alopecia and PU/PD; both adrenal cortices are thick. What is the most common cause?",
+      "options": [
+        "Pituitary corticotroph adenoma",
+        "Functional adrenocortical carcinoma",
+        "Iatrogenic glucocorticoids",
+        "Primary hyperaldosteronism"
+      ],
+      "correctIndex": 0,
+      "explanation": "About 80–85% of canine hyperadrenocorticism is pituitary-dependent: a corticotroph adenoma makes too much ACTH, so BOTH adrenal cortices become hyperplastic. A functional adrenal tumor makes cortisol autonomously, so ACTH falls and the opposite adrenal atrophies. Iatrogenic Cushing’s causes bilateral cortical atrophy.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/cushing-poodle.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "pituitary corticotroph adenoma",
+          "pituitary dependent hyperadrenocorticism",
+          "pituitary adenoma",
+          "PDH"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-ppid": {
+      "key": "jeopardy-v4:ex4-ppid",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 200,
+      "sourceSection": "Cases",
+      "source": "Pathology L42 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An old pony has a long, curly coat that doesn’t shed, laminitis and topline muscle loss. The pituitary is enlarged (pale pars intermedia). What is the disease?",
+      "options": [
+        "PPID (equine Cushing’s)",
+        "Equine metabolic syndrome",
+        "Hypothyroidism",
+        "Primary adrenocortical carcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pituitary pars intermedia dysfunction is loss of dopaminergic inhibition, which leads to hyperplasia or adenoma of the pars intermedia and excess POMC-derived peptides. Signs include hypertrichosis (a long, curly coat that doesn’t shed, considered pathognomonic), laminitis, muscle wasting, PU/PD and infections. Equine metabolic syndrome causes laminitis with obesity and insulin dysregulation.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/ppid-pituitary.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "PPID",
+          "pituitary pars intermedia dysfunction",
+          "equine cushings",
+          "equine cushing's disease"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-masticatory": {
+      "key": "jeopardy-v4:ex4-masticatory",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "Pathology L47 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young Rottweiler cannot open its mouth and now has sunken temporal muscles (“skull-like” head). Which immune-mediated disorder is most likely?",
+      "options": [
+        "Masticatory muscle myositis",
+        "Generalized polymyositis",
+        "Acquired myasthenia gravis",
+        "Hypothyroid-associated myopathy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Masticatory muscle myositis: autoantibodies target type 2M myofibers, which exist only in the masticatory muscles (temporalis, masseter, pterygoids). The acute phase causes painful swelling and trismus; the chronic phase leaves fibrosis and severe atrophy. Polymyositis is generalized, and myasthenia gravis targets acetylcholine receptors without myositis.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/masticatory-myositis.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "masticatory myositis",
+          "masticatory muscle myositis",
+          "MMM"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-strep-rhabdo": {
+      "key": "jeopardy-v4:ex4-strep-rhabdo",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L47 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A Quarter Horse recently exposed to strangles has markedly elevated CK and AST, stiffness and pale, necrotic muscle. What is the most likely diagnosis?",
+      "options": [
+        "Streptococcus equi-associated rhabdomyolysis",
+        "Exertional rhabdomyolysis",
+        "HYPP",
+        "Nutritional myopathy (vitamin E/Se)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Streptococcus equi exposure can trigger severe acute rhabdomyolysis (high CK and AST, stiff, necrotic muscle) or, in Quarter Horses with the MYH1 mutation, immune-mediated myositis with rapid gluteal and epaxial atrophy. Exertional rhabdomyolysis follows exercise, HYPP is a sodium-channel defect causing episodic weakness, and vitamin E/Se deficiency affects foals.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/strep-rhabdo-muscle.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "streptococcus equi associated rhabdomyolysis",
+          "strep associated rhabdomyolysis",
+          "immune mediated myositis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-rubber-jaw": {
+      "key": "jeopardy-v4:ex4-rubber-jaw",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 500,
+      "sourceSection": "Cases",
+      "source": "Pathology L49 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young dog with chronic kidney disease has thickened, pliable jaws (“rubber jaw”) and loose teeth. Which mechanism links the kidneys to the bone?",
+      "options": [
+        "Renal secondary hyperparathyroidism",
+        "Primary hyperparathyroidism (adenoma)",
+        "Hypervitaminosis D",
+        "Osteogenesis imperfecta"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic kidney disease retains phosphorus and fails to activate calcitriol, so calcium falls. The parathyroids are stimulated (renal secondary hyperparathyroidism) and PTH resorbs bone, which is replaced by fibrous tissue (fibrous osteodystrophy). The facial bones and jaws are hit first, causing “rubber jaw” in dogs and “bighead” in horses with nutritional secondary hyperparathyroidism.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/rubber-jaw-dog.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "renal secondary hyperparathyroidism",
+          "fibrous osteodystrophy",
+          "secondary hyperparathyroidism"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-muscle-atrophy": {
+      "key": "jeopardy-v4:ex4-muscle-atrophy",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 100,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L46 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog with chronic, non-weight-bearing lameness after a limb injury has small, angular myofibers mixed with normal ones. What change is this?",
+      "options": [
+        "Muscle atrophy",
+        "Muscle hypertrophy",
+        "Myonecrosis",
+        "Regeneration"
+      ],
+      "correctIndex": 0,
+      "explanation": "Muscle atrophy is a decrease in fiber size. Disuse atrophy (non-weight-bearing limb) affects mainly type 2 fibers. Denervation atrophy gives small, angular fibers in groups (one motor unit each), with angular fibers mixed among normal ones. The muscle looks pale and thin grossly.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/atrophy-histo.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "muscle atrophy",
+          "atrophy",
+          "disuse atrophy"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-fracture-callus": {
+      "key": "jeopardy-v4:ex4-fracture-callus",
+      "custom": true,
+      "lecture": "48",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 200,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L48 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Fracture repair begins with a hematoma. Which next stage first stabilizes the fracture with fibrous tissue and cartilage?",
+      "options": [
+        "Primary (soft) callus",
+        "Secondary (hard) callus",
+        "Remodeling",
+        "Sequestrum formation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fracture repair stages: hematoma and inflammation, then the primary (soft) callus of granulation tissue, fibrous tissue and cartilage that bridges and stabilizes the gap. Next, the secondary (hard) callus of woven bone forms by endochondral and intramembranous ossification, followed by remodeling into lamellar bone. Too much motion leads to excess fibrous callus and non-union (as in this image).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L48/fracture-nonunion.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "primary callus",
+          "soft callus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-wf": {
+      "key": "jeopardy-v4:ex4-wf",
+      "custom": true,
+      "lecture": "42",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 300,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L42 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A foal died of septicemia; the adrenal cortex has bright red hemorrhage. What is this lesion called?",
+      "options": [
+        "Waterhouse–Friderichsen syndrome",
+        "Adrenal medullary hyperplasia",
+        "Lymphocytic adrenalitis",
+        "Adrenocortical carcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Waterhouse–Friderichsen syndrome is bilateral adrenal cortical hemorrhage and necrosis during septicemia or endotoxemia (DIC, vascular damage). It can cause acute adrenal insufficiency, which worsens the shock. Lymphocytic adrenalitis is the immune-mediated cause of Addison’s disease.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L42/wf-adrenal.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "waterhouse friderichsen",
+          "waterhouse-friderichsen syndrome",
+          "adrenal hemorrhage"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-osteophytes": {
+      "key": "jeopardy-v4:ex4-osteophytes",
+      "custom": true,
+      "lecture": "48",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L48 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This degenerate joint has bony proliferations along the articular margins (arrows). What are they called?",
+      "options": [
+        "Osteophytes",
+        "Enchondromas",
+        "Sequestra",
+        "Exostoses of osteochondroma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Osteophytes are bony spurs at the joint margins, a hallmark of degenerative joint disease (osteoarthritis), along with cartilage fibrillation, ulceration and eburnation (polished subchondral bone). Enthesophytes form where ligaments and tendons attach. A sequestrum is a fragment of dead bone in osteomyelitis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L48/osteophytes.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "osteophytes",
+          "osteophyte"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-rickets": {
+      "key": "jeopardy-v4:ex4-rickets",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 500,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L49 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A young animal has knobby enlargements at the costochondral junctions and thick, irregular physes. What is the condition and its cause?",
+      "options": [
+        "Rickets; vitamin D or phosphorus deficiency",
+        "Osteoporosis; protein malnutrition",
+        "Fibrous osteodystrophy; high PTH",
+        "Osteopetrosis; osteoclast failure"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rickets is failure to mineralize the growth cartilage and new osteoid in young animals, usually from vitamin D or phosphorus deficiency. Unmineralized cartilage accumulates, so the physes are thick and irregular and the costochondral junctions swell (“rachitic rosary”). The adult equivalent is osteomalacia.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/rachitic-rosary.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "rickets"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-lumpy-jaw": {
+      "key": "jeopardy-v4:ex4-lumpy-jaw",
+      "custom": true,
+      "lecture": "49",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 100,
+      "sourceSection": "Etiology",
+      "source": "Pathology L49 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A cow had difficulty prehending food and a firm jaw swelling; the mandible is honeycombed with destroyed and proliferated bone. Which agent is it?",
+      "options": [
+        "Actinomyces bovis",
+        "Actinobacillus lignieresii",
+        "Fusobacterium necrophorum",
+        "Trueperella pyogenes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lumpy jaw is pyogranulomatous osteomyelitis of the mandible or maxilla caused by Actinomyces bovis (gram-positive, filamentous), which enters through oral wounds or tooth sockets. It forms sulfur granules (Splendore–Hoeppli) and draining tracts. Actinobacillus lignieresii causes wooden TONGUE (soft tissue), which is the classic mix-up.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L49/lumpy-jaw-mandible.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "actinomyces bovis",
+          "actinomyces",
+          "lumpy jaw"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-blackleg": {
+      "key": "jeopardy-v4:ex4-blackleg",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 200,
+      "sourceSection": "Etiology",
+      "source": "Pathology L47 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A well-grown 1-year-old steer died suddenly; a large muscle is dark red-black, dry and gassy, with a rancid smell. Which agent is it?",
+      "options": [
+        "Clostridium chauvoei",
+        "Clostridium septicum",
+        "Clostridium perfringens type D",
+        "Bacillus anthracis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blackleg is caused by Clostridium chauvoei: spores sit dormant in muscle and activate when the tissue is damaged or hypoxic, causing necrotizing, hemorrhagic, emphysematous myositis in young, well-grown cattle. Malignant edema (C. septicum and others) follows wounds and spreads in the subcutis. Anthrax causes sudden death with unclotted blood and no gas gangrene.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/blackleg-1.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "clostridium chauvoei",
+          "C chauvoei",
+          "blackleg"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-wmd": {
+      "key": "jeopardy-v4:ex4-wmd",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L47 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A calf has pale white streaks in its limb muscles and heart. Which deficiency is classic?",
+      "options": [
+        "Vitamin E/selenium",
+        "Copper and molybdenum",
+        "Thiamine (vitamin B1)",
+        "Vitamin A and zinc"
+      ],
+      "correctIndex": 0,
+      "explanation": "White muscle disease (nutritional myopathy) of calves, lambs and foals is caused by vitamin E/selenium deficiency (loss of antioxidant protection). Oxidative injury causes myonecrosis with mineralization (chalky white streaks) in skeletal muscle, heart and diaphragm. Heart lesions can cause sudden death; skeletal muscle lesions cause stiffness.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/wmd-muscle.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "vitamin E selenium",
+          "selenium",
+          "vitamin E",
+          "white muscle disease"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-pigeon-fever": {
+      "key": "jeopardy-v4:ex4-pigeon-fever",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 400,
+      "sourceSection": "Etiology",
+      "source": "Pathology L47 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A horse in the dry season has a large abscess in the pectoral region. Which agent causes this “pigeon fever”?",
+      "options": [
+        "Corynebacterium pseudotuberculosis",
+        "Streptococcus equi subsp. equi",
+        "Rhodococcus equi",
+        "Actinobacillus equuli"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pigeon fever (dryland distemper) is caused by Corynebacterium pseudotuberculosis biovar equi, spread by flies. It forms deep pectoral and ventral abdominal abscesses (the swollen chest looks like a pigeon’s breast), and less often internal abscesses or ulcerative lymphangitis. The ovine/caprine biovar causes caseous lymphadenitis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/pigeon-fever.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "corynebacterium pseudotuberculosis",
+          "C pseudotuberculosis",
+          "pigeon fever"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-trichinella": {
+      "key": "jeopardy-v4:ex4-trichinella",
+      "custom": true,
+      "lecture": "47",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Pathology L47 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Pork muscle has tiny white foci; histology shows a coiled larva inside a nurse cell in a myofiber. Which zoonotic parasite is it?",
+      "options": [
+        "Trichinella spiralis",
+        "Sarcocystis spp.",
+        "Taenia solium cysticercus",
+        "Toxoplasma gondii"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trichinella spiralis larvae encyst in skeletal muscle inside a modified myofiber (nurse cell), often with eosinophils. People are infected by eating undercooked pork or game. Sarcocysts are compartmentalized cysts in myofibers, usually incidental, with no inflammation; cysticerci are fluid-filled bladders with a scolex.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L47/trichinella.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "trichinella spiralis",
+          "trichinella",
+          "trichinosis"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-myonecrosis": {
+      "key": "jeopardy-v4:ex4-myonecrosis",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 100,
+      "sourceSection": "Describe",
+      "source": "Pathology L46 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This muscle belly has pale, chalky white streaks (arrows). What process do the streaks represent?",
+      "options": [
+        "Myonecrosis with mineralization",
+        "Fatty infiltration of muscle",
+        "Normal intermuscular fascia",
+        "Compensatory muscle hypertrophy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pale, chalky white streaks in muscle are necrotic fibers with dystrophic mineralization. Causes include vitamin E/selenium deficiency, ionophore toxicity, exertional rhabdomyolysis and ischemia. Fat infiltration is yellow and soft rather than gritty. Myofibers can regenerate if the basal lamina and satellite cells survive.",
+      "category": "jeopardy",
+      "difficulty": "Basic",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/necrosis-streaks.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "myonecrosis",
+          "mineralization",
+          "necrosis with mineralization"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-hyperplasia-vs-lymphoma": {
+      "key": "jeopardy-v4:ex4-hyperplasia-vs-lymphoma",
+      "custom": true,
+      "lecture": "45",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Describe",
+      "source": "Pathology L45 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Compare these two lymph nodes: the left keeps its follicles; the right has lost its normal architecture. Which feature best indicates lymphoma?",
+      "options": [
+        "Effacement of normal architecture",
+        "Prominent germinal centers",
+        "Increased plasma cells in the medulla",
+        "Sinus histiocytosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reactive (lymphoid) hyperplasia keeps the architecture, with prominent secondary follicles and germinal centers. Lymphoma effaces the node: neoplastic lymphocytes replace the follicles, sinuses and medulla and may break through the capsule into the perinodal fat. Plasma cells and sinus histiocytosis are reactive features.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L45/hyperplasia-vs-lymphoma.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "effacement",
+          "effacement of architecture",
+          "loss of architecture"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-goiter": {
+      "key": "jeopardy-v4:ex4-goiter",
+      "custom": true,
+      "lecture": "43",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L43 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A newborn lamb has bilaterally enlarged thyroids; histology shows crowded, hyperplastic follicles with little colloid. What is it, and what is the classic cause?",
+      "options": [
+        "Hyperplastic goiter; maternal iodine deficiency",
+        "Thyroid carcinoma; inherited predisposition",
+        "C-cell adenoma; chronic hypercalcemia",
+        "Lymphocytic thyroiditis; autoimmune attack"
+      ],
+      "correctIndex": 0,
+      "explanation": "Congenital (hyperplastic) goiter is non-neoplastic bilateral thyroid enlargement. Iodine deficiency (or goitrogens, or excess iodine) lowers thyroid hormone, so TSH rises and drives follicular hyperplasia. Neonates are often weak, hairless or myxedematous. Tumors are usually unilateral masses, and thyroiditis makes the gland small.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L43/goiter-1.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "goiter",
+          "hyperplastic goiter",
+          "iodine deficiency"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-osteochondrosis": {
+      "key": "jeopardy-v4:ex4-osteochondrosis",
+      "custom": true,
+      "lecture": "48",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "Pathology L48 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A wedge of retained white cartilage (arrows) dips into the subchondral bone of a fast-growing young animal’s epiphysis. What is the lesion?",
+      "options": [
+        "Osteochondrosis",
+        "Osteomyelitis",
+        "Osteosarcoma",
+        "Rickets"
+      ],
+      "correctIndex": 0,
+      "explanation": "Osteochondrosis is a focal failure of endochondral ossification: the blood supply to the growth cartilage fails, so the cartilage is retained instead of turning into bone. Latens is microscopic, manifesta is visible retained cartilage, and dissecans (OCD) means a cartilage flap has formed, which can break off as a joint mouse. It is common in fast-growing pigs, horses and large-breed dogs. Rickets affects all physes because of failed mineralization.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L48/oc-manifesta.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "osteochondrosis",
+          "OC",
+          "osteochondrosis manifesta"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:ex4-regeneration": {
+      "key": "jeopardy-v4:ex4-regeneration",
+      "custom": true,
+      "lecture": "46",
+      "examMembership": [
+        4
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 500,
+      "sourceSection": "Describe",
+      "source": "Pathology L46 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "In this muscle section, one fiber has nuclei lined up in a row down its center (arrow). What process does this indicate?",
+      "options": [
+        "Regeneration after necrosis",
+        "Normal adult skeletal muscle",
+        "Grouped denervation atrophy",
+        "Fatty infiltration (steatosis)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nuclear rowing and basophilic, plump fibers mean regeneration: satellite cells proliferate and fuse into new myotubes, provided the basal lamina survived. Normal adult fibers have PERIPHERAL nuclei. Regeneration fails when the basal lamina is destroyed (e.g. infarction), so the defect heals by fibrosis instead.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam4/L46/nuclear-rowing.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "regeneration",
+          "muscle regeneration"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-bile-imbibition": {
+      "key": "jeopardy-v4:thin-bile-imbibition",
+      "custom": true,
+      "lecture": "4",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L4 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "At necropsy, the liver and intestine right next to the gallbladder are stained green-yellow. There is no inflammation. What is this change?",
+      "options": [
+        "Bile imbibition (postmortem)",
+        "Icterus from hemolysis",
+        "Cholecystitis with bile peritonitis",
+        "Pseudomelanosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bile imbibition is a postmortem change: bile diffuses through the gallbladder wall and stains the tissues touching it green-yellow. It is limited to tissue next to the gallbladder, which separates it from icterus (generalized yellow tissues). Pseudomelanosis is green-black discoloration from hydrogen sulfide and iron.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L4/bile-imbibition.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "bile imbibition"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-chronic-necrosis": {
+      "key": "jeopardy-v4:thin-chronic-necrosis",
+      "custom": true,
+      "lecture": "5",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "Pathology L5 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Necrosis that has been present for days to weeks looks different histologically from acute necrosis. Which set of features indicates that necrosis is CHRONIC?",
+      "options": [
+        "Macrophages, fibrosis (granulation tissue) and mineralization at the edges",
+        "Hypereosinophilic cells that still keep intact cell outlines and borders",
+        "Mostly neutrophils, with edema and fibrin, and no macrophages",
+        "Diffuse cell swelling with clear cytoplasmic vacuoles in intact cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acute necrosis shows hypereosinophilic cytoplasm and nuclear changes (pyknosis, karyorrhexis, karyolysis), often with neutrophils. As it becomes chronic, macrophages clear the debris, granulation tissue and fibrosis form at the margin (a capsule), and dystrophic mineralization may appear. Cell swelling is reversible injury, not necrosis.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "jeopardy-v4:thin-physiologic-hyperplasia": {
+      "key": "jeopardy-v4:thin-physiologic-hyperplasia",
+      "custom": true,
+      "lecture": "6",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L6 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This udder is greatly enlarged because the glandular tissue has more cells during lactation. Which type of growth change is this?",
+      "options": [
+        "Physiologic (hormonal) hyperplasia",
+        "Pathologic (excess hormone) hyperplasia",
+        "Hypertrophy of existing cells only",
+        "Squamous metaplasia of the ducts"
+      ],
+      "correctIndex": 0,
+      "explanation": "Physiologic hyperplasia is a normal increase in cell number in response to a stimulus: hormonal (mammary gland in pregnancy and lactation, uterus) or compensatory (liver regrowth after partial hepatectomy). Pathologic hyperplasia comes from excessive hormones or growth factors (e.g. cystic endometrial hyperplasia). Hypertrophy is bigger cells, not more of them.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L6/udder-hyperplasia.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "physiologic hyperplasia",
+          "hormonal hyperplasia"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-ischemia-hypoxia": {
+      "key": "jeopardy-v4:thin-ischemia-hypoxia",
+      "custom": true,
+      "lecture": "2",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L2 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Why does ischemia usually injure tissue faster and more severely than hypoxia alone?",
+      "options": [
+        "Ischemia also cuts off nutrients and removal of metabolic waste",
+        "Hypoxia only affects red blood cells",
+        "Ischemia only affects the lungs and kidneys",
+        "Hypoxia always involves free radicals, ischemia never does"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hypoxia is low oxygen delivery (anemia, lung disease, CO poisoning); cells can still use anaerobic glycolysis. Ischemia is loss of blood flow, so oxygen, glucose and other substrates stop arriving AND lactate and other waste builds up, and glycolysis stops too. That is why ischemia damages tissue faster and more severely.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "jeopardy-v4:thin-septic-shock": {
+      "key": "jeopardy-v4:thin-septic-shock",
+      "custom": true,
+      "lecture": "14",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "Pathology L14 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog with a ruptured bowel has brick-red gums, fever and widespread petechiae. Which type of shock is most likely, and why the petechiae?",
+      "options": [
+        "Septic shock; endothelial damage and DIC consume platelets",
+        "Hypovolemic shock; loss of blood volume from the ruptured gut",
+        "Cardiogenic shock; myocardial pump failure from endotoxin",
+        "Neurogenic shock; loss of sympathetic vascular tone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Septic (distributive) shock follows endotoxin and cytokine release: vasodilation (brick-red or injected membranes early), increased vascular permeability and endothelial damage. Endothelial injury activates coagulation, so DIC consumes platelets and clotting factors, causing petechiae and ecchymoses. Hypovolemic shock gives pale membranes.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam1/L14/shock-gums.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "septic shock",
+          "septic"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-aortic-rupture": {
+      "key": "jeopardy-v4:thin-aortic-rupture",
+      "custom": true,
+      "lecture": "15",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Sequelae",
+      "jeopardyPoints": 400,
+      "sourceSection": "Sequelae",
+      "source": "Pathology L15 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A stallion collapsed and died during breeding; there is massive hemorrhage around the base of the aorta. What happened?",
+      "options": [
+        "Aortic root rupture from a sudden rise in pressure",
+        "Atherosclerotic plaque rupture",
+        "Verminous arteritis of the cranial mesenteric artery",
+        "Copper deficiency rupture of the pulmonary artery"
+      ],
+      "correctIndex": 0,
+      "explanation": "In horses, the aortic root can rupture during the sudden high blood pressure of breeding or exercise, often where the wall was already weakened (medial degeneration). Blood dissects into the pericardium (cardiac tamponade) or the right side of the heart, causing sudden death. Strongylus vulgaris causes cranial mesenteric arteritis, not aortic root rupture.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "aortic rupture",
+          "aortic root rupture"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-bird-atherosclerosis": {
+      "key": "jeopardy-v4:thin-bird-atherosclerosis",
+      "custom": true,
+      "lecture": "15",
+      "examMembership": [
+        1
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Pathology L15 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Atherosclerosis is uncommon in most domestic animals. In which group is it an important natural disease?",
+      "options": [
+        "Pet birds (psittacines) and pigs",
+        "Horses and adult cattle",
+        "Sheep, goats and camelids",
+        "Cats and ferrets on dry food"
+      ],
+      "correctIndex": 0,
+      "explanation": "True atherosclerosis (lipid-laden intimal plaques) is rare in most domestic animals. It occurs naturally in birds, especially pet psittacines (e.g. Amazons, African greys) on high-fat seed diets, and in pigs. In dogs it is mainly linked to hypothyroidism or diabetes mellitus with hypercholesterolemia.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": false
+    },
+    "jeopardy-v4:thin-intention-healing": {
+      "key": "jeopardy-v4:thin-intention-healing",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 200,
+      "sourceSection": "Describe",
+      "source": "Pathology L22 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A clean surgical incision is sutured closed; a large dog bite wound is left open. Which statement correctly compares their healing?",
+      "options": [
+        "The incision heals by first intention with little scar; the bite heals by second intention with more granulation tissue, contraction and scar",
+        "Both heal by first intention once they are cleaned, so both leave the same minimal scar",
+        "The bite heals by first intention because larger wounds contract faster, while the incision heals by second intention",
+        "Only the sutured incision forms granulation tissue; the open bite wound heals by epithelium alone"
+      ],
+      "correctIndex": 0,
+      "explanation": "First intention (primary union): wound edges are apposed, the gap is small, so little granulation tissue is needed and the scar is minimal. Second intention (secondary union): a large open defect fills with granulation tissue from the base, myofibroblasts contract it, epithelium covers it from the edges, and there is more scar. Infection, foreign material and dead tissue push healing to second intention.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "first intention",
+          "second intention"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-lad": {
+      "key": "jeopardy-v4:thin-lad",
+      "custom": true,
+      "lecture": "19",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 300,
+      "sourceSection": "Cases",
+      "source": "Pathology L19 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "An Irish Setter puppy has repeated severe infections but almost no pus; the blood shows a marked persistent neutrophilia. Which defect is most likely?",
+      "options": [
+        "Leukocyte adhesion deficiency (CD18 integrin)",
+        "Chédiak–Higashi syndrome (LYST)",
+        "Cyclic hematopoiesis (gray collie)",
+        "Severe combined immunodeficiency"
+      ],
+      "correctIndex": 0,
+      "explanation": "Leukocyte adhesion deficiency (canine LAD in Irish Setters and Irish Red and White Setters; bovine LAD in Holsteins) is a defect in the β2 integrin CD18. Neutrophils can’t adhere firmly to endothelium or migrate into tissues, so they pile up in the blood (marked neutrophilia) while infected tissues have few neutrophils and little pus. Cyclic hematopoiesis in gray Collies causes periodic neutropenia.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "leukocyte adhesion deficiency",
+          "LAD",
+          "CLAD"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-macrophage-repair": {
+      "key": "jeopardy-v4:thin-macrophage-repair",
+      "custom": true,
+      "lecture": "22",
+      "examMembership": [
+        2
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L22 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Which cell is the key coordinator of wound repair, clearing debris and releasing growth factors (PDGF, TGF-β, VEGF) that drive fibroblast and capillary growth?",
+      "options": [
+        "Macrophage",
+        "Neutrophil",
+        "Mast cell",
+        "Plasma cell"
+      ],
+      "correctIndex": 0,
+      "explanation": "Macrophages arrive after neutrophils and are essential for repair: they phagocytose debris and organisms and secrete growth factors and cytokines (PDGF, FGF, TGF-β, VEGF) that recruit fibroblasts, stimulate collagen production and drive angiogenesis. Without macrophages, granulation tissue forms poorly. Neutrophils dominate the first 1–2 days.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false
+    },
+    "jeopardy-v4:thin-brdc": {
+      "key": "jeopardy-v4:thin-brdc",
+      "custom": true,
+      "lecture": "57",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L57 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "What is bovine respiratory disease complex (BRDC, “shipping fever”)?",
+      "options": [
+        "Pneumonia from stress plus viral infection that lets bacteria (e.g. Mannheimia haemolytica) colonize the lung",
+        "A single viral pneumonia caused by BRSV alone, without any bacterial involvement",
+        "An inherited ciliary dyskinesia of calves that prevents mucus clearance from birth",
+        "A toxic interstitial pneumonia caused by L-tryptophan in lush pasture (fog fever)"
+      ],
+      "correctIndex": 0,
+      "explanation": "BRDC is multifactorial: stressors (transport, weaning, commingling, weather) plus viruses (BHV-1, BRSV, PI-3, BVDV, bovine coronavirus) impair defenses, so bacteria from the upper airway (Mannheimia haemolytica, Pasteurella multocida, Histophilus somni, Mycoplasma bovis) colonize the lung. The result is cranioventral bronchopneumonia, classically fibrinous for Mannheimia. Toxic L-tryptophan pneumonia is acute bovine pulmonary edema and emphysema (fog fever).",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "BRDC",
+          "bovine respiratory disease complex",
+          "shipping fever"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-mediastinum": {
+      "key": "jeopardy-v4:thin-mediastinum",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 400,
+      "sourceSection": "Describe",
+      "source": "Pathology L56 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A steer has fibrinous pleuritis on the LEFT side only; the right side is normal. Which anatomic feature explains this?",
+      "options": [
+        "Cattle have a complete mediastinum, so pleural disease can stay on one side",
+        "Cattle have no mediastinum",
+        "The bovine mediastinum is fenestrated, as in dogs and horses",
+        "Cattle have a single pleural cavity"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ruminants (cattle, sheep, goats) and pigs have a complete (thick, imperforate) mediastinum, so pleural effusion or pleuritis is often unilateral. Dogs, cats and horses have a fenestrated mediastinum, so effusions usually become bilateral. That matters for drainage: thoracocentesis on one side may not drain the other in cattle.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "complete mediastinum"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-bvd-pi": {
+      "key": "jeopardy-v4:thin-bvd-pi",
+      "custom": true,
+      "lecture": "63",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "Cases",
+      "jeopardyPoints": 400,
+      "sourceSection": "Cases",
+      "source": "Pathology L63 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A calf infected with a noncytopathic BVDV strain in utero between about 40 and 125 days of gestation is born seemingly normal but sheds virus for life. Why?",
+      "options": [
+        "It is persistently infected: immunotolerant to that BVDV strain",
+        "It developed a strong antibody response that failed",
+        "It was infected with a cytopathic strain",
+        "It inherited the virus from its sire’s genes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Infection with a noncytopathic BVDV strain before fetal immune competence (roughly 40–125 days) makes the fetus immunotolerant: the virus is recognized as “self,” so the calf is persistently infected (PI) and sheds huge amounts of virus for life. PI calves are the main herd reservoir. If a cytopathic strain later arises by mutation (superinfection), the PI calf develops fatal mucosal disease.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "persistently infected",
+          "PI",
+          "immunotolerance"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-cat-pyothorax": {
+      "key": "jeopardy-v4:thin-cat-pyothorax",
+      "custom": true,
+      "lecture": "56",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 300,
+      "sourceSection": "Etiology",
+      "source": "Pathology L56 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A cat has pyothorax with mixed anaerobic bacteria from the oral flora (e.g. Pasteurella, Fusobacterium, Bacteroides). What route of infection is classically taught?",
+      "options": [
+        "Penetrating bite wounds to the chest",
+        "Hematogenous spread from the urinary tract",
+        "Ascending infection from the esophagus",
+        "Iatrogenic, after thoracocentesis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Feline pyothorax is classically linked to penetrating bite wounds from other cats, introducing oral flora (Pasteurella multocida, obligate anaerobes) into the pleural space. The pus is thick, often foul-smelling, with sulfur granules in some cases. The pleura is coated with fibrin and fibrous adhesions develop if it persists.\n\n**ADDED (not from lecture):** more recent feline studies have often not found bite wounds in these cats and suggest that aspiration of oropharyngeal flora with parapneumonic spread from pneumonia (and less often migrating foreign bodies or hematogenous spread) may be more common. Answer with the lecture’s route on the exam; this is background only.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "bite wounds",
+          "penetrating bite wounds",
+          "bite wound"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-globoid-heart": {
+      "key": "jeopardy-v4:thin-globoid-heart",
+      "custom": true,
+      "lecture": "51",
+      "examMembership": [
+        5
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L51 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "This dog’s heart is round (globoid), with thin walls and dilated chambers. Which type of remodeling is this?",
+      "options": [
+        "Eccentric hypertrophy (dilated cardiomyopathy)",
+        "Concentric hypertrophy (hypertrophic cardiomyopathy)",
+        "Normal athletic heart",
+        "Restrictive cardiomyopathy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Volume overload or dilated cardiomyopathy causes eccentric hypertrophy: sarcomeres are added in series, so the chambers dilate and the heart becomes rounded (globoid) with relatively thin walls. Pressure overload (aortic stenosis, systemic hypertension) or HCM causes concentric hypertrophy: thick walls with small chambers.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam5/L51/dcm-globoid.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "eccentric hypertrophy",
+          "dilated cardiomyopathy",
+          "DCM"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-eos-ulcer": {
+      "key": "jeopardy-v4:thin-eos-ulcer",
+      "custom": true,
+      "lecture": "59",
+      "examMembership": [
+        6
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 300,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L59 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A cat has a well-demarcated, red-brown, nonpainful ulcer on the upper lip. What is the lesion, and what is the usual underlying cause?",
+      "options": [
+        "Indolent (eosinophilic) ulcer; hypersensitivity (allergy)",
+        "Squamous cell carcinoma; UV light on unpigmented skin",
+        "Calicivirus ulcer; acute viral infection",
+        "Uremic ulcer; ammonia from kidney failure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The indolent (“rodent”) ulcer is part of the feline eosinophilic granuloma complex (with eosinophilic plaque and eosinophilic granuloma). It typically forms on the upper lip near the philtrum, is well demarcated and usually not painful. Most cases reflect an underlying hypersensitivity (flea, food, environmental). SCC is the important differential, so biopsy chronic lesions.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam6/L59/eos-ulcer-lip.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "indolent ulcer",
+          "eosinophilic ulcer",
+          "rodent ulcer"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-staph-mastitis": {
+      "key": "jeopardy-v4:thin-staph-mastitis",
+      "custom": true,
+      "lecture": "76",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 400,
+      "sourceSection": "Etiology",
+      "source": "Pathology L76 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A fresh cow has a cold, blue-black, sharply demarcated udder quarter that later sloughs. Which agent classically causes this gangrenous mastitis?",
+      "options": [
+        "Staphylococcus aureus (alpha toxin)",
+        "Streptococcus agalactiae (contagious)",
+        "Escherichia coli (coliform endotoxin)",
+        "Mycoplasma bovis (multiple quarters)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Peracute gangrenous mastitis is classically caused by Staphylococcus aureus: alpha toxin causes vasoconstriction and thrombosis, so the quarter becomes cold, blue-black and necrotic, with a sharp line of demarcation, and may slough. Strep agalactiae causes chronic contagious mastitis; coliform mastitis causes severe systemic endotoxemia with watery secretions.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": true,
+      "courseReferenceImage": "pathology-course-photos/exam7/L76/staph-mastitis.jpg",
+      "verifiedImage": true,
+      "typedAnswer": {
+        "answers": [
+          "staphylococcus aureus",
+          "staph aureus",
+          "S aureus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-pseudorabies": {
+      "key": "jeopardy-v4:thin-pseudorabies",
+      "custom": true,
+      "lecture": "68",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Etiology",
+      "jeopardyPoints": 500,
+      "sourceSection": "Etiology",
+      "source": "Pathology L68 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Adult pigs carry pseudorabies (suid herpesvirus 1) latently with few signs, while other species die quickly with intense pruritus. Which statement is correct?",
+      "options": [
+        "Pigs are the natural host and reservoir; sows can abort, and piglets develop fatal encephalitis",
+        "Cattle are the reservoir host and pass the virus to pigs by direct contact at pasture",
+        "Pigs are dead-end hosts that never shed the virus, like dogs and cats",
+        "It spreads mainly through mosquito bites, so outbreaks follow the summer insect season"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pseudorabies (Aujeszky’s disease) is an alphaherpesvirus; pigs are the natural host, and recovered adults (including sows) stay latently infected and can shed it. Young piglets get fatal nonsuppurative encephalitis; adults get respiratory disease, and pregnant sows can abort. Other species (cattle, dogs, cats) are dead-end hosts with intense pruritus (“mad itch”) and death in 1–2 days. Eradicated from US commercial swine but present in feral pigs.",
+      "category": "jeopardy",
+      "difficulty": "Advanced",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "pigs",
+          "swine",
+          "pig"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-csf": {
+      "key": "jeopardy-v4:thin-csf",
+      "custom": true,
+      "lecture": "67",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "What Am I?",
+      "jeopardyPoints": 200,
+      "sourceSection": "What Am I?",
+      "source": "Pathology L67 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "Which structure produces most of the cerebrospinal fluid?",
+      "options": [
+        "Choroid plexus",
+        "Arachnoid villi",
+        "Ependymal lining of the spinal canal",
+        "Pia mater"
+      ],
+      "correctIndex": 0,
+      "explanation": "Most CSF is produced by the choroid plexus, which is modified ependymal cells covering capillary tufts in the ventricles. It flows from the lateral ventricles to the third ventricle, the mesencephalic aqueduct, the fourth ventricle and then the subarachnoid space, and is absorbed by the arachnoid villi into the venous sinuses. Blockage (e.g. at the aqueduct) causes obstructive hydrocephalus.\n\nNote: a remembered exam question gave “ependymal cells” as the answer. That works because the choroid plexus epithelium IS modified ependyma, so pick the choroid plexus/modified ependyma answer.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "choroid plexus"
+        ],
+        "unordered": false
+      }
+    },
+    "jeopardy-v4:thin-myelomalacia": {
+      "key": "jeopardy-v4:thin-myelomalacia",
+      "custom": true,
+      "lecture": "69",
+      "examMembership": [
+        7
+      ],
+      "jeopardyCategory": "Describe",
+      "jeopardyPoints": 300,
+      "sourceSection": "Describe",
+      "source": "Pathology L69 lecture slides (Dr. Andersson) · lecture-verified atlas photo · original Claude question",
+      "prompt": "A dog with an acute disc extrusion has a soft, gray, swollen spinal cord over several segments. What does “myelomalacia” mean?",
+      "options": [
+        "Softening (liquefactive necrosis) of the spinal cord",
+        "Loss of myelin with intact, healthy axons",
+        "Inflammation of the spinal cord and meninges",
+        "Excess fluid in a dilated central canal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Myelo- means spinal cord and -malacia means softening: myelomalacia is liquefactive necrosis of the cord, after severe compression, ischemia (e.g. fibrocartilaginous embolism) or trauma. Ascending-descending (progressive) myelomalacia after an acute disc extrusion spreads up and down the cord and is fatal. Myelitis is inflammation, hydromyelia is a dilated central canal and demyelination is myelin loss.",
+      "category": "jeopardy",
+      "difficulty": "Applied",
+      "needsFigure": false,
+      "typedAnswer": {
+        "answers": [
+          "softening",
+          "liquefactive necrosis",
+          "spinal cord softening"
+        ],
+        "unordered": false
+      }
     }
   }
 }
