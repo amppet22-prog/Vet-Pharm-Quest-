@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 if(window.VPQ_NECROPSY_ATLAS_LOADER)return;
-const paths=Array.from({length:6},(_,i)=>'necropsy-atlas-bundle-'+(i+1)+'.js?v=20261216-atlas-orphans');
+const paths=Array.from({length:6},(_,i)=>'necropsy-atlas-bundle-'+(i+1)+'.js?v=20261217-id-repair');
 const base=new URL('.',document.currentScript?.src||document.baseURI);
 let promise=null,complete=false;
 const loaded=new Set();

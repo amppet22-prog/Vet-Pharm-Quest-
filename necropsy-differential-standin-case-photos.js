@@ -5,66 +5,6 @@
    Loads after necropsy-differential-supplemental-cases.js, which resets supplemental entries. Merges, never replaces. */
 (function(){
 const ADD={
-"n69-white-matter": [
-{
-"url": "pathology-course-photos/exam1/L5/malacia-brain-histo.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam1/L5/malacia-brain-histo.jpg",
-"caption": "General example (not this patient) — malacia: liquefied CNS tissue leaves pale, empty spaces (wm = white matter). The same process softens cerebral white matter here.",
-"prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
-"credit": "L5 lecture PDF · slide/page 18 · general example, not this patient",
-"type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
-"n69-centaurea": [
-{
-"url": "pathology-course-photos/exam1/L5/malacia-brain-histo.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam1/L5/malacia-brain-histo.jpg",
-"caption": "General example (not this patient) — malacia: liquefied CNS tissue leaves pale, empty spaces. Here it is bilateral and confined to specific nuclei.",
-"prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
-"credit": "L5 lecture PDF · slide/page 18 · general example, not this patient",
-"type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
-"exam7-navle-n4": [
-{
-"url": "pathology-course-photos/exam1/L5/malacia-brain-histo.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam1/L5/malacia-brain-histo.jpg",
-"caption": "General example (not this patient) — malacia: liquefied CNS tissue leaves pale, empty spaces. Here it is bilateral and confined to specific nuclei.",
-"prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
-"credit": "L5 lecture PDF · slide/page 18 · general example, not this patient",
-"type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
-"exam7-navle-n3": [
-{
-"url": "pathology-course-photos/exam1/L3/red-dead-neurons.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam1/L3/red-dead-neurons.jpg",
-"caption": "General example (not this patient) — ischemic \"red dead\" neurons — shrunken, hypereosinophilic, angular (arrows). Laminar cortical necrosis is made of these.",
-"prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
-"credit": "L3 lecture PDF · slide/page 20 · general example, not this patient",
-"type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
-"n69-selenium-pig": [
-{
-"url": "pathology-course-photos/exam7/L67/neuronal-necrosis.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam7/L67/neuronal-necrosis.jpg",
-"caption": "General example (not this patient) — \"red dead\" (necrotic) neurons (arrows). In this case they are in the ventral horns of the spinal cord.",
-"prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
-"credit": "L67 lecture PDF · slide/page 27 · general example, not this patient",
-"type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
 "n69-edm": [
 {
 "url": "pathology-course-photos/exam7/L67/wallerian.jpg",
@@ -84,18 +24,6 @@ const ADD={
 "caption": "General example (not this patient) — spinal cord white matter with vacuolated, degenerate tracts (arrows).",
 "prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
 "credit": "L67 lecture PDF · slide/page 30 · general example, not this patient",
-"type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
-"n69-wobbler": [
-{
-"url": "pathology-course-photos/exam7/L67/wallerian.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam7/L67/wallerian.jpg",
-"caption": "General example (not this patient) — axonal degeneration with spheroids (arrows) — what chronic compression does to white-matter tracts.",
-"prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
-"credit": "L67 lecture PDF · slide/page 28 · general example, not this patient",
 "type": "histology",
 "lecturePhoto": true,
 "standIn": true
@@ -217,18 +145,6 @@ const ADD={
 "prompt": "General example photo, not this patient. Describe what you see at the cellular level before choosing a diagnosis.",
 "credit": "L32 lecture PDF · slide/page 29 · general example, not this patient",
 "type": "histology",
-"lecturePhoto": true,
-"standIn": true
-}
-],
-"r77-neospora": [
-{
-"url": "pathology-course-photos/exam7/L76/bohv-fetus.jpg",
-"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam7/L76/bohv-fetus.jpg",
-"caption": "General example (not this patient) — an autolyzed aborted bovine fetus. Many infectious abortions look like this, with no specific gross lesion.",
-"prompt": "General example photo, not this patient. Describe the lesion (color, distribution, texture) before choosing a diagnosis.",
-"credit": "L76 lecture PDF · slide/page 33 · general example, not this patient",
-"type": "gross",
 "lecturePhoto": true,
 "standIn": true
 }

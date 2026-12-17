@@ -45,8 +45,6 @@ window.VPQ_ATLAS_LAYER?.add('78',{
   gross:'Mass in the ear canal, locally invasive (through cartilage).',dx:'External ear canal: ceruminous gland adenocarcinoma, invasive',histo:'Neoplastic glands (tubules) in fibrous stroma.',
   why:'Ceruminous (modified apocrine) gland neoplasm; ~50% spread to regional lymph nodes, lungs and liver.',
   notes:'**Slide 15 — external ear tumors:** dogs — sebaceous gland tumors, histiocytomas, plasma cell tumors, mast cell tumors; cats — trichoblastomas, hemangioma/hemangiosarcoma, SCC, ceruminous gland adenocarcinoma.'},
- 'pathx-78-14':{dx:'Eyelid: entropion (inward rolling of the eyelid margin)'},
- 'pathx-78-15':{dx:'Eyelid: ectropion (outward eversion of the eyelid margin)'},
  'pathx-78-16':{title:'Otitis media (pigs and ruminants)',photos:[['otitis-media.jpg','Suppurative otitis media — tympanic bullae (b) full of exudate.'],['otitis-media-2.jpg','Bulla filled with yellow material.']],keys:[['L78-p18.jpg','slide 18'],['L78-p19.jpg','slide 19']],
   visualClue:'Head tilt + facial paralysis + drooping ear; bulla full of tan-yellow pus (normally an empty, clear space); usually one side.',
   gross:'Unilateral > bilateral; middle ear distended with tan-yellow mucoid to inspissated material; ± bone lysis.',dx:'Tympanic bulla: otitis media, suppurative',histo:'Suppurative inflammation of the middle-ear mucosa.',

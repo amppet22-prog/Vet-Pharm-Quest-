@@ -1091,8 +1091,8 @@ const QS={
 "lecture": "57",
 "prompt": "Several shelter dogs die within hours with hemoptysis; lungs are diffusely dark red-black and hemorrhagic. Which bacterium?",
 "options": [
-"Bordetella bronchiseptica (kennel cough)",
-"Mycoplasma cynos (CIRDC)",
+"Bordetella bronchiseptica (tracheobronchitis)",
+"Mycoplasma cynos (mild bronchitis)",
 "Pasteurella multocida (opportunist)",
 "Streptococcus equi subsp. zooepidemicus"
 ],
