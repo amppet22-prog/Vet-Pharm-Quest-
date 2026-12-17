@@ -108,7 +108,7 @@ const data={
   {x:48.3,y:35.8,w:7.6,h:13,walk:52.1,label:'Blood Gas',hint:'Blood gas and acid-base interpretation',action:'advancedGas'},
   {x:56.2,y:35.8,w:7.8,h:13,walk:60.1,label:'Urinalysis',hint:'Urine sediment, crystals and casts',action:'advancedUrine'},
   {x:64.3,y:35.8,w:8.7,h:13,walk:68.65,label:'Specialty Assays',hint:'Send-out and endocrine tests: ACTH stim, LDDST, thyroid, fructosamine',action:'vpqStationSpecialty'},
-  {x:73.3,y:35.8,w:9.5,h:13,walk:78.05,label:'Fecal Diagnostics',hint:'Sample collection and diagnostic handling practice',action:'vpqClassicSamples'},
+  {x:73.3,y:35.8,w:9.5,h:13,walk:78.05,label:'Fecal Diagnostics',hint:'Parasitology atlas, fecal diagnostics and patient cases',action:'vpqParasitologyHub'},
   {x:42.5,y:50,w:7.5,h:15,walk:46.25,label:'Microscope · Hematology',hint:'Blood smears: RBCs, WBCs, platelets, parasites, artifacts',action:'vpqBenchSmear'},
   {x:66.3,y:50.5,w:7,h:14,walk:69.8,label:'Microscope · Cytology & urine sediment',hint:'Aspirates, fluids, infectious agents and urine sediment',action:'vpqCytologyScope'},
   {x:2.8,y:28.3,w:12,h:5.7,walk:8.8,label:'Case Files',hint:'Clinical Case Center: guided to independent patient cases',action:'vpqCaseCenter'}
