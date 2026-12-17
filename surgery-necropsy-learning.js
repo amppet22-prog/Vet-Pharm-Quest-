@@ -132,6 +132,10 @@ function diseaseSamplingFinal(){return specimenReference('Disease clues · Neuro
 ['Polioencephalomalacia · ruminants','Cerebral cortical histology can reveal laminar neuronal necrosis; cortical autofluorescence may support lesion recognition.','The lesion pattern does not establish thiamine deficiency as the sole cause. Exposure history and directed ancillary testing help distinguish metabolic and toxic causes.'],
 ['Fasciola hepatica · ruminants','Chronic cholangitis with thickened bile ducts suggests adult flukes; correlate biliary examination, histology and fecal egg detection when appropriate.','Eggs reach feces through bile; immature migrating flukes may cause injury before egg shedding.']
 ])}
+function diseaseSamplingProtozoal(){return specimenReference('Disease clues · Protozoal disease','Textbooks: Georgis, Parasitology for Veterinarians, 10th ed., ch. 8, Fig. 8-28 and ch. 3, p. 108; Zachary &amp; McGavin, ch. 14, Figs. 14.82–14.83.',[
+['Rabbit hepatic coccidiosis · Eimeria stiedae','Hepatic white foci and proliferative biliary lesions: histology of affected liver can reveal developmental stages within bile duct epithelium.','Unlike intestinal rabbit coccidiosis, the key tissue compartment is biliary epithelium. Gross white foci alone are not diagnostic.'],
+['Equine protozoal myeloencephalitis','Neurologic deficits with multifocal CNS disease; postmortem histology of relevant spinal cord and brain regions, including brainstem, may demonstrate protozoa in associated lesions. Antemortem antibody testing of serum and CSF can support diagnosis.','Serum antibody alone does not establish neurologic disease. Organisms may be difficult to find; interpret results with localization, pathology and other differentials.']
+])}
 function specimenPrep(){
  stationGroup='necropsy';
  run={name:'specimen',list:[],i:0,choice:null,order:null,score:0};
@@ -147,6 +151,7 @@ function specimenPrep(){
  diseaseSamplingCourse()+
  diseaseSamplingAncillary()+
  diseaseSamplingFinal()+
+ diseaseSamplingProtozoal()+
  '<p class="tiny">Educational overview; exact sample quantity, site, preservative, shipping temperature and regulatory requirements vary by test, pathogen, laboratory and species.</p>'+
  '<div class="buttonrow">'+btn('start-bio','☣️ Biosafety &amp; Biosecurity')+'</div>');
 }
