@@ -128,6 +128,10 @@ function diseaseSamplingAncillary(){return specimenReference('Disease clues · L
 ['Lymphoma versus reactive lymphoid hyperplasia','Lymph node cytology assesses cell populations; histology may be needed when small or intermediate lymphocytes predominate.','Architecture is not fully represented by cytology. A heterogeneous lymphoid population is different from a nearly uniform atypical population, but overlap exists.'],
 ['Lymphoma classification','Coordinate specimen requirements for immunophenotyping, flow cytometry or PCR for antigen receptor rearrangements (PARR).','Clonality supports but does not independently prove malignancy; reactive clonal populations can occur. Interpret alongside morphology and clinical findings.']
 ])}
+function diseaseSamplingFinal(){return specimenReference('Disease clues · Neurologic and hepatobiliary','Textbook: Zachary &amp; McGavin, ch. 14, Figs. 14.94–14.98; ch. 8, Fig. 8.58, pp. 519–520.',[
+['Polioencephalomalacia · ruminants','Cerebral cortical histology can reveal laminar neuronal necrosis; cortical autofluorescence may support lesion recognition.','The lesion pattern does not establish thiamine deficiency as the sole cause. Exposure history and directed ancillary testing help distinguish metabolic and toxic causes.'],
+['Fasciola hepatica · ruminants','Chronic cholangitis with thickened bile ducts suggests adult flukes; correlate biliary examination, histology and fecal egg detection when appropriate.','Eggs reach feces through bile; immature migrating flukes may cause injury before egg shedding.']
+])}
 function specimenPrep(){
  stationGroup='necropsy';
  run={name:'specimen',list:[],i:0,choice:null,order:null,score:0};
@@ -142,6 +146,7 @@ function specimenPrep(){
  diseaseSampling()+
  diseaseSamplingCourse()+
  diseaseSamplingAncillary()+
+ diseaseSamplingFinal()+
  '<p class="tiny">Educational overview; exact sample quantity, site, preservative, shipping temperature and regulatory requirements vary by test, pathogen, laboratory and species.</p>'+
  '<div class="buttonrow">'+btn('start-bio','☣️ Biosafety &amp; Biosecurity')+'</div>');
 }
