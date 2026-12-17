@@ -1,5 +1,5 @@
 /* Exam 4 (L42–49) photo questions for atlas topics that had no photo question yet (Phase 3 of the pathology coverage plan).
-   Part 1: L42–45 (endocrine, hemolymphatic). Adds to the "Photo ID (lecture photos)" section of each lecture in the MCQ center. */
+   Part 1: L42–45 (endocrine, hemolymphatic); part 2: L46–49 (muscle, bone, joints). Adds to the "Photo ID (lecture photos)" section of each lecture in the MCQ center. */
 (function(){'use strict';
 const QS={
 "42": [
@@ -806,6 +806,1001 @@ const QS={
 "atlasCard": "vpq-path-l45-section-15",
 "difficulty": "photo ID",
 "source": "Pathology L45 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"46": [
+{
+"id": "photo-e4-46-01",
+"lecture": "46",
+"prompt": "A whippet is far more heavily muscled than its littermate (right), with no disease. What is the cause?",
+"options": [
+"Anabolic steroid administration",
+"Hypothyroid myopathy with swelling",
+"Myostatin mutation (inherited hypertrophy)",
+"Pseudohypertrophy of muscular dystrophy"
+],
+"correctIndex": 2,
+"explanation": "\"Bully\" whippets and Belgian Blue/Piedmontese \"double-muscled\" cattle carry loss-of-function myostatin mutations; myostatin normally limits muscle growth, so muscles hypertrophy (and in cattle there is also hyperplasia). It is not a disease lesion, although calving difficulty occurs in cattle.",
+"topic": "Myostatin hypertrophy",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/hypertrophy-dogs.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-4",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-02",
+"lecture": "46",
+"prompt": "A horse recovering from a long anesthesia on its side cannot rise; the down-side triceps has a pale, demarcated area of dead muscle. What caused it?",
+"options": [
+"Vitamin E/selenium deficiency myopathy",
+"Clostridial myositis from injection",
+"Ionophore toxicity from contaminated feed",
+"Compression ischemia (post-anesthetic myopathy)"
+],
+"correctIndex": 3,
+"explanation": "Prolonged recumbency compresses muscle within its fascial compartment, so pressure exceeds capillary perfusion and the muscle infarcts (post-anesthetic myopathy, downer cows). It is locally extensive on the dependent side, unlike multifocal nutritional or toxic myopathies.",
+"topic": "Ischemic myopathy",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/ischemic-myopathy.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-5",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-03",
+"lecture": "46",
+"prompt": "A lamb died suddenly; the opened heart has pale white streaks in the myocardium. Which deficiency is classic?",
+"options": [
+"Vitamin E/selenium",
+"Copper and cobalt",
+"Thiamine (B1)",
+"Vitamin D3"
+],
+"correctIndex": 0,
+"explanation": "Vitamin E/selenium deficiency (white muscle disease) causes oxidative myonecrosis with mineralization (pale, chalky streaks) in heart and skeletal muscle of young ruminants and foals. Cardiac lesions cause sudden death; skeletal lesions cause stiffness and recumbency.",
+"topic": "Nutritional myopathy (heart)",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/vite-heart.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-6",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-04",
+"lecture": "46",
+"prompt": "Horses fed a cattle ration develop sudden death and heart failure; muscles have pale streaks and histology shows necrotic fibers. Which toxin is most likely?",
+"options": [
+"Gossypol (cottonseed)",
+"Ionophores (monensin)",
+"Cantharidin (beetles)",
+"Selenium excess"
+],
+"correctIndex": 1,
+"explanation": "Ionophores (monensin, lasalocid) are feed additives for cattle and poultry; horses are extremely sensitive. They disrupt ion gradients, causing myocardial and skeletal myonecrosis and later fibrosis. Gossypol also causes cardiomyopathy (pigs, calves); cantharidin causes GI/urinary erosions.",
+"topic": "Ionophore toxicosis",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/ionophore-muscle.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-7",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-05",
+"lecture": "46",
+"prompt": "Urine samples collected over time from a captured wild animal darken from yellow to dark brown. What is darkening the urine?",
+"options": [
+"Bilirubin from acute liver failure",
+"Hemoglobin from immune hemolysis",
+"Myoglobin from muscle necrosis",
+"Porphyrins from lead poisoning"
+],
+"correctIndex": 2,
+"explanation": "Capture (exertional) myopathy: stress and extreme exertion cause lactic acidosis, hyperthermia and widespread rhabdomyolysis; released myoglobin colors urine dark brown and damages renal tubules (myoglobinuric nephrosis). Equine exertional rhabdomyolysis is the same process.",
+"topic": "Capture/exertional myopathy",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/capture-myopathy.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-8",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-06",
+"lecture": "46",
+"prompt": "A cyst full of tiny organisms sits inside a myofiber with NO inflammation around it, found at slaughter. What is the best interpretation?",
+"options": [
+"Trichinella — zoonotic and reportable",
+"Toxoplasma — acute myositis",
+"Neospora — causes abortion",
+"Sarcocystis — usually incidental"
+],
+"correctIndex": 3,
+"explanation": "Sarcocysts are common incidental findings in herbivore muscle (intermediate hosts; carnivores are definitive hosts). Without inflammation they cause no disease; degenerating cysts can trigger eosinophilic myositis. Trichinella larvae are coiled within a nurse cell; Toxoplasma/Neospora cause myositis with necrosis.",
+"topic": "Sarcocysts",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/sarcocyst.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-9",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-07",
+"lecture": "46",
+"prompt": "A dog has generalized weakness, muscle pain and high CK; biopsy shows lymphocytes surrounding and invading myofibers. What is the diagnosis?",
+"options": [
+"Immune-mediated polymyositis",
+"X-linked muscular dystrophy",
+"Denervation atrophy (grouped)",
+"Nutritional (vitamin E) myopathy"
+],
+"correctIndex": 0,
+"explanation": "Lymphocytes surrounding and invading muscle fibers = immune-mediated myositis (polymyositis; masticatory muscle myositis if limited to 2M fibers). Rule out infections (Toxoplasma, Neospora) and paraneoplastic causes (thymoma, lymphoma). Dystrophy shows cycles of necrosis and regeneration without lymphocytic attack.",
+"topic": "Immune-mediated myositis",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/immune-myositis-histo.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-10",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-08",
+"lecture": "46",
+"prompt": "A dog has rapidly ascending flaccid paralysis but normal sensation; at necropsy no muscle or nerve lesion is found. An engorged tick is found on the neck. What is the mechanism?",
+"options": [
+"Borrelia from the tick inflames the nerve roots",
+"Salivary neurotoxin blocks acetylcholine release",
+"Tick-borne anemia starves muscle of oxygen",
+"Antibodies against acetylcholine receptors"
+],
+"correctIndex": 1,
+"explanation": "Tick paralysis (Dermacentor, Ixodes holocyclus) is a neurotoxin that impairs acetylcholine release, causing flaccid paralysis with no gross or histologic lesion. Removing the tick usually leads to rapid recovery (except I. holocyclus). Differentials: botulism, coonhound paralysis, myasthenia gravis.",
+"topic": "Tick paralysis",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/tick.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-13",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-46-09",
+"lecture": "46",
+"prompt": "A young dog has a pink, fleshy mass on the tongue; neoplastic cells are desmin and myoglobin positive with some cross-striations. What is it?",
+"options": [
+"Squamous cell carcinoma",
+"Granular cell tumor",
+"Rhabdomyosarcoma",
+"Oral papilloma"
+],
+"correctIndex": 2,
+"explanation": "Rhabdomyosarcoma is a malignant skeletal muscle tumor, often in young animals (tongue, larynx, bladder in young large-breed dogs as botryoid type); IHC: desmin, myoglobin, myogenin. Laryngeal rhabdomyoma is the benign counterpart in dogs.",
+"topic": "Rhabdomyosarcoma",
+"courseReferenceImage": "pathology-course-photos/exam4/L46/rhabdo-tongue.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l46-section-14",
+"difficulty": "photo ID",
+"source": "Pathology L46 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"47": [
+{
+"id": "photo-e4-47-01",
+"lecture": "47",
+"prompt": "A cow had an injection 2 days ago and now has a hot, crepitant swelling; muscle is dark red-black, hemorrhagic and gassy. Which disease, as opposed to blackleg?",
+"options": [
+"Blackleg (endogenous spores in young cattle)",
+"Black disease (C. novyi in liver)",
+"Enterotoxemia (C. perfringens type D)",
+"Malignant edema (wound-associated clostridial myositis)"
+],
+"correctIndex": 3,
+"explanation": "Malignant edema follows contamination of a wound or injection site by Clostridium septicum, C. chauvoei, C. sordellii, C. novyi or C. perfringens: spreading necrotizing, emphysematous cellulitis and myositis. Blackleg (C. chauvoei) arises from latent spores in muscle without a wound, typically in young well-grown cattle.",
+"topic": "Malignant edema",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/malignant-edema.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-0",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-02",
+"lecture": "47",
+"prompt": "A 2-week-old foal cannot nurse and is recumbent; the tongue, masseter and limb muscles are pale and chalky. Which deficiency fits?",
+"options": [
+"Vitamin E/selenium deficiency",
+"Copper deficiency (swayback)",
+"Thiamine deficiency (PEM)",
+"Iodine deficiency (goiter)"
+],
+"correctIndex": 0,
+"explanation": "Equine nutritional myodegeneration (white muscle disease) in foals from selenium-deficient areas: myonecrosis with mineralization of skeletal (including tongue and masticatory, causing dysphagia) and cardiac muscle. Steatitis can accompany it.",
+"topic": "Nutritional myopathy in foals",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/foal-vite.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-4",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-03",
+"lecture": "47",
+"prompt": "A horse that survived the acute illness after eating poultry feed later develops heart failure; the myocardium is pale and mottled with fibrosis. What was the toxin?",
+"options": [
+"White snakeroot (tremetone)",
+"Monensin (ionophore)",
+"Yew (taxine)",
+"Oleander (cardiac glycosides)"
+],
+"correctIndex": 1,
+"explanation": "Horses are ~10x more sensitive to monensin than cattle. Acute myocardial necrosis causes sudden death; survivors develop myocardial fibrosis and later heart failure or poor performance. Yew and oleander cause sudden cardiac death without the subacute fibrosis pattern; snakeroot causes myonecrosis too but is a plant.",
+"topic": "Equine ionophore toxicosis",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/ionophore-horse.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-5",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-04",
+"lecture": "47",
+"prompt": "A heavily muscled Quarter Horse has episodes of muscle fasciculation and weakness after eating alfalfa; muscles look normal at necropsy. What is the defect?",
+"options": [
+"Glycogen storage disease (PSSM)",
+"Selenium deficiency myopathy",
+"Sodium channel mutation (HYPP)",
+"RYR1 mutation (malignant hyperthermia)"
+],
+"correctIndex": 2,
+"explanation": "HYPP is an autosomal dominant sodium channel (SCN4A) mutation traced to the stallion \"Impressive\"; high-potassium feeds (alfalfa) trigger episodes of fasciculation, weakness and collapse, with no gross lesion. PSSM is a glycogen storage myopathy with exertional rhabdomyolysis.",
+"topic": "HYPP",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/hypp-muscles.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-6",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-05",
+"lecture": "47",
+"prompt": "A cow has a large, fluctuant swelling on the hindlimb that drains thick pus. Which bacterium is the most common cause of abscesses in cattle?",
+"options": [
+"Clostridium chauvoei",
+"Mycobacterium bovis",
+"Actinomyces bovis",
+"Trueperella pyogenes"
+],
+"correctIndex": 3,
+"explanation": "Trueperella (formerly Arcanobacterium) pyogenes is the classic pyogenic bacterium of ruminants: abscesses, liver abscesses (with Fusobacterium), mastitis, endometritis, septic arthritis. C. chauvoei causes blackleg; Actinomyces bovis causes lumpy jaw (bone).",
+"topic": "Trueperella abscess",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/trueperella-cow.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-9",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-06",
+"lecture": "47",
+"prompt": "A cow drools and cannot prehend; the tongue is hard and swollen, and the cut surface shows many pale pyogranulomas. Which agent is it, and how does it differ from lumpy jaw?",
+"options": [
+"A. lignieresii (soft tissue); lumpy jaw is bone (A. bovis)",
+"A. bovis (tongue); lumpy jaw is soft tissue",
+"F. necrophorum (tongue); lumpy jaw is bone",
+"M. bovis (tongue); lumpy jaw is skin"
+],
+"correctIndex": 0,
+"explanation": "Wooden tongue = Actinobacillus lignieresii (gram-negative), pyogranulomatous glossitis with sulfur granules, entering through mucosal wounds. Lumpy jaw = Actinomyces bovis (gram-positive), pyogranulomatous osteomyelitis of the mandible/maxilla. \"Actinobacillus = soft tissue, Actinomyces = bone.\"",
+"topic": "Wooden tongue",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/wooden-tongue.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-10",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-07",
+"lecture": "47",
+"prompt": "A goat falls over stiff when startled and recovers within seconds; there are no gross muscle lesions. What is the defect?",
+"options": [
+"Sodium channel mutation (HYPP)",
+"Chloride channel mutation (myotonia congenita)",
+"Acetylcholine receptor antibodies (myasthenia gravis)",
+"Ryanodine receptor mutation (malignant hyperthermia)"
+],
+"correctIndex": 1,
+"explanation": "\"Fainting\" (myotonic) goats inherit a muscle chloride channel (CLCN1) defect: muscle membranes stay excitable, so contraction persists (myotonia) after a startle; consciousness is normal. Muscles may be hypertrophied but have no specific lesion.",
+"topic": "Myotonia congenita",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/fainting-goat.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-12",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-08",
+"lecture": "47",
+"prompt": "A pig died during transport with hyperthermia and rigidity; its muscle is pale, soft and wet (exudative). What is the underlying defect?",
+"options": [
+"Vitamin E/selenium deficiency",
+"SCN4A sodium channel mutation",
+"RYR1 mutation (malignant hyperthermia)",
+"Clostridial myositis from transport"
+],
+"correctIndex": 2,
+"explanation": "Porcine stress syndrome/malignant hyperthermia: a RYR1 (halothane gene) mutation releases too much calcium in muscle under stress or halothane, causing rigidity, hyperthermia, lactic acidosis and death. Post-mortem acidification at high temperature gives pale, soft, exudative (PSE) pork.",
+"topic": "Porcine stress syndrome",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/pss-muscle.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-14",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-09",
+"lecture": "47",
+"prompt": "A young male Golden Retriever has progressive weakness, stiff gait and very high CK; muscles show repeated necrosis and regeneration with fibrosis. Which protein is missing?",
+"options": [
+"Myostatin",
+"Acetylcholine receptor",
+"Ryanodine receptor",
+"Dystrophin"
+],
+"correctIndex": 3,
+"explanation": "Golden Retriever muscular dystrophy is X-linked (males), caused by absent dystrophin, which anchors the muscle membrane; fibers tear with contraction, causing cycles of necrosis/regeneration, mineralization and fibrosis — the canine model of Duchenne dystrophy.",
+"topic": "Muscular dystrophy",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/dmd-dog.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-15",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-47-10",
+"lecture": "47",
+"prompt": "An older cat with chronic kidney disease has neck ventroflexion and muscle weakness; muscles look normal grossly. Which blood finding explains this?",
+"options": [
+"Low potassium",
+"High calcium",
+"Low glucose",
+"High sodium"
+],
+"correctIndex": 0,
+"explanation": "Hypokalemic polymyopathy in cats (from renal potassium loss in CKD, low-K diets, or hyperaldosteronism) causes generalized weakness with classic neck ventroflexion and high CK, usually without gross lesions. It responds to potassium supplementation.",
+"topic": "Hypokalemic polymyopathy",
+"courseReferenceImage": "pathology-course-photos/exam4/L47/hypokalemia-cat.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l47-section-17",
+"difficulty": "photo ID",
+"source": "Pathology L47 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"48": [
+{
+"id": "photo-e4-48-01",
+"lecture": "48",
+"prompt": "A joint surface shows an area where cartilage is lost and red subchondral bone is exposed (h). What is this stage of degenerative joint disease?",
+"options": [
+"Normal, intact articular cartilage",
+"Ulceration exposing subchondral bone",
+"Osteochondritis dissecans cartilage flap",
+"Fibrinous arthritis with exudate"
+],
+"correctIndex": 1,
+"explanation": "DJD progresses from fibrillation (roughened cartilage) to erosion and full-thickness ulceration exposing subchondral bone; with continued use the bone becomes polished (eburnation). Osteophytes and villous synovial hyperplasia follow. OCD is a cartilage flap in a young animal; fibrinous arthritis has fibrin exudate.",
+"topic": "Degenerative joint disease",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/cartilage-ulcer.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-3",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-48-02",
+"lecture": "48",
+"prompt": "A calf born with brachygnathia has long bones with NO marrow cavity — filled with dense bone. Which cell has failed?",
+"options": [
+"Osteoblasts (failure of bone formation)",
+"Chondrocytes (failure of growth plate)",
+"Osteoclasts (failure of bone resorption)",
+"Fibroblasts (failure of collagen)"
+],
+"correctIndex": 2,
+"explanation": "Osteopetrosis is failure of osteoclastic resorption, so primary spongiosa is not remodeled and the medullary cavity fills with bone; bones are dense but brittle, and marrow space is lost (anemia). Inherited in Angus calves; BVDV infection in utero can cause a similar lesion.",
+"topic": "Osteopetrosis",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/osteopetrosis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-4",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-48-03",
+"lecture": "48",
+"prompt": "A young puppy has multiple fractures with minimal trauma; the long bones are thin and fragile, and teeth are pink/translucent. What is the defect?",
+"options": [
+"Vitamin D deficiency (rickets)",
+"Osteoclast failure (osteopetrosis)",
+"Excess PTH (fibrous osteodystrophy)",
+"Type I collagen defect (osteogenesis imperfecta)"
+],
+"correctIndex": 3,
+"explanation": "Osteogenesis imperfecta is an inherited defect in type I collagen (COL1A1/COL1A2), the main matrix of bone, dentin, tendon and sclera: thin, fragile bones that fracture easily, plus dentinogenesis imperfecta (pink teeth). Rickets is a mineralization defect with wide physes.",
+"topic": "Osteogenesis imperfecta",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/osteogenesis-imperfecta.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-5",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-48-04",
+"lecture": "48",
+"prompt": "A Suffolk lamb has abnormally long, angular, bent limbs and a twisted spine. What is the condition?",
+"options": [
+"Inherited chondrodysplasia (spider lamb)",
+"Lupine-induced arthrogryposis",
+"Rickets (vitamin D deficiency)",
+"Copper deficiency (swayback)"
+],
+"correctIndex": 0,
+"explanation": "Spider lamb syndrome is an inherited chondrodysplasia (FGFR3 mutation) in black-faced breeds (Suffolk, Hampshire): long, angular limbs, spinal deformity and flattened sternebrae from abnormal growth cartilage. Arthrogryposis gives fixed flexed joints.",
+"topic": "Spider lamb",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/spider-lamb.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-6",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-48-05",
+"lecture": "48",
+"prompt": "In a young pig, a focus of necrotic cartilage (arrowheads) lies deep in the epiphyseal cartilage, invisible grossly. Which earliest stage of osteochondrosis is this?",
+"options": [
+"Osteochondrosis manifesta",
+"Osteochondrosis latens",
+"Osteochondritis dissecans",
+"Degenerative joint disease"
+],
+"correctIndex": 1,
+"explanation": "Osteochondrosis starts with ischemic necrosis of growth cartilage when its blood supply fails: latens = microscopic focus only; manifesta = visible delay of ossification (retained cartilage); dissecans = a cleft reaches the surface and forms a flap (joint mouse).",
+"topic": "Osteochondrosis latens",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/oc-latens-histo.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-7",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-48-06",
+"lecture": "48",
+"prompt": "A young, fast-growing Thoroughbred has symmetric hindlimb ataxia worse than forelimb; cervical vertebrae are malformed and narrow the canal. What is the diagnosis?",
+"options": [
+"Equine protozoal myeloencephalitis",
+"Equine degenerative myeloencephalopathy",
+"Cervical vertebral stenotic myelopathy (wobbler)",
+"Equine herpesvirus myeloencephalopathy"
+],
+"correctIndex": 2,
+"explanation": "Wobbler syndrome: malformation, malarticulation and stenosis of cervical vertebrae compress the spinal cord (focal myelomalacia at the site). Seen in young fast-growing horses (developmental orthopedic disease) and large dogs (Great Dane, Doberman). EPM is asymmetric; EDM is diffuse degeneration without compression.",
+"topic": "Wobbler syndrome",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/wobbler-vertebrae.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-10",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-48-07",
+"lecture": "48",
+"prompt": "A dog has warm, swollen distal limbs; the bones have rough, palisading periosteal new bone along the diaphyses. Where should you look for the cause?",
+"options": [
+"The pituitary (growth hormone tumor)",
+"The parathyroids (chief cell adenoma)",
+"The kidneys (chronic renal failure)",
+"The thorax (lung tumor or other mass)"
+],
+"correctIndex": 3,
+"explanation": "Hypertrophic osteopathy is periosteal new bone on the distal limbs secondary to a thoracic (or sometimes abdominal) mass — lung tumors, metastases, abscesses, Spirocerca. It resolves if the mass is removed. Hypertrophic OsteoDYSTROPHY is a different, metaphyseal disease of young large-breed dogs.",
+"topic": "Hypertrophic osteopathy",
+"courseReferenceImage": "pathology-course-photos/exam4/L48/hypertrophic-osteopathy.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l48-section-11",
+"difficulty": "photo ID",
+"source": "Pathology L48 lecture photo · original Claude question (2026-12-17)"
+}
+],
+"49": [
+{
+"id": "photo-e4-49-01",
+"lecture": "49",
+"prompt": "An old, poorly fed ewe has vertebrae with thin cortices and sparse, thin trabeculae, but the bone that remains is normally mineralized. What is this?",
+"options": [
+"Osteoporosis (reduced bone mass, normal mineralization)",
+"Osteomalacia (poorly mineralized osteoid)",
+"Osteopetrosis (excess bone)",
+"Fibrous osteodystrophy (bone replaced by fibrous tissue)"
+],
+"correctIndex": 0,
+"explanation": "Osteoporosis/osteopenia = less bone of normal composition (starvation, protein deficiency, disuse, aging, copper deficiency, glucocorticoids). Osteomalacia/rickets = inadequate mineralization; fibrous osteodystrophy = PTH-driven resorption with fibrous replacement.",
+"topic": "Osteoporosis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/osteoporosis-vertebra.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-0",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-02",
+"lecture": "49",
+"prompt": "A lamb with tail docking wounds develops hind-limb paresis; a vertebral body contains a necrotic, purulent focus compressing the cord. How did bacteria most likely reach the bone?",
+"options": [
+"Direct spread from the intestine",
+"Hematogenous spread (bacteremia) to the vertebral body",
+"Ascending along the spinal nerves",
+"Penetration from the skin over the spine"
+],
+"correctIndex": 1,
+"explanation": "Vertebral osteomyelitis in young animals is usually hematogenous (from navel ill, tail docking, castration or other bacteremia; often Trueperella pyogenes in ruminants). Bacteria lodge in the slow-flowing vascular loops of the vertebral body; the abscess can compress the spinal cord.",
+"topic": "Vertebral osteomyelitis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/vertebral-osteomyelitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-3",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-03",
+"lecture": "49",
+"prompt": "An old dog has a firm, nodular mass on the skull; on cut section it is multilobulated and gritty. What is the tumor?",
+"options": [
+"Osteosarcoma of the skull",
+"Craniomandibular osteopathy",
+"Multilobular tumor of bone",
+"Osteoma (benign, smooth)"
+],
+"correctIndex": 2,
+"explanation": "Multilobular tumor of bone arises on flat bones of the skull (calvaria, zygomatic arch) of older medium-large dogs; it is lobulated with cartilage and bone matrix, grows slowly and invades locally; it may metastasize to lungs late. CMO is a non-neoplastic proliferation in young terriers.",
+"topic": "Multilobular tumor of bone",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/mlo-skull.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-7",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-04",
+"lecture": "49",
+"prompt": "A dog with chronic unilateral nasal discharge has a lobulated, glistening mass filling the nasal cavity. Histology shows neoplastic cartilage. Which mesenchymal nasal tumor is most common?",
+"options": [
+"Osteosarcoma",
+"Fibrosarcoma",
+"Hemangiosarcoma",
+"Chondrosarcoma"
+],
+"correctIndex": 3,
+"explanation": "Chondrosarcoma is the most common mesenchymal tumor of the canine nasal cavity (carcinoma is the most common overall). It is locally destructive, recurs, and metastasizes late. Chondrosarcomas also arise on flat bones (ribs, pelvis) and in sheep.",
+"topic": "Nasal chondrosarcoma",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/chondrosarcoma-nasal.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-8",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-05",
+"lecture": "49",
+"prompt": "A young horse has a firm, well-demarcated, expansile mass of the rostral mandible. Which benign tumor is typical here?",
+"options": [
+"Ossifying fibroma",
+"Osteosarcoma",
+"Squamous cell carcinoma",
+"Ameloblastoma"
+],
+"correctIndex": 0,
+"explanation": "Ossifying fibroma is a benign fibro-osseous tumor of the rostral mandible of young horses: fibrous stroma with spicules of woven bone rimmed by osteoblasts. It is expansile but well circumscribed, unlike osteosarcoma or SCC.",
+"topic": "Ossifying fibroma",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/ossifying-fibroma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-9",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-06",
+"lecture": "49",
+"prompt": "A calf with an infected navel has a swollen, hot joint containing thick pus with synovial proliferation and eroded cartilage. What is the most likely route of infection?",
+"options": [
+"Inherited joint malformation of calves",
+"Hematogenous from the umbilicus (joint ill)",
+"Immune-mediated (type III) polyarthritis",
+"Degenerative joint disease from overuse"
+],
+"correctIndex": 1,
+"explanation": "Septic (suppurative) polyarthritis in neonates usually comes from bacteremia after omphalitis or failure of passive transfer (\"joint ill\"): Trueperella, E. coli, Streptococcus, Erysipelothrix in pigs. Pus and cartilage erosion distinguish it from non-infectious arthritis.",
+"topic": "Suppurative arthritis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/suppurative-arthritis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-12",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-07",
+"lecture": "49",
+"prompt": "An old bull has bony spurs bridging the ventral margins of several lumbar vertebrae. What is this lesion?",
+"options": [
+"Discospondylitis",
+"Vertebral osteomyelitis",
+"Ankylosing spondylosis",
+"Multiple myeloma"
+],
+"correctIndex": 2,
+"explanation": "Spondylosis deformans/ankylosing spondylosis: degenerative osteophytes form at the ventral and lateral margins of vertebral bodies and can fuse them (common in old bulls and dogs). It is usually non-inflammatory and often incidental, though fractures of bridges or nerve impingement can cause pain.",
+"topic": "Spondylosis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/ankylosing-spondylosis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-15",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-08",
+"lecture": "49",
+"prompt": "A 5-month-old West Highland White Terrier has painful jaws and can barely open its mouth; there is thick, irregular periosteal bone on the mandible and tympanic bullae. What is it?",
+"options": [
+"Multilobular tumor of bone",
+"Renal secondary hyperparathyroidism",
+"Masticatory muscle myositis",
+"Craniomandibular osteopathy"
+],
+"correctIndex": 3,
+"explanation": "Craniomandibular osteopathy is a bilateral, symmetric, self-limiting proliferation of periosteal bone on the mandible and skull of young terriers (Westie, Scottie, Cairn), often regressing after growth stops. Rubber jaw (renal hyperparathyroidism) makes bones soft and fibrous instead.",
+"topic": "Craniomandibular osteopathy",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/cmo-skull.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-16",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-09",
+"lecture": "49",
+"prompt": "A 9-month-old German Shepherd has shifting-leg lameness and pain on long-bone palpation. Bones show increased densities in the medullary cavity (arrows). What is the diagnosis?",
+"options": [
+"Panosteitis",
+"Hypertrophic osteodystrophy",
+"Osteosarcoma",
+"Hypertrophic osteopathy"
+],
+"correctIndex": 0,
+"explanation": "Panosteitis (\"growing pains\") in young large-breed dogs: fat in the medullary cavity is replaced by fibrous tissue and woven bone, giving patchy medullary density; lameness shifts between legs and resolves with age. HOD affects metaphyses; HO affects periosteum; osteosarcoma is destructive and in older dogs.",
+"topic": "Panosteitis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/panosteitis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-18",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-10",
+"lecture": "49",
+"prompt": "A small-breed dog under 1 year old has progressive hindlimb lameness; one femoral head is collapsed and misshapen (right) compared with normal. What is the mechanism?",
+"options": [
+"Hip dysplasia from joint laxity",
+"Ischemic necrosis of the femoral head",
+"Septic arthritis of the hip",
+"Osteosarcoma of the proximal femur"
+],
+"correctIndex": 1,
+"explanation": "Legg–Calvé–Perthes disease: loss of blood supply to the femoral capital epiphysis in young toy/small breeds causes osteonecrosis, collapse and deformity, then DJD. Hip dysplasia is a large-breed laxity disorder with a shallow acetabulum and secondary DJD.",
+"topic": "Legg–Calvé–Perthes",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/lcp-femoral-head.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-20",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-11",
+"lecture": "49",
+"prompt": "In this bone, a fragment of dead bone is separated from living bone by a zone of granulation tissue/pus. What is the fragment called, and what surrounds it if new bone forms around it?",
+"options": [
+"Involucrum; sequestrum",
+"Osteophyte; enthesophyte",
+"Sequestrum; involucrum",
+"Callus; cloaca"
+],
+"correctIndex": 2,
+"explanation": "A sequestrum is avascular dead bone separated from viable bone (common after trauma or osteomyelitis); new reactive bone that forms around it is the involucrum, and a draining channel through it is a cloaca. Sequestra must usually be removed for healing.",
+"topic": "Sequestrum",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/sequestrum.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-21",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-12",
+"lecture": "49",
+"prompt": "A newborn calf has fixed, contracted, twisted limbs. Which group of causes should you consider?",
+"options": [
+"Vitamin E/selenium deficiency after birth",
+"Septic arthritis acquired after birth",
+"Rickets from vitamin D deficiency",
+"In utero viruses, teratogenic plants or genetics"
+],
+"correctIndex": 3,
+"explanation": "Arthrogryposis (congenital joint contracture) results from reduced fetal movement — often from fetal neuromuscular damage by in utero viruses (Akabane, Cache Valley, Schmallenberg, bluetongue), teratogenic plants (lupine alkaloids — \"crooked calf\"), or inherited defects. It is present at birth.",
+"topic": "Arthrogryposis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/arthrogryposis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-22",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-13",
+"lecture": "49",
+"prompt": "A horse on a diet of grain and oxalate-rich grass has bilateral swelling of the facial bones. Which mechanism?",
+"options": [
+"Nutritional secondary hyperparathyroidism",
+"Primary hyperparathyroidism (adenoma)",
+"Vitamin A toxicity (hyperostosis)",
+"Osteosarcoma of the maxilla"
+],
+"correctIndex": 0,
+"explanation": "Bighead: diets high in phosphorus (grain, bran) or oxalates (tropical grasses binding calcium) lower calcium absorption, so PTH rises and bone is resorbed and replaced by fibrous tissue, especially the facial bones (fibrous osteodystrophy). The dog equivalent is rubber jaw from renal disease.",
+"topic": "Bighead (fibrous osteodystrophy)",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/bighead-horse.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-23",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-14",
+"lecture": "49",
+"prompt": "A young dog has a bony projection near a long-bone metaphysis with a cap of hyaline cartilage. What is the lesion, and when does it usually stop growing?",
+"options": [
+"Osteosarcoma; keeps growing and metastasizes",
+"Osteochondroma; stops at skeletal maturity",
+"Enthesophyte; grows with joint instability",
+"Fracture callus; stops after healing"
+],
+"correctIndex": 1,
+"explanation": "Osteochondroma (cartilaginous exostosis) is a developmental bony projection capped by cartilage that grows by endochondral ossification in young animals and stops at skeletal maturity (in cats, osteochondromatosis is linked to FeLV and keeps growing in adults). Malignant transformation is rare.",
+"topic": "Osteochondroma",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/osteochondroma.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-25",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-15",
+"lecture": "49",
+"prompt": "A 6-week-old pig had fever and lameness; joints, pleura, pericardium and peritoneum are covered in yellow fibrin, and there is meningitis. Which agent is most likely?",
+"options": [
+"Erysipelothrix rhusiopathiae",
+"Mycoplasma hyorhinis only",
+"Glaesserella (Haemophilus) parasuis",
+"Streptococcus suis only"
+],
+"correctIndex": 2,
+"explanation": "Glässer's disease (G. parasuis): fibrinous polyserositis, polyarthritis and meningitis in nursery pigs after stress or weaning. Mycoplasma hyorhinis and S. suis can cause similar serositis/arthritis (important differentials); erysipelas causes arthritis with diamond skin lesions and endocarditis.",
+"topic": "Glässer's disease",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/fibrinous-arthritis.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-33",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-16",
+"lecture": "49",
+"prompt": "Dairy calves with pneumonia also have swollen carpi; the joints contain fibrinous-caseous exudate. Which agent links the pneumonia and arthritis?",
+"options": [
+"Mannheimia haemolytica",
+"Histophilus somni only",
+"Trueperella pyogenes only",
+"Mycoplasma bovis"
+],
+"correctIndex": 3,
+"explanation": "Mycoplasma bovis causes chronic caseonecrotic bronchopneumonia, arthritis (fibrinous to caseous), otitis media and mastitis in calves; it responds poorly to many antibiotics (no cell wall). Mannheimia causes fibrinous bronchopneumonia without arthritis.",
+"topic": "Mycoplasma bovis arthritis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/mycoplasma-bovis-joint.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-34",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-17",
+"lecture": "49",
+"prompt": "An adult goat has enlarged carpi (\"big knee\") and poor condition; the synovium is villous with \"rice grain\" fibrin bodies. Which virus?",
+"options": [
+"Caprine arthritis-encephalitis virus",
+"Bluetongue virus (orbivirus)",
+"Mycoplasma mycoides subsp. capri",
+"Chlamydia pecorum (polyarthritis)"
+],
+"correctIndex": 0,
+"explanation": "CAE (small ruminant lentivirus) causes chronic lymphoplasmacytic arthritis and carpal hygroma in adult goats, leukoencephalomyelitis in kids, interstitial pneumonia and indurative mastitis (\"hard udder\"). Spread mainly via colostrum and milk.",
+"topic": "CAE arthritis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/cae-big-knee.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-35",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-18",
+"lecture": "49",
+"prompt": "A toy-breed dog has intermittent skipping lameness; the distal femur shows a shallow trochlear groove. What is the likely condition?",
+"options": [
+"Cranial cruciate ligament rupture",
+"Medial patellar luxation",
+"Osteochondritis dissecans of the stifle",
+"Legg–Calvé–Perthes disease"
+],
+"correctIndex": 1,
+"explanation": "Medial patellar luxation in small/toy breeds is associated with a shallow trochlear groove and limb malalignment; the patella slides out of the groove causing skipping lameness and secondary DJD. Lateral luxation is more common in large breeds.",
+"topic": "Patellar luxation",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/luxating-patella.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-39",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-19",
+"lecture": "49",
+"prompt": "A large-breed dog's femoral head is flattened and eroded with osteophytes at its margins. What is the underlying disorder?",
+"options": [
+"Legg–Calvé–Perthes disease",
+"Septic arthritis of the hip",
+"Hip dysplasia with secondary DJD",
+"Osteosarcoma of the femoral head"
+],
+"correctIndex": 2,
+"explanation": "Canine hip dysplasia is a polygenic developmental laxity of the coxofemoral joint (with environmental factors like rapid growth); subluxation leads to abnormal wear, a shallow acetabulum, flattened femoral head, cartilage erosion and osteophytes (secondary DJD).",
+"topic": "Hip dysplasia",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/hip-dysplasia.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-40",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-20",
+"lecture": "49",
+"prompt": "A dog in the southern US that ate a Gulf Coast tick has fever, muscle pain and long bones with rough periosteal new bone. Which agent?",
+"options": [
+"Ehrlichia canis",
+"Babesia gibsoni",
+"Leishmania infantum",
+"Hepatozoon americanum"
+],
+"correctIndex": 3,
+"explanation": "American canine hepatozoonosis is acquired by ingesting the Gulf Coast tick (Amblyomma maculatum): pyogranulomatous myositis around cysts in muscle, extreme neutrophilia, and periosteal proliferation of long bones. Ehrlichia and Babesia are blood-borne by tick bite without this bone lesion.",
+"topic": "Hepatozoon americanum",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/hepatozoonosis-periosteal.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-41",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
+},
+{
+"id": "photo-e4-49-21",
+"lecture": "49",
+"prompt": "A newborn piglet has swollen, thick forelimbs; long bones have thickened periosteal bone with edema. What is the condition?",
+"options": [
+"Congenital cortical hyperostosis",
+"Rickets (vitamin D deficiency)",
+"Osteopetrosis (osteoclast failure)",
+"Septic polyarthritis (joint ill)"
+],
+"correctIndex": 0,
+"explanation": "Congenital cortical hyperostosis (\"thick legs\") is an inherited disease of newborn pigs with periosteal new bone and subcutaneous edema of the forelimbs; piglets often die or are crushed. Rickets and osteopetrosis affect growth plates and marrow, not periosteum.",
+"topic": "Congenital cortical hyperostosis",
+"courseReferenceImage": "pathology-course-photos/exam4/L49/thick-legs-piglet.jpg",
+"figureCaption": "Lecture photo — the caption is shown after you answer.",
+"verifiedImage": true,
+"needsFigure": true,
+"atlasCard": "vpq-path-l49-section-44",
+"difficulty": "photo ID",
+"source": "Pathology L49 lecture photo · original Claude question (2026-12-17)"
 }
 ]
 };
