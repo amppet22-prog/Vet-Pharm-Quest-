@@ -49,6 +49,7 @@ const libraryBtn=document.createElement('button');libraryBtn.className='vpqClinp
 mapBtn.addEventListener('click',()=>window.VPQ_CLINPATH_REFERENCE_HUB?.open?.());
 /* Owner blueprint (2026-12-03): the old lecture pages merged into the exam units; this shelf sign now opens the one-list "All lectures". */
 libraryBtn.addEventListener('click',()=>{const h=window.VPQ_CLINPATH_REFERENCE_HUB;if(h?.lectures)return h.lectures();window.VPQ_CLINPATH_GUIDED?.home?.()});
+const shelfLinks=[['Case Files',[.029,.285,.12,.055],()=>window.VPQ_CLINPATH_REFERENCE_HUB?.openSection?.('apply')],['Atlas & Images',[.029,.34,.12,.055],()=>window.VPQ_CLINPATH_VISUAL_ATLAS?.menu?.()],['Study Guides',[.029,.395,.12,.055],()=>window.VPQ_CLINPATH_REFERENCE_HUB?.lectures?.()],['NAVLE Prep',[.029,.45,.12,.055],()=>window.VPQ_CLINPATH_MASTER?.home?.()]].map(([label,box,go])=>{const el=document.createElement('button');el.type='button';el.className='vpqClinpathMapHotspot';el.textContent=label;el.title=label;el.setAttribute('aria-label',label);el.addEventListener('click',go);return [el,box]});
 function layout(){
  const r=stage.getBoundingClientRect();
  if(!r.width||!r.height)return null;
@@ -59,7 +60,7 @@ function layout(){
   for(const img of [bg,front])Object.assign(img.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
   lastImageGeometry=geometrySignature;
  }
- for(const [el,box] of [[mapBtn,[.039,.152,.160,.100]],[libraryBtn,[.035,.25,.16,.235]]]){
+ for(const [el,box] of [[mapBtn,[.052,.161,.135,.075]],[libraryBtn,[.029,.23,.12,.055]],...shelfLinks]){
   Object.assign(el.style,{left:(x+box[0]*w)+'px',top:(y+box[1]*h)+'px',width:(box[2]*w)+'px',height:(box[3]*h)+'px'});
  }
  const targets=stage.querySelector('#vpqSpecHits');
@@ -82,6 +83,7 @@ function tick(){
   if(foregroundReady&&!front.isConnected)stage.appendChild(front);
   if(!mapBtn.isConnected)stage.appendChild(mapBtn);
   if(!libraryBtn.isConnected)stage.appendChild(libraryBtn);
+  for(const [el] of shelfLinks)if(!el.isConnected)stage.appendChild(el);
   const g=layout();
   if(g&&foregroundReady){
    const a=point(avatar,g),p=point(pet,g);
@@ -92,7 +94,7 @@ function tick(){
    if(pet)pet.style.setProperty('z-index',behind(p)?'11':'13','important');
   }
  }else{
-  bg.remove();front.remove();mapBtn.remove();libraryBtn.remove();
+  bg.remove();front.remove();mapBtn.remove();libraryBtn.remove();for(const [el] of shelfLinks)el.remove();
   stage.classList.remove('vpqClinpathImageReady');
   avatar.style.removeProperty('z-index');pet?.style.removeProperty('z-index');
   lastHotspots=null;lastImageGeometry='';
