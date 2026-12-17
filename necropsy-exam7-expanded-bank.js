@@ -85,7 +85,9 @@ for(let n=67;n<=79;n++){
   const dx='Working identification: '+name+'. Specimen site: '+sites[num]+'. Formulate the final morphologic diagnosis from the visible tissue, distribution, severity and process; etiology requires supporting evidence.';
   const histo=microscopic.length?compact(microscopic):'No distinctive histologic pattern is specified in this lecture section. Do not infer an organism or cell type from gross morphology alone.';
   const why=mechanism.length?compact(mechanism):'Use the lecture’s host, lesion location and clinical history to narrow the differential; a gross appearance alone is not etiologic confirmation.';
-  const id='pathx-'+num+'-'+i;
+  // Stable IDs: existing cards keep their frozen ID (pathology-pathx-id-map.js); new sections get a title-based ID,
+  // so adding or reordering lecture sections can no longer move owner photos/edits onto another card.
+  const id=(window.VPQ_PATHX_ID_MAP||{})[num+'|'+name.toLowerCase()]||('pathx-'+num+'-s-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60));
   const card={id,lecture:num,title:name,gross:snippet,dx,histo,why,source:(lecture.source||'Instructor lecture '+num)+' · section '+(i+1)+(sec.slides?' · slides '+sec.slides:'')+' · original study paraphrase (no source image copied)'};
   bank.push(card);existing.add(k);
  });

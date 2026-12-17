@@ -1502,7 +1502,7 @@
       "updated": "2026-11-18T22:25:33.424Z",
       "approvedBy": "amppet22-prog"
     },
-    "pathx-67-40": {
+    "pathx-67-264": {
       "title": "Neuronal necrosis",
       "photos": [
         {
@@ -1518,7 +1518,7 @@
           "systems": [
             "CNS / Neurology"
           ],
-          "conditionId": "pathx-67-40"
+          "conditionId": "pathx-67-264"
         }
       ],
       "photo": {
@@ -1534,7 +1534,7 @@
         "systems": [
           "CNS / Neurology"
         ],
-        "conditionId": "pathx-67-40"
+        "conditionId": "pathx-67-264"
       },
       "text": {
         "gross": "Irreversibly injured neurons may not create a visible gross lesion early",
@@ -1544,9 +1544,10 @@
         "notes": "Neurons are the most susceptible of CNS cells to ischemia (neurons> oligodendrocytes> astrocytes> microglia> endothelial cells) "
       },
       "updated": "2026-11-18T21:35:33.034Z",
-      "approvedBy": "amppet22-prog"
+      "approvedBy": "amppet22-prog",
+      "movedFrom": "pathx-67-40"
     },
-    "pathx-67-45": {
+    "pathx-67-269": {
       "title": "Cerebral infarction",
       "photos": [
         {
@@ -1562,7 +1563,7 @@
           "systems": [
             "CNS / Neurology"
           ],
-          "conditionId": "pathx-67-45"
+          "conditionId": "pathx-67-269"
         }
       ],
       "photo": {
@@ -1578,7 +1579,7 @@
         "systems": [
           "CNS / Neurology"
         ],
-        "conditionId": "pathx-67-45"
+        "conditionId": "pathx-67-269"
       },
       "text": {
         "gross": "Well-demarcated focal regional softening (malacia), swelling or hemorrhagic discoloration depending on timing/\n**Grey Matter: ** hemorrhagic \n**White Matter: ** often pale. \nSmall (<1mm) areas filled with astrocytes on histo, larger ones can become cyst like ",
@@ -1588,7 +1589,8 @@
         "notes": "Necrosis in the CNS is liquefactive. "
       },
       "updated": "2026-11-18T21:42:39.705Z",
-      "approvedBy": "amppet22-prog"
+      "approvedBy": "amppet22-prog",
+      "movedFrom": "pathx-67-45"
     },
     "pathx-68-3": {
       "title": "Choroid plexitis",
@@ -4076,7 +4078,7 @@
       "updated": "2026-11-20T14:08:19.572Z",
       "approvedBy": "amppet22-prog"
     },
-    "pathx-78-14": {
+    "pathx-79-14": {
       "title": "Entropion",
       "photos": [
         {
@@ -4087,12 +4089,12 @@
           "type": "gross",
           "external": false,
           "lectures": [
-            "78"
+            "79"
           ],
           "systems": [
             "Eye"
           ],
-          "conditionId": "pathx-78-14"
+          "conditionId": "pathx-79-14"
         },
         {
           "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-78-14-1795184027342-1.jpg",
@@ -4102,12 +4104,12 @@
           "type": "gross",
           "external": false,
           "lectures": [
-            "78"
+            "79"
           ],
           "systems": [
             "Eye"
           ],
-          "conditionId": "pathx-78-14"
+          "conditionId": "pathx-79-14"
         },
         {
           "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-78-14-1795184028577-2.jpg",
@@ -4117,12 +4119,12 @@
           "type": "gross",
           "external": false,
           "lectures": [
-            "78"
+            "79"
           ],
           "systems": [
             "Eye"
           ],
-          "conditionId": "pathx-78-14"
+          "conditionId": "pathx-79-14"
         }
       ],
       "photo": {
@@ -4133,12 +4135,12 @@
         "type": "gross",
         "external": false,
         "lectures": [
-          "78"
+          "79"
         ],
         "systems": [
           "Eye"
         ],
-        "conditionId": "pathx-78-14"
+        "conditionId": "pathx-79-14"
       },
       "text": {
         "title": "Entropion",
@@ -4168,9 +4170,10 @@
         "reportabilityNotes": ""
       },
       "updated": "2026-11-20T14:13:49.798Z",
-      "approvedBy": "amppet22-prog"
+      "approvedBy": "amppet22-prog",
+      "movedFrom": "pathx-78-14"
     },
-    "pathx-78-15": {
+    "pathx-79-15": {
       "title": "Ectropion",
       "photos": [
         {
@@ -4181,12 +4184,12 @@
           "type": "gross",
           "external": false,
           "lectures": [
-            "78"
+            "79"
           ],
           "systems": [
             "Eye"
           ],
-          "conditionId": "pathx-78-15"
+          "conditionId": "pathx-79-15"
         }
       ],
       "photo": {
@@ -4197,12 +4200,12 @@
         "type": "gross",
         "external": false,
         "lectures": [
-          "78"
+          "79"
         ],
         "systems": [
           "Eye"
         ],
-        "conditionId": "pathx-78-15"
+        "conditionId": "pathx-79-15"
       },
       "text": {
         "title": "Ectropion",
@@ -4230,7 +4233,8 @@
         "reportabilityNotes": ""
       },
       "updated": "2026-11-20T14:16:22.073Z",
-      "approvedBy": "amppet22-prog"
+      "approvedBy": "amppet22-prog",
+      "movedFrom": "pathx-78-15"
     },
     "specimen-custom-78-corneal-dermoid": {
       "title": "Corneal dermoid",
@@ -4869,7 +4873,7 @@
       "updated": "2026-11-23T18:29:55.363Z",
       "approvedBy": "amppet22-prog"
     },
-    "pathx-77-10": {
+    "obstetric-info-77-fetal-maceration": {
       "title": "Fetal maceration",
       "photos": [
         {
@@ -4883,7 +4887,7 @@
             "77"
           ],
           "systems": [],
-          "conditionId": "pathx-77-10"
+          "conditionId": "obstetric-info-77-fetal-maceration"
         },
         {
           "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-77-10-1795458880900-1.jpg",
@@ -4896,7 +4900,7 @@
             "77"
           ],
           "systems": [],
-          "conditionId": "pathx-77-10"
+          "conditionId": "obstetric-info-77-fetal-maceration"
         }
       ],
       "photo": {
@@ -4910,7 +4914,7 @@
           "77"
         ],
         "systems": [],
-        "conditionId": "pathx-77-10"
+        "conditionId": "obstetric-info-77-fetal-maceration"
       },
       "text": {
         "title": "Fetal maceration",
@@ -4944,9 +4948,10 @@
         "reportabilityNotes": ""
       },
       "updated": "2026-11-23T18:34:42.079Z",
-      "approvedBy": "amppet22-prog"
+      "approvedBy": "amppet22-prog",
+      "movedFrom": "pathx-77-10"
     },
-    "pathx-77-11": {
+    "obstetric-info-77-emphysematous-fetus": {
       "title": "Emphysematous fetus",
       "photos": [
         {
@@ -4963,7 +4968,7 @@
             "Female reproduction / Mammary",
             "Placenta / Fetus"
           ],
-          "conditionId": "pathx-77-11"
+          "conditionId": "obstetric-info-77-emphysematous-fetus"
         },
         {
           "url": "https://raw.githubusercontent.com/amppet22-prog/Vet-Pharm-Quest-/main/necropsy-photos/specimens/pathx-77-11-1795459827873-1.jpg",
@@ -4979,7 +4984,7 @@
             "Female reproduction / Mammary",
             "Placenta / Fetus"
           ],
-          "conditionId": "pathx-77-11"
+          "conditionId": "obstetric-info-77-emphysematous-fetus"
         }
       ],
       "photo": {
@@ -4996,7 +5001,7 @@
           "Female reproduction / Mammary",
           "Placenta / Fetus"
         ],
-        "conditionId": "pathx-77-11"
+        "conditionId": "obstetric-info-77-emphysematous-fetus"
       },
       "text": {
         "title": "Emphysematous fetus",
@@ -5032,7 +5037,8 @@
         "reportabilityNotes": ""
       },
       "updated": "2026-11-23T18:50:28.860Z",
-      "approvedBy": "amppet22-prog"
+      "approvedBy": "amppet22-prog",
+      "movedFrom": "pathx-77-11"
     },
     "obstetric-compare-77-fluid": {
       "title": "Hydroamnios vs hydroallantois",
