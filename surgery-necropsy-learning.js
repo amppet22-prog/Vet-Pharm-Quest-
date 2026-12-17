@@ -114,6 +114,14 @@ function diseaseSampling(){return specimenReference('Disease clues · Respirator
 ])+specimenReference('Disease clues · Reproductive failure','Supplemental uploaded review: Borel et al., The Veterinary Journal 200 (2014), pp. 218–229, neosporosis section; course framework: Pathology Lectures 76–77 Catch-Up.',[
 ['Neospora caninum · bovine abortion','Fetal brain, heart, skeletal muscle and placental lesions are relevant to histopathologic assessment; laboratory PCR or IHC may support attribution.','Maternal seropositivity alone does not establish the cause of an individual abortion. Correlate characteristic lesions with organism evidence.']
 ])}
+function diseaseSamplingCourse(){return specimenReference('Disease clues · Bovine and porcine respiratory disease','Course: Dr. Kathayat, Microbiology Lecture 29, Respiratory infections V, shipping fever and atrophic rhinitis diagnosis sections.',[
+['Shipping fever · Mannheimia haemolytica / Pasteurella multocida','Acute bronchopneumonia in stressed cattle. The lecture identifies lung and bronchial lymph node specimens for bacteriology and fixed lung for histology.','Separate preservation requirements; lesion pattern and clinical history help interpret organism identification.'],
+['Progressive atrophic rhinitis','Severe persistent turbinate atrophy in pigs suggests toxigenic Pasteurella multocida; laboratory identification of toxigenic strains supports confirmation.','Nonprogressive disease associated with Bordetella bronchiseptica tends to be milder and transient. Gross turbinate loss alone does not identify the agent.']
+])+specimenReference('Disease clues · Urinary tract','Course: Dr. Verma, Microbiology Lecture 15, Urogenital infections III, bovine pyelonephritis diagnosis; Zachary &amp; McGavin, ch. 11, pyelonephritis.',[
+['Bovine pyelonephritis · Corynebacterium renale group','Enlarged kidneys, thickened ureters, hematuria and proteinuria support the differential. Urinary bacteriology interpreted with clinical findings helps establish the cause.','Pelvic inflammation extending through the medulla toward the cortex supports an ascending process; the gross pattern does not identify a bacterial species.']
+])+specimenReference('Disease clues · Abortion and occupational risk','Course: Dr. Verma, Microbiology Lecture 15, enzootic abortion of ewes diagnosis and control; Pathology Lectures 76–77.',[
+['Enzootic abortion of ewes · Chlamydia abortus','Placental disease and flock abortion history warrant veterinary laboratory investigation. Recognize the occupational hazard, especially during pregnancy; escalate before specimen handling.','The lecture notes that staining appearances can overlap with Coxiella burnetii. Morphology alone is insufficient for species attribution.']
+])}
 function specimenPrep(){
  stationGroup='necropsy';
  run={name:'specimen',list:[],i:0,choice:null,order:null,score:0};
@@ -126,6 +134,7 @@ function specimenPrep(){
  learningBlock('4 · Submission and biosecurity','A good sample without context can still be nondiagnostic.', ['Match patient ID, species, tissue, lesion site, date, and requested tests to each sample','Separate fresh and fixed specimens; prevent leakage and cross-contamination','Provide history, gross findings, differentials, therapies and potential zoonotic hazards','Follow institutional PPE, packaging, shipping and cold-chain protocols'])+
  specimenFoundations()+
  diseaseSampling()+
+ diseaseSamplingCourse()+
  '<p class="tiny">Educational overview; exact sample quantity, site, preservative, shipping temperature and regulatory requirements vary by test, pathogen, laboratory and species.</p>'+
  '<div class="buttonrow">'+btn('start-bio','☣️ Biosafety &amp; Biosecurity')+'</div>');
 }
