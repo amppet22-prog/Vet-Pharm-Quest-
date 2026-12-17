@@ -15,7 +15,9 @@ const referencePhotos={"l67-upload-007":"pathology-course-photos/exam7/L67/cereb
 const verifiedCourseFigures=new Set(['l67-upload-007','l67-upload-058','l67-upload-066','l67-upload-070','l67-upload-080','l67-upload-085']);
 function collect(n){
  const seen=new Set(),items=[],l=lessons()[String(n)];
- for(const section of l?.sections||[])for(const q of section.practiceQuestions||[]){
+ // Lectures 1–30 have no lecture-learn page; their photo questions register in VPQ_PATH_EXTRA_MCQ[n] (a list of sections).
+ const extra=(window.VPQ_PATH_EXTRA_MCQ||{})[String(n)]||[];
+ for(const section of [...(l?.sections||[]),...extra])for(const q of section.practiceQuestions||[]){
   if(!q||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>=q.options.length||!String(q.prompt||q.question||'').trim())continue;
   const id=String(q.id||n+'-'+section.title+'-'+q.prompt);
   if(seen.has(id))continue;
