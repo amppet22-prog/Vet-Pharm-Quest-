@@ -233,6 +233,17 @@ const ADD={
 "type": "histology",
 "lecturePhoto": true
 }
+],
+"s73-pruritus": [
+{
+"url": "pathology-course-photos/exam7/L73/demodex-cat.jpg",
+"sourceUrl": "https://github.com/amppet22-prog/Vet-Pharm-Quest-/blob/main/pathology-course-photos/exam7/L73/demodex-cat.jpg",
+"caption": "Feline demodicosis — symmetric, self-induced (overgrooming) alopecia.",
+"prompt": "What do you see in this animal? Describe it before committing.",
+"credit": "L73 lecture PDF · slide/page 6",
+"type": "clinical",
+"lecturePhoto": true
+}
 ]
 };
 const I=window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES=window.VPQ_NECROPSY_DIFFERENTIAL_IMAGES||{};
